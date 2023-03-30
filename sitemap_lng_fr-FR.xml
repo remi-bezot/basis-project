@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://amacvpasasv12/fr-FR/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="http://amacvpasasv12/fr-FR/"/>
+    <xhtml:link rel="alternate" hreflang="en-FR" href="http://amacvpasasv12/en-FR/"/>
+    <xhtml:link rel="alternate" hreflang="es-FR" href="http://amacvpasasv12/es-FR/"/>
+  </url>
+  <url>
+    <loc>http://amacvpasasv12/fr-FR/prestations2</loc>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="http://amacvpasasv12/fr-FR/prestations2"/>
+    <xhtml:link rel="alternate" hreflang="en-FR" href="http://amacvpasasv12/en-FR/prestations"/>
+  </url>
+</urlset>

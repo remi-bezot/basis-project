@@ -1,0 +1,33 @@
+@charset "utf-8";
+@media all and (max-width: 480px)
+{	
+    nav#navDiv1
+    {
+        display: block;
+        text-align: right;
+        background:#FFA500;
+        margin:0;
+        padding: 0;
+    }
+
+    nav#navDiv1 li a
+    {
+        padding-top:2%;
+        padding-bottom:2%;
+    }
+    
+    nav#navDiv4
+    {
+        display: block;
+        text-align: right;
+        background:#FFA500;
+        margin:0;
+        padding: 0;
+    }
+
+    nav#navDiv4 li a
+    {
+        padding-top:2%;
+        padding-bottom:2%;
+    }
+}

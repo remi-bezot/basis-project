@@ -1,0 +1,130 @@
+@charset "utf-8";
+@media all and (max-width: 480px)
+{
+.titre_general
+{
+font-size: 180%;
+}
+
+#logo img
+{
+width:150px;
+height:auto;
+}
+
+#logo a:hover
+{
+border:none;
+}
+
+.logo1 img
+{
+width:50%;
+height:auto;
+}
+
+#corps_page
+{
+flex-direction: column;
+margin:0;
+padding:0;
+}
+
+aside
+{
+display:none;
+}
+	
+article
+{
+padding:0;
+}
+    
+aside p:last-child
+{
+text-align: center;
+}
+	
+nav#menuTest
+{
+display: block;
+text-align: right;
+background:#FFA500;
+margin:0;
+padding: 0;
+}
+
+nav#menuTest li a
+{
+padding-top:2%;
+padding-bottom:2%;
+}
+
+.texte
+{
+margin:0;
+padding:0;
+}
+
+.mail
+{
+display:none;
+}
+
+.titre
+{
+text-align:center;
+}
+
+.titre2
+{
+text-align:center;
+}
+
+.n0
+{
+text-align:center;
+}
+
+	#menu_footer {
+		text-align: center;
+	}
+
+	#menu_bas_gauche ul {
+		padding: 0;
+		width: 100%;
+		display: block;
+	}
+
+	#menu_bas_droite ul {
+		padding: 0;
+		width: 100%;
+		display: block;
+	}
+
+	#menu_bas_gauche li {
+		padding-top: 2%;
+		padding-bottom: 2%;
+	}
+
+	#menu_bas_droite li {
+		padding-top: 2%;
+		padding-bottom: 2%;
+	}
+
+	.titre_gauche {
+		font-size: 1.5em;
+	}
+
+	.gauche {
+		font-size: 1.2em;
+	}
+
+	.titre_droite {
+		font-size: 1.5em;
+	}
+
+	.droite {
+		font-size: 1.2em;
+	}
+}

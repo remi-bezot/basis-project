@@ -1,0 +1,64 @@
+@charset "utf-8";
+
+#corps_page
+{
+display: flex;
+background-color:#8FBC8F;
+}
+
+#corps_page_accueil_message,#corps_page_accueil_titre
+{
+display: flex;
+background-color:#8FBC8F;
+}
+
+article
+{
+width:100%;
+}
+
+article, aside
+{
+text-align: justify;
+}
+
+.bbcodeleft
+{
+text-align:left;
+}
+
+p.bbcodeleft
+{
+display:block;
+}
+
+.bbcodecenter
+{
+text-align:center;
+}
+
+.bbcoderight span
+{
+text-align:right;
+}
+
+.texte ul
+{
+margin:0;
+}
+
+.texte li
+{
+color: #181818;
+margin:0;
+}
+
+.titre_general
+{
+margin:auto;
+}
+
+.gauche a
+{
+color:black;
+}

@@ -1,0 +1,11 @@
+<div id="pays_langues">
+<div class="langues"></div>
+<div class="pays"></div>
+</div>
+<script>
+var url_c = <?php echo json_encode($langue_pays_abrege); ?>;
+
+
+recherche_langue_pays("plugins/multi_lingues/aj_langues.php","plugins/multi_lingues/aj_pays.php",".langues","#langues",".pays","#pays");
+
+</script>

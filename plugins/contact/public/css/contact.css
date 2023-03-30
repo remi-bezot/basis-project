@@ -1,0 +1,108 @@
+@charset "utf-8";
+
+#corps_page_contact
+	{
+	display: flex;
+	background-color:#8FBC8F;
+	}
+	
+#remarque
+{
+display:none;
+}
+
+#adresse1
+{
+display:none;
+}
+
+#adresse2
+{
+display:none;
+}
+
+#adresse3
+{
+display:none;
+}
+
+#formulaire label
+{
+display:block; 
+width:150px; 
+float:left;
+}
+
+@media all and (max-width: 480px)
+{
+#corps_page_contact
+{
+flex-direction: column;
+margin:0;
+padding:0;
+padding-bottom:5px;
+}
+
+#contact input
+{
+width:100%;
+text-align: center;
+}
+
+form#contact
+{
+text-align: center;
+}
+
+#contact textarea
+{
+width:100%;
+}
+}
+
+
+@media all and (min-width: 480px) and (max-width: 1024px)
+{
+#corps_page_contact
+{
+flex-direction: column;
+}
+
+#contact input
+{
+width:100%;
+}
+
+form#contact
+{
+text-align: center;
+}
+
+#contact textarea
+{
+width:100%;
+}
+
+label
+{
+display: block;
+text-align:center;
+}
+}
+
+@media all and (min-width: 1024px)
+{
+#corps_page_contact
+{
+background-color:#8FBC8F;
+padding-bottom:5px;
+}
+
+.texte label
+{
+display: block;
+width: 35%;
+float: left;
+text-align:right;
+}
+}

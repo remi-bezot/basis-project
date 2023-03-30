@@ -1,0 +1,213 @@
+@charset "utf-8";
+
+#corps_page_blog
+	{
+	display: flex;
+	background-color:#8FBC8F;
+	}
+article {
+	width: 100%;
+}
+
+#boutton, .affichage_menu input, #numeros_de_page input {
+	background: none;
+	border: none;
+	color: #800000;
+	display: inline-block;
+	cursor: pointer;
+	width: 100%;
+}
+
+.affichage_menu input
+{
+color: #555;
+border: 1px solid #aaa;
+background: #dedede;
+padding-top: 3px;
+padding-bottom: 3px;
+font-weight: bold;
+}
+
+#corps_page_blog input
+{
+display:inline-block;
+cursor: pointer;
+}
+
+#corps_page_blog form,.affichage_menu form
+{
+margin:0;
+padding:0;
+}
+
+#corps_page_blog form
+{
+display:inline-block;
+}
+
+submit#corps_page_blog
+{
+background-color:none;
+}
+
+#formulaire label {
+	display: block;
+	width: 150px;
+	float: left;
+}
+
+.categorie_principale
+{
+border:1px dashed black;
+text-align:center;
+/*display:block;*/
+}
+
+.bloc_categorie
+{
+text-align:center;
+/*display:block;*/
+}
+
+.categorie_actuelle
+{
+border:1px dashed black;
+text-align:center;
+/*display:block;*/
+}
+
+.blog_section
+{
+border:1px solid white;
+background-color:white;
+}
+
+.blog_section_commentaire
+{
+	border: 1px solid white;
+	background-color: grey;
+	margin-top:10px;
+}
+
+.blog_categorie
+{
+display:inline;
+/*border:1px solid white;*/
+background-color:#C0C0C0;
+width:100px;
+}
+
+.blog_h2 {
+text-align:center;
+}
+
+.blog_h2 a
+{
+border:none;
+color:black;
+}
+
+#numeros_de_page
+{
+text-align: center;
+}
+/*
+	#numeros_de_page input {
+		background: none;
+		border: none;
+		color: #555;
+		display: inline-block;
+		cursor: pointer;
+		width: 100%;
+		background: #dedede;
+		padding-top: 3px;
+		padding-bottom: 3px;
+		font-weight: bold;
+		border: 1px solid #aaa;
+	}
+*/
+
+#adresse1 {
+	display: none;
+}
+
+#adresse2 {
+	display: none;
+}
+
+#adresse3 {
+	display: none;
+}
+
+.formulaire_blog_traduction
+{
+    font-weight: bold;
+    text-decoration:underline;
+}
+
+@media all and (max-width: 480px)
+{
+.categorie_principale
+{
+display:block;
+}
+
+.categorie_actuelle
+{
+display:block;
+}
+
+#corps_page_blog
+{
+flex-direction: column;
+margin:0;
+padding:0;
+}
+}
+
+@media all and (min-width: 480px) and (max-width: 1024px)
+{
+.categorie_principale
+{
+display:block;
+}
+
+.categorie_actuelle
+{
+display:block;
+}
+
+#corps_page_blog
+{
+flex-direction: column;
+}
+}
+
+@media all and (min-width: 1024px)
+{
+#corps_page_blog
+{
+	width:100%;
+}
+
+#liste_categories
+{
+float:left;
+}
+
+#liste_sections
+{
+margin-left:18%;
+}
+
+.blog_section
+{
+padding:10px;
+margin:10px;
+}
+
+#corps_page_blog form,.affichage_menu form
+{
+display:inline-block;
+}
+}

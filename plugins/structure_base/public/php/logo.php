@@ -1,0 +1,5 @@
+<?php
+echo"<div id='logo_titre'><div class='logo'><a href='$langue_pays_abrege/'>";
+?>
+<img src="images/amacvpav8.png" alt = "Logo officiel de l'entreprise AMACVPA'" width="250" height="300" class="logo1"/>
+</a></div>

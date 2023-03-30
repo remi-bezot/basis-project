@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr-fr">
+    <head>
+        <meta charset="utf-8" />
+		<meta http-equiv='cache-control' content='no-cache'>
+<meta http-equiv='expires' content='0'>
+<meta http-equiv='pragma' content='no-cache'>
+<meta name="robots" content="noindex" />
+
+		<base href="http://amacvpasas16/">
+
+<link rel="stylesheet" href="style/style_v7.css" />
+		<link rel="stylesheet" href="jquery-ui_ligne.css" />
+		<link rel="stylesheet" media="screen" type="text/css" title="Design" href="style/design_general.css" />
+<link rel="stylesheet" media="screen" type="text/css" title="Design" href="style/design_centre.css" />
+<link rel="stylesheet" media="screen" type="text/css" title="Design" href="style/design.css" />
+<link rel="stylesheet" media="screen" type="text/css" title="Design" href="jquery-ui.css" />
+        <title>Partie administration</title>
+    <meta name="description" content="Partie administration"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+	<link rel="icon" type="image/x-icon" href="icone_uuc.ico" />
+	<script src="jquery_dernier2.js"></script>
+	<script src="fonctions/bbcode.js"></script>
+<?php
+include_once 'jquery_ui_ligne.php';
+?>
+</head>
+<body>
+<?php
+//include("modules/includes/script_bbcode.php");
+include_once('fonctions/palette.php');
+include_once('fonctions/bbcode_fenetres.php');
+?>
+<script>
+
+
+var url_c = <?php echo json_encode($langue_pays); ?>;
+
+$(document).ready(function(e) {
+	$.ajax({
+	
+	type: 'POST',
+		url: "plugins/multi_lingues/aj_langues.php",
+		dataType: 'json', // JSON
+		//data: 'territoires_id='+ot+'&id='+id+'&type_batiment='+type_batiment+'&type_action='+type_action,
+		data: 'url_c='+url_c,
+		
+
+}).done(function( arg ) {
+	
+$('.langues').html(arg); // affichage des résultats dans le bloc
+
+$("#langues").change(function (event) {
+	
+var langues_ok = $(this).children("option:selected").val();
+	
+	$.ajax({
+	
+	type: 'POST',
+		url: "plugins/multi_lingues/aj_pays.php",
+		dataType: 'json', // JSON
+		data: 'url_c='+url_c,
+
+}).done(function( arg ) {
+	
+$('.pays').html(arg); // affichage des résultats dans le bloc
+
+$("#pays").change(function (event) {
+	
+var pays_ok = $(this).children("option:selected").val();
+
+var pays_langue = langues_ok.concat('-', pays_ok);
+
+window.location.href = 'https://union-universelle-citoyenne.yo.fr/'+pays_langue+'\/';
+
+});
+
+});
+
+        });
+});
+});
+
+
+var clic=false; 
+//Cette variable nous indique si l'utilisateur clique sur la barre.
+ 
+var clic2=false;
+//Cette variable nous indique si l'utilisateur clique sur le carré.
+ 
+var r=255,g=0,b=0;
+//Variables qui stockeront la couleur en rgb.
+ 
+var r_1=255,g_1=0,b_1=0;
+// Variables secondaires rgb.
+ 
+var blanc=0,noir=1;
+// Le pourcentage de noir et de blanc entre 0 et 1 appliqué à la couleur (ici, pour le noir, 1 signifie qu'il n'y en aura pas, et 0 totalement : c'est l'inverse)
+ 
+var x=360,y=20;
+//position initiale de curseur2 (dans le carré).
+
+$(document).ready(function(e) {
+
+$('.recherche_lien').on( "click", function(e) {
+e.preventDefault();
+
+$.ajax({
+	
+	type: 'POST',
+		url: "modules/ajax/aj_recherche_lien_interne.php",
+		dataType: 'json', // JSON
+		//data: 'message_envoi='+message_envoi,
+
+}).done(function( arg ) {
+	
+$('.affichage_message').html(arg); // affichage des résultats dans le bloc
+});
+});
+});
+
+function clique(objet)
+{
+ 
+	if(objet=="barre") // si l'utilisateur clique sur la barre ...
+	{	
+		clic=true; // ...alors on met true (vrai) à clic
+	}
+	else // sinon l'utilisateur clique sur le carré ...
+	{ 
+		clic2=true; // ...alors on met true (vrai) à clic2
+	}
+ 
+}
+
+function position(axe,event)
+{
+	// event contient les évènements de la page (on s'en sert pour la position du curseur)
+ 
+	var e = event || window.event; 
+	// on copie les évènements dans e : il y a des manières différentes de récupérer les événements selon le navigateur
+ 
+		if(axe=="x") //si on demande x
+		{
+			var rep=e.clientX; // position x de la souris.
+		}
+		else // sinon y 
+		{
+			var rep=e.clientY; // position y de la souris.
+		}
+
+	return rep;
+	// on renvoie la valeur de rep.
+
+}
+
+document.onmousemove=calcul; 
+// lorsque la souris bouge n'importe où dans le document, on appelle la fonction calcul.
+
+document.onmousedown=calcul; 
+// lorsque la souris clique n'importe où dans le document, on appelle la fonction calcul.
+ 
+document.onmouseup=function() { clic=false;clic2=false; }
+// si l'utilisateur relâche le bouton de la souris, alors les variables clic et clic2 redeviennent fausses (false).
+
+function calcul(event) // event contient les événements de la page (on s'en sert pour la position du curseur).
+{
+ 
+	if(clic && position('y',event)<=320 && position('y',event)>=20) // on appelle position() pour connaître la position de la souris.
+	{
+		document.getElementById("curseur1").style.top=position('y',event)-7;
+//on change la position du curseur (top) en même temps que la souris.
+
+
+// c'est à partir d'ici qu'on regarde sur quel sixième la souris se trouve.
+
+if((position('y',event)-20)<=50) // 1/6 (50px)
+{
+
+	r=255;
+	g=0;
+	b=Math.round((position('y',event)-20)*255/50);
+ 
+}
+else if((position('y',event)-20)<=100) // 2/6 (100px)
+{
+
+	r=Math.round(255-((position('y',event)-70)*255/50));
+	g=0;
+	b=255;
+
+}
+else if((position('y',event)-20)<=150) // 3/6 (150px)
+{
+
+	r=0;
+	g=Math.round((position('y',event)-120)*255/50);
+	b=255;
+
+}
+else if((position('y',event)-20)<=200) // 4/6 (200px)
+{
+
+	r=0;
+	g=255;
+	b=Math.round(255-((position('y',event)-170)*255/50));
+
+}
+else if((position('y',event)-20)<=250) // 5/6 (250px)
+{
+
+	r=Math.round((position('y',event)-220)*255/50);
+	g=255;
+	b=0;
+
+}
+else if((position('y',event)-20)<=300) // 6/6 (300px)
+{
+
+	r=255;
+	g=Math.round(255-((position('y',event)-270)*255/50));
+	b=0;
+
+}
+
+document.getElementById("carre").style.backgroundColor="rgb("+r+","+g+","+b+")";
+// On change la couleur du carré. On voit après (grâce à degrade n-b.png) le dégradé de la couleur vers le blanc et le noir.
+
+		afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
+	}
+
+	if(clic2) // si l'utilisateur clique sur le carré...
+	{
+	
+		if(position('y',event)>20 && position('y',event)<320)
+		{ 
+			document.getElementById("curseur2").style.top=(position('y',event)-10)+"px";
+// on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
+ 
+y=position('y',event);
+// on enregistre la position y de la souris dans la variable 'y' pour que la fonction afficher() puisse faire ces calculs.
+		}
+
+		if(position('x',event)>60 && position('x',event)<360)
+		{
+			document.getElementById("curseur2").style.left=(position('x',event)-10)+"px";
+// on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
+ 
+x=position('x',event);
+// on enregistre la position x de la souris dans la variable 'x' pour que la fonction afficher() puisse faire ces calculs.
+		}
+
+		afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
+	}
+
+}
+
+
+
+function afficher() // ici on gère l'affichage de la couleur
+{
+
+	noir=Math.round( (x-60)*100/300)/100; 
+	blanc=Math.round((y-20)*100/300)/100; 
+
+	r_1=Math.round((255-r)*blanc)+r;
+	g_1=Math.round((255-g)*blanc)+g;
+	b_1=Math.round((255-b)*blanc)+b;
+ 
+	r_1=Math.round(r_1*noir);
+	g_1=Math.round(g_1*noir);
+	b_1=Math.round(b_1*noir);
+
+	// --modification--
+
+	r_hexa = hexadecimal( Math.floor(r_1 /16) ) + hexadecimal( r_1 % 16 );
+	g_hexa = hexadecimal( Math.floor(g_1 /16) ) + hexadecimal( g_1 % 16 );
+	b_hexa = hexadecimal( Math.floor(b_1 /16) ) + hexadecimal( b_1 % 16 );
+ 
+	document.getElementById("resultat").value = "#" + r_hexa + g_hexa + b_hexa;
+
+	// --fin modification--
+ 
+	document.getElementById('resultat').style.backgroundColor="rgb("+r_1+","+g_1+","+b_1+")";
+	
+}
+
+
+
+// Et une nouvelle fonction
+
+function hexadecimal(nombre)
+{
+
+	if(nombre < 10)
+	{
+		return nombre.toString(); // le nombre en chaîne de caractères.
+	}
+	else
+	{
+	
+		switch (nombre)
+		{
+			case 10:
+			return "A";
+			break;
+			case 11:
+			return "B";
+			break;
+			case 12:
+			return "C";
+			break;
+			case 13:
+			return "D";
+			break;
+			case 14:
+			return "E";
+			break;
+			case 15:
+			return "F";
+			break;
+		}
+	}
+
+}
+
+function valider()
+{
+
+	//on fait appel à une fonction dans la page principale pour transmettre le contenu de resultat.
+	window.opener.valid_couleur(document.getElementById("resultat").value);
+ 
+	window.close();
+	//on ferme la palette
+	
+}
+
+// on initialise 2 variables qui nous permettront d'envoyer la couleur dans le bon champ.
+
+champ="";
+formulaire="";
+
+function ouvrir_palette(formulaire_recupere,champ_recupere)
+{
+
+	formulaire=formulaire_recupere;
+	champ=champ_recupere;
+ 
+	ma_palette=window.open("palette.htm","Palette_de_couleur","height=380,width=400,status=0, scrollbars=0,,menubar=0");
+	// on ouvre la palette
+
+}
+ 
+function valid_couleur(couleur) //fonction appelée lorsqu'on valide la palette. On récupère la couleur.
+{
+
+	document.forms[formulaire].elements[champ].value=couleur;
+
+}
+
+</script>
+
+	<form>
+	<input type="button" value="Rechercher lien" class="recherche_lien" />
+	<input type="text" id="recherche_lien" class="skin_resultat" size="20" name="affichage_lien" value="" />
+	</form>
+ <div class = "affichage_message"></div>
+		<!-- on ajoute un bouton pour valider la couleur -->
+		<form>
+		<div id="pays_langues">
+<div class="langues"></div>
+<div class="pays"></div>
+</div>
+		<input type="text" id="resultat" class="skin_resultat" size="20" name="affichage_couleur" value="255,0,0" />
+		<input type="button" value=" OK " onclick="valider()" class="skin_bouton_OK" />
+	</form>
+</body>
+</html>
