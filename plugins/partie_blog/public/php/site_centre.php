@@ -1,16 +1,17 @@
 <?php
-if(!empty($page_title))
+if(!empty($pageTitle))
 {
-    $formatted_page_title = $FormatageTextes->traitementAjoutCode($page_title);
+    $formattedPageTitle = $textFormatting->traitementAjoutCode($pageTitle);
 }
 else
 {
-    $formatted_page_title=null;
+    $formattedPageTitle='';
 }
 echo"<div id = 'corps_page_blog'>
                 <article>
-<h2 class = 'titre2'>$formatted_page_title</h2>
+<h2 class = 'titre2'>$formattedPageTitle</h2>
 <div class='affichage_menu'></div><div class='affichage_message'></div>
 <div class='class_formulaire'></div>
 <div class='class_commentaires'></div>
 </article></div>";
+unset($formattedPageTitle);

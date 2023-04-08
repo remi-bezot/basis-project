@@ -3,24 +3,30 @@ declare(strict_types=1);
 
 class Masques
 {
-    public function explodeAuto($var1,$var2)
+    public function explodeAuto($separator,$string)
     {
-        $explosion = explode($var1,$var2);
-
-        return $explosion;
+        if(!empty($string))
+        {
+            $explode = explode($separator,$string);
+            unset($string);
+        }
+        else
+        {
+            $explode = '';
+        }
+        unset($separator);
+        return $explode;
     }
 
     public function isEmail($email)
     {
         $value = 0;
-
         if(strlen($email) > 5)
         {
             $value++;
         }
         if(filter_var($email,FILTER_VALIDATE_EMAIL))
         {
-            //echo'ok';
             $value++;
         }
         if($value == 2)

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class GestionBbCode implements GestionBbCodeInterface
 {
-    function bbcode_include($langue_pays_abrege,$formulaire,$champsReception,$racine)
+    function bbcode_include($countryLangageAbbreviated,$formulaire,$champsReception,$racine)
     {
         $bbcode='
         <fieldset><legend>Mise en forme</legend>
@@ -31,7 +31,7 @@ class GestionBbCode implements GestionBbCodeInterface
         </select>
         </fieldset>
         ';
-        unset($langue_pays_abrege);
+        unset($countryLangageAbbreviated);
         return $bbcode;
     }
 

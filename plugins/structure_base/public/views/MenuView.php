@@ -71,12 +71,12 @@ class MenuView
 
     public function affichageMenu2()
     {
-       $affichageMenu = self::menuExecute();
+       $viewMenu = self::menuExecute();
        $i=0;
        $ii = 1;
        $menu = '';
        
-       foreach($affichageMenu as $datas)
+       foreach($viewMenu as $datas)
        {
            if($datas->count != 0)
            {
@@ -85,7 +85,7 @@ class MenuView
                    $menuBegin = '<nav id = "menuTest"><ul>';
                }
 
-                $menu_nom = ucwords($datas->menu_nom);
+                $menuName = ucwords($datas->menu_nom);
                 //si niveau 1
                 if($datas->menu_niveau == 1)
                 {
@@ -96,7 +96,7 @@ class MenuView
                     //si niveau 1 et contient sous menu
                     if($datas->menu_niveau == 1 && (empty($datas->menu_pages)))
                     {
-                        $menu .= "<li class='toggleSubMenu'><span>$menu_nom</span>
+                        $menu .= "<li class='toggleSubMenu'><span>$menuName</span>
                         <ul style='display:block;' class='subMenu'>";
                         $tab[$datas->menu_groupe] = 1;
                         $tab2[$i] = $datas->menu_id;
@@ -104,14 +104,14 @@ class MenuView
                     //si niveau 1 et pas de sous menu
                     elseif($datas->menu_niveau == 1 && (!empty($datas->menu_pages)))
                     {
-                        $menu .= "<li class='toggleSubMenu5'><a href='$datas->countryLanguageAbbreviated/$datas->menu_url'>$menu_nom</a></li>";
+                        $menu .= "<li class='toggleSubMenu5'><a href='$datas->pays_langues_abrege/$datas->menu_url'>$menuName</a></li>";
                     }
                     $i++;
                 }
                 //si niveau n'est pas 1
                 else
                 {
-                    $menu .= "<li><a href='$datas->pays_langues_abrege/$datas->menu_url'>$menu_nom</a></li>";
+                    $menu .= "<li><a href='$datas->pays_langues_abrege/$datas->menu_url'>$menuName</a></li>";
                 }
 
                 if($datas->count == $ii && (!empty($tab[$datas->menu_groupe])))
@@ -133,7 +133,7 @@ class MenuView
         unset($tab);
         unset($tab2);
         unset($i);
-        unset($menu_nom);
+        unset($menuName);
         return $return;
     }
     
@@ -151,7 +151,7 @@ class MenuView
     
     public function affichageMenu($navDiv = "menuTest",$liClassSubMenu = "toggleSubMenu",$ulClassMenu = "subMenu",$liClassMenu = "toggleSubMenu5")
     {
-       $affichageMenu = self::menuExecute();
+       $viewMenu = self::menuExecute();
        $i=0;
        $ii = 1;
        $menu = '';
@@ -160,7 +160,7 @@ class MenuView
        //$return='';
        
        
-       foreach($affichageMenu as $datas)
+       foreach($viewMenu as $datas)
        {
            if($datas->count != 0)
            {
@@ -169,7 +169,7 @@ class MenuView
                    $menuBegin = "<nav id = '$navDiv'><ul>";
                }
 
-                $menu_nom = ucwords($datas->menu_nom);
+                $menuName = ucwords($datas->menu_nom);
                 //si niveau 1
                 if($datas->menu_niveau == 1)
                 {
@@ -182,7 +182,7 @@ class MenuView
                     {
                         if(self::menuViewTrue($datas->menu_rights) == true)
                         {
-                        $menu .= "<li class='$liClassSubMenu'><span>$menu_nom</span>
+                        $menu .= "<li class='$liClassSubMenu'><span>$menuName</span>
                         <ul style='display:block;' class='$ulClassMenu'>";
                         $tab[$datas->menu_groupe] = 1;
                         $tab2[$i] = $datas->menu_id;
@@ -193,7 +193,7 @@ class MenuView
                     {
                         if(self::menuViewTrue($datas->menu_rights) == true)
                         {
-                            $menu .= "<li class='$liClassMenu'><a href='$datas->countryLanguageAbbreviated/$datas->menu_url'>$menu_nom</a></li>";
+                            $menu .= "<li class='$liClassMenu'><a href='$datas->pays_langues_abrege/$datas->menu_url'>$menuName</a></li>";
                         }
                     }
                     $i++;
@@ -203,7 +203,7 @@ class MenuView
                 {
                     if(self::menuViewTrue($datas->menu_rights) == true && (empty($this->pluginId) OR $this->pluginId == $datas->menu_plugins))
                     {
-                        $menu .= "<li><a href='$datas->countryLanguageAbbreviated/$datas->menu_url'>$menu_nom</a></li>";
+                        $menu .= "<li><a href='$datas->pays_langues_abrege/$datas->menu_url'>$menuName</a></li>";
                     }
                 }
 
@@ -221,12 +221,12 @@ class MenuView
         }
        }
         $return = $menuBegin .= $menu .= $menuEnd;
-        //unset($count);
+
         unset($ii);
         unset($tab);
         unset($tab2);
         unset($i);
-        unset($menu_nom);
+        unset($menuName);
         return $return;
     }
 }

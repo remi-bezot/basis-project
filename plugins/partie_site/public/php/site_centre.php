@@ -1,25 +1,25 @@
 <?php
-if(!empty($page_title))
+if(!empty($pageTitle))
 {
-    $formatted_page_title = $FormatageTextes->traitementAjoutCode($page_title);
+    $formattedPageTitle = $textFormatting->traitementAjoutCode($pageTitle);
 }
 else
 {
-    $formatted_page_title=null;
+    $formattedPageTitle='';
 }
-if(!empty($message_page))
+if(!empty($messagePage))
 {
-    $message_page_formate = $FormatageTextes->traitementAjoutCode($message_page);
+    $formattedMessagePage = $textFormatting->traitementAjoutCode($messagePage);
 }
 else
 {
-    $message_page_formate=null;
+    $formattedMessagePage='';
 }
-echo '<div id = "corps_page">
-                <article>';
-echo "<h2 class = 'titre2'>$formatted_page_title</h2>";
-echo "<div class='texte'>$message_page_formate</div>";
-echo'</article></div>';
+echo "<div id = 'corps_page'>
+<article>
+<h2 class = 'titre2'>$formattedPageTitle</h2>
+<div class='texte'>$formattedMessagePage</div>
+</article></div>";
 
-unset($formatted_page_title);
-unset($message_page_formate);
+unset($formattedPageTitle);
+unset($formattedMessagePage);

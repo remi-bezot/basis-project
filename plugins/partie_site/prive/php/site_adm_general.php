@@ -10,12 +10,12 @@ switch($action) //1er switch
 
         echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_p1" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages" value="Gérer les pages" />
         </form>
         <form method="post" action="" name="formulaire_configuration_partie_site" class="formulaire_configuration_partie_site">
         <input type="hidden" name="action" value="configuration_partie_site" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
         <input type="submit" name="configuration_partie_site" value="Configurer la partie site" />
         </form>';
 
@@ -23,12 +23,11 @@ switch($action) //1er switch
 
     case"gestion_pages_p1":
 
-        echo'<p>Gestion des pages :</p>';
-        echo'<p>Veuillez sélectionner la langue et le pays des pages à afficher</p>';
-
-        echo'<p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+        echo'<p>Gestion des pages :</p>
+        <p>Veuillez sélectionner la langue et le pays des pages à afficher</p>
+        <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>';
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
         include'./plugins/multi_lingues/prive/php/formulaire_langues.php';
         echo'<input type="submit" name="gestion_blog" value="Suivant" />
         </form></p>';
@@ -47,17 +46,17 @@ switch($action) //1er switch
             {
                 $pays = $_POST['pays_formulaires'];
             }
-            $langue_pays_abrege = "$langue-$pays";
+            $langageCountryAbbreviated = "$langue-$pays";
         }
         else
         {
-            $langue_pays_abrege = $_POST['langue_pays_abrege'];
+            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
         }
 
         echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_creation" value="Créer une page" />
         </form>';
         echo'<div class="affichage_menu_pages"></div><div class="affichage_message_pages"></div>';
@@ -82,8 +81,8 @@ switch($action) //1er switch
             }
             if(!empty($_POST['langue_pays_abrege']))
             {
-                $langue_pays_abrege = $_POST['langue_pays_abrege'];
-                $pages->setLanguePaysAbrege($langue_pays_abrege);
+                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $pages->setLanguePaysAbrege($langageCountryAbbreviated);
             }
 
             $pages->setPluginId($plugin_id);
@@ -96,15 +95,15 @@ switch($action) //1er switch
             }
             $pages->setRacine($racine);
             echo $pages->formulairePagesAdminAlimentationModification();
-            	        echo'<script>
-var textarea = document.getElementById(\'message\');
-sceditor.create(textarea, {
-	format: \'bbcode\',
-	style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
-    locale: \'fr-FR\',
-toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
-});
-</script>';
+            echo'<script>
+                var textarea = document.getElementById(\'message\');
+                sceditor.create(textarea, {
+                format: \'bbcode\',
+                style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                locale: \'fr-FR\',
+                    toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
+                });
+            </script>';
         }
         else
         {
@@ -140,16 +139,11 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                     $pagesManagerAdminUpdate->setOldUrl($_POST['ancienne_url']);
                     $pagesManagerAdminUpdate->pagesUpdateUrl();
                 }
-                
-                
-                
-                //$blogManagerAdminUpdate->blogModification();
     
-                echo 'modification effectuée avec succès';
-
-                echo'<p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                echo 'modification effectuée avec succès
+                <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_pages" value="Modifier avec les mêmes informations" />
                 </form></p>';
@@ -160,7 +154,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_pages_retour" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -189,9 +183,9 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
 
         if(empty($_POST['gestion_pages_transmission']))
         {
-            $langue_pays_abrege = $_POST['langue_pays_abrege'];
-            $pages->setLanguePaysAbrege($langue_pays_abrege);
-            $pages->setPluginId($plugin_id);
+            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+            $pages->setLanguePaysAbrege($langageCountryAbbreviated);
+            $pages->setPluginId($pluginId);
             $pages->setAction($action);
 
             if(!empty($sousAction))
@@ -202,13 +196,13 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             $pages->setRacine($racine);
             echo $pages->formulairePagesAdminAlimentationAjout();
             echo'<script>
-            var textarea = document.getElementById(\'message\');
-            sceditor.create(textarea, {
-            format: \'bbcode\',
-            style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
-            locale: \'fr-FR\',
-            toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
-            });
+                var textarea = document.getElementById(\'message\');
+                sceditor.create(textarea, {
+                    format: \'bbcode\',
+                    style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                    locale: \'fr-FR\',
+                    toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
+                });
             </script>';
         }
         else
@@ -221,8 +215,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             if($pagesAdminFormControl->errorsValidation()===true)
             {
                 $pagesManagerAdminAjout=new PagesManagerAdmin;
-                //$blogManagerAdminUpdate->setDonneesStructureId($_POST['donnees_structure_id']);
-                //$blogManagerAdminUpdate->setBlogMessagesId($_POST['blog_messages_id']);
                 $pagesManagerAdminAjout->setFichiers($_POST['fichiers']);
                 $pagesManagerAdminAjout->setUrl($_POST['url']);
                 $pagesManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
@@ -231,17 +223,14 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 $pagesManagerAdminAjout->setMessage($_POST['message']);
                 $pagesManagerAdminAjout->setEtatIndexation($_POST['etat_indexation']);
                 $pagesManagerAdminAjout->setEtatPublication($_POST['etat_indexation']);
-                $pagesManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);
-                //$blogManagerAdminUpdate->setMetaTitle($_POST['titre_meta']);
-                //$blogManagerAdminUpdate->setMetaDescription($_POST['meta_description']);            
-         
+                $pagesManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);          
+
                 $pagesManagerAdminAjout->pagesAjout();
     
-                echo 'Ajout effectué avec succès';
-
-                echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                echo 'Ajout effectué avec succès
+                <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Ajout avec les mêmes informations" />
                 </form></p>';
@@ -256,7 +245,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -269,7 +258,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 <input type="submit" name="gestion_pages" value="Retour" />
                 </form>';
             }
-            
         }
 
     break;
@@ -293,7 +281,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
         <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
         <input type="submit" name="gestion_pages" value="Non" />
         </form></p>';
-        
 
     break;
 
@@ -308,7 +295,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             $pagesManagerAdmin->setUrl($_POST['url']);
             $pagesManagerAdmin->deletePages();
             echo'Suppression réalisée avec succès';
-            
         }
         else
         {
@@ -345,7 +331,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
 
     case"gestion_pages_traduction":
 
-        
         $pagesId = $_POST['pagesId'];
 
         if(!empty($sousAction) && $sousAction == 'gestion_pages_traduction2')
@@ -354,10 +339,9 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             // formulaire pour traduire
             $pages=new PagesAdmin;
 
-            
-            $langue_pays_abrege = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
-            $pages->setLanguePaysAbrege($langue_pays_abrege);
-            $pages->setPluginId($plugin_id);
+            $langageCountryAbbreviated = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
+            $pages->setLanguePaysAbrege($langageCountryAbbreviated);
+            $pages->setPluginId($pluginId);
             $pages->setAction($action);
             $pages->setSousAction($sousAction);
             $pages->setPagesId($pagesId);
@@ -368,13 +352,13 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             }
             echo $pages->formulairePagesAdminAlimentationTraduction();
             echo'<script>
-            var textarea = document.getElementById(\'message\');
-            sceditor.create(textarea, {
-            format: \'bbcode\',
-            style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
-            locale: \'fr-FR\',
-            toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
-            });
+                var textarea = document.getElementById(\'message\');
+                sceditor.create(textarea, {
+                    format: \'bbcode\',
+                    style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                    locale: \'fr-FR\',
+                    toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
+                });
             </script>';
         }
         elseif(!empty($sousAction) && $sousAction == 'gestion_pages_traduction3')
@@ -401,11 +385,10 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
          
                 $pagesManagerAdmin->traductionPages();
     
-                echo 'Traduction effectuée avec succès';
-
-                echo'<p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                echo 'Traduction effectuée avec succès
+                <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesId.'" class="valeur_action"/>
                 <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>
@@ -423,7 +406,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_pages_traduction2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="files" value="'.$_POST['files'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="metaTitle" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -443,20 +426,19 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
         {
             $group = $_POST['group'];
             //choix langue et pays de traduction
-            echo'<p>Traduction :</p>';
-            echo'<p>Veuillez sélectionner la langue et le pays des articles à traduire</p>';
-
-            echo'<p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+            echo'<p>Traduction :</p>
+            <p>Veuillez sélectionner la langue et le pays des articles à traduire</p>
+            <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
             <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
             <input type="hidden" name="sous_action" value="gestion_pages_traduction2" class="valeur_action"/>
-            <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+            <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
             <input type="hidden" name="pagesId" value="'.$pagesId.'" class="valeur_action"/>
-            <input type="hidden" name="langue_pays_abrege" value="'.$langue_pays_abrege.'" class="valeur_action"/>
+            <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
             include'./plugins/multi_lingues/prive/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_pages" value="Suivant" />
             </form></p>';
         }
-        
+
     break;
 }

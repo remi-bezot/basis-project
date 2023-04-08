@@ -60,6 +60,5 @@ pos = start + bbdebut.length + insText.length + bbfin.length;
 input.selectionStart = pos;
 input.selectionEnd = pos;
 }
-
 }
 </script>

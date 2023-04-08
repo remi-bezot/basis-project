@@ -10,12 +10,12 @@ class PagesAdmin
     private $debut;
     private int $boucle = 1;
     private $nb_afficher = 2;
-    private $nb_pages;
+    private $numberPages;
     private $end;
     private $suivant_lien='';
     private $precedent_lien='';
     private $titre_url;
-    private $langue_pays_abrege;
+    private $langageCountryAbbreviated;
     private int $precedent;
     private int $suivant;
     private $mini;
@@ -26,7 +26,6 @@ class PagesAdmin
     private $blogId;
     private $donneesStructureId;
     private $group;
-
 
     public function __construct()
     {
@@ -59,9 +58,9 @@ class PagesAdmin
         $this->titre_url=$titre_url;
     }
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setLanguePaysAbrege($langageCountryAbbreviated)
     {
-        $this->langue_pays_abrege=$langue_pays_abrege;
+        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
 
     public function setPagesId($pagesId)
@@ -108,7 +107,6 @@ class PagesAdmin
 
     public function getLanguePaysAbrege()
     {
-        //return self::getGestionUrlTitre()->titreUrl();
         return $this->langue_pays_abrege;
     }
 
@@ -130,7 +128,7 @@ class PagesAdmin
 
     public function setExtraitPages()
     {
-        return $this->getPagesManager()->extraitPagesManager($this->langue_pays_abrege);
+        return $this->getPagesManager()->extraitPagesManager($this->langageCountryAbbreviated);
     }
 
     public function setPages()
@@ -140,7 +138,7 @@ class PagesAdmin
 
     public function setPagesAdmin()
     {
-        return $this->getPagesManager()->pagesManagerAdmin($this->langue_pays_abrege,$this->pluginId);
+        return $this->getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated,$this->pluginId);
     }
 
     public function setGestionPagesAdmin()
@@ -249,12 +247,11 @@ class PagesAdmin
     {
         $this->traduction_statique_pages=$traduction_statique_pages;
     }
-    
+
     private function traductionStatiquePagesLangue()
     {
-        $traductionStatique = $this->traduction_statique_pages[$this->langue_pays_abrege];
+        $traductionStatique = $this->traduction_statique_pages[$this->langageCountryAbbreviated];
         $this->traductionStatique = $traductionStatique;
-        //$traduction_statique_contact[$_POST['url_c']][17]
     }
 
     public function setMini()
@@ -275,6 +272,7 @@ class PagesAdmin
         $this->precedent=$precedent;
         return $this->precedent;
     }
+
     private function suivant()
     {
         $suivant = $this->page_actuelle+1;
@@ -290,7 +288,6 @@ class PagesAdmin
             $begin = $this->page_actuelle;
             $end = $this->page_actuelle;
         }
-
         if($this->nb_afficher > 1 && $this->page_actuelle == 1)
         {
             $begin = 1;
@@ -313,7 +310,6 @@ class PagesAdmin
     public function valueEnd()
     {
         [$begin,$end]=self::valueBeginEnd();
-        //return $end;
         $this->end=$end;
     }
 
@@ -330,24 +326,22 @@ class PagesAdmin
 
         foreach($pagesAdmin as $pagesAdminDatas)
         {
-            //$nbPages = $pagesAdminDatas->ct/$this->nb_afficher;
-            
             if(empty($tableau_mess_id[$pagesAdminDatas->pages_id]))
             {
-                $this->nb_pages++;
+                $this->numberPages++;
 
-                if(!empty($partie1[$this->nb_pages-1]) && ($this->nb_pages-1 >= $this->begin && $this->nb_pages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
                 {
-                    $nb_moins1 = $this->nb_pages-1;
+                    $nb_moins1 = $this->numberPages-1;
                     //echo 'pas vide '.$partie1[$nb_moins1].' * et '.$nb_moins1.' supérieur ou égal '.$this->begin.' * et inférieur ou égal '.$this->end.' --'.$pagesAdminDatas->pages_titre_page.' <br/>';
-                    $this->retour_d .= $partie1[$this->nb_pages-1] .= $partie2[$this->nb_pages-1];
-                    unset($partie1[$this->nb_pages-1]);
-                    unset($partie2[$this->nb_pages-1]);
+                    $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
+                    unset($partie1[$this->numberPages-1]);
+                    unset($partie2[$this->numberPages-1]);
                 }
 
-                $partie1[$this->nb_pages] = '<section class = "pages_section"><br/>';
+                $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
                 
-                $partie2[$this->nb_pages] ='<h2 class="pages_h2">'.$pagesAdminDatas->pages_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->pages_titre_page.'</h2>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
@@ -366,7 +360,7 @@ class PagesAdmin
                 </form>';
                 if($pagesAdminDatas->donnees_structure_etat == 2)
                 {
-                $partie2[$this->nb_pages].= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                $partie2[$this->numberPages].= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_desactivation" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_id" value="'.$pagesAdminDatas->donnees_structure_langue_pays.'" class="valeur_action"/>
@@ -378,7 +372,7 @@ class PagesAdmin
                 }
                 if($pagesAdminDatas->donnees_structure_etat == 2 OR $pagesAdminDatas->donnees_structure_etat == 3)
                 {
-                $partie2[$this->nb_pages].='<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                $partie2[$this->numberPages].='<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
@@ -390,16 +384,16 @@ class PagesAdmin
                 $tableau_mess_id[$pagesAdminDatas->pages_id] = $pagesAdminDatas->pages_id;
             }
 
-            if($this->boucle == $nb_total_mess && ($this->nb_pages >= $this->debut && $this->nb_pages <= $this->end))
+            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->debut && $this->numberPages <= $this->end))
             {
-                $this->retour_d .= $partie1[$this->nb_pages] .= $partie2[$this->nb_pages]; 
+                $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
 
-            if($this->nb_pages >= $this->end+1 OR $nb_total_mess == $this->boucle)
+            if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
             {
-                $nb_pages_afficher = ceil($nb_total_mess/$this->nb_afficher);
+                $numberPagesShow = ceil($nb_total_mess/$this->nb_afficher);
 
-                for($i=1;$i<=$nb_pages_afficher;$i++)
+                for($i=1;$i<=$numberPagesShow;$i++)
                 {
                     if((($this->page_actuelle-1) != 0) && ($this->page_actuelle != ($i-1)))
                     {
@@ -423,7 +417,7 @@ class PagesAdmin
                         $this->retour2 .= ''.$i.' ';
                     }
 
-                    if($this->page_actuelle != $nb_pages_afficher && ($this->page_actuelle != ($i+1)))
+                    if($this->page_actuelle != $numberPagesShow && ($this->page_actuelle != ($i+1)))
                     {
                         $valeur_suivant = $this->page_actuelle + 1;
                         $this->suivant_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
@@ -431,7 +425,7 @@ class PagesAdmin
                         <input type="submit" value="'.ucfirst('Suivant').'">
                         </form>';
                     }
-                    if($i == $nb_pages_afficher)
+                    if($i == $numberPagesShow)
                     {
                         $this->retour_d .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$this->retour2.''.$this->suivant_lien.'</div>';
                     }
@@ -468,10 +462,7 @@ class PagesAdmin
                     $valeur['etat_indexation']=$datas->donnees_structure_etat_indexation;
                     $valeur['etat_publication']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_home']=$datas->donnees_structure_home;
-                
-                
-                //echo'Titre de la page : <input type="texte" value="'.$datas->blog_messages_titre_page.'"><br/>';
-                //echo'Meta description : <textarea row="4" cols="50">'.$datas->blog_messages_description_meta.'</textarea>';
+
                     $tableau[$datas->pages_id]=1;
                 }
             }
@@ -552,12 +543,11 @@ class PagesAdmin
     {        
         $retour = '<input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="ancienne_url" value="'.$ancienneUrl.'" class="valeur_action"/>
         <input type="hidden" name="donnees_structure_home" value="'.$donneesStructureHome.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Modifier" />
         <input type="reset" value="Réinitialiser">';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -680,7 +670,7 @@ class PagesAdmin
     {
         $retour ='<input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Créer" />
         <input type="reset" value="Réinitialiser">';
         //$retour .='<div class="affichage_message"></div>';
@@ -720,7 +710,6 @@ class PagesAdmin
                 <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
         $retour .= self::formulairePagesAdminSubmitAjout();
         $retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -753,12 +742,11 @@ class PagesAdmin
         $retour ='<input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
         <input type="hidden" name="sous_action" value="gestion_pages_traduction3" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="blog_messages_id" value="'.$this->blogId.'" class="valeur_action"/>
         <input type="hidden" name="group" value="'.$this->group.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Traduire" />
         <input type="reset" value="Réinitialiser">';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
     
@@ -768,7 +756,6 @@ class PagesAdmin
         {
             $fichiersFormulairesDb = 'Aucun';
         }
-        //$retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour = '<fieldset><legend>Meta données</legend>
         <p><span class="formulaire_blog_traduction">Fichier spécifique à inclure</span> : '.$fichiersFormulairesDb.'</p>
         <p><span class="formulaire_blog_traduction">Url</span> : '.$urlFormulairesDb.'</p>
@@ -799,9 +786,6 @@ class PagesAdmin
         <legend>Corps de la page</legend>
         <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br/>'.$titrePageFormulairesDb.'</p>
         <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>'.self::bbcode($messageFormulairesDb).'</p></fieldset>';
-        //$retour .= self::formulaireBlogAdminSubmitTraduction();
-        //$retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
     
@@ -848,7 +832,6 @@ class PagesAdmin
             <input type="radio" id="etat_publication_no" name="publicationState" value="3">
             <label for="etat_publication_no">Non</label>';
         }
-        
         elseif($blogPublication == 3)
         {
             $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2">
@@ -865,7 +848,7 @@ class PagesAdmin
             
             
         }
-        
+
         $retour.='</p></fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
@@ -876,7 +859,6 @@ class PagesAdmin
                 <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
         $retour .= self::formulairePagesAdminSubmitTraduction();
         $retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -914,5 +896,4 @@ class PagesAdmin
             return $retour;
         }
     }
-    
 }

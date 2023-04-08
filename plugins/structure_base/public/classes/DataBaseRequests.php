@@ -11,33 +11,25 @@ class DataBaseRequests implements DataBaseRequestsInterface
 
     public function query($statement)
     {
-       $req = $this->db->getInstanceBdd()->query();
-       $datas = $req->fetchAll(PDO::FETCH_OBJ);
+       $statement = $this->db->getInstanceBdd()->query();
+       $datas = $statement->fetchAll(PDO::FETCH_OBJ);
        return $datas;
     }
-    /*
-    public function prepare($statement)
-    {
-       $req = $this->db->prepare($statement);
-       $statement_tab[]=$statement;
 
-       return $req;
-    }
-    */
     public function execute($statement,$attributes,$one=false)
     {
-       $req->execute($attributes);
+       $statement->execute($attributes);
        
-       $req->debugDumpParams();
+       $statement->debugDumpParams();
 
-       $req->setFetchMode(PDO::FETCH_OBJ);
+       $statement->setFetchMode(PDO::FETCH_OBJ);
        if($one)
        {
-           $datas = $req->fetch();
+           $datas = $statement->fetch();
        }
        else
        {
-           $datas = $req->fetchAll();
+           $datas = $statement->fetchAll();
        }
 
        return $datas;

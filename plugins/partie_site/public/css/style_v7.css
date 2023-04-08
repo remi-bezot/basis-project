@@ -2,63 +2,63 @@
 
 #corps_page
 {
-display: flex;
-background-color:#8FBC8F;
+    display: flex;
+    background-color:#8FBC8F;
 }
 
 #corps_page_accueil_message,#corps_page_accueil_titre
 {
-display: flex;
-background-color:#8FBC8F;
+    display: flex;
+    background-color:#8FBC8F;
 }
 
 article
 {
-width:100%;
+    width:100%;
 }
 
 article, aside
 {
-text-align: justify;
+    text-align: justify;
 }
 
 .bbcodeleft
 {
-text-align:left;
+    text-align:left;
 }
 
 p.bbcodeleft
 {
-display:block;
+    display:block;
 }
 
 .bbcodecenter
 {
-text-align:center;
+    text-align:center;
 }
 
 .bbcoderight span
 {
-text-align:right;
+    text-align:right;
 }
 
 .texte ul
 {
-margin:0;
+    margin:0;
 }
 
 .texte li
 {
-color: #181818;
-margin:0;
+    color: #181818;
+    margin:0;
 }
 
 .titre_general
 {
-margin:auto;
+    margin:auto;
 }
 
 .gauche a
 {
-color:black;
+    color:black;
 }

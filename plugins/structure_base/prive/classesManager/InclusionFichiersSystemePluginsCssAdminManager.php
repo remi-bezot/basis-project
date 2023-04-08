@@ -3,20 +3,13 @@ declare(strict_types=1);
 
 class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager implements InclusionFichiersSystemPluginsAdminCssManagerInterface
 {
-	private int $etat = 1;
-    private int $defaut = 1;
-    private int $plugin_id2 = 0;
+    private int $etat = 1;
     public int $types_sous_extension = 0;
-    private int $plugin = 0;
     public int $partie_site;
-    //private int $decoupage_structurel;
     public int $types_extension;
     public string $langue_pays_abrege = '';
     public int $affichage_multiple = 0;
 
-    private static $plugins_defaut;
-    private static $plugins_verif;
-    private static $plugins_elements_totaux;
     private static $plugins_elements_totaux_css;
     private static $plugins_elements_css_manager;
 
@@ -37,23 +30,7 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
     {
         return self::setDbInstance(new DataBaseRequestsPDO);
     }
-    /*
-    private function setPlugins(PluginsInterface $plugins)
-    {
-        $this->plugins=$plugins;
-        return $this->plugins;
-    }
 
-    protected function GetPlugins()
-    {
-        return self::setPlugins(new Plugins);
-    }
-    
-    public function transformationPlugins()
-    {
-        return self::GetPlugins()->transformationPlugins();
-    }
-    */
     private function elementsTotauxPrepareCssAdminManager()
     {
         if(empty(self::$plugins_elements_totaux_css))
@@ -77,10 +54,10 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
         return self::$plugins_elements_totaux_css;
     }
 
-	public function elementsTotauxCssAdminManager($partie_site,$decoupage_structurel,$types_extension)
+    public function elementsTotauxCssAdminManager($partie_site,$decoupage_structurel,$types_extension)
     {
         $plugins_elements_totaux_css_prepare = self::elementsTotauxPrepareCssAdminManager($partie_site,$decoupage_structurel,$types_extension);
-        
+
         $attributes = array(
             'plugins_elements_css_decoupage_structurel'=>$decoupage_structurel,
             'plugins_elements_css_site'=>$partie_site,
@@ -89,7 +66,7 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
             'plugins_etat'=>$this->etat,
             'plugins_type'=>$this->etat
             );
-    
+
         $plugins_elements_totaux_css=self::getDbInstance()->execute($plugins_elements_totaux_css_prepare,$attributes);
 
         return $plugins_elements_totaux_css;
@@ -99,8 +76,6 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
     {
         if(empty(self::$plugins_elements_css_manager))
         {
-            //$plugin_id = self::transformationPlugins();
-            //plugins_elements_css_plugin IN ('.$plugin_id.') AND 
             self::$plugins_elements_css_manager = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_chemin,
             plugins_elements_css_types_extension,plugins_elements_css_decoupage_structurel,plugins_elements_css_caracteristique,
             plugins_elements_css_sous_decoupage,plugins_elements_css_types_extension,plugins_elements_css_ordre,media_nom,
@@ -121,7 +96,6 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
     public function elementsPluginAdminCssManager($partie_site,$decoupage_structurel,$types_extension,$plugins_id)
     {
         $plugins_elements_css_prepare_manager = self::elementsPluginsAdminCssPrepareManager($partie_site,$decoupage_structurel,$types_extension);
-        //$plugin_id = self::transformationPlugins();
 
             $attributes =
             array
@@ -134,12 +108,7 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
             'plugins_etat'=>$this->etat,
             'plugins_id'=>$plugins_id
             );
-            /*
-        if($nb_total_plugins == 1 OR $nb_total_plugins == 0 OR (!empty($this->plugin)))
-        {
-            $attributes['plugins_elements_css_plugin'] = $plugin_id;
-        }
-        */
+
         $plugins_elements=self::getDbInstance()->execute($plugins_elements_css_prepare_manager,$attributes);
 
         return $plugins_elements;

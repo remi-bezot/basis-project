@@ -164,12 +164,14 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     private function metaTitleErrors($metaTitle)
     {
         [$errors,$showError]=self::CheckMetaTitle($metaTitle);
+        unset($showError);
         return $errors;
     }
     
     private function metaTitleShowErrors($metaTitle)
     {
         [$errors,$showError]=self::checkMetaTitle($metaTitle);
+        unset($errors);
         return $showError;
     }
     
@@ -207,12 +209,14 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     private function metaDescriptionErrors($metaDescription)
     {
         [$errors,$showError]=self::checkMetaDescription($metaDescription);
+        unset($showError);
         return $errors;
     }
     
     private function metaDescriptionShowErrors($metaDescription)
     {
         [$errors,$showError]=self::checkMetaDescription($metaDescription);
+        unset($errors);
         return $showError;
     }
     
@@ -276,12 +280,14 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     private function metaUrlErrors($metaUrl)
     {
         [$errors,$showError]=self::checkMetaUrl($metaUrl);
+        unset($showError);
         return $errors;
     }
     
     private function metaUrlShowErrors($metaUrl)
     {
         [$errors,$showError]=self::checkMetaUrl($metaUrl);
+        unset($errors);
         return $showError;
     }
     
@@ -321,12 +327,14 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     public function checkHomePageErrors($group=null,$languesPaysId=null)
     {
         [$errors,$showError]=self::checkHomePageNbShow($group,$languesPaysId);
+        unset($showError);
         return $errors;
     }
     
     private function checkHomePageShow($group=null,$languesPaysId=null)
     {
         [$errors,$showError]=self::checkHomePageNbShow($group,$languesPaysId);
+        unset($errors);
         return $showError;
     }
 
@@ -375,33 +383,35 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         if(empty(self::$nbErrors) && empty(self::$showError))
         {
             $datas=self::CheckHomePage();
-        $nbErrors=0;
-        $showError='';
-        if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
-        {
-            $nbErrors++;
-            $showError='Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br/>';
+            $nbErrors=0;
+            $showError='';
+            if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
+            {
+                $nbErrors++;
+                $showError='Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br/>';
+            }
+            if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
+            {
+                $nbErrors++;
+                $showError='Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br/>';
+            }
+            self::$nbErrors = $nbErrors;
+            self::$showError = $showError;
         }
-        if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
-        {
-            $nbErrors++;
-            $showError='Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br/>';
-        }
-        self::$nbErrors = $nbErrors;
-        self::$showError = $showError;
-        }
-    return [self::$nbErrors,self::$showError];
+        return [self::$nbErrors,self::$showError];
     }
 
     public function checkHomePageErrorsDesactivate($group=null,$languesPaysId=null)
     {
         [$nbErrors,$showError]=self::checkHomePageNbShowDesactivate();
+        unset($showError);
         return $nbErrors;
     }
     
     private function checkHomePageShowDesactivate()
     {
         [$nbErrors,$showError]=self::checkHomePageNbShowDesactivate();
+        unset($nbErrors);
         return $showError;
     }
     

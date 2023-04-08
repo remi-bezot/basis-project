@@ -2,57 +2,56 @@
 
 #corps_page_blog
 {
-display: flex;
-background-color:#8FBC8F;
+    display: flex;
+    background-color:#8FBC8F;
 }
 
 .blog_section
 {
-border:1px solid white;
-background-color:white;
-margin-top:10px;
+    border:1px solid white;
+    background-color:white;
+    margin-top:10px;
 }
 
-.blog_h2 {
+.blog_h2
+{
     text-align: center;
 }
 
 .blog_h2 a
 {
-border:none;
-color:black;
+    border:none;
+    color:black;
 }
 
 @media all and (max-width: 480px)
 {
-
-#corps_page_blog
-{
-flex-direction: column;
-margin:0;
-padding:0;
-}
+    #corps_page_blog
+    {
+        flex-direction: column;
+        margin:0;
+        padding:0;
+    }
 }
 
 @media all and (min-width: 480px) and (max-width: 1024px)
 {
-
-#corps_page_blog
-{
-flex-direction: column;
-}
+    #corps_page_blog
+    {
+        flex-direction: column;
+    }
 }
 
 @media all and (min-width: 1024px)
 {
-#corps_page_blog
-{
-width:100%;
-}
+    #corps_page_blog
+    {
+        width:100%;
+    }
 
-.blog_section
-{
-padding:10px;
-margin:10px;
-}
+    .blog_section
+    {
+        padding:10px;
+        margin:10px;
+    }
 }

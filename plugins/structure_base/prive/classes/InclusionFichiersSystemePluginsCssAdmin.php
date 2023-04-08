@@ -9,7 +9,6 @@ class InclusionFichiersSystemePluginsCssAdmin
 
     public function __construct()
     {
-        //echo $this->partie_site;
     }
 
     public function setPlugins(PluginsInterface $plugins)
@@ -72,7 +71,7 @@ class InclusionFichiersSystemePluginsCssAdmin
     private function elementsPluginAdminFusion()
     {
         $plugins_elements_totaux_css = self::setElementsTotauxCss();
-        
+
         $explode_plugin = explode(',',self::PluginsId());
 
         foreach($plugins_elements_totaux_css as $plugins_elements_totaux_d)
@@ -95,7 +94,7 @@ class InclusionFichiersSystemePluginsCssAdmin
             $plugins_elements_totaux_fichiers_css[2][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->media_nom;
             $plugins_elements_totaux_fichiers_css[3][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->css_taille_variable;
         }
-        
+
         return $plugins_elements_totaux_fichiers_css;
     }
 
@@ -117,7 +116,6 @@ class InclusionFichiersSystemePluginsCssAdmin
     public function elementsPluginCssAdmin()
     {
         $plugins_elements_totaux_fichiers_css = self::elementsPluginCssTrie();
-        //print_r($plugins_elements_totaux_fichiers_css);
 
         if(!empty($plugins_elements_totaux_fichiers_css[0][$this->decoupage_structurel]))
         {

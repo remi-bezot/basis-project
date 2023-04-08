@@ -1,179 +1,166 @@
 <!DOCTYPE html>
-<html lang="<?php echo $langue_pays_abrege?>">
+<html lang="<?php echo $langageCountryAbbreviated?>">
     <head>
         <meta charset="utf-8" />
-		<meta http-equiv='cache-control' content='no-cache'>
-<meta http-equiv='expires' content='0'>
-<meta http-equiv='pragma' content='no-cache'>
-<meta name="robots" content="noindex" />
-		<base href="<?php echo $racine?>">
-
+	<meta http-equiv='cache-control' content='no-cache'>
+        <meta http-equiv='expires' content='0'>
+        <meta http-equiv='pragma' content='no-cache'>
+        <meta name="robots" content="noindex" />
+        <base href="<?php echo $root?>">
         <title>Partie administration</title>
-    <meta name="description" content="Partie administration"/>
+        <meta name="description" content="Partie administration"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 	<script src="jquery_dernier.js"></script>
-	
-<?php
-$scriptok =(isset($scriptok))?htmlspecialchars($scriptok):'';
-if(empty($scriptjs))
-{
-    $scriptjs=null;
-}
-//$scriptjs =(isset($scriptjs))?htmlspecialchars($scriptjs):'';
+        <?php
+        $scriptok =(isset($scriptok))?htmlspecialchars($scriptok):'';
+        if(empty($scriptjs))
+        {
+            $scriptjs=null;
+        }
+        if(!empty($_POST['plugin_id']))
+        {
+            $plugin_id_post = $_POST['plugin_id'];
+        }
+        else
+        {
+            $plugin_id_post='';
+        }
+        $etat = 1;
 
-if(!empty($_POST['plugin_id']))
-{
-		$plugin_id_post = $_POST['plugin_id'];
-}
-else
-{
-    $plugin_id_post='';
-}
-$etat = 1;
-//$gestionplug = new GestionPlugins;
-//$gestionplug->setPluginId();
-//$gestionplug->pluginsObligatoiresCourant($plugin_id1,$plugin_id_post);
+	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
+        //private
+        $inclusionfichierssystemeplugins->setPartieSite(2);
+        //head
+        $inclusionfichierssystemeplugins->setDecoupageStructurel(15);
+        //js
+        $inclusionfichierssystemeplugins->setTypesExtension(2);
+        //$inclusionfichierssystemeplugins->setPost($_POST);
+        if(!empty($_POST['plugin_id']))
+        {
+            $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
+        }
 
-		$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
-                //private
-		$inclusionfichierssystemeplugins->setPartieSite(2);
-                //head
-		$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
-                //js
-		$inclusionfichierssystemeplugins->setTypesExtension(2);
-                //$inclusionfichierssystemeplugins->setPost($_POST);
-                if(!empty($_POST['plugin_id']))
-                {
-                    $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
-                }
+        [$valeur_finale,$types_extension,$pluginId1] = $inclusionfichierssystemeplugins->elementsPlugin();
 
-[$valeur_finale,$types_extension,$plugin_id1] = $inclusionfichierssystemeplugins->elementsPlugin();
+        if(!empty($valeur_finale))
+        {
+            foreach($valeur_finale as $key=>$valeur)
+            {
+		$pluginId=$pluginId1[$key];
+                echo'<script src="'.$valeur.'"></script>';
+            }
+            unset($valeur);
+            unset($valeur_finale);
+            unset($types_extension);
+            unset($pluginId1);
+            unset($key);
+        }
 
+	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
+        //private
+	$inclusionfichierssystemeplugins->setPartieSite(2);
+        //head
+	$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
+        //php
+	$inclusionfichierssystemeplugins->setTypesExtension(3);
+        if(!empty($_POST['plugin_id']))
+        {
+            $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
+        }
 
-if(!empty($valeur_finale))
-{
-	foreach($valeur_finale as $key=>$valeur)
-	{
-		$plugin_id=$plugin_id1[$key];
-        echo'<script src="'.$valeur.'"></script>';
-	}
-	unset($valeur);
-	unset($valeur_finale);
-	unset($types_extension);
-	unset($plugin_id1);
-	unset($key);
-}
+        [$valeur_finale,$types_extension,$pluginId1] = $inclusionfichierssystemeplugins->elementsPlugin($scriptjs);
 
-		$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
-                //private
-		$inclusionfichierssystemeplugins->setPartieSite(2);
-                //head
-		$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
-                //php
-		$inclusionfichierssystemeplugins->setTypesExtension(3);
-                if(!empty($_POST['plugin_id']))
-                {
-                    $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
-                }
-
-[$valeur_finale,$types_extension,$plugin_id1] = $inclusionfichierssystemeplugins->elementsPlugin($scriptjs);
-
-if(!empty($valeur_finale))
-{
-	foreach($valeur_finale as $key=>$valeur)
-	{
-		$plugin_id=$plugin_id1[$key];
-        include''.($valeur).'';
-	}
-	unset($valeur);
-	unset($valeur_finale);
-	unset($types_extension);
-	unset($plugin_id1);
-	unset($key);
-}
-$inclusionfichierssystemepluginscss = new InclusionFichiersSystemePluginsCssAdmin();
-//private
-$inclusionfichierssystemepluginscss->setPartieSite(2);
-//head
-$inclusionfichierssystemepluginscss->setDecoupageStructurel(15);
-//css
-$inclusionfichierssystemepluginscss->setTypesExtension(1);
-$inclusionfichierssystemepluginscss->setPluginsId($plugin_id_post);
-$inclusionfichierssystemepluginscss->elementsPluginCssAdmin();
-?>
-<script src="plugins/sceditor_v3.1.1/mixte/languages/fr.js"></script>
-<script src="<?php echo $scriptok ?>"></script>
-<?php
-
-if(!empty($scriptjs))
-{
-//include''.($scriptjs).'';
-}
-?>
-</head>
+        if(!empty($valeur_finale))
+        {
+            foreach($valeur_finale as $key=>$valeur)
+            {
+		$pluginId=$pluginId1[$key];
+                include''.($valeur).'';
+            }
+            unset($valeur);
+            unset($valeur_finale);
+            unset($types_extension);
+            unset($pluginId1);
+            unset($key);
+        }
+        $inclusionfichierssystemepluginscss = new InclusionFichiersSystemePluginsCssAdmin();
+        //private
+        $inclusionfichierssystemepluginscss->setPartieSite(2);
+        //head
+        $inclusionfichierssystemepluginscss->setDecoupageStructurel(15);
+        //css
+        $inclusionfichierssystemepluginscss->setTypesExtension(1);
+        $inclusionfichierssystemepluginscss->setPluginsId($plugin_id_post);
+        $inclusionfichierssystemepluginscss->elementsPluginCssAdmin();
+        ?>
+        <script src="plugins/sceditor_v3.1.1/mixte/languages/fr.js"></script>
+        <script src="<?php echo $scriptok ?>"></script>
+        <?php
+        if(!empty($scriptjs))
+        {
+            //include''.($scriptjs).'';
+        }
+        ?>
+    </head>
 <body>
 <div id="bloc_page">
-<header>
-<?php
-$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
-//private
-$inclusionfichierssystemeplugins->setPartieSite(2);
-//top
-$inclusionfichierssystemeplugins->setDecoupageStructurel(1);
-//js
-$inclusionfichierssystemeplugins->setTypesExtension(2);
-if(!empty($_POST['plugin_id']))
-    {
-        $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
-    }
-		//$inclusionfichierssystemeplugins->conservation_defaut_fichiers = 2;
-
-[$valeur_finale,$types_extension] = $inclusionfichierssystemeplugins->elementsPlugin();
-
-if(!empty($valeur_finale))
-{
-	foreach($valeur_finale as $key=>$valeur)
-	{
-		//echo'<script src="'.$valeur.'"></script>';
-	}
-	unset($valeur);
-	unset($valeur_finale);
-	unset($types_extension);
-	unset($key);
-}
-
-$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
-//private
-$inclusionfichierssystemeplugins->setPartieSite(2);
-//top
-$inclusionfichierssystemeplugins->setDecoupageStructurel(1);
-//php
-$inclusionfichierssystemeplugins->setTypesExtension(3);
-if(!empty($_POST['plugin_id']))
-    {
-        $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
-    }
-
-[$valeur_finale,$types_extension,$plugin_id1] = $inclusionfichierssystemeplugins->elementsPlugin();
-
-if(!empty($valeur_finale))
-{
-    foreach($valeur_finale as $key=>$valeur)
-    {
-        if($types_extension[$key] == 3)
+    <header>
+        <?php
+        $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
+        //private
+        $inclusionfichierssystemeplugins->setPartieSite(2);
+        //top
+        $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
+        //js
+        $inclusionfichierssystemeplugins->setTypesExtension(2);
+        if(!empty($_POST['plugin_id']))
         {
-			$plugin_id=$plugin_id1[$key];
-            include''.($valeur).'';
+            $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
         }
-    }
-    unset($valeur);
-    unset($valeur_finale);
-    unset($types_extension);
-    unset($plugin_id1);
-    unset($key);
-}
 
-//include('plugins/structure_base/mixte/php/palette2.php');
-//include('plugins/structure_base/mixte/php/bbcode_fenetres.php');
-?>
-</header>
+        [$valeur_finale,$types_extension] = $inclusionfichierssystemeplugins->elementsPlugin();
+
+        if(!empty($valeur_finale))
+        {
+            foreach($valeur_finale as $key=>$valeur)
+            {
+		//echo'<script src="'.$valeur.'"></script>';
+            }
+            unset($valeur);
+            unset($valeur_finale);
+            unset($types_extension);
+            unset($key);
+        }
+
+        $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
+        //private
+        $inclusionfichierssystemeplugins->setPartieSite(2);
+        //top
+        $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
+        //php
+        $inclusionfichierssystemeplugins->setTypesExtension(3);
+        if(!empty($_POST['plugin_id']))
+        {
+            $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
+        }
+
+        [$valeur_finale,$types_extension,$pluginId1] = $inclusionfichierssystemeplugins->elementsPlugin();
+
+        if(!empty($valeur_finale))
+        {
+            foreach($valeur_finale as $key=>$valeur)
+            {
+                if($types_extension[$key] == 3)
+                {
+                    $pluginId=$pluginId1[$key];
+                    include''.($valeur).'';
+                }
+            }
+            unset($valeur);
+            unset($valeur_finale);
+            unset($types_extension);
+            unset($pluginId1);
+            unset($key);
+        }
+        ?>
+    </header>

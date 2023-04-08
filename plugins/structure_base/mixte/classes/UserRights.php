@@ -5,7 +5,7 @@ class UserRights implements UserRightsInterface
 {
     private static $isUser;
     private static $isAdmin;
-    
+
     public function __construct()
     {
     }
@@ -14,7 +14,7 @@ class UserRights implements UserRightsInterface
     {
 	$this->loggedUser=$loggedUser;
     }
-    
+
     private function userRightsManager(UserRightsManagerInterface $userRightsManager)
     {
         $this->userRightsManager=$userRightsManager;
@@ -25,7 +25,7 @@ class UserRights implements UserRightsInterface
     {
         return self::userRightsManager(new UserRightsManager);
     }
-    
+
     private function userDatas(UserDatasInterface $userDatas)
     {
         $this->userDatas=$userDatas;
@@ -46,24 +46,23 @@ class UserRights implements UserRightsInterface
     {
         return self::userDatasAffectation()->userType($loggedUser);
     }
-    
+
     public function isAdmin($loggedUser = null)
     {
         if(empty(self::$isAdmin))
         {
             if(!empty($this->loggedUser))
-        {
-            $loggedUser = $this->loggedUser;
-        }
-        elseif(!empty($loggedUser))
-        {
-            $loggedUser = $loggedUser;
-        }
-        else
-        {
-            $loggedUser = null;
-        }
-
+            {
+                $loggedUser = $this->loggedUser;
+            }
+            elseif(!empty($loggedUser))
+            {
+                $loggedUser = $loggedUser;
+            }
+            else
+            {
+                $loggedUser = null;
+            }
             if(self::userType($loggedUser) == 1)
             {
                 self::$isAdmin = true;
@@ -75,23 +74,23 @@ class UserRights implements UserRightsInterface
         }
         return self::$isAdmin;
     }
-    
+
     public function isUser($loggedUser = null)
     {
         if(empty(self::$isUser))
         {
             if(!empty($this->loggedUser))
-        {
-            $loggedUser = $this->loggedUser;
-        }
-        elseif(!empty($loggedUser))
-        {
-            $loggedUser = $loggedUser;
-        }
-        else
-        {
-            $loggedUser = null;
-        }
+            {
+                $loggedUser = $this->loggedUser;
+            }
+            elseif(!empty($loggedUser))
+            {
+                $loggedUser = $loggedUser;
+            }
+            else
+            {
+                $loggedUser = null;
+            }
             if(!empty($loggedUser))
             {
                 self::$isUser = true;

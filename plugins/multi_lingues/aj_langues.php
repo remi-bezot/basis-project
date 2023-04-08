@@ -1,5 +1,4 @@
 <?php
-
 header('content-type: text/html; charset=utf-8');
 
 include '../../includes_generales.php';
@@ -10,10 +9,9 @@ $tableau = filetotab("../../fichier.txt");
 $etat = 1;
 
 $retour = '<label for="langues">'.$tableau[$_POST['url_c']][3].' :</label>
-
 <select id="langues">
     <option value="">--'.$tableau[$_POST['url_c']][4].'--</option>';
-	
+
 unset($tableau);
 unset($_POST);
 
@@ -34,15 +32,8 @@ while($donnee = $requete->fetch(PDO::FETCH_ASSOC))
    $retour .= "<option value='$donnee[langues_abrege]'>$donnee[langues_nom]</option>";
    $tableau_langues[$donnee['pays_langues_langue']] = 1;
   }
-
 }
-
 unset($tableau_langues);
-
 $requete->closeCursor();
-
 $retour .= '</select>';
-
 echo json_encode($retour);
-
-?>

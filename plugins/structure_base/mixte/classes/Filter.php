@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-class Filter
+class Filter implements FilterInterface
 {
     public function filterDatas($datas)
     {
@@ -42,5 +42,18 @@ class Filter
             $datas = null;
         }
         return $datas;
+    }
+    
+    public function mb_substr($string,$start,$lenght,$encode)
+    {
+        if(!empty($string))
+        {
+            $return = mb_substr($string, $start, $lenght,$encode);
+        }
+        else
+        {
+            $return = '';
+        }
+        return $return;
     }
 }

@@ -14,127 +14,123 @@ class GestionUrlTitre extends GestionUrl implements GestionUrlTitreInterface
         {
             if(!empty(parent::$query_params['titre_url']))
             {
-                $titre_url = parent::$query_params['titre_url'];
+                $urlTitle = parent::$query_params['titre_url'];
             }
             else
             {
-                $titre_url = '';
+                $urlTitle = '';
             }
         }
         else
         {
-            $titre_url = '';
+            $urlTitle = '';
         }
-        $titre_url=rtrim($titre_url,'/');
+        $urlTitle=rtrim($urlTitle,'/');
 
-        return $titre_url;
+        return $urlTitle;
     }
 
     private function explodeTitre()
     {
-        $partie_titre = self::partieTitre();
+        $titlePart = self::partieTitre();
 
-        if(!empty($partie_titre))
+        if(!empty($titlePart))
         {
-            $titre_explode_final=explode('/',$partie_titre);
+            $finalExplodeTitle=explode('/',$titlePart);
         }
         else
         {
-            $titre_explode_final = '';
+            $finalExplodeTitle = '';
         }
 
-        return $titre_explode_final;
+        return $finalExplodeTitle;
     }
 
     public function explodeTitre2()
     {
-        $partie_titre = self::partieTitre();
+        $titlePart = self::partieTitre();
 
-        if(!empty($partie_titre))
+        if(!empty($titlePart))
         {
-            $titre_explode_final=explode('/',$partie_titre);
+            $finalExplodeTitle=explode('/',$titlePart);
 
-            if(count($titre_explode_final) == 1)
+            if(count($finalExplodeTitle) == 1)
             {
-                $titre_explode_final = $partie_titre;
+                $finalExplodeTitle = $titlePart;
             }
         }
-        elseif(empty($partie_titre))
+        elseif(empty($titlePart))
         {
-            $titre_explode_final = '';
+            $finalExplodeTitle = '';
         }
         else
         {
-            $titre_explode_final = $partie_titre;
+            $finalExplodeTitle = $titlePart;
         }
-    
-        return $titre_explode_final;
+        return $finalExplodeTitle;
     }
 
-    public function explodeTitreRacine($partie_titre)
+    public function explodeTitreRacine($titlePart)
     {
-        if(!empty($partie_titre))
+        if(!empty($titlePart))
         {
-            $titre_explode_final=explode('/',$partie_titre);
+            $finalExplodeTitle=explode('/',$titlePart);
 
-            $racine = $titre_explode_final[0];
+            $root = $finalExplodeTitle[0];
         }
         else
         {
-            $racine = '';
+            $root = '';
         }
-
-        return $racine;
+        return $root;
     }
 
     public function nbTitre()
     {
-        $explode_titre=self::explodeTitre2();
-        if(is_array($explode_titre))
+        $explodeTitle=self::explodeTitre2();
+        if(is_array($explodeTitle))
         {
-            $nombre_explode = count($explode_titre);
+            $numberExplode = count($explodeTitle);
         }
-        elseif($explode_titre == '')
+        elseif($explodeTitle == '')
         {
-            $nombre_explode = 0;
+            $numberExplode = 0;
         }
         else
         {
-            $nombre_explode = 1;
+            $numberExplode = 1;
         }
-
-        return $nombre_explode;
+        return $numberExplode;
     }
 
     public function titreUrl()
     {
-        $titre_url = '';
+        $urlTitle = '';
         $i = $this->i;
 
-        $partie_titre=self::partieTitre();
+        $titlePart=self::partieTitre();
 
-        $explode_titre=self::explodeTitre2($partie_titre);
+        $explodeTitle=self::explodeTitre2($titlePart);
 
-        if(is_array($explode_titre))
+        if(is_array($explodeTitle))
         {
-            foreach($explode_titre as $titre_explode_res)
+            foreach($explodeTitle as $explodeTitleDatas)
             {
-                if($titre_explode_res != '' && $i > 1)
+                if($explodeTitleDatas != '' && $i > 1)
                 {
-                    $titre_url .= '/'.$titre_explode_res.'';   
+                    $urlTitle .= '/'.$explodeTitleDatas.'';   
                 }
                 else
                 {
-                    $titre_url .= ''.$titre_explode_res.'';   
+                    $urlTitle .= ''.$explodeTitleDatas.'';   
                 }
             $i++;
             }
         }
         else
         {
-            $titre_url = str_replace("/", "", $explode_titre);
+            $urlTitle = str_replace("/", "", $explodeTitle);
         }
-
-        return $titre_url;
+        return $urlTitle;
     }
 }

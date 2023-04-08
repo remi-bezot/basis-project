@@ -1,137 +1,95 @@
 <?php
-
 header('content-type: text/html; charset=utf-8');
 
 include '../../../../includes_generales_prive.php';
 $db = PDO2::getInstance();
 
-$traduction_statique_blog = filetotab("../../../../traduction_statique_blog.txt");
-$tableau_configuration_blog = filetotab("../../../../tableau_configuration_blog.txt");
-$tableau_configuration_blog['commentaires_activation']=1;
+$blogStaticTranslation = filetotab("../../../../traduction_statique_blog.txt");
+$blogSetupBoard = filetotab("../../../../tableau_configuration_blog.txt");
+$blogSetupBoard['commentaires_activation']=1;
 
-$plugin_id=$_POST['plugin_id'];
-
+$pluginId=$_POST['plugin_id'];
 $_POST['nb_titre'] = 1;
-$retour = '';
-
-$categorie = 0;
-
-$debut = 0;
-
-$titre_url = $_POST['titre_url'];
-$explode_url = explode(',',$titre_url);
-$langue_pays_abrege=$_POST['langue_pays_abrege'];
-
-$nb_entreeok = 1;
-
-$page_actuelle = 1;
-$nb_afficher = 2;
-$niveau_courant = 1;
+$return = '';
+$category = 0;
+$begin = 0;
+$urlTitle = $_POST['titre_url'];
+$langageCountryAbbreviated=$_POST['langue_pays_abrege'];
+$currentPage = 1;
+$numberShow = 2;
+$currentLevel = 1;
 
 if(!empty($_POST['page_courante_categorie']))
 {
-    $retour .= $_POST['page_courante_categorie'];
-    $page_courante_categorie = ','.$_POST['page_courante_categorie'].'';
+    $return .= $_POST['page_courante_categorie'];
     $extraction=explode(',',$_POST['page_courante_categorie']);
-    $categorie = $extraction[0];
+    $category = $extraction[0];
 }
-
 if(!empty($_POST['page_courante']))
 {
-    $page_courante = explode(',',$_POST['page_courante']);
-    $page_actuelle = $page_courante[0];
-    $niveau_courant = $page_courante[0];
+    $currentPageExplode = explode(',',$_POST['page_courante']);
+    $currentPage = $currentPageExplode[0];
+    $currentLevel = $currentPageExplode[0];
 }
 
-$pages_menu_etat = 1;
+$previous = $currentPage-1;
+$next = $currentPage+1;
 
-$precedent = $page_actuelle-1;
-$suivant = $page_actuelle+1;
-
-if($nb_afficher == 1)
+if($numberShow == 1)
 {
-    $debut = $page_actuelle;
-    $fin = $page_actuelle;
+    $begin = $currentPage;
+    $end = $currentPage;
 }
-
-if($nb_afficher > 1 && $page_actuelle == 1)
+if($numberShow > 1 && $currentPage == 1)
 {
-    $debut = 1;
-    $fin = $debut*$nb_afficher;
+    $begin = 1;
+    $end = $begin*$numberShow;
 }
-elseif($nb_afficher > 1 && $page_actuelle != 1)
+elseif($numberShow > 1 && $currentPage != 1)
 {
-    $debut = ($precedent * $nb_afficher)+1;
-    $fin = ($precedent * $nb_afficher)+$nb_afficher;
+    $begin = ($previous * $numberShow)+1;
+    $end = ($previous * $numberShow)+$numberShow;
 }
 
 if($_POST['nb_titre'] == 1)
 {
-    /*
-    $blog=new Blog;
-        $blog->setLanguePaysAbrege($langue_pays_abrege);
-        $blog->setPrecedent($precedent);
-        $blog->setSuivant($suivant);
-        //$blog->setCategorie($categorie);
-        $blog->setEnd($fin);
-        $blog->setPageActuelle($page_actuelle);
-        $blog->setTraductionStatiqueBlog($traduction_statique_blog);
-        $retour_d=$blog->afficherExtraitArticlesBlogAdmin();
-        */
-
     $gestionBlog=new BlogAdmin;
-    //$gestionBlog->setTitreUrl($titre_url);
-    $gestionBlog->setLanguePaysAbrege($langue_pays_abrege);
-    $gestionBlog->setPrecedent($precedent);
-    $gestionBlog->setSuivant($suivant);
-    $gestionBlog->setBegin($debut);
-    $gestionBlog->setCategorie($categorie);
-    $gestionBlog->setEnd($fin);
-    $gestionBlog->setPageActuelle($page_actuelle);
-    $gestionBlog->setTraductionStatiqueBlog($traduction_statique_blog);
-    $gestionBlog->setPluginId($plugin_id);
-    $retour_d =$gestionBlog->afficherExtraitArticlesBlogAdmin();
-    /*
-    $gestionBlog=new Blog;
-    $gestionBlog->setTitreUrl($titre_url);
-    $gestionBlog->setLanguePaysAbrege($langue_pays_abrege);
-    $gestionBlog->setPrecedent($precedent);
-    $gestionBlog->setSuivant($suivant);
-    //$gestionBlog->setBegin($debut);
-    $gestionBlog->setCategorie($categorie);
-    $gestionBlog->setEnd($fin);
-    $gestionBlog->setPageActuelle($page_actuelle);
-    $gestionBlog->setTraductionStatiqueBlog($traduction_statique_blog);
-    $retour_d=$gestionBlog->afficherExtraitArticlesBlog();
-    */
-    
+    $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
+    $gestionBlog->setPrecedent($previous);
+    $gestionBlog->setSuivant($next);
+    $gestionBlog->setBegin($begin);
+    $gestionBlog->setCategorie($category);
+    $gestionBlog->setEnd($end);
+    $gestionBlog->setPageActuelle($currentPage);
+    $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
+    $gestionBlog->setPluginId($pluginId);
+    $return .=$gestionBlog->afficherExtraitArticlesBlogAdmin();
 }
 else
 {
-    if($tableau_configuration_blog['commentaires_activation'] == 1)
+    if($blogSetupBoard['commentaires_activation'] == 1)
     {
         $gestionBlog=new Blog;
-        $gestionBlog->setTitreUrl($titre_url);
-        $gestionBlog->setLanguePaysAbrege($langue_pays_abrege);
-        $gestionBlog->setPrecedent($precedent);
-        $gestionBlog->setSuivant($suivant);
-        $gestionBlog->setTraductionStatiqueBlog($traduction_statique_blog);
-        $retour_d=$gestionBlog->afficherArticlesBlogCommentaires();
+        $gestionBlog->setTitreUrl($urlTitle);
+        $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
+        $gestionBlog->setPrecedent($previous);
+        $gestionBlog->setSuivant($next);
+        $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
+        $return .=$gestionBlog->afficherArticlesBlogCommentaires();
     }
     else
     {
         $gestionBlog=new Blog;
-        $gestionBlog->setTitreUrl($titre_url);
-        $gestionBlog->setLanguePaysAbrege($langue_pays_abrege);
-        $gestionBlog->setPrecedent($precedent);
-        $gestionBlog->setSuivant($suivant);
-        $gestionBlog->setBegin($debut);
-        $gestionBlog->setCategorie($categorie);
-        $gestionBlog->setEnd($fin);
-        $gestionBlog->setPageActuelle($page_actuelle);
-        $gestionBlog->setTraductionStatiqueBlog($traduction_statique_blog);
-        $retour_d=$gestionBlog->afficherArticlesBlog();
+        $gestionBlog->setTitreUrl($urlTitle);
+        $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
+        $gestionBlog->setPrecedent($previous);
+        $gestionBlog->setSuivant($next);
+        $gestionBlog->setBegin($begin);
+        $gestionBlog->setCategorie($category);
+        $gestionBlog->setEnd($end);
+        $gestionBlog->setPageActuelle($currentPage);
+        $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
+        $return .=$gestionBlog->afficherArticlesBlog();
     }
 }
-echo json_encode($retour_d); // il n'y a plus qu'à convertir en JSON
-?>
+echo json_encode($return);

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="<?php echo $langue_pays_abrege?>">
+<html lang="<?php echo $langageCountryAbbreviated?>">
     <head>
         <meta charset="utf-8" />
-	<base href="<?php echo $racine?>">
+	<base href="<?php echo $root?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
         <script src="jquery_dernier.js"></script>
 <?php
 	include 'jqueryuimin.php';
 	echo'<link rel="stylesheet" href="jquery-ui.min.css"/>';
 
-	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-	$inclusionfichierssystemeplugins->setPartieSite(1);
-	$inclusionfichierssystemeplugins->setDecoupageStructurel(1);
-	$inclusionfichierssystemeplugins->setTypesExtension(2);
-        $inclusionfichierssystemeplugins->setUrl($var_titre_url);
+	$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+	$includeFilesSystemPlugins->setPartieSite(1);
+	$includeFilesSystemPlugins->setDecoupageStructurel(1);
+	$includeFilesSystemPlugins->setTypesExtension(2);
+        $includeFilesSystemPlugins->setUrl($urlTitle);
 
-        [$finalValue,$typeOfExtension] = $inclusionfichierssystemeplugins->elementsPlugin();
+        [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
 
         if(!empty($finalValue))
         {
@@ -25,17 +25,18 @@
             }
             unset($value);
             unset($finalValue);
-            unset($typeOfExtension);
+            unset($typeExtension);
             unset($key);
         }
+        unset($includeFilesSystemPlugins);
 
-		$inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-		$inclusionfichierssystemeplugins->setPartieSite(1);
-		$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
-		$inclusionfichierssystemeplugins->setTypesExtension(3);
-                $inclusionfichierssystemeplugins->setUrl($var_titre_url);
+		$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+		$includeFilesSystemPlugins->setPartieSite(1);
+		$includeFilesSystemPlugins->setDecoupageStructurel(15);
+		$includeFilesSystemPlugins->setTypesExtension(3);
+                $includeFilesSystemPlugins->setUrl($urlTitle);
 
-        [$finalValue,$typeOfExtension] = $inclusionfichierssystemeplugins->elementsPlugin();
+        [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
 
         if(!empty($finalValue))
         {
@@ -45,63 +46,65 @@
             }
             unset($valeur);
             unset($finalValue);
-            unset($typeOfExtension);
+            unset($typeExtension);
             unset($key);
         }
-        $metadata = new MetaData($var_titre_url,$langue_pays_abrege,$query_params,$url_en_cours,new MetaDataManager($dataBaseRequestspdo));
-        [$count,$meta_title,$description,$page_title,$robots,$canonique,$includes,$message_page] = $metadata->MetaDataDisplay();
+        unset($includeFilesSystemPlugins);
+        $metaData = new MetaData($urlTitle,$langageCountryAbbreviated,$queryParams,$currentUrl,new MetaDataManager($dataBaseRequestsPdo));
+        [$count,$metaTitle,$description,$pageTitle,$bots,$canonical,$includes,$messagePage] = $metaData->MetaDataDisplay();
 
-        echo'<title>'.$meta_title.'</title>
+        echo'<title>'.$metaTitle.'</title>
         <meta name="description" content="'.$description.'"/>';
-        unset($meta_title);
+        unset($metaTitle);
         unset($description);
 
-        $inclusionfichierssystemepluginscss = new InclusionFichiersSystemePluginsCss();
-        $inclusionfichierssystemepluginscss->setPartieSite(1);
-        $inclusionfichierssystemepluginscss->setDecoupageStructurel(15);
-        $inclusionfichierssystemepluginscss->setTypesExtension(1);
-        $inclusionfichierssystemepluginscss->elementsPluginCss();
+        $inclusionFilesSystemPluginsCss = new InclusionFichiersSystemePluginsCss();
+        $inclusionFilesSystemPluginsCss->setPartieSite(1);
+        $inclusionFilesSystemPluginsCss->setDecoupageStructurel(15);
+        $inclusionFilesSystemPluginsCss->setTypesExtension(1);
+        $inclusionFilesSystemPluginsCss->elementsPluginCss();
 
-        $inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-        $inclusionfichierssystemeplugins->setPartieSite(1);
-        $inclusionfichierssystemeplugins->setDecoupageStructurel(15);
-        $inclusionfichierssystemeplugins->setTypesExtension(2);
-        $inclusionfichierssystemeplugins->setUrl($var_titre_url);
+        $includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+        $includeFilesSystemPlugins->setPartieSite(1);
+        $includeFilesSystemPlugins->setDecoupageStructurel(15);
+        $includeFilesSystemPlugins->setTypesExtension(2);
+        $includeFilesSystemPlugins->setUrl($urlTitle);
 
-        if($var_titre_url == '')
+        if($urlTitle == '')
         {
-            $inclusionfichierssystemeplugins->affichage_multiple = 1;
+            $includeFilesSystemPlugins->affichage_multiple = 1;
         }
 
-        [$finalValue,$typeOfExtension] = $inclusionfichierssystemeplugins->elementsPlugin();
+        [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
 
         if(!empty($finalValue))
         {
-            foreach($finalValue as $key=>$valeur)
+            foreach($finalValue as $key=>$value)
             {
-		if($typeOfExtension[$key] == 2)
+		if($typeExtension[$key] == 2)
 		{
-			echo'<script src="'.$valeur.'"></script>';
+			echo'<script src="'.$value.'"></script>';
 		}
             }
-            unset($valeur);
+            unset($value);
             unset($finalValue);
-            unset($typeOfExtension);
+            unset($typeExtension);
             unset($key);
         }
+        unset($includeFilesSystemPlugins);
 
-        if(!empty($canonique))
+        if(!empty($canonical))
         {
-            echo $canonique;
-            unset($canonique);
+            echo $canonical;
+            unset($canonical);
         }
         if(!empty($hreflang_lang))
         {
             echo $hreflang_lang;
             unset($hreflang_lang);
         }
-        echo $robots;
-        unset($robots);
+        echo $bots;
+        unset($bots);
 ?>
         <link rel="icon" type="image/x-icon" href="images/amacvpav6.ico" />
         <script src="plugins/structure_base/public/js/menu.js"></script>

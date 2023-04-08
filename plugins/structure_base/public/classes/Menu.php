@@ -6,13 +6,10 @@ class Menu
     //public string $langue_pays_abrege;
     public int $menu_disposition;
     private int $etat = 1;
-    private static $affichage_menu;
 
     public function __construct()
     {
     }
-    
-    
 
     public function affichageMenu2($langue_pays_abrege)
     {

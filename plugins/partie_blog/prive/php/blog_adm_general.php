@@ -1,26 +1,24 @@
 <?php
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
-$sousAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
+$subAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
-$retour = NULL;
-
-switch($action) //1er switch
+switch($action)
 {
     case "gestion_partie_blog":
 
         echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_p1" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog" value="Gérer le blog" />
         </form>
         <form method="post" action="" name="formulaire_gestion_commentaires" class="formulaire_gestion_commentaires">
         <input type="hidden" name="action" value="gestion_commentaires" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages" value="Gérer les commentaires" />
         </form>
         <form method="post" action="" name="formulaire_configuration_partie_blog" class="formulaire_configuration_partie_blog">
         <input type="hidden" name="action" value="configuration_partie_blog" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages" value="Configurer la partie blog" />
         </form>';
 
@@ -28,12 +26,11 @@ switch($action) //1er switch
 
     case"gestion_blog_p1":
 
-        echo'<p>Gestion du blog :</p>';
-        echo'<p>Veuillez sélectionner la langue et le pays des articles à afficher</p>';
-
-        echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+        echo'<p>Gestion du blog :</p>
+        <p>Veuillez sélectionner la langue et le pays des articles à afficher</p>
+        <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>';
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
         include'./plugins/multi_lingues/prive/php/formulaire_langues.php';
         echo'<input type="submit" name="gestion_blog" value="Suivant" />
         </form></p>';
@@ -42,14 +39,6 @@ switch($action) //1er switch
 
     case"gestion_blog_p2":
 
-                //creer autoload pour ajouter chercher js ou php en fonction
-        //sous decoupage, extension, url, plugin
-/*   
-$scriptjs = [
-    ["7","3","plugins/partie_blog/prive/js/js_blog.php","2"],
-    ["7","3","plugins/partie_blog/prive/js/js_blog2.php","2"]
-];
-*/      
         $scriptjs = [
                         ["7","3","plugins/partie_blog/prive/js/js_blog.php","2"]
                     ];
@@ -58,39 +47,26 @@ $scriptjs = [
         {
             if(!empty($_POST['langues_formulaires']))
             {
-                $langue = $_POST['langues_formulaires'];
+                $langage = $_POST['langues_formulaires'];
             }
             if(!empty($_POST['pays_formulaires']))
             {
-                $pays = $_POST['pays_formulaires'];
+                $country = $_POST['pays_formulaires'];
             }
-            $langue_pays_abrege = "$langue-$pays";
+            $langageCountryAbbreviated = "$langage-$country";
         }
         else
         {
-            $langue_pays_abrege = $_POST['langue_pays_abrege'];
+            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
         }
-        
 
-        //$traduction_statique_blog = filetotab("../../../../traduction_statique_blog.txt");
         echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_creation" value="Créer un article" />
-        </form>';
-        echo'<div class="affichage_menu_blog"></div><div class="affichage_message_blog"></div>';
-        /*
-        $blog=new Blog;
-        $blog->setLanguePaysAbrege($langue_pays_abrege);
-        $blog->setPrecedent($precedent);
-        $blog->setSuivant($suivant);
-        //$blog->setCategorie($categorie);
-        $blog->setEnd($fin);
-        $blog->setPageActuelle($page_actuelle);
-        $blog->setTraductionStatiqueBlog($traduction_statique_blog);
-        $blog->paysSelectionneeTraduction();
-        */
+        </form>
+        <div class="affichage_menu_blog"></div><div class="affichage_message_blog"></div>';
 
     break;
 
@@ -102,39 +78,39 @@ $scriptjs = [
         {
             if(!empty($_POST['blog_messages_id']))
             {
-                $blog_id = $_POST['blog_messages_id'];
-                $blog->setBlogId($blog_id);
+                $blogId = $_POST['blog_messages_id'];
+                $blog->setBlogId($blogId);
             }
             if(!empty($_POST['donnees_structure_id']))
             {
-                $donneesStructureId = $_POST['donnees_structure_id'];
-                $blog->setDonneesStructureId($donneesStructureId);
+                $dataStructureId = $_POST['donnees_structure_id'];
+                $blog->setDonneesStructureId($dataStructureId);
             }
             if(!empty($_POST['langue_pays_abrege']))
             {
-                $langue_pays_abrege = $_POST['langue_pays_abrege'];
-                $blog->setLanguePaysAbrege($langue_pays_abrege);
+                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $blog->setLanguePaysAbrege($langageCountryAbbreviated);
             }
 
-            $blog->setPluginId($plugin_id);
+            $blog->setPluginId($pluginId);
             $blog->setAction($action);
-            
-            if(!empty($sousAction))
+
+            if(!empty($subAction))
             {
-                $blog->setSousAction($sousAction);
+                $blog->setSousAction($subAction);
                 $blog->setPost($_POST);
             }
-            $blog->setRacine($racine);
+            $blog->setRacine($root);
             echo $blog->formulaireBlogAdminAlimentationModification();
-            	        echo'<script>
-var textarea = document.getElementById(\'message\');
-sceditor.create(textarea, {
-	format: \'bbcode\',
-	style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
-    locale: \'fr-FR\',
-toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
-});
-</script>';
+            echo'<script>
+                    var textarea = document.getElementById(\'message\');
+                    sceditor.create(textarea, {
+                        format: \'bbcode\',
+                        style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                        locale: \'fr-FR\',
+                        toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
+                    });
+            </script>';
         }
         else
         {
@@ -169,16 +145,11 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                     $blogManagerAdminUpdate->setOldUrl($_POST['ancienne_url']);
                     $blogManagerAdminUpdate->blogUpdateUrl();
                 }
-                
-                
-                
-                //$blogManagerAdminUpdate->blogModification();
-    
-                echo 'modification effectuée avec succès';
 
-                echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                echo 'modification effectuée avec succès
+                <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Modifier avec les mêmes informations" />
                 </form></p>';
@@ -189,7 +160,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -207,7 +178,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 <input type="submit" name="gestion_blog" value="Retour" />
                 </form>';
             }
-            
         }
 
     break;
@@ -218,14 +188,14 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
 
         if(empty($_POST['gestion_blog_transmission']))
         {
-            $langue_pays_abrege = $_POST['langue_pays_abrege'];
-            $blog->setLanguePaysAbrege($langue_pays_abrege);
-            $blog->setPluginId($plugin_id);
+            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+            $blog->setLanguePaysAbrege($langageCountryAbbreviated);
+            $blog->setPluginId($pluginId);
             $blog->setAction($action);
 
-            if(!empty($sousAction))
+            if(!empty($subAction))
             {
-                $blog->setSousAction($sousAction);
+                $blog->setSousAction($subAction);
                 $blog->setPost($_POST);
             }
             $blog->setRacine($racine);
@@ -250,8 +220,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             if($blogAdminFormControl->errorsValidation()===true)
             {
                 $blogManagerAdminAjout=new BlogManagerAdmin;
-                //$blogManagerAdminUpdate->setDonneesStructureId($_POST['donnees_structure_id']);
-                //$blogManagerAdminUpdate->setBlogMessagesId($_POST['blog_messages_id']);
                 $blogManagerAdminAjout->setFichiers($_POST['fichiers']);
                 $blogManagerAdminAjout->setUrl($_POST['url']);
                 $blogManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
@@ -259,17 +227,13 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 $blogManagerAdminAjout->setTitrePage($_POST['titre_page']);
                 $blogManagerAdminAjout->setMessage($_POST['message']);
                 $blogManagerAdminAjout->setEtatIndexation($_POST['etat_indexation']);
-                $blogManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);
-                //$blogManagerAdminUpdate->setMetaTitle($_POST['titre_meta']);
-                //$blogManagerAdminUpdate->setMetaDescription($_POST['meta_description']);            
-         
+                $blogManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);         
                 $blogManagerAdminAjout->blogAjout();
     
-                echo 'Ajout effectué avec succès';
-
-                echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                echo 'Ajout effectué avec succès
+                <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Ajout avec les mêmes informations" />
                 </form></p>';
@@ -284,7 +248,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -297,13 +261,11 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 <input type="submit" name="gestion_blog" value="Retour" />
                 </form>';
             }
-            
         }
-
     break;
 
     case"gestion_blog_suppression":
-        
+
         echo'<p>Confirmez-vous la suppression de l\'article?</p>
         <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_suppression_confirmation" class="valeur_action"/>
@@ -321,7 +283,6 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
         <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
         <input type="submit" name="gestion_blog" value="Non" />
         </form></p>';
-        
 
     break;
 
@@ -329,14 +290,13 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
         $blogAdminFormControl=new BlogAdminFormControl;
         $blogAdminFormControl->setGroup($_POST['donnees_structure_groupe']);
         $blogAdminFormControl->setLanguesPaysId($_POST['langue_pays_id']);
-            
+
         if($blogAdminFormControl->verificationDeleteTrue()===true)
         {
             $blogManagerAdmin=new BlogManagerAdmin;
             $blogManagerAdmin->setUrl($_POST['url']);
             $blogManagerAdmin->deleteArticle();
             echo'Suppression réalisée avec succès';
-            
         }
         else
         {
@@ -345,15 +305,15 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             $blogAdminFormControlView->setLanguesPaysId($_POST['langue_pays_id']);
             $blogAdminFormControlView->showErrorsDelete();
         }
-        
+
     break;
-    
+
     case"gestion_blog_desactivation":
-        
+
         $blogAdminFormControl=new BlogAdminFormControl;
         $blogAdminFormControl->setGroup($_POST['donnees_structure_groupe']);
         $blogAdminFormControl->setLanguesPaysId($_POST['langue_pays_id']);
-            
+
         if($blogAdminFormControl->verificationDesactivateTrue()===true)
         {
             $blogManagerAdmin=new BlogManagerAdmin;
@@ -368,28 +328,26 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             $blogAdminFormControlView->setLanguesPaysId($_POST['langue_pays_id']);
             $blogAdminFormControlView->showErrorsDesactivate();
         }
-        
+
     break;
 
     case"gestion_blog_traduction":
-
         
-        $blog_messages_id = $_POST['blog_messages_id'];
+        $blogMessagesId = $_POST['blog_messages_id'];
 
-        if(!empty($sousAction) && $sousAction == 'gestion_blog_traduction2')
+        if(!empty($subAction) && $subAction == 'gestion_blog_traduction2')
         {
             //affichage données version origine
             // formulaire pour traduire
             $blog=new BlogAdmin;
 
-            
-            $langue_pays_abrege = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
-            $blog->setLanguePaysAbrege($langue_pays_abrege);
-            $blog->setPluginId($plugin_id);
+            $langageCountryAbbreviated = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
+            $blog->setLanguePaysAbrege($langageCountryAbbreviated);
+            $blog->setPluginId($pluginId);
             $blog->setAction($action);
-            $blog->setSousAction($sousAction);
-            $blog->setblogId($_POST['blog_messages_id']);
-            $blog->setRacine($racine);
+            $blog->setSousAction($subAction);
+            $blog->setblogId($blogMessagesId);
+            $blog->setRacine($root);
             if(!empty($_POST['gestion_blog_retour']))
             {
                 $blog->setPost($_POST);
@@ -405,7 +363,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             });
             </script>';
         }
-        elseif(!empty($sousAction) && $sousAction == 'gestion_blog_traduction3')
+        elseif(!empty($subAction) && $subAction == 'gestion_blog_traduction3')
         {
            //traitement
             $blogAdminFormControl=new BlogAdminFormControl;
@@ -426,14 +384,13 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 $blogManagerAdmin->setEtatIndexation($_POST['indexationState']);
                 $blogManagerAdmin->setEtatPublication($_POST['publicationState']);
                 $blogManagerAdmin->setPaysLanguesAbrege($_POST['langue_pays_abrege']);
-         
-                $blogManagerAdmin->traductionArticle();
-    
-                echo 'Traduction effectuée avec succès';
 
-                echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                $blogManagerAdmin->traductionArticle();
+
+                echo 'Traduction effectuée avec succès
+                <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$_POST['blog_messages_id'].'" class="valeur_action"/>
                 <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>
@@ -451,7 +408,7 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_traduction2" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="files" value="'.$_POST['files'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="metaTitle" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
@@ -470,22 +427,21 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
         else
         {
             $group = $_POST['group'];
-            //choix langue et pays de traduction
-            echo'<p>Traduction :</p>';
-            echo'<p>Veuillez sélectionner la langue et le pays des articles à traduire</p>';
 
-            echo'<p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+            echo'<p>Traduction :</p>
+            <p>Veuillez sélectionner la langue et le pays des articles à traduire</p>
+            <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
             <input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
             <input type="hidden" name="sous_action" value="gestion_blog_traduction2" class="valeur_action"/>
-            <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/>
-            <input type="hidden" name="blog_messages_id" value="'.$blog_messages_id.'" class="valeur_action"/>
-            <input type="hidden" name="langue_pays_abrege" value="'.$langue_pays_abrege.'" class="valeur_action"/>
+            <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+            <input type="hidden" name="blog_messages_id" value="'.$blogMessagesId.'" class="valeur_action"/>
+            <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
             include'./plugins/multi_lingues/prive/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_blog" value="Suivant" />
             </form></p>';
         }
-        
+
     break;
 
     case"gestion_commentaires":
@@ -494,29 +450,22 @@ toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
 
     case"configuration_partie_blog":
 
-        $pays_langues_etat = 1;
+        $admin_blog_configuration = $db->prepare('SELECT blog_configuration_mot_cle,blog_configuration_valeur
+        FROM blog_configuration');
 
-$admin_blog_configuration = $db->prepare('SELECT blog_configuration_mot_cle,blog_configuration_valeur
-FROM blog_configuration
-');
+        $admin_blog_configuration->execute();
 
-//$admin_pays_langues->bindValue(':pays_langues_etat', $pays_langues_etat, PDO::PARAM_INT);
+        while($admin_blog_configuration_d = $admin_blog_configuration->fetch(PDO::FETCH_ASSOC))
+        {
+            $array[$admin_blog_configuration_d['blog_configuration_mot_cle']] = $admin_blog_configuration_d['blog_configuration_valeur'];
+        }
 
-$admin_blog_configuration->execute();
-
-
-while($admin_blog_configuration_d = $admin_blog_configuration->fetch(PDO::FETCH_ASSOC))
-{
-$array[$admin_blog_configuration_d['blog_configuration_mot_cle']] = $admin_blog_configuration_d['blog_configuration_valeur'];
-}
-
-$admin_blog_configuration->closeCursor();
-if(!empty($array))
-{
-tabtofile($array, "tableau_configuration_blog.txt");
-
-unset($array);
-}
+        $admin_blog_configuration->closeCursor();
+        if(!empty($array))
+        {
+            tabtofile($array, "tableau_configuration_blog.txt");
+            unset($array);
+        }
 
     break;
 }

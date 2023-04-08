@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 class InclusionFichiersSystemePluginsAdminManager extends PluginsManager implements InclusionFichiersSystemPluginsAdminManagerInterface
 {
-	private int $etat = 1;
+    private int $etat = 1;
 
     private static $plugins_elements_totaux_prepare;
     private static $elementsPluginAdminPluginManagerPrepare;
@@ -48,7 +48,7 @@ class InclusionFichiersSystemePluginsAdminManager extends PluginsManager impleme
 
         return $plugins_elements_totaux;
     }
-    
+
     private function elementsPluginAdminPluginManagerPrepare()
     {
         if(empty(self::$elementsPluginAdminPluginManagerPrepare))
@@ -84,8 +84,7 @@ class InclusionFichiersSystemePluginsAdminManager extends PluginsManager impleme
 
         return $plugins_elements_totaux;
     }
-    
-    
+
     private function elementsTotauxAdminPrepare()
     {
         if(empty(self::$elementsTotauxAdminPrepare))
@@ -116,13 +115,13 @@ class InclusionFichiersSystemePluginsAdminManager extends PluginsManager impleme
             'plugins_type'=>$type
             );
         $plugins_elements_totaux = self::getDbInstance()->execute($elementsTotauxAdminPrepare,$attributes);
-       
+
         unset($decoupage_structurel);
         unset($partie_site);
         unset($types_extension);
         return $plugins_elements_totaux;
     }
-    
+
     private function elementsPluginAdapteAdminPrepare()
     {
         if(empty(self::$elementsPluginAdapteAdminPrepare))

@@ -3,7 +3,7 @@
 <div class="pays"></div>
 </div>
 <script>
-var url_c = <?php echo json_encode($langue_pays_abrege); ?>;
+var url_c = <?php echo json_encode($langageCountryAbbreviated); ?>;
 
 
 recherche_langue_pays("plugins/multi_lingues/aj_langues.php","plugins/multi_lingues/aj_pays.php",".langues","#langues",".pays","#pays");

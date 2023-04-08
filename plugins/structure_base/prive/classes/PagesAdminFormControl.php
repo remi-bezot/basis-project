@@ -5,7 +5,6 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 {
     private $metaUrl;
     private $oldUrl;
-    private $blogMessagesId;
     private $traductionUrl;
 
     private static $nbErrors;
@@ -111,7 +110,6 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         {
             $group = null;
         }
-
         if(!empty($this->languesPaysId))
         {
             $languesPaysId = $this->languesPaysId;
@@ -129,146 +127,146 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
         return $datas;
     }
-    
+
     private function checkMetaTitle($metaTitle)
     {
         if(empty(self::$errorsTitle) && empty(self::$showErrorTitle))
         {
-        $showErrorTitle='';
-        $errorsTitle=0;
-        
-        if(!empty($this->metaTitle))
-        {
-            $metaTitle = $this->metaTitle;
-        }
-        elseif(!empty($metaTitle))
-        {
-            $metaTitle = $metaTitle;
-        }
-        else
-        {
-            $metaTitle = null;
-        }
-        
-        if(empty($metaTitle))
-	{
-            $errorsTitle++;
-            $showErrorTitle = 'Meta Title Vide<br/>';
-	}
-        self::$errorsTitle = $errorsTitle;
-        self::$showErrorTitle = $showErrorTitle;
+            $showErrorTitle='';
+            $errorsTitle=0;
+            if(!empty($this->metaTitle))
+            {
+                $metaTitle = $this->metaTitle;
+            }
+            elseif(!empty($metaTitle))
+            {
+                $metaTitle = $metaTitle;
+            }
+            else
+            {
+                $metaTitle = null;
+            }
+            if(empty($metaTitle))
+            {
+                $errorsTitle++;
+                $showErrorTitle = 'Meta Title Vide<br/>';
+            }
+            self::$errorsTitle = $errorsTitle;
+            self::$showErrorTitle = $showErrorTitle;
         }
         return [self::$errorsTitle,self::$showErrorTitle];
     }
-    
+
     private function metaTitleErrors($metaTitle)
     {
         [$errors,$showError]=self::CheckMetaTitle($metaTitle);
+        unset($showError);
         return $errors;
     }
-    
+
     private function metaTitleShowErrors($metaTitle)
     {
         [$errors,$showError]=self::checkMetaTitle($metaTitle);
+        unset($errors);
         return $showError;
     }
-    
+
     private function checkMetaDescription($metaDescription)
     {
         if(empty(self::$errorsDescription) && empty(self::$showErrorDescription))
         {
-        $showErrorDescription='';
-        $errorsDescription=0;
-        
-        if(!empty($this->metaDescription))
-        {
-            $metaDescription = $this->metaDescription;
-        }
-        elseif(!empty($metaDescription))
-        {
-            $metaDescription = $metaDescription;
-        }
-        else
-        {
-            $metaDescription = null;
-        }
-        
-        if(empty($metaDescription))
-	{
-            $errorsDescription++;
-            $showErrorDescription = 'Meta metaDescription Vide<br/>';
-	}
-        self::$errorsDescription=$errorsDescription;
-        self::$showErrorDescription=$showErrorDescription;
+            $showErrorDescription='';
+            $errorsDescription=0;
+
+            if(!empty($this->metaDescription))
+            {
+                $metaDescription = $this->metaDescription;
+            }
+            elseif(!empty($metaDescription))
+            {
+                $metaDescription = $metaDescription;
+            }
+            else
+            {
+                $metaDescription = null;
+            }
+            if(empty($metaDescription))
+            {
+                $errorsDescription++;
+                $showErrorDescription = 'Meta metaDescription Vide<br/>';
+            }
+            self::$errorsDescription=$errorsDescription;
+            self::$showErrorDescription=$showErrorDescription;
         }
         return [self::$errorsDescription,self::$showErrorDescription];
     }
-    
+
     private function metaDescriptionErrors($metaDescription)
     {
         [$errors,$showError]=self::checkMetaDescription($metaDescription);
+        unset($showError);
         return $errors;
     }
-    
+
     private function metaDescriptionShowErrors($metaDescription)
     {
         [$errors,$showError]=self::checkMetaDescription($metaDescription);
+        unset($errors);
         return $showError;
     }
-    
+
     private function checkMetaUrl($metaUrl)
     {
         if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
         {
-        $errorsUrl=0;
-        $showErrorUrl='';
+            $errorsUrl=0;
+            $showErrorUrl='';
 
-        if(!empty($this->metaUrl))
-        {
-            $metaUrl = $this->metaUrl;
-        }
-        elseif(!empty($metaUrl))
-        {
-            $metaUrl = $metaUrl;
-        }
-        else
-        {
-            $metaUrl = null;
-        }
-
-        if($this->oldUrl !== null)
-        {
-            if(self::urlNb()>=1)
+            if(!empty($this->metaUrl))
+            {
+                $metaUrl = $this->metaUrl;
+            }
+            elseif(!empty($metaUrl))
+            {
+                $metaUrl = $metaUrl;
+            }
+            else
+            {
+                $metaUrl = null;
+            }
+            if($this->oldUrl !== null)
+            {
+                if(self::urlNb()>=1)
+                {
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url existe déjà<br/>';
+                }
+                if(($this->oldUrl != '' && $metaUrl == ''))
+                {
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                }
+            }
+            elseif($this->oldUrl===null)
+            {
+                if(self::urlNbCreating()>=1)
+                {
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url existe déjà<br/>';
+                }
+                if($this->oldUrl===null && $metaUrl == '')
+                {
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                }
+            }
+            elseif($this->traductionUrl == '' && $metaUrl != '')
             {
                 $errorsUrl++;
-                $showErrorUrl = 'L\'url existe déjà<br/>';
+                $showErrorUrl = 'L\'url n\'est pas vide, vous devez la vider<br/>';
             }
-            if(($this->oldUrl != '' && $metaUrl == ''))
-            {
-                $errorsUrl++;
-                $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-            }
-        }
-        elseif($this->oldUrl===null)
-        {
-            if(self::urlNbCreating()>=1)
-            {
-                $errorsUrl++;
-                $showErrorUrl = 'L\'url existe déjà<br/>';
-            }
-            if($this->oldUrl===null && $metaUrl == '')
-            {
-                $errorsUrl++;
-                $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-            }
-        }
-        elseif($this->traductionUrl == '' && $metaUrl != '')
-        {
-            $errorsUrl++;
-            $showErrorUrl = 'L\'url n\'est pas vide, vous devez la vider<br/>';
-        }
-        self::$errorsUrl=$errorsUrl;
-        self::$showErrorUrl=$showErrorUrl;
+            self::$errorsUrl=$errorsUrl;
+            self::$showErrorUrl=$showErrorUrl;
         }
         return [self::$errorsUrl,self::$showErrorUrl];
     }
@@ -276,21 +274,24 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     private function metaUrlErrors($metaUrl)
     {
         [$errors,$showError]=self::checkMetaUrl($metaUrl);
+        unset($showError);
         return $errors;
     }
     
     private function metaUrlShowErrors($metaUrl)
     {
         [$errors,$showError]=self::checkMetaUrl($metaUrl);
+        unset($errors);
         return $showError;
     }
-    
+
     public function nbErrors($metaTitle=null,$metaDescription=null,$metaUrl=null)
     {
         $nbError[]=self::metaTitleErrors($metaTitle);
         $nbError[]=self::metaDescriptionErrors($metaDescription);
         $nbError[]=self::metaUrlErrors($metaUrl);
         $nbErrors = array_sum($nbError);
+        unset($nbError);
         return $nbErrors;
     }
 
@@ -298,35 +299,37 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     {
         if(empty(self::$nbErrorsDelete) && empty(self::$showErrorDelete))
         {
-        $datas=self::CheckHomePage($group,$languesPaysId);
+            $datas=self::CheckHomePage($group,$languesPaysId);
 
-        $nbErrorsDelete=0;
-        $showErrorDelete='';
-        if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
-        {
-            $nbErrorsDelete++;
-            $showErrorDelete='Vous ne pouvez pas supprimer la page d\'accueil quand il existe des pages dans la même langue<br/>';
+            $nbErrorsDelete=0;
+            $showErrorDelete='';
+            if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
+            {
+                $nbErrorsDelete++;
+                $showErrorDelete='Vous ne pouvez pas supprimer la page d\'accueil quand il existe des pages dans la même langue<br/>';
+            }
+            if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
+            {
+                $nbErrorsDelete++;
+                $showErrorDelete='Vous ne pouvez pas supprimer la page d\'accueil de la langue par défaut<br/>';
+            }
+            self::$nbErrorsDelete = $nbErrorsDelete;
+            self::$showErrorDelete = $showErrorDelete;
         }
-        if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
-        {
-            $nbErrorsDelete++;
-            $showErrorDelete='Vous ne pouvez pas supprimer la page d\'accueil de la langue par défaut<br/>';
-        }
-        self::$nbErrorsDelete = $nbErrorsDelete;
-        self::$showErrorDelete = $showErrorDelete;
-        }
-    return [self::$nbErrorsDelete,self::$showErrorDelete];
+        return [self::$nbErrorsDelete,self::$showErrorDelete];
     }
-    
+
     public function checkHomePageErrors($group=null,$languesPaysId=null)
     {
         [$errors,$showError]=self::checkHomePageNbShow($group,$languesPaysId);
+        unset($showError);
         return $errors;
     }
-    
+
     private function checkHomePageShow($group=null,$languesPaysId=null)
     {
         [$errors,$showError]=self::checkHomePageNbShow($group,$languesPaysId);
+        unset($errors);
         return $showError;
     }
 
@@ -341,7 +344,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
             return false;
         }
     }
-    
+
     public function errorsValidation()
     {
         if(self::nbErrors()==0)
@@ -353,7 +356,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
             return false;
         }
     }
-    
+
     public function errorsListing($metaTitle=null,$metaDescription=null,$metaUrl=null)
     {
         $errors[]=self::metaTitleShowErrors($metaTitle);
@@ -361,56 +364,58 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         $errors[]= self::metaUrlShowErrors($metaUrl);
         return $errors;
     }
-    
+
     public function ErrorsListingDelete($group,$languesPaysId)
     {
         $errors[]=self::checkHomePageShow($group,$languesPaysId);
         return $errors;
     }
-    
+
     //partie désactivation
-    
+
     private function checkHomePageNbShowDesactivate()
     {
         if(empty(self::$nbErrors) && empty(self::$showError))
         {
             $datas=self::CheckHomePage();
-        $nbErrors=0;
-        $showError='';
-        if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
-        {
-            $nbErrors++;
-            $showError='Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br/>';
+            $nbErrors=0;
+            $showError='';
+            if($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1)
+            {
+                $nbErrors++;
+                $showError='Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br/>';
+            }
+            if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
+            {
+                $nbErrors++;
+                $showError='Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br/>';
+            }
+            self::$nbErrors = $nbErrors;
+            self::$showError = $showError;
         }
-        if($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut==1 && $datas[0]->count==1)
-        {
-            $nbErrors++;
-            $showError='Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br/>';
-        }
-        self::$nbErrors = $nbErrors;
-        self::$showError = $showError;
-        }
-    return [self::$nbErrors,self::$showError];
+        return [self::$nbErrors,self::$showError];
     }
 
     public function checkHomePageErrorsDesactivate($group=null,$languesPaysId=null)
     {
         [$nbErrors,$showError]=self::checkHomePageNbShowDesactivate();
+        unset($showError);
         return $nbErrors;
     }
     
     private function checkHomePageShowDesactivate()
     {
         [$nbErrors,$showError]=self::checkHomePageNbShowDesactivate();
+        unset($nbErrors);
         return $showError;
     }
-    
+
     public function errorsListingDesactivate()
     {
         $errors[]=self::checkHomePageShowDesactivate();
         return $errors;
     }
-    
+
     public function verificationDesactivateTrue()
     {
         if(self::checkHomePageErrorsDesactivate()==0)

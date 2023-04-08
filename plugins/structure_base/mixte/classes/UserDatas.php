@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 class UserDatas implements UserDatasInterface
 {
-    
     private static $userId;
     private static $userType;
 
@@ -31,17 +30,18 @@ class UserDatas implements UserDatasInterface
         }
         return [self::$userId,self::$userType];
     }
-    
+
     public function userId($loggedUser)
     {
         [$userId,$userType]=self::userDatas($loggedUser);
+        unset($userType);
         return $userId;
     }
-    
+
     public function userType($loggedUser)
     {
         [$userId,$userType]=self::userDatas($loggedUser);
+        unset($userId);
         return $userType;
     }
-
 }

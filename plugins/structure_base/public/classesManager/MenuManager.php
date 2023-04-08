@@ -3,14 +3,13 @@ declare(strict_types=1);
 
 class MenuManager implements MenuManagerInterface
 {
-    private int $etat = 1;
-    
+    private int $status = 1;
     private static $menuPrepare;
 
     public function __construct()
     {
     }
-    
+
     private function setDbInstance(DataBaseRequestsInterface $dbInstance)
     {
         $this->dbInstance=$dbInstance;
@@ -36,17 +35,17 @@ class MenuManager implements MenuManagerInterface
             WHERE pays_langues_abrege = :pays_langues_abrege AND menu_disposition = :menu_disposition AND menu_etat = :menu_etat
             ORDER BY menu_groupe,menu_parent,menu_ordre');
         }
-    return self::$menuPrepare;
+        return self::$menuPrepare;
     }
 
-    public function menuExecute($langue_pays_abrege,$menuDisposition)
+    public function menuExecute($langageCountryAbbreviated,$menuDisposition)
     {
         $menuPrepare = self::menuPrepare();
 
         $attributes = array(
-            'pays_langues_abrege'=>$langue_pays_abrege,
+            'pays_langues_abrege'=>$langageCountryAbbreviated,
             'menu_disposition'=>$menuDisposition,
-            'menu_etat'=>$this->etat
+            'menu_etat'=>$this->status
             );
         $menuExecute = self::getDbInstance()->execute($menuPrepare,$attributes);
 

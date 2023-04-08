@@ -35,19 +35,4 @@ class MetaDataMixte implements MetaDataMixteInterface
         $nb_total = $this->metaDataManagerMixteAffectation()->checkHomePageExecute($groupe,$langue_pays);
         return $nb_total;
     }
-    /*
-    public function comparaisonUrl($metaUrl,$blogMessagesId)
-    {
-        $nb_total = self::urlNb($metaUrl,$blogMessagesId);
-
-        if($nb_total ==0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-     */
 }

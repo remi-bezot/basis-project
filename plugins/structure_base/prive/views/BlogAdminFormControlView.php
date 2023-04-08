@@ -39,9 +39,9 @@ class BlogAdminFormControlView
         $this->group=$group;
     }
     
-    public function setLanguesPaysId($languesPaysId)
+    public function setLanguesPaysId($langageCountryId)
     {
-        $this->languesPaysId=$languesPaysId;
+        $this->langageCountryId=$langageCountryId;
     }
     //end setters
     
@@ -57,22 +57,22 @@ class BlogAdminFormControlView
 
     private function checkHomePageErrors()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageErrors($this->group,$this->languesPaysId);
+        return $this->blogAdminFormControlAffectation()->checkHomePageErrors($this->group,$this->langageCountryId);
     }
 
     private function checkHomePageErrorsDesactivate()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageErrorsDesactivate($this->group,$this->languesPaysId);
+        return $this->blogAdminFormControlAffectation()->checkHomePageErrorsDesactivate($this->group,$this->langageCountryId);
     }
 
     private function errorsListingDelete()
     {
-        return $this->blogAdminFormControlAffectation()->ErrorsListingDelete($this->group,$this->languesPaysId);
+        return $this->blogAdminFormControlAffectation()->ErrorsListingDelete($this->group,$this->langageCountryId);
     }
 
     private function checkHomePageShowDesactivate()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageShowDesactivate($this->group,$this->languesPaysId);
+        return $this->blogAdminFormControlAffectation()->checkHomePageShowDesactivate($this->group,$this->langageCountryId);
     }
     
     private function errorsListingDesactivate()

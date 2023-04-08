@@ -22,7 +22,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
     {
         return self::setDbInstance(new DataBaseRequestsPDO);
     }
-    
+
     private function userDatas(UserDatasInterface $userDatas)
     {
         $this->userDatas=$userDatas;
@@ -33,7 +33,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
     {
         return self::userDatas(new UserDatas);
     }
-    
+
     protected function userId($loggedUser)
     {
         return self::userDatasAffectation()->userId($loggedUser);
@@ -61,7 +61,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
 
         return $foldersUsers;
     }
-    
+
     private function listingEmailPrepare()
     {
         if(empty(self::$listingEmailPrepare))
@@ -76,8 +76,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
                 LEFT JOIN members as memb2 ON memb2.members_id = email_recipient_user
                 LEFT JOIN email_content ON email_content_id = email_email_content
                 WHERE (email_recipient_user = :email_user OR email_sender_user=:email_user)
-                AND (email_reciepient_folder = :email_folder OR email_sender_folder = :email_folder)
-                ');
+                AND (email_reciepient_folder = :email_folder OR email_sender_folder = :email_folder)');
         }
             return self::$listingEmailPrepare;
     }
@@ -96,7 +95,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
 
         return $listingEmail;
     }
-    
+
     private function autocompleteNicknameCheckPrepare()
     {
         if(empty(self::$autocompleteNicknameCheckPrepare))
@@ -106,18 +105,19 @@ class ManagerMessaging implements InterfaceManagerMessaging
         }
         return self::$autocompleteNicknameCheckPrepare;
     }
-    
+
     public function autocompleteNicknameCheckExecute($newTab)
     {
         $autocompleteNicknameCheckPrepare=self::autocompleteNicknameCheckPrepare();
 
-        foreach($newTab as $explodeForeach)
+        foreach($newTab as $explodeDatas)
         {
             $attributes = array(
-            'members_username'=>$explodeForeach
+            'members_username'=>$explodeDatas
             );
             $autocompleteNicknameCheck[] = self::getDbInstance()->executeUnic($autocompleteNicknameCheckPrepare,$attributes);
         }
+        unset($newTab);
         return $autocompleteNicknameCheck;
     }
     
@@ -130,7 +130,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
         }
         return self::$autocompleteNicknamePrepare;
     }
-    
+
     public function autocompleteNicknameExecute($arrayId,$pattern)
     {
         $autocompleteNicknamePrepare=self::autocompleteNicknamePrepare($arrayId,$pattern);
@@ -142,7 +142,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
 
         return $autocompleteNickname;
     }
-    
+
     private function newMessageParams($reciepient,$lastInsert,$default,$insertEmailReciepient)
     {
         if(!empty($reciepient))
@@ -158,7 +158,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
             unset($user);
         }
     }
-    
+
     public function newMessageExecute($to=null,$cc=null,$bcc=null,$object=null,$message,$idSender)
     {
         $default = 1;
@@ -207,7 +207,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
         if(!empty($array))
         {
             //$reciepientTab = explode($reciepient);
-            foreach($array as $arrayForeach)
+            foreach($array as $arrayDatas)
             {
                 $insertEmailReciepient->bindParam(':email_reciepient_user',$user,PDO::PARAM_STR);
                 $insertEmailReciepient->bindParam(':email_reciepient_email',$lastInsert,PDO::PARAM_STR);
@@ -217,18 +217,18 @@ class ManagerMessaging implements InterfaceManagerMessaging
             unset($user);
         }
     }
-    
+
     public function delete()
     {
         $delete = self::getDbInstance()->prepare('DELETE FROM blog_messages
         WHERE blog_messages_url = :blog_messages_url
         ');
-		
+	
 	$delete->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
 
 	//$delete->execute();
     }
-    
+
     private function emptyTrashParams($reciepient,$lastInsert,$default,$insertEmailReciepient)
     {
         if(!empty($reciepient))
@@ -244,13 +244,13 @@ class ManagerMessaging implements InterfaceManagerMessaging
             unset($user);
         }
     }
-    
+
     public function emptyTrash()
     {
         $delete = self::getDbInstance()->prepare('DELETE FROM blog_messages
         WHERE blog_messages_url = :blog_messages_url
         ');
-		
+
 	$delete->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
 
 	//$delete->execute();

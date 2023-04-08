@@ -18,36 +18,36 @@ $filter=new Filter;
 $db = PDO2::getInstance();
 $dataBaseConnexion = new DataBaseConnexion;
 $dataBaseRequests = new DataBaseRequests($db);
-$dataBaseRequestspdo = new DataBaseRequestsPDO($dataBaseConnexion);
+$dataBaseRequestsPdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
-$GestionUrl = new GestionUrl;
-$GestionUrlTitre = new GestionUrlTitre;
-$LangueSelectionnee = new LangueSelectionnee();
-$FormatageTextes = new FormatageTextes;
 
-$gestionbbcode = new GestionBbCode;
+$urlManagement = new GestionUrl;
+$root=$urlManagement->urlRacine();
+$currentUrl=$urlManagement->urlEnCours();
+$queryParams=$urlManagement->decompositionUrlServerConcatenation();
 
-$var_titre_url=$GestionUrlTitre->titreUrl();
+$titleUrlManagement = new GestionUrlTitre;
+$urlTitle=$titleUrlManagement->titreUrl();
+$explodeTitle=$titleUrlManagement->explodeTitre2($urlTitle);
+$numberTitle=$titleUrlManagement->nbTitre($explodeTitle);
+$rootTitle=$titleUrlManagement->explodeTitreRacine($urlTitle);
 
-$explode_titre=$GestionUrlTitre->explodeTitre2($var_titre_url);
-$nb_titre=$GestionUrlTitre->nbTitre($explode_titre);
-$racine=$GestionUrl->urlRacine();
-$racine_titre=$GestionUrlTitre->explodeTitreRacine($var_titre_url);
+$langageSelected = new LangueSelectionnee();
+$langageCountryAbbreviated = $langageSelected->langueSelectionneePaysLanguesAbregeDisplay();
+$langageCountryId = $langageSelected->langueSelectionneePaysLanguesIdDisplay();
 
-$url_en_cours=$GestionUrl->urlEnCours();
+$textFormatting = new FormatageTextes;
 
-$query_params=$GestionUrl->decompositionUrlServerConcatenation();
+$bbcodeManagement = new GestionBbCode;
 
-$langue_pays_abrege = $LangueSelectionnee->langueSelectionneePaysLanguesAbregeDisplay();
-$langue_pays_id = $LangueSelectionnee->langueSelectionneePaysLanguesIdDisplay();
 $menuView = new MenuView;
-$menuView->setLanguePaysAbrege($langue_pays_abrege);
+$menuView->setLanguePaysAbrege($langageCountryAbbreviated);
 $menuView->setLoggedUser($loggedUser);
 
-$tableau = filetotab("fichier.txt");
-$tableau_config = filetotab("pages_config.txt");
+$array = filetotab("fichier.txt");
+$arrayConfiguration = filetotab("pages_config.txt");
 
 if(!empty($_POST) OR !empty($_FILES))
 {
@@ -77,16 +77,16 @@ ob_start();
 
 if (!empty($_GET['module']))
 {
-	$module = dirname(__FILE__).'/modules/'.$_GET['module'].'/';
-	$action = (!empty($_GET['action'])) ? $_GET['action'].'.php' : 'index.php';
+    $module = dirname(__FILE__).'/modules/'.$_GET['module'].'/';
+    $action = (!empty($_GET['action'])) ? $_GET['action'].'.php' : 'index.php';
 
-	if (is_file($module.$action))
+    if(is_file($module.$action))
     {
-		include $module.$action;
-	}
+        include $module.$action;
+    }
 }
 
-$contenu = ob_get_clean();
+$content = ob_get_clean();
 include 'plugins/structure_base/public/includes/head.php';
 include 'plugins/structure_base/public/includes/header.php';
 
@@ -99,41 +99,40 @@ $menuView->setPluginId($pluginId);
 echo $menuView->affichageMenu("navDiv4","liClassSubmenu4","ulClassMenu4","liClassMenu4");
 if(empty($valeur_index))
 {
-    if($nb_titre == 0)
+    if($numberTitle == 0)
     {
-        $inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-        $inclusionfichierssystemeplugins->setPartieSite(1);
-		$inclusionfichierssystemeplugins->setDecoupageStructurel(9);
-		$inclusionfichierssystemeplugins->setTypesExtension(3);
-                $inclusionfichierssystemeplugins->setUrl($var_titre_url);
-                if(!empty($_POST['plugin_id']))
-                {
-                    $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
-                }
-
-        [$valeur_finale,$types_extension] = $inclusionfichierssystemeplugins->elementsPlugin();
-
-        if(!empty($valeur_finale))
+        $includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+        $includeFilesSystemPlugins->setPartieSite(1);
+	$includeFilesSystemPlugins->setDecoupageStructurel(9);
+	$includeFilesSystemPlugins->setTypesExtension(3);
+        $includeFilesSystemPlugins->setUrl($urlTitle);
+        if(!empty($_POST['plugin_id']))
         {
-            
-            foreach($valeur_finale as $key=>$valeur)
+            $includeFilesSystemPlugins->setPluginId($pluginPostId);
+        }
+
+        [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
+
+        if(!empty($finalValue))
+        {
+            foreach($finalValue as $key=>$value)
             {
-                if($types_extension[$key] == 3)
+                if($typeExtension[$key] == 3)
                 {
-                    if(!empty($includes) && $includes == $valeur)
+                    if(!empty($includes) && $includes == $value)
                     {
                         include''.($includes).'';
                     }
                     else
                     {
-                        include''.($valeur).'';
+                        include''.($value).'';
                     }
                 }
             }
-            
-            unset($valeur);
-            unset($valeur_finale);
-            unset($types_extension);
+
+            unset($value);
+            unset($finalValue);
+            unset($typeExtension);
             unset($key);
         }
         elseif(!empty($includes))
@@ -143,37 +142,37 @@ if(empty($valeur_index))
     }
     else
     {
-        $inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-        $inclusionfichierssystemeplugins->setPartieSite(1);
-	$inclusionfichierssystemeplugins->setDecoupageStructurel(4);
-	$inclusionfichierssystemeplugins->setTypesExtension(3);
-        $inclusionfichierssystemeplugins->setUrl($var_titre_url);
+        $includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+        $includeFilesSystemPlugins->setPartieSite(1);
+	$includeFilesSystemPlugins->setDecoupageStructurel(4);
+	$includeFilesSystemPlugins->setTypesExtension(3);
+        $includeFilesSystemPlugins->setUrl($urlTitle);
         if(!empty($_POST['plugin_id']))
         {
-            $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
+            $includeFilesSystemPlugins->setPluginId($pluginPostId);
         }
 
-        [$valeur_finale,$types_extension] = $inclusionfichierssystemeplugins->elementsPlugin();
+        [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
 
-        if(!empty($valeur_finale))
+        if(!empty($finalValue))
         {
-            foreach($valeur_finale as $key=>$valeur)
+            foreach($finalValue as $key=>$value)
             {
-                if($types_extension[$key] == 3)
+                if($typeExtension[$key] == 3)
                 {
-                    if(!empty($includes) && $includes == $valeur)
+                    if(!empty($includes) && $includes == $value)
                     {
                         include''.($includes).'';
                     }
                     else
                     {
-                        include''.($valeur).'';
+                        include''.($value).'';
                     }
                 }
             }
-            unset($valeur);
-            unset($valeur_finale);
-            unset($types_extension);
+            unset($value);
+            unset($finalValue);
+            unset($typeExtension);
             unset($key);
         }
         elseif(!empty($includes))
@@ -184,7 +183,7 @@ if(empty($valeur_index))
 }
 else
 {
-    echo $contenu;
+    echo $content;
 }
 echo"</div>";
 include 'plugins/structure_base/public/includes/footer.php';

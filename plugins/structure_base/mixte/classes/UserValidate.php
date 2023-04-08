@@ -10,7 +10,7 @@ class User2
     {
     }
     
-    public function setUsername()
+    public function setUsername($username)
     {
         $this->username=$username;
         return $this;

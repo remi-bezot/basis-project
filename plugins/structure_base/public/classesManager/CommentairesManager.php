@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 class CommentairesManager implements CommentairesManagerInterface
 {
-    private int $etat = 1;
-    private int $debut = 0;
+    private int $status = 1;
 
     private static $affichageCommentairesManagePrepare;
     private static $insertCommentsManagerPrepare;
@@ -24,7 +23,7 @@ class CommentairesManager implements CommentairesManagerInterface
         return self::setDbInstance(new DataBaseRequestsPDO);
     }
 
-    private function affichageCommentairesManagePrepare($debut,$nb_afficher_commentaires)
+    private function affichageCommentairesManagePrepare($begin,$numberCommentsDisplay)
     {
         if(empty(self::$affichageCommentairesManagePrepare))
         {
@@ -44,20 +43,20 @@ class CommentairesManager implements CommentairesManagerInterface
             WHERE blog_messages_url = :blog_messages_url AND blog_messages_etat = :blog_messages_etat
             AND pays_langues_abrege = :pays_langues_abrege) AND blog_messages_commentaires_etat = :blog_messages_commentaires_etat
             AND pays_langues_abrege = :pays_langues_abrege
-            ORDER BY blog_messages_commentaires_date LIMIT '.$debut.','.$nb_afficher_commentaires.'');
+            ORDER BY blog_messages_commentaires_date LIMIT '.$begin.','.$numberCommentsDisplay.'');
         }
             return self::$affichageCommentairesManagePrepare;
     }
 
-    public function affichageCommentairesManager($langue_pays_abrege,$url,$debut,$nb_afficher_commentaires)
+    public function affichageCommentairesManager($langageCountryAbbreviated,$url,$begin,$numberCommentsDisplay)
     {
-        $affichageCommentairesManagerPrepare=self::affichageCommentairesManagePrepare($debut,$nb_afficher_commentaires);
+        $affichageCommentairesManagerPrepare=self::affichageCommentairesManagePrepare($begin,$numberCommentsDisplay);
 
         $attributes = array(
             'blog_messages_url'=>$url,
-            'blog_messages_commentaires_etat'=>$this->etat,
-            'blog_messages_etat'=>$this->etat,
-            'pays_langues_abrege'=>$langue_pays_abrege
+            'blog_messages_commentaires_etat'=>$this->status,
+            'blog_messages_etat'=>$this->status,
+            'pays_langues_abrege'=>$langageCountryAbbreviated
             );
         $affichageCommentairesManager = self::getDbInstance()->execute($affichageCommentairesManagerPrepare,$attributes);
 
@@ -78,7 +77,7 @@ class CommentairesManager implements CommentairesManagerInterface
         return self::$insertCommentsManagerPrepare;
     }
 
-    public function insertCommentsManager($username,$comment,$adress1,$adress2,$adress3,$pays_langues_abrege,$titreUrl)
+    public function insertCommentsManager($username,$comment,$adress1,$adress2,$adress3,$langageCountryAbbreviated,$titreUrl)
     {
         if (($username != '') && ($comment != '') && ($adress1 == 'Adresse') && ($adress2 == 'Adresse') && ($adress3 == ''))
         {
@@ -87,11 +86,11 @@ class CommentairesManager implements CommentairesManagerInterface
             $attributes = array(
             'blog_messages_commentaires_pseudo'=>$username,
             'blog_messages_commentaires_commentaire'=>$comment,
-            'pays_langues_abrege'=>$pays_langues_abrege,
+            'pays_langues_abrege'=>$langageCountryAbbreviated,
             'blog_messages_url'=>$titreUrl
             );
-            $insertCommentsManager = self::getDbInstance()->execute($insertCommentsManagerPrepare,$attributes);
-            //print_r($attributes);
+            self::getDbInstance()->execute($insertCommentsManagerPrepare,$attributes);
+
             $nb_errors = 0;
         }
         else
@@ -103,8 +102,8 @@ class CommentairesManager implements CommentairesManagerInterface
 
     public function count($datas)
     {
-        $nb_total_mess = self::getDbInstance()->rowCount($datas);
+        $totalNumberMessages = self::getDbInstance()->rowCount($datas);
 
-        return $nb_total_mess;
+        return $totalNumberMessages;
     }
 }

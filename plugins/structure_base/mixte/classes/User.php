@@ -8,7 +8,7 @@ class User
     private $lastName;
     private $email;
     private $password;
-    private $userName;
+    private $nickname;
     
     private static $membersId;
     private static $membersType;
@@ -44,7 +44,6 @@ class User
     {
         $this->memory=$memory;
     }
-    
     //fin setters
 
     private function userManager(UserManagerInterface $userManager)
@@ -62,13 +61,13 @@ class User
     {
         return self::userManagerAffectation()->valuesLogin($this->nickname);
     }
-    
+
     private function valuesLoginIdType()
     {
         if(empty(self::$membersId) && empty(self::$membersType))
         {
             $datas = self::valuesLogin();
-        
+
             foreach($datas as $values)
             {
                 self::$membersId = $values->members_id;
@@ -81,15 +80,17 @@ class User
     private function valuesLoginId()
     {
         [$membersId,$membersType] = self::valuesLoginIdType();
+        unset($membersType);
         return $membersId;
     }
-    
+
     private function valuesLoginType()
     {
         [$membersId,$membersType] = self::valuesLoginIdType();
+        unset($membersId);
         return $membersType;
     }
-    
+
     private function loginCookie()
     {
         $id = self::valuesLoginId();
@@ -99,7 +100,7 @@ class User
         $expires_or_options = time() + 365*24*3600;
         setcookie($name,$value,$expires_or_options,$path = "/",$domain = "",$secure = false,$httponly = false);
     }
-    
+
     private function loginSession()
     {
         $id = self::valuesLoginId();

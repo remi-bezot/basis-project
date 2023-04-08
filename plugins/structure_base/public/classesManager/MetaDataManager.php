@@ -27,16 +27,17 @@ class MetaDataManager implements MetaDataManagerInterface
         return self::$metaDataPrepare;
     }
 
-    public function MetaDataDisplayExecute($var_titre_url,$langue_pays_abrege)
+    public function MetaDataDisplayExecute($urlTitle,$langageCountryAbbreviated)
     {
         $metaDataPrepare=self::metaDisplayPrepare();
 
         $attributes = array(
-            'donnees_structure_url'=>$var_titre_url,
-            'pays_langues_abrege'=>$langue_pays_abrege
+            'donnees_structure_url'=>$urlTitle,
+            'pays_langues_abrege'=>$langageCountryAbbreviated
             );
         $metaDataDisplay = $this->dbInstance->execute($metaDataPrepare,$attributes);
-
+        unset($urlTitle);
+        unset($langageCountryAbbreviated);
         return $metaDataDisplay;
     }
 }

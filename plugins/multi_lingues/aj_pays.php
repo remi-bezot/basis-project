@@ -1,20 +1,17 @@
 <?php
-
 header('content-type: text/html; charset=utf-8');
 
 include '../../includes_generales.php';
 $db = PDO2::getInstance();
 
-
 $tableau = filetotab("../../fichier.txt");
 
 $etat = 1;
 
-$retour = '<label for="pays">'.$tableau[$_POST['url_c']][1].' : </label>
-
+$return = '<label for="pays">'.$tableau[$_POST['url_c']][1].' : </label>
 <select id="pays">
     <option value="">--'.$tableau[$_POST['url_c']][2].'--</option>';
-	
+
 	unset($tableau);
 	unset($_POST);
 
@@ -29,20 +26,18 @@ $requete->execute();
 
 unset($etat);
 
-while($donnee = $requete->fetch(PDO::FETCH_ASSOC)) // on effectue une boucle pour obtenir les données
+while($donnee = $requete->fetch(PDO::FETCH_ASSOC))
 {
-  if(empty($tableau_pays[$donnee['pays_langues_pays']]))
-  {
-$retour .= "<option name = 'pays_select' value='$donnee[pays_abrege]'>$donnee[pays_nom]</option>";
-$tableau_pays[$donnee['pays_langues_pays']] = 1;
-  }
-   
+    if(empty($tableau_pays[$donnee['pays_langues_pays']]))
+    {
+        $return .= "<option name = 'pays_select' value='$donnee[pays_abrege]'>$donnee[pays_nom]</option>";
+        $tableau_pays[$donnee['pays_langues_pays']] = 1;
+    }
 }
 unset($tableau_pays);
 
 $requete->closeCursor();
 
-$retour .= '</select>';
+$return .= '</select>';
 
-echo json_encode($retour);
-?>
+echo json_encode($return);

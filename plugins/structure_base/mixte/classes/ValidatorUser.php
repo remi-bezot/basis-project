@@ -1,7 +1,5 @@
 <?php
- 
 declare(strict_types=1);
-
 
 class ValidatorUser implements ValidatorUserInterface
 {
@@ -30,7 +28,6 @@ class ValidatorUser implements ValidatorUserInterface
     private static $showErrorsPseudoLogin;
     
     //debut setters
-
     public function setFirstName($firstName)
     {
 	$this->firstName=$firstName;
@@ -40,27 +37,27 @@ class ValidatorUser implements ValidatorUserInterface
     {
 	$this->lastName=$lastName;
     }
-    
+
     public function setEmail($email)
     {
         $this->email=$email;
     }
-    
+
     public function setPassword($password)
     {
         $this->password=$password;
     }
-    
+
     public function setPasswordConfirm($passwordConfirm)
     {
         $this->passwordConfirm=$passwordConfirm;
     }
-    
+
     public function setNickname($nickname)
     {
         $this->nickname=$nickname;
     }
-    
+
     public function setAdress1($adress1)
     {
         $this->adress1=$adress1;
@@ -75,19 +72,18 @@ class ValidatorUser implements ValidatorUserInterface
     {
         $this->adress3=$adress3;
     }
-    
+
     public function setKey($key)
     {
         $this->key=$key;
     }
-    
+
     public function setCountryLangage($countryLangage)
     {
         $this->countryLangage=$countryLangage;
     }
-    
     //fin setters
-    
+
     private function userManager(UserManagerInterface $userManager)
     {
         $this->userManager=$userManager;
@@ -98,7 +94,7 @@ class ValidatorUser implements ValidatorUserInterface
     {
         return self::userManager(new UserManager);
     }
-    
+
     private function authentificationManager(AuthentificationManagerInterface $authentificationManager)
     {
         $this->authentificationManager=$authentificationManager;
@@ -109,30 +105,29 @@ class ValidatorUser implements ValidatorUserInterface
     {
         return self::authentificationManager(new AuthentificationManager);
     }
-    
+
     private function confirmEmailExecute()
     {
         return self::authentificationManagerAffectation()->confirmEmailExecute($this->nickname,$this->key);
     }
-    
+
     private function checkLoginExecute()
     {
         return self::authentificationManagerAffectation()->checkLoginExecute($this->nickname,$this->password);
     }
-    
+
     private function emailCount()
     {
         $nb = self::userManagerAffectation()->emailManager($this->email);
-
         return $nb;
     }
-    
+
     private function pseudoManager()
     {
         $pseudoManager = self::userManagerAffectation()->pseudoManager($this->nickname);
         return $pseudoManager;
     }
-    
+
     private function pseudoCount()
     {
         $pseudoManager = self::pseudoManager();
@@ -140,86 +135,83 @@ class ValidatorUser implements ValidatorUserInterface
         {
             $nb = $datas->count;
         }
-
         return $nb;
     }
-    
+
     private function checkEmail($email)
     {
         if(empty(self::$errorsEmail) && empty(self::$showErrorsEmail))
         {
-        $showErrorsEmail='';
-        $errorsEmail=0;
+            $showErrorsEmail='';
+            $errorsEmail=0;
         
-        if(!empty($this->email))
-        {
-            $email = $this->email;
-        }
-        elseif(!empty($email))
-        {
-            $email = $email;
-        }
-        else
-        {
-            $email = null;
-        }
-        
-        if(empty($email))
-	{
-            $errorsEmail++;
-            $showErrorsEmail = 'E-mail vide<br/>';
-	}
-        self::$errorsEmail = $errorsEmail;
-        self::$showErrorsEmail = $showErrorsEmail;
+            if(!empty($this->email))
+            {
+                $email = $this->email;
+            }
+            elseif(!empty($email))
+            {
+                $email = $email;
+            }
+            else
+            {
+                $email = null;
+            }
+            if(empty($email))
+            {
+                $errorsEmail++;
+                $showErrorsEmail = 'E-mail vide<br/>';
+            }
+            self::$errorsEmail = $errorsEmail;
+            self::$showErrorsEmail = $showErrorsEmail;
         }
         return [self::$errorsEmail,self::$showErrorsEmail];
     }
-    
+
     private function emailErrors($email)
     {
         [$errors,$showError]=self::checkEmail($email);
+        unset($showError);
         return $errors;
     }
-    
+
     private function emailShowErrors($email)
     {
         [$errors,$showError]=self::checkEmail($email);
+        unset($errors);
         return $showError;
     }
-    
+
     private function checkPseudo($nickname)
     {
         if(empty(self::$errorsPseudo) && empty(self::$showErrorsPseudo))
         {
-        $showErrorsPseudo='';
-        $errorsPseudo=0;
-        
-        if(!empty($this->nickname))
-        {
-            $nickname = $this->nickname;
-        }
-        elseif(!empty($nickname))
-        {
-            $nickname = $nickname;
-        }
-        else
-        {
-            $nickname = null;
-        }
-        
-        if(empty($nickname))
-	{
-            $errorsPseudo++;
-            $showErrorsPseudo = 'Pseudo Vide<br/>';
-	}
-        elseif(self::pseudoCount()>0)
-        {
-            $errorsPseudo++;
-            $showErrorsPseudo .= 'Pseudo déjà utilisé<br/>';
-        }
-        
-        self::$errorsPseudo=$errorsPseudo;
-        self::$showErrorsPseudo=$showErrorsPseudo;
+            $showErrorsPseudo='';
+            $errorsPseudo=0;
+            if(!empty($this->nickname))
+            {
+                $nickname = $this->nickname;
+            }
+            elseif(!empty($nickname))
+            {
+                $nickname = $nickname;
+            }
+            else
+            {
+                $nickname = null;
+            }
+            if(empty($nickname))
+            {
+                $errorsPseudo++;
+                $showErrorsPseudo = 'Pseudo Vide<br/>';
+            }
+            elseif(self::pseudoCount()>0)
+            {
+                $errorsPseudo++;
+                $showErrorsPseudo .= 'Pseudo déjà utilisé<br/>';
+            }
+            self::$errorsPseudo=$errorsPseudo;
+            self::$showErrorsPseudo=$showErrorsPseudo;
         }
         return [self::$errorsPseudo,self::$showErrorsPseudo];
     }

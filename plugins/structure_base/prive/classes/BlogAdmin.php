@@ -11,12 +11,12 @@ class BlogAdmin
     private int $boucle = 1;
     private $nb_afficher = 2;
     private $niveau_courant = 1;
-    private $nb_pages;
+    private $numberPages;
     private $end;
     private $suivant_lien='';
     private $precedent_lien='';
-    private $titre_url;
-    private $langue_pays_abrege;
+    private $urlTitle;
+    private $langageCountryAbbreviated;
     private int $precedent;
     private int $suivant;
     private $mini;
@@ -34,7 +34,7 @@ class BlogAdmin
     {
     }
 
-    public function setSuivantLien()
+    public function setSuivantLien($suivant_lien)
     {
         $this->suivant_lien=$suivant_lien;
     }
@@ -46,7 +46,7 @@ class BlogAdmin
 
     public function getTitreUrl()
     {
-        return $this->titre_url;
+        return $this->urlTitle;
     }
 
     public function setSuivant($suivant)
@@ -56,14 +56,14 @@ class BlogAdmin
 
     //debut setters
 
-    public function setTitreUrl($titre_url)
+    public function setTitreUrl($urlTitle)
     {
-        $this->titre_url=$titre_url;
+        $this->urlTitle=$urlTitle;
     }
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setLanguePaysAbrege($langageCountryAbbreviated)
     {
-        $this->langue_pays_abrege=$langue_pays_abrege;
+        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
 
     public function setBlogId($blogId)
@@ -96,22 +96,20 @@ class BlogAdmin
         $this->post=$post;
     }
 
-    public function setRacine($racine)
+    public function setRacine($root)
     {
-        $this->racine=$racine;
+        $this->root=$root;
     }
     
     public function setGroup($group)
     {
         $this->group=$group;
     }
-
     //fin setters
 
     public function getLanguePaysAbrege()
     {
-        //return self::getGestionUrlTitre()->titreUrl();
-        return $this->langue_pays_abrege;
+        return $this->langageCountryAbbreviated;
     }
 
     public function setBlogManager(BlogManagerAdminInterface $BlogManager)
@@ -132,12 +130,12 @@ class BlogAdmin
 
     public function setExtraitArticlesBlog()
     {
-        return $this->getBlogManager()->extraitArticlesBlogManager($this->categorie,$this->langue_pays_abrege);
+        return $this->getBlogManager()->extraitArticlesBlogManager($this->categorie,$this->langageCountryAbbreviated);
     }
 
     public function setArticlesBlogCommentaires()
     {
-        return $this->getBlogManager()->articlesBlogCommentairesManager($this->titre_url,$this->langue_pays_abrege);
+        return $this->getBlogManager()->articlesBlogCommentairesManager($this->urlTitle,$this->langageCountryAbbreviated);
     }
 
     public function setArticlesBlog()
@@ -147,7 +145,7 @@ class BlogAdmin
 
     public function setArticlesBlogAdmin()
     {
-        return $this->getBlogManager()->articlesBlogAdminManager($this->langue_pays_abrege);
+        return $this->getBlogManager()->articlesBlogAdminManager($this->langageCountryAbbreviated);
     }
 
     public function setGestionArticlesBlogAdmin()
@@ -224,7 +222,7 @@ class BlogAdmin
     private function bbcode_include($formulaire,$champsReception)
     {
         $langueAbrege=self::langueAbrege();
-        return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->racine);
+        return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->root);
     }
     
     public function setBegin($debut)
@@ -281,19 +279,19 @@ class BlogAdmin
         {
             if(empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id]))
             {
-                $this->nb_pages++;
+                $this->numberPages++;
 
-                if(!empty($partie1[$this->nb_pages-1]) && ($this->nb_pages-1 >= $this->debut && $this->nb_pages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->debut && $this->numberPages-1 <= $this->end))
                 {
-                    $this->retour_d .= $partie1[$this->nb_pages-1] .= $partie2[$this->nb_pages-1];
+                    $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
 
-                    unset($partie1[$this->nb_pages-1]);
-                    unset($partie2[$this->nb_pages-1]);
+                    unset($partie1[$this->numberPages-1]);
+                    unset($partie2[$this->numberPages-1]);
                 }
 
-                $partie1[$this->nb_pages] = '<section class = "blog_section"><br/>';
+                $partie1[$this->numberPages] = '<section class = "blog_section"><br/>';
                 
-                $partie2[$this->nb_pages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->blog_messages_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->blog_messages_titre_page.'</h2>
                 <form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$affichage_blog_menu_d_2->blog_messages_id.'" class="valeur_action"/>
@@ -313,7 +311,7 @@ class BlogAdmin
                 </form>';
                 if($affichage_blog_menu_d_2->donnees_structure_etat == 2)
                 {
-                $partie2[$this->nb_pages].= '<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                $partie2[$this->numberPages].= '<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_desactivation" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$affichage_blog_menu_d_2->blog_messages_id.'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_groupe" value="'.$affichage_blog_menu_d_2->donnees_structure_groupe.'" class="valeur_action"/>
@@ -326,7 +324,7 @@ class BlogAdmin
                 }
                 if($affichage_blog_menu_d_2->donnees_structure_etat == 2 OR $affichage_blog_menu_d_2->donnees_structure_etat == 3)
                 {
-                $partie2[$this->nb_pages].='<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                $partie2[$this->numberPages].='<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$affichage_blog_menu_d_2->blog_messages_id.'" class="valeur_action"/>
                 <input type="hidden" name="group" value="'.$affichage_blog_menu_d_2->donnees_structure_groupe.'" class="valeur_action"/>
@@ -338,16 +336,16 @@ class BlogAdmin
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
 
-            if($this->boucle == $nb_total_mess && ($this->nb_pages >= $this->debut && $this->nb_pages <= $this->end))
+            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->debut && $this->numberPages <= $this->end))
             {
-                $this->retour_d .= $partie1[$this->nb_pages] .= $partie2[$this->nb_pages]; 
+                $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
 
-            if($this->nb_pages >= $this->end+1 OR $nb_total_mess == $this->boucle)
+            if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
             {
-                $nb_pages_afficher = ceil($nb_total_mess/$this->nb_afficher);
+                $numberPagesShow = ceil($nb_total_mess/$this->nb_afficher);
 
-                for($i=1;$i<=$nb_pages_afficher;$i++)
+                for($i=1;$i<=$numberPagesShow;$i++)
                 {
                     if((($this->page_actuelle-1) != 0) && ($this->page_actuelle != ($i-1)))
                     {
@@ -371,7 +369,7 @@ class BlogAdmin
                         $this->retour2 .= ''.$i.' ';
                     }
 
-                    if($this->page_actuelle != $nb_pages_afficher && ($this->page_actuelle != ($i+1)))
+                    if($this->page_actuelle != $numberPagesShow && ($this->page_actuelle != ($i+1)))
                     {
                         $valeur_suivant = $this->page_actuelle + 1;
                         $this->suivant_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
@@ -379,7 +377,7 @@ class BlogAdmin
                         <input type="submit" value="'.ucfirst('Suivant').'">
                         </form>';
                     }
-                    if($i == $nb_pages_afficher)
+                    if($i == $numberPagesShow)
                     {
                         $this->retour_d .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$this->retour2.''.$this->suivant_lien.'</div>';
                     }
@@ -443,7 +441,6 @@ class BlogAdmin
                 {
                     $valeur['filesDb']=$datas->donnees_structure_fichier;
                     $valeur['urlDb']=$datas->donnees_structure_url;
-                    //$valeur['oldUrl'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
                     $valeur['pageTitleDb']=$datas->blog_messages_titre_page;
@@ -467,7 +464,6 @@ class BlogAdmin
                 {
                     $valeur['filesDb']=$datas->donnees_structure_fichier;
                     $valeur['urlDb']=$datas->donnees_structure_url;
-                    //$valeur['oldUrlDb'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
                     $valeur['pageTitleDb']=$datas->blog_messages_titre_page;
@@ -476,11 +472,11 @@ class BlogAdmin
                     $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStateDb']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
-                    
+
                     $tableau[$datas->blog_messages_id]=1;
                 }
             }
-            
+
             $valeur['files'] = $_POST['files'];
             $valeur['url'] = $_POST['url'];
             $valeur['metaTitle'] = $_POST['metaTitle'];
@@ -490,8 +486,6 @@ class BlogAdmin
             $valeur['indexationState'] = $_POST['indexationState'];
             $valeur['publicationState'] = $_POST['publicationState'];
 
-            //$valeur = $this->post;
-
         }
         return $valeur;
     }
@@ -500,12 +494,11 @@ class BlogAdmin
     {        
         $retour = '<input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="ancienne_url" value="'.$ancienneUrl.'" class="valeur_action"/>
         <input type="hidden" name="donnees_structure_home" value="'.$donneesStructureHome.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Modifier" />
         <input type="reset" value="Réinitialiser">';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -582,7 +575,6 @@ class BlogAdmin
         $retour .= ''.$BlogMessageId.'';
         $retour .= self::formulaireBlogAdminSubmitModification($donneesStructureId,$ancienneUrl,$donneesStructureHome);
         $retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -628,10 +620,9 @@ class BlogAdmin
     {
         $retour ='<input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Créer" />
         <input type="reset" value="Réinitialiser">';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
     
@@ -668,7 +659,6 @@ class BlogAdmin
                 <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
         $retour .= self::formulaireBlogAdminSubmitAjout();
         $retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
@@ -687,8 +677,6 @@ class BlogAdmin
             $donneesStructureEtatIndexation = $val['etat_indexation'];
             $blogPublication = $val['etat_publication'];
 
-            //$donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="'.$val['donnees_structure_id'].'" class="valeur_action"/>';
-            
             return self::formulaireBlogAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
         }
         else
@@ -703,12 +691,11 @@ class BlogAdmin
         $retour ='<input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
         <input type="hidden" name="sous_action" value="gestion_blog_traduction3" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langue_pays_abrege.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="blog_messages_id" value="'.$this->blogId.'" class="valeur_action"/>
         <input type="hidden" name="group" value="'.$this->group.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Traduire" />
         <input type="reset" value="Réinitialiser">';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
     
@@ -718,7 +705,6 @@ class BlogAdmin
         {
             $fichiersFormulairesDb = 'Aucun';
         }
-        //$retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour = '<fieldset><legend>Meta données</legend>
         <p><span class="formulaire_blog_traduction">Fichier spécifique à inclure</span> : '.$fichiersFormulairesDb.'</p>
         <p><span class="formulaire_blog_traduction">Url</span> : '.$urlFormulairesDb.'</p>
@@ -826,14 +812,11 @@ class BlogAdmin
                 <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
         $retour .= self::formulaireBlogAdminSubmitTraduction();
         $retour .= '</form>';
-        //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
     public function formulaireBlogAdminAlimentationTraduction()
     {
-        //if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
-        //{
         $val=self::gestionArticlesBlogAdminTraduction();
 
         $fichiersFormulairesDb = $val['filesDb'];
@@ -845,7 +828,6 @@ class BlogAdmin
         $donneesStructureEtatIndexationDb = $val['indexationStateDb'];
         $blogPublicationDb = $val['publicationStateDb'];
 
-            //$donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="'.$val['donnees_structure_id'].'" class="valeur_action"/>';
         if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
         {
             $fichiersFormulaires = $val['files'];
@@ -866,14 +848,5 @@ class BlogAdmin
             $retour .= self::formulaireBlogAdminTraduction();
             return $retour;
         }
-            
-        //}
-        /*
-        else
-        {
-            return self::formulaireBlogAdminTraduction();
-        }
-        */
     }
-    
 }

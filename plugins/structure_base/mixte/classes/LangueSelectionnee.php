@@ -3,17 +3,17 @@ declare(strict_types=1);
 
 class LangueSelectionnee implements LangueSelectionneeInterface
 {
-    private $langue_selectionnee_manager;
-    private $tableau;
+    private $languageSelectedManager;
+    private $array;
     private $postUrl;
 
     public function __construct()
     {
     }
     
-    public function setTableau($tableau)
+    public function setTableau($array)
     {
-        $this->tableau=$tableau;
+        $this->array=$array;
     }
 
     public function setPostUrl($postUrl)
@@ -26,10 +26,10 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         $this->group=$group;
     }
 
-    private function setLangueSelectionneeManager(LangueSelectionneeManagerInterface $langue_selectionnee_manager)
+    private function setLangueSelectionneeManager(LangueSelectionneeManagerInterface $languageSelectedManager)
     {
-        $this->langue_selectionnee_manager=$langue_selectionnee_manager;
-        return $this->langue_selectionnee_manager;
+        $this->languageSelectedManager=$languageSelectedManager;
+        return $this->languageSelectedManager;
     }
 
     private function getLangueSelectionneeManager()
@@ -69,157 +69,147 @@ class LangueSelectionnee implements LangueSelectionneeInterface
 
     public function langueSelectionneePaysLanguesAbregeDisplay()
     {
-        $pays_langues_abrege = self::setPaysLanguesAbrege();
+        $countryLangageAbbreviated = self::setPaysLanguesAbrege();
 
-        return $pays_langues_abrege;
+        return $countryLangageAbbreviated;
     }
 
     public function langueSelectionneePaysLanguesIdDisplay()
     {
-        $pays_langues_id = self::setPaysLanguesId();
+        $countryLangageId = self::setPaysLanguesId();
 
-        return $pays_langues_id;
+        return $countryLangageId;
     }
 
     public function langueSelectionneeFormulaire()
     {
         $langueSelectionneeFormulairesManager=self::setlangueSelectionneeFormulairesManager();
 
-        $retour = '<label for="langues_formulaires">'.$this->tableau[$this->postUrl][3].' :</label>
+        $return = '<label for="langues_formulaires">'.$this->array[$this->postUrl][3].' :</label>
 
         <select id="langues_formulaires" name="langues_formulaires">
-        <option value="">--'.$this->tableau[$this->postUrl][4].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][4].'--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $donnee)
+        foreach($langueSelectionneeFormulairesManager as $datas)
         {
-            if(empty($tableau_langues[$donnee->pays_langues_langue]))
+            if(empty($arrayLangages[$datas->pays_langues_langue]))
             {
-                $retour .= '<option value="'.$donnee->langues_abrege.'">'.$donnee->langues_nom.'</option>';
-                $tableau_langues[$donnee->pays_langues_langue] = 1;
+                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_langue] = 1;
             }
-
         }
+        $return .= '</select>';
 
-        $retour .= '</select>';
-
-        return $retour;
+        return $return;
     }
 
     public function paysSelectionneeFormulaire()
     {
         $paysSelectionneeFormulairesManager=self::setpaysSelectionneeFormulairesManager();
 
-        $retour = '<label for="pays_formulaires">'.$this->tableau[$this->postUrl][1].' : </label>
+        $return = '<label for="pays_formulaires">'.$this->array[$this->postUrl][1].' : </label>
 
         <select id="pays_formulaires" name = "pays_formulaires">
-        <option value="">--'.$this->tableau[$this->postUrl][2].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][2].'--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $donnee) // on effectue une boucle pour obtenir les donn�es
+        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {
-            if(empty($tableau_pays[$donnee->pays_langues_pays]))
+            if(empty($arrayLangages[$datas->pays_langues_pays]))
             {
-                $retour .= '<option name = "pays_select_formulaires" value="'.$donnee->pays_abrege.'">'.$donnee->pays_nom.'</option>';
-                $tableau_pays[$donnee->pays_langues_pays] = 1;
+                $return .= '<option name = "pays_select_formulaires" value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_pays] = 1;
             }
-   
         }
-        $retour .= '</select>';
+        $return .= '</select>';
 
-        return $retour;
+        return $return;
     }
 
     public function langueSelectionneeTraduction()
     {
         $langueSelectionneeFormulairesManager=self::setlangueSelectionneeFormulairesManager();
 
-        $retour = '<label for="langues">'.$this->tableau[$this->postUrl][2].' :</label>
+        $return = '<label for="langues">'.$this->array[$this->postUrl][2].' :</label>
 
         <select id="langues">
-        <option value="">--'.$this->tableau[$this->postUrl][4].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][4].'--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $donnee)
+        foreach($langueSelectionneeFormulairesManager as $datas)
         {
-            if(empty($tableau_langues[$donnee->pays_langues_langue]))
+            if(empty($arrayLangages[$datas->pays_langues_langue]))
             {
-                $retour .= '<option value="'.$donnee->langues_abrege.'">'.$donnee->langues_nom.'</option>';
-                $tableau_langues[$donnee->pays_langues_langue] = 1;
+                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_langue] = 1;
             }
-
         }
+        $return .= '</select>';
 
-        $retour .= '</select>';
-
-        return $retour;
+        return $return;
     }
 
     public function paysSelectionneeTraduction()
     {
         $paysSelectionneeFormulairesManager=self::setpaysSelectionneeFormulairesManager();
 
-        $retour = '<label for="pays">'.$this->tableau[$this->postUrl][7].' : </label>
+        $return = '<label for="pays">'.$this->array[$this->postUrl][7].' : </label>
 
         <select id="pays">
-        <option value="">--'.$this->tableau[$this->postUrl][8].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][8].'--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $donnee) // on effectue une boucle pour obtenir les donn�es
+        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {
-            if(empty($tableau_pays[$donnee->pays_langues_pays]))
+            if(empty($arrayLangages[$datas->pays_langues_pays]))
             {
-                $retour .= '<option name = "pays_select" value="'.$donnee->pays_abrege.'">'.$donnee->pays_nom.'</option>';
-                $tableau_pays[$donnee->pays_langues_pays] = 1;
+                $return .= '<option name = "pays_select" value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_pays] = 1;
             }
-   
         }
-        $retour .= '</select>';
+        $return .= '</select>';
 
-        return $retour;
+        return $return;
     }
     
     public function langueSelectionneeFormulaireTraduction()
     {
         $langueSelectionneeFormulairesManager=self::setlangueSelectionneeFormulairesTraductionManager();
 
-        $retour = '<label for="languesFormulaireTraduction">'.$this->tableau[$this->postUrl][3].' :</label>
+        $return = '<label for="languesFormulaireTraduction">'.$this->array[$this->postUrl][3].' :</label>
 
         <select id="languesFormulaireTraduction" name = "languesTraduction">
-        <option value="">--'.$this->tableau[$this->postUrl][4].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][4].'--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $donnee)
+        foreach($langueSelectionneeFormulairesManager as $datas)
         {
-            if(empty($tableau_langues[$donnee->pays_langues_langue]))
+            if(empty($arrayLangages[$datas->pays_langues_langue]))
             {
-                $retour .= '<option value="'.$donnee->langues_abrege.'">'.$donnee->langues_nom.'</option>';
-                $tableau_langues[$donnee->pays_langues_langue] = 1;
+                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_langue] = 1;
             }
-
         }
+        $return .= '</select>';
 
-        $retour .= '</select>';
-
-        return $retour;
+        return $return;
     }
 
     public function paysSelectionneeFormulaireTraduction()
     {
         $paysSelectionneeFormulairesManager=self::setpaysSelectionneeFormulairesTraductionManager();
 
-        $retour = '<label for="paysFormulaireTraduction">'.$this->tableau[$this->postUrl][1].' : </label>
+        $return = '<label for="paysFormulaireTraduction">'.$this->array[$this->postUrl][1].' : </label>
 
         <select id="paysFormulaireTraduction" name = "paysTraduction">
-        <option value="">--'.$this->tableau[$this->postUrl][2].'--</option>';
+        <option value="">--'.$this->array[$this->postUrl][2].'--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $donnee) // on effectue une boucle pour obtenir les donn�es
+        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {
-            if(empty($tableau_pays[$donnee->pays_langues_pays]))
+            if(empty($arrayLangages[$datas->pays_langues_pays]))
             {
-                $retour .= '<option name = "pays_select" value="'.$donnee->pays_abrege.'">'.$donnee->pays_nom.'</option>';
-                $tableau_pays[$donnee->pays_langues_pays] = 1;
+                $return .= '<option name = "pays_select" value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+                $arrayLangages[$datas->pays_langues_pays] = 1;
             }
-   
         }
-        $retour .= '</select>';
+        $return .= '</select>';
 
-        return $retour;
+        return $return;
     }
 }
-?>

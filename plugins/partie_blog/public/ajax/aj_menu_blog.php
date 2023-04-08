@@ -8,7 +8,7 @@ $tableau = filetotab("../../../../fichier.txt");
 
 $explode_url2 = explode('/',$_POST['titre_url']); 
 
-$etat = 1;
+$status = 1;
 $retour = '';
 
 $nb_titre = $_POST['nb_titre'];
@@ -95,10 +95,10 @@ FROM blog_categories
 LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
 RIGHT JOIN blog_categories_messages ON blog_categories_messages_categ = blog_categories_id
 WHERE pays_langues_abrege = :pays_langues_abrege AND blog_categories_etat = :blog_categories_etat
-AND blog_categories_niveau = :blog_categories_niveau '.$requete.''); // j'effectue ma requête SQL grâce au mot-clé LIKE
+AND blog_categories_niveau = :blog_categories_niveau '.$requete.'');
 
 $requete->bindParam(':pays_langues_abrege',$_POST['langue_pays_abrege'],PDO::PARAM_STR);
-$requete->bindParam(':blog_categories_etat',$etat,PDO::PARAM_STR);
+$requete->bindParam(':blog_categories_etat',$status,PDO::PARAM_STR);
 $requete->bindParam(':blog_categories_niveau',$niveau,PDO::PARAM_STR);
 $requete->bindParam(':gauche',$gauche,PDO::PARAM_STR);
 $requete->bindParam(':droite',$droite,PDO::PARAM_STR);
@@ -116,15 +116,12 @@ $categorie_principaleok = ''.$donnee['blog_categories_nom'].'';
 
 if(empty($tablo[$donnee['blog_categories_id']]))
 {
-//$retour .= '<div class="blog_categorie"><a class="mot_categorie" href="'.$donnee['blog_categories_id'].','.$donnee['blog_categories_niveau'].','.$donnee['blog_categories_gauche'].','.$donnee['blog_categories_droite'].','.$categorie_principaleok.'">'.ucfirst($donnee['blog_categories_nom']).'</a></div>';
 $retour.='<form class = "form_categorie" name = "form_categorie" action = "" method = "POST">
 <input type = "hidden" class = "page_courante_categorie" name = "page_courante_categorie" value = "'.$donnee['blog_categories_id'].','.$donnee['blog_categories_niveau'].','.$donnee['blog_categories_gauche'].','.$donnee['blog_categories_droite'].','.$explode_url2[0].','.$categorie_principaleok.','.$donnee['blog_categories_nom'].'">
 <input type="submit" value="'.ucfirst($donnee['blog_categories_nom']).'">
 </form>';
 $tablo[$donnee['blog_categories_id']] = 1;
-
 }
-
 }
 if($niveau != 1)
 {
@@ -142,7 +139,6 @@ $retour.='<form class = "retour_deb" name = "form_categorie" action = "" method 
 </form>
 ';
 }
-
 
 echo json_encode($retour); // il n'y a plus qu'à convertir en JSON
 

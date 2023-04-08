@@ -1,18 +1,15 @@
 <?php
-
 header('content-type: text/html; charset=utf-8');
 
 include '../../../../includes_generales.php';
 
-$tableau = filetotab("../../../../admin_traduction.txt");
+$array = filetotab("../../../../admin_traduction.txt");
 
 $postUrl = $_POST['url_c'];
 
 $LangueSelectionnee=new LangueSelectionnee;
-$LangueSelectionnee->setTableau($tableau);
+$LangueSelectionnee->setTableau($array);
 $LangueSelectionnee->setPostUrl($postUrl);
-$retour=$LangueSelectionnee->langueSelectionneeTraduction();
+$return=$LangueSelectionnee->langueSelectionneeTraduction();
 
-echo json_encode($retour); // il n'y a plus qu'à convertir en JSON
-
-?>
+echo json_encode($return);

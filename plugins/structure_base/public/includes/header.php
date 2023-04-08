@@ -5,27 +5,28 @@
             $menuView->setMenuDisposition(1);
 
             echo $menuView->affichageMenu("navDiv1","liClassSubmenu1","ulClassMenu1","liClassMenu1");
-            $inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins();
-            $inclusionfichierssystemeplugins->setPartieSite(1);
-            $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
-            $inclusionfichierssystemeplugins->setTypesExtension(3);
-            $inclusionfichierssystemeplugins->setUrl($var_titre_url);
-            [$valeur_finale,$types_extension] = $inclusionfichierssystemeplugins->elementsPlugin();
+            $includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+            $includeFilesSystemPlugins->setPartieSite(1);
+            $includeFilesSystemPlugins->setDecoupageStructurel(1);
+            $includeFilesSystemPlugins->setTypesExtension(3);
+            $includeFilesSystemPlugins->setUrl($urlTitle);
+            [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
 
-            if(!empty($valeur_finale))
+            if(!empty($finalValue))
             {
-                foreach($valeur_finale as $key=>$valeur)
+                foreach($finalValue as $key=>$value)
                 {
-                    if($types_extension[$key] == 3)
+                    if($typeExtension[$key] == 3)
                     {
-                        include''.($valeur).'';
+                        include''.($value).'';
                     }
                 }
-                unset($valeur);
-                unset($valeur_finale);
-                unset($types_extension);
+                unset($value);
+                unset($finalValue);
+                unset($typeExtension);
                 unset($key);
             }
+            unset($includeFilesSystemPlugins);
             $menuView->setMenuDisposition(3);
             echo $menuView->affichageMenu();
 ?>

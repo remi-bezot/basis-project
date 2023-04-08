@@ -3,14 +3,13 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
     $(document).ready(function(e)
     {
 	$.ajax({
-		type: 'POST',
-		url: url_langues,
-		dataType: 'json',
-		data: 'url_c='+url_c+'&group='+group,
+            type: 'POST',
+            url: url_langues,
+            dataType: 'json',
+            data: 'url_c='+url_c+'&group='+group,
 	}).done(function (arg)
 	{
             $(langues_html).html(arg);
-
             $(langues_change).change(function (event)
             {
 		var langues_ok = $(this).children("option:selected").val();
@@ -19,19 +18,19 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
                     url: url_pays,
                     dataType: 'json',
                     data: 'url_c='+url_c+'&group='+group,
-			}).done(function (arg)
+		}).done(function (arg)
+                {
+                    $(pays_html).html(arg);
+                    $(pays_change).change(function (event)
                     {
-			$(pays_html).html(arg);
-			$(pays_change).change(function (event)
-			{
-                            var pays_ok = $(this).children("option:selected").val();
-                            var pays_langue = langues_ok.concat('-', pays_ok);
-                            if(url_location != false)
-                            {
-				window.location.href = 'http://amacvpasas15/'+pays_langue+'/'+url_location;
-                            }
+                        var pays_ok = $(this).children("option:selected").val();
+                        var pays_langue = langues_ok.concat('-', pays_ok);
+                        if(url_location != false)
+                        {
+                            window.location.href = 'http://amacvpasas15/'+pays_langue+'/'+url_location;
+                        }
 			});
-                    });
+                });
             });
 	});
     });

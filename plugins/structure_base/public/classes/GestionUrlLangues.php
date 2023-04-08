@@ -1,14 +1,9 @@
 <?php
 declare(strict_types=1);
 
-interface GestionUrlLanguesInterface
-{
-    public function partieLangue();
-}
-
 class GestionUrlLangues extends GestionUrl implements GestionUrlLanguesInterface
 {
-    private string $langue_url = '';
+    private string $langageUrl = '';
     public function __construct()
     {
         $this->decompositionUrlServerConcatenation();
@@ -18,14 +13,14 @@ class GestionUrlLangues extends GestionUrl implements GestionUrlLanguesInterface
     {
         if(!empty(parent::$query_params['langue_pays']))
         {
-            $tableau_pays_langue = filetotab("langues_pays.txt");
-            if(!empty($tableau_pays_langue[parent::$query_params['langue_pays']]))
+            $arrayCountryLangage = filetotab("langues_pays.txt");
+            if(!empty($arrayCountryLangage[parent::$query_params['langue_pays']]))
             {
-                $this->langue_url = parent::$query_params['langue_pays'];
+                $this->langageUrl = parent::$query_params['langue_pays'];
             }
         }
-        unset($tableau_pays_langue);
+        unset($arrayCountryLangage);
 
-        return $this->langue_url;
+        return $this->langageUrl;
     }
 }
