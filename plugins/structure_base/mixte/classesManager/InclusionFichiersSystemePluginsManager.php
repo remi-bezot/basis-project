@@ -1,12 +1,7 @@
 <?php
 declare(strict_types=1);
 
-interface InclusionFichiersSystemePluginsManagerInterface
-{
-    //public function langueSelectionneeNb($debut_url);
-}
-
-class InclusionFichiersSystemePluginsManager2 extends PluginsManager implements InclusionFichiersSystemePluginsManagerInterface
+class InclusionFichiersSystemePluginsManager extends PluginsManager implements InclusionFichiersSystemePluginsManagerInterface
 {
 	private int $etat = 1;
     private int $types_sous_extension = 0;
@@ -85,8 +80,6 @@ class InclusionFichiersSystemePluginsManager2 extends PluginsManager implements 
         return self::getPlugins()->getPluginsNb();
     }
 
-
-
     private function elementsTotauxPrepare()
     {
         if(empty(self::$plugins_elements_totaux))
@@ -133,14 +126,13 @@ class InclusionFichiersSystemePluginsManager2 extends PluginsManager implements 
         if(empty(self::$plugins_elements_adapte))
         {
             $plugin_id=self::getPluginsId();
-            //print_r($plugin_id);
             $nb_titre=self::getNbTitre();
 
             if($nb_titre == 1 && $decoupage_structurel==15 && $this->types_sous_extension==1)
             {
                 $plugin_id=self::getPluginDefault();
             }
-            
+
             //[$nb_total_plugins,$plugin_id] = self::verificationPluginsManager();
             $nb_total_plugins=self::getPluginsNb();
 
@@ -185,17 +177,14 @@ class InclusionFichiersSystemePluginsManager2 extends PluginsManager implements 
         $attributes['pays_langues_abrege'] = $langue_pays_abrege;
         $attributes['plugins_elements_etat'] = $this->etat;
         $attributes['plugins_etat'] = $this->etat;
-        //echo ''.$partie_site.' '.$decoupage_structurel.' '.$types_extension.' '.$langue_pays_abrege.' '.$this->etat.'<br/>';
+
         if($nb_total_plugins == 1 OR $nb_total_plugins == 0 OR (!empty($this->plugin)))
         {
             $attributes['plugins_elements_plugin'] = $plugin_id;
         }
-        
-        //echo'<p>deb<br/>';
-        $plugins_elements=self::getDbInstance()->execute($plugins_elements_prepare_manager,$attributes);
-        //echo'<br/>fin</p>';
 
-        unset($variable_requete);
+        $plugins_elements=self::getDbInstance()->execute($plugins_elements_prepare_manager,$attributes);
+
         unset($plugin_id);
 
         return $plugins_elements;

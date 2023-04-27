@@ -151,8 +151,8 @@ class BlogManager implements BlogManagerInterface
         if(empty(self::$articlesBlogCommentairesManagerPrepare))
         {
             self::$articlesBlogCommentairesManagerPrepare = self::getDbInstance()->prepare('SELECT
-                donnees_structure_titre_page,donnees_structure_message,donnees_structure_description_meta,
-                blog_messages_id,blog_messages_titre_meta,blog_messages_creation,blog_messages_mise_jour,
+                donnees_structure_titre_page,donnees_structure_message,donnees_structure_titre_meta,donnees_structure_description_meta,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
             blog_messages_commentaires_commentaire,blog_messages_commentaires_date,blog_messages_commentaires_id,
             blog_messages_commentaires_pseudo,            
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
@@ -193,8 +193,7 @@ class BlogManager implements BlogManagerInterface
         {
             self::$articlesBlogManagerPrepare = self::getDbInstance()->prepare('SELECT
                 donnees_structure_titre_page,donnees_structure_message,donnees_structure_description_meta,
-                blog_messages_id,
-             blog_messages_creation,blog_messages_mise_jour,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id

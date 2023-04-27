@@ -3,12 +3,8 @@ declare(strict_types=1);
 
 class PluginsManager implements PluginsManagerInterface
 {
-	private int $etat = 1;
+    private int $etat = 1;
     private int $defaut = 1;
-    private int $plugin_id2 = 0;
-    private int $types_sous_extension = 0;
-    private int $partie_site;
-    private int $types_extension;
     public string $langue_pays_abrege;
     public int $affichage_multiple = 0;
 
@@ -63,7 +59,8 @@ class PluginsManager implements PluginsManagerInterface
     {
         if(empty(self::$plugins_defaut))
         {
-            self::$plugins_defaut = self::getDbInstance()->prepare('SELECT plugins_id FROM plugins
+            self::$plugins_defaut = self::getDbInstance()->prepare('SELECT plugins_id
+                FROM plugins
             WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut');
         }
         return self::$plugins_defaut;
@@ -107,12 +104,10 @@ class PluginsManager implements PluginsManagerInterface
         return self::$plugins_verif;
     }
 
-	public function verificationPluginsManager()
+    public function verificationPluginsManager()
     {
         $langue_pays_abrege = self::setLangueAbrege();
-
         $plugins_verif_prepare = self::verificationPluginsPrepare();
-
         $titre_explode=self::getExplodeTitre();
 
         $pli = 0;
@@ -138,9 +133,7 @@ class PluginsManager implements PluginsManagerInterface
                     {
                         $tableau1[]=$plugins_verif_d->plugins_id;
                     }
-
                 }
-
             }
             if(!empty($tableau1))
             {
@@ -196,8 +189,6 @@ class PluginsManager implements PluginsManagerInterface
         }
         unset($tableau_plugins);
         unset($pli);
-        //$plugins_verif->closeCursor();
-        //print_r($plugin_id);
 
         return[$nb_total_plugins,$plugin_id];
     }

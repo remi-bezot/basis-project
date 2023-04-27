@@ -3,20 +3,11 @@ declare(strict_types=1);
 
 class Commentaires
 {
-    private int $etat = 1;
-    private $retour = '';
     private $retour2 = '';
-    private int $niveau = 1;
-    private $categorieok = '';
-    private $debut = 0;
     private int $boucle = 1;
     private $precedent_lien = '';
     private $suivant_lien = '';
-    private $retour_pages = '';
-    private int $page_actuelle = 1;
     private int $nb_afficher_commentaires = 2;
-    private int $niveau_courant = 1;
-    private int $i = 1;
     private $retour_encode='';
     private string $username = '';
     private string $comment = '';
@@ -28,8 +19,6 @@ class Commentaires
     private $action;
     private string $titreUrl;
 
-
-    //private static $affichageCommentairesManagePrepare;
     private static $GetGestionBbCode;
 
     public function __construct()
@@ -171,10 +160,6 @@ class Commentaires
     public function affichageCommentaires()
     {
         $begin=self::valueBegin();
-        $end=self::valueEnd();
-
-        $precedent = $this->pageActuelle-$this->nb_afficher_commentaires;
-        $suivant = $this->pageActuelle+$this->nb_afficher_commentaires;
 
         $affichageCommentaire = self::setAffichageCommentairesManager($begin);
         $nb_total_mess = self::count($affichageCommentaire);

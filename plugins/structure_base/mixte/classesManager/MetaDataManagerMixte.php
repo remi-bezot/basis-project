@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 class MetaDataManagerMixte implements MetaDataManagerMixteInterface
 {
-    private static $meta_data_prepare;
-    private string $var_titre_url;
     private static $verificationUrlPrepare;
     private static $verificationUrlCreatingPrepare;
     private static $checkHomePagePrepare;
@@ -49,7 +47,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
             );
 
         $nb_total = self::getDbInstance()->execute($verificationUrlPrepare,$attributes,'');
-        //$nb_total = self::getDbInstance()->rowCount($plugins_verif);
+
         return $nb_total;
     }
     

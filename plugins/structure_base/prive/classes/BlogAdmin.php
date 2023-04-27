@@ -291,7 +291,7 @@ class BlogAdmin
 
                 $partie1[$this->numberPages] = '<section class = "blog_section"><br/>';
                 
-                $partie2[$this->numberPages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->blog_messages_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->donnees_structure_titre_page.'</h2>
                 <form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$affichage_blog_menu_d_2->blog_messages_id.'" class="valeur_action"/>
@@ -335,12 +335,10 @@ class BlogAdmin
                 }
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
-
             if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->debut && $this->numberPages <= $this->end))
             {
                 $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
-
             if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
             {
                 $numberPagesShow = ceil($nb_total_mess/$this->nb_afficher);
@@ -354,9 +352,7 @@ class BlogAdmin
                         <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_precedent.','.$this->niveau_courant.''.$this->categorieok.''.$this->page_courante_categorie.'">
                         <input type="submit" value="'.ucfirst('Précédent').'">
                         </form>';
-
                     }
-
                     if($i != $this->page_actuelle)
                     {
                         $this->retour2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
@@ -408,16 +404,13 @@ class BlogAdmin
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
                     $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
                     $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->blog_messages_titre_page;
-                    $valeur['message']=$datas->blog_messages_message1_page;
+                    $valeur['titre_page']=$datas->donnees_structure_titre_page;
+                    $valeur['message']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
                     $valeur['etat_indexation']=$datas->donnees_structure_etat_indexation;
                     $valeur['etat_publication']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_home']=$datas->donnees_structure_home;
-                
-                
-                //echo'Titre de la page : <input type="texte" value="'.$datas->blog_messages_titre_page.'"><br/>';
-                //echo'Meta description : <textarea row="4" cols="50">'.$datas->blog_messages_description_meta.'</textarea>';
+
                     $tableau[$datas->blog_messages_id]=1;
                 }
             }
@@ -443,8 +436,8 @@ class BlogAdmin
                     $valeur['urlDb']=$datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->blog_messages_titre_page;
-                    $valeur['messageDb']=$datas->blog_messages_message1_page;
+                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
+                    $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStateDb']=$datas->donnees_structure_etat;
@@ -466,8 +459,8 @@ class BlogAdmin
                     $valeur['urlDb']=$datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->blog_messages_titre_page;
-                    $valeur['messageDb']=$datas->blog_messages_message1_page;
+                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
+                    $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStateDb']=$datas->donnees_structure_etat;

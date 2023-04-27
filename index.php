@@ -94,7 +94,7 @@ echo"<div id = 'center'>";
 $plugins=new Plugins;
 $pluginId = $plugins->getPluginsId();
 
-$menuView->setMenuDisposition(4);
+$menuView->setMenuDisposition(5);
 $menuView->setPluginId($pluginId);
 echo $menuView->affichageMenu("navDiv4","liClassSubmenu4","ulClassMenu4","liClassMenu4");
 if(empty($valeur_index))

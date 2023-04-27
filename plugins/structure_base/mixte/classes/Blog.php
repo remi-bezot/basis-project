@@ -389,15 +389,11 @@ class Blog
                     {
                         $this->returnDatas .= '<div id = "numeros_de_page">'.$this->previousLink.''.$this->return2.''.$this->nextLink.'</div>';
                     }
-
                 }
-
             break;
             }
-
             $this->loop++;
         }
-
         return $this->returnDatas;
     }
 

@@ -396,7 +396,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return [self::$nbErrors,self::$showError];
     }
 
-    public function checkHomePageErrorsDesactivate($group=null,$languesPaysId=null)
+    public function checkHomePageErrorsDesactivate()
     {
         [$nbErrors,$showError]=self::checkHomePageNbShowDesactivate();
         unset($showError);

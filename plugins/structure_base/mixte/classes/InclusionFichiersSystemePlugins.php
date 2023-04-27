@@ -26,7 +26,7 @@ class InclusionFichiersSystemePlugins
 
     public function getInclusionFichiersSystemePlugins()
     {
-        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsManager2);
+        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsManager);
     }
 
     public function setPartieSite($sitePart)

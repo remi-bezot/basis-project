@@ -333,7 +333,7 @@ class PagesAdmin
                 if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
                 {
                     $nb_moins1 = $this->numberPages-1;
-                    //echo 'pas vide '.$partie1[$nb_moins1].' * et '.$nb_moins1.' supérieur ou égal '.$this->begin.' * et inférieur ou égal '.$this->end.' --'.$pagesAdminDatas->pages_titre_page.' <br/>';
+                    //echo 'pas vide '.$partie1[$nb_moins1].' * et '.$nb_moins1.' supérieur ou égal '.$this->begin.' * et inférieur ou égal '.$this->end.' --'.$pagesAdminDatas->donnees_structure_titre_page.' <br/>';
                     $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
                     unset($partie1[$this->numberPages-1]);
                     unset($partie2[$this->numberPages-1]);
@@ -341,7 +341,7 @@ class PagesAdmin
 
                 $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
                 
-                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->pages_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->donnees_structure_titre_page.'</h2>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
@@ -456,8 +456,8 @@ class PagesAdmin
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
                     $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
                     $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->pages_titre_page;
-                    $valeur['message']=$datas->pages_message;
+                    $valeur['titre_page']=$datas->donnees_structure_titre_page;
+                    $valeur['message']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
                     $valeur['etat_indexation']=$datas->donnees_structure_etat_indexation;
                     $valeur['etat_publication']=$datas->donnees_structure_etat;
@@ -489,8 +489,8 @@ class PagesAdmin
                     //$valeur['oldUrl'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->pages_titre_page;
-                    $valeur['messageDb']=$datas->pages_message;
+                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
+                    $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStateDb']=$datas->donnees_structure_etat;
@@ -513,8 +513,8 @@ class PagesAdmin
                     //$valeur['oldUrlDb'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->pages_titre_page;
-                    $valeur['messageDb']=$datas->pages_message;
+                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
+                    $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStateDb']=$datas->donnees_structure_etat;
