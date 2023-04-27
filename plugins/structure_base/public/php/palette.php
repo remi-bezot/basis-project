@@ -1,3 +1,4 @@
+<script>
 var clic=false; 
 //Cette variable nous indique si l'utilisateur clique sur la barre.
 var clic2=false;
@@ -276,7 +277,7 @@ function valid_couleur(couleur) //fonction appelée lorsqu'on valide la palette.
 	}
     }
 }
-
+</script>
 <link rel="stylesheet" href="plugins/structure_base/public/palette.css"/>
 
 <body>
