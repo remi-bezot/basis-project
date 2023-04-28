@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace structure_base\public\classes;
-
+namespace Plugins\StructureBase\Public\Classes ;
 class DataBaseRequests implements DataBaseRequestsInterface
 {
     public function __construct($db)

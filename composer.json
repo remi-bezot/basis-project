@@ -1,0 +1,13 @@
+{
+	"autoload": {
+        "psr-4": {
+		"Plugins\\": "plugins/",
+		"Plugins\\StructureBase\\": "plugins/structure_base/",
+		"Plugins\\StructureBase\\Public\\": "plugins/structure_base/public/",
+        "Plugins\\StructureBase\\Public\\Classes\\": "plugins/structure_base/public/classes"
+        }
+    },
+    "require": {
+        "phpunit/php-timer": "^6.0"
+    }
+}

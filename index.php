@@ -1,6 +1,9 @@
 <?php
-include 'includes_generales.php';
 session_start();
+use Plugins\StructureBase\Public\Classes ;
+require 'vendor/autoload.php';
+include 'includes_generales.php';
+
 if(!empty($_COOKIE['LOGGED_USER']))
 {
    $loggedUser = $_COOKIE['LOGGED_USER'];
