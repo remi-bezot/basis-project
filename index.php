@@ -20,8 +20,8 @@ else
 $filter=new Filter;
 $db = PDO2::getInstance();
 $dataBaseConnexion = new DataBaseConnexion;
-$dataBaseRequests = new DataBaseRequests($db);
-$dataBaseRequestsPdo = new DataBaseRequestsPDO($dataBaseConnexion);
+//$dataBaseRequests = new StructureBase\public\classes\DataBaseRequests($db);
+$dataBaseRequestsPdo = new StructureBase\mixte\classes\DataBaseRequestsPDO($dataBaseConnexion);
 
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);

@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+namespace StructureBase\mixte\classes ;
+
+class FormatagePost
+{
+    public function postEmpty($post)
+    {
+        if(!empty($post))
+        {
+            $post = $post;
+        }
+        else
+        {
+            $post = null;
+        }
+        
+        return $post;
+    }
+}
