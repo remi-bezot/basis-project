@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\website\private\src\model ;
+
 class PagesAdminFormControl implements PagesAdminFormControlInterface
 {
     private $metaUrl;

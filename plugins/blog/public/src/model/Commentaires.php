@@ -1,9 +1,18 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\blog\public\src\model ;
+use \Plugins\blog\public\src\modelManager\CommentairesManagerInterface ;
+use \Plugins\blog\public\src\modelManager\CommentairesManager ;
+use \Core\hybrid\src\model\DateClassInterface ;
+use \Core\hybrid\src\model\DateClass ;
+use \Core\hybrid\src\model\NumberingManagement ;
+use \Core\hybrid\src\model\NumberingManagementInterface ;
+use \Core\hybrid\src\model\GestionBbCodeInterface ;
+use \Core\hybrid\src\model\GestionBbCode ;
+
 class Commentaires
 {
-    private $retour2 = '';
     private int $boucle = 1;
     private $precedent_lien = '';
     private $suivant_lien = '';
@@ -18,6 +27,8 @@ class Commentaires
     private array $traductionStatiqueBlog;
     private $action;
     private string $titreUrl;
+    private $currentPage;
+    private $numberShow = 2;
 
     private static $GetGestionBbCode;
 
@@ -70,9 +81,9 @@ class Commentaires
         $this->traductionStatiqueBlog=$traductionStatiqueBlog;
     }
 
-    public function setPageActuelle($pageActuelle)
+    public function setPageActuelle($currentPage)
     {
-        $this->pageActuelle=$pageActuelle;
+        $this->currentPage=$currentPage;
     }
 
     public function setUsername($username)
@@ -129,46 +140,94 @@ class Commentaires
     {
         return $this->getGestionBbCode()->code_apercu($texte);
     }
-
-    public function valueBeginEnd()
+    
+    private function setDateClass(DateClassInterface $DateClassInterface)
     {
-        if($this->nb_afficher_commentaires == 1)
-        {
-            $begin = $this->pageActuelle-1;
-            $end = $this->pageActuelle;
-        }
-        if($this->nb_afficher_commentaires > 1 && $this->pageActuelle >= 1)
-        {
-            $begin = ($this->pageActuelle-1)*$this->nb_afficher_commentaires;
-            $end = $begin+($this->nb_afficher_commentaires);
-        }
-        return [$begin,$end];
+        $this->DateClassInterface=$DateClassInterface;
+        return $this->DateClassInterface;
+    }
+
+    private function getDateClass()
+    {
+        return self::setDateClass(new DateClass);
+    }
+    
+    public function showDate($date)
+    {
+        return self::getDateClass()->showDate($date);
+    }
+    
+    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
+    {
+        $this->NumberingManagement=$NumberingManagement;
+        return $this->NumberingManagement;
+    }
+
+    private function getNumberingManagement()
+    {
+        return self::setNumberingManagement(new NumberingManagement);
+    }
+    
+    public function mini()
+    {
+        return $this->getNumberingManagement()->mini($this->currentPage);
+    }
+
+    public function maxi()
+    {
+        return $this->getNumberingManagement()->maxi($this->currentPage);
+    }
+
+    public function previous()
+    {
+        return $this->getNumberingManagement()->previous($this->currentPage);
+    }
+
+    public function next()
+    {
+        return $this->getNumberingManagement()->next($this->currentPage);
+    }
+
+    public function submitPrevious()
+    {
+        return $this->getNumberingManagement()->submitPrevious();
+    }
+    
+    public function submitNext()
+    {
+        return $this->getNumberingManagement()->submitNext();
+    }
+    
+    public function numberShowPages($nb)
+    {
+        return $this->getNumberingManagement()->numberShowPages($nb,$this->numberShow);
     }
 
     public function valueBegin()
     {
-        [$begin,$end]=self::valueBeginEnd();
-        return $begin;
+        return $this->begin = $this->getNumberingManagement()->valueBegin($this->currentPage,$this->numberShow);
     }
 
     public function valueEnd()
     {
-        [$begin,$end]=self::valueBeginEnd();
-        return $end;
+        return $this->end = $this->getNumberingManagement()->valueEnd($this->currentPage,$this->numberShow);
     }
 
     public function affichageCommentaires()
     {
         $begin=self::valueBegin();
+        $valeur_precedent = self::previous();
+        $valeur_suivant = self::next();
 
         $affichageCommentaire = self::setAffichageCommentairesManager($begin);
         $nb_total_mess = self::count($affichageCommentaire);
+        $return2 = '';
         
         foreach($affichageCommentaire as $affichage_blog_menu_d)
         {
-            $date_creation_com = new Datetime($affichage_blog_menu_d->blog_messages_commentaires_date);
+            $date_creation_com = self::showDate($affichage_blog_menu_d->blog_messages_commentaires_date);
 
-            $this->retour_encode .= '<section class = "blog_section_commentaire">'.self::bbcode($this->traductionStatiqueBlog[$this->paysLanguesAbrege][18]).' : '.$date_creation_com->format('d-m-Y').'<br/>';
+            $this->retour_encode .= '<section class = "blog_section_commentaire">'.self::bbcode($this->traductionStatiqueBlog[$this->paysLanguesAbrege][18]).' : '.$date_creation_com.'<br/>';
 
             $affichage_message = self::code_apercu($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
 
@@ -181,37 +240,35 @@ class Commentaires
 
                 for($i=1;$i<=$nb_pages_afficher;$i++)
                 {
-                    if((($this->pageActuelle-1) != 0) && ($this->pageActuelle != ($i-1)))
+                    if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
                     {
-                        $valeur_precedent = $this->pageActuelle - 1;
                         $this->precedent_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_precedent.','.$this->url.'">
-                        <input type="submit" value="'.ucfirst('Précédent').'">
+                        '.self::submitPrevious().'
                         </form>';
                     }
-                    if($i != $this->pageActuelle)
+                    if($i != $this->currentPage)
                     {
-                        $this->retour2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                        $return2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$i.','.$this->url.'">
                         <input type="submit" value="'.$i.' ">
                         </form>';
                     }
                     else
                     {
-                        $this->retour2 .= ''.$i.' ';
+                        $return2 .= ''.$i.' ';
                     }
 
-                    if($this->pageActuelle != $nb_pages_afficher && ($this->pageActuelle != ($i+1)))
+                    if($this->currentPage != $nb_pages_afficher && ($this->currentPage != ($i+1)))
                     {
-                        $valeur_suivant = $this->pageActuelle + 1;
                         $this->suivant_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_suivant.','.$this->url.'">
-                        <input type="submit" value="'.ucfirst('Suivant').'">
+                        '.self::submitNext().'
                         </form>';
                     }
                     if($i == $nb_pages_afficher)
                     {
-                        $this->retour_encode .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$this->retour2.''.$this->suivant_lien.'</div>';
+                        $this->retour_encode .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$return2.''.$this->suivant_lien.'</div>';
                     }
                 }
             }

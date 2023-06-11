@@ -1,5 +1,6 @@
 <?php
+namespace Core\hybrid\src\modelManager ;
+
 interface MetaDataManagerMixteInterface
 {
-    public function verificationUrlExecute($var_titre_url,$blogMessagesId);
 }

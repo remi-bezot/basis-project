@@ -1,5 +1,5 @@
 <?php
-include 'includes_generales_prive.php';
+include 'core/private/src/php/includes_generales_prive.php';
 session_start();
 if(!empty($_COOKIE['LOGGED_USER']))
 {
@@ -13,38 +13,47 @@ else
 {
     $loggedUser = null;
 }
-$db = PDO2::getInstance();
+
+use \Core\hybrid\src\model\DataBaseConnexion ;
 $dataBaseConnexion = new DataBaseConnexion;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDO ;
 $dataBaseRequestspdo = new DataBaseRequestsPDO($dataBaseConnexion);
+
+use \Core\hybrid\src\model\UserRights ;
 $userRights=new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-$GestionUrl = new GestionUrl;
+use \Core\hybrid\src\model\GestionUrl ;
+$urlManagement = new GestionUrl;
+$root=$urlManagement->urlRacine();
+$currentUrl=$urlManagement->urlEnCours();
+$queryParams=$urlManagement->decompositionUrlServerConcatenation();
+
+use \Core\hybrid\src\model\GestionUrlTitre ;
 $GestionUrlTitre = new GestionUrlTitre;
-$LangueSelectionnee = new LangueSelectionnee();
+$urlTitle=$GestionUrlTitre->titreUrl();
+$explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
+$numberTitle=$GestionUrlTitre->nbTitre($explodeTitle);
+$rootTitle=$GestionUrlTitre->explodeTitreRacine($urlTitle);
+
+use \Core\hybrid\src\model\GestionBbCode ;
 $gestionbbcode = new GestionBbCode;
 
-$var_titre_url=$GestionUrlTitre->titreUrl();
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+$langageSelected = new LangueSelectionnee;
+$langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
+$langageCountryId = $langageSelected->languageCountryId();
 
-$explode_titre=$GestionUrlTitre->explodeTitre2($var_titre_url);
-$nb_titre=$GestionUrlTitre->nbTitre($explode_titre);
-$racine=$GestionUrl->urlRacine();
-$racine_titre=$GestionUrlTitre->explodeTitreRacine($var_titre_url);
+use \Core\private\src\model\InclusionFichiersSystemePluginsAdmin ;
+$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
 
-$url_en_cours=$GestionUrl->urlEnCours();
-
-$query_params=$GestionUrl->decompositionUrlServerConcatenation();
-
-$langueSelectionnee = new LangueSelectionnee;
-$langue_pays_abrege = $langueSelectionnee->langueSelectionneePaysLanguesAbregeDisplay();
-$langue_pays_id = $langueSelectionnee->langueSelectionneePaysLanguesIdDisplay();
-
-$inclusionfichierssystemeplugins = new InclusionFichiersSystemePlugins;
-
-$tableau = filetotab("fichier.txt");
-$tableau_config = filetotab("fichier1.txt");
-$tableau_pays_langue = filetotab("langues_pays.txt");
-$admin_traduction = filetotab("admin_traduction.txt");
+use \Core\hybrid\src\model\Arrays ;
+$arrays = new Arrays;
+$tableau = $arrays->filetotab("fichier.txt");
+$tableau_config = $arrays->filetotab("fichier1.txt");
+$tableau_pays_langue = $arrays->filetotab("langues_pays.txt");
+$admin_traduction = $arrays->filetotab("admin_traduction.txt");
 
 ob_start();
 
@@ -62,17 +71,17 @@ if(!empty($_GET['module']))
     }
     else
     {
-        include 'plugins/structure_base/prive/php/principal_general.php';
+        include 'core/private/src/php/principal_general.php';
     }
     // Module non specifié ou invalide ? On affiche la page d'accueil !
 }
 else
 {
-    include 'plugins/structure_base/prive/php/principal_general.php';
+    include 'core/private/src/php/principal_general.php';
 }
 // Fin de la tamporisation de sortie
 $contenu = ob_get_clean();
-include 'plugins/structure_base/prive/includes/haut_principal.php';
+include 'core/private/src/includes/haut_principal.php';
 echo $contenu;
 ?>
 </body>

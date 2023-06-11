@@ -1,9 +1,10 @@
 <?php
 header('content-type: text/html; charset=utf-8');
 
-include '../../../../includes_generales_prive.php';
-
-$pageStaticTranslation = filetotab("../../../../traduction_statique_site.txt");
+include $_SERVER['DOCUMENT_ROOT'].'/core/private/src/php/includes_generales_prive.php';
+use \Core\hybrid\src\model\Arrays ;
+$arrays = new Arrays;
+$pageStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_site.txt");
 
 $pluginId=$_POST['plugin_id'];
 
@@ -17,6 +18,7 @@ if(!empty($_POST['page_courante']))
     $currentPage = $currentPageExplode[0];
 }
 
+    use \Plugins\website\private\src\model\PagesAdmin ;
     $gestionPages=new PagesAdmin;
     $gestionPages->setLanguePaysAbrege($langageCountryAbbreviated);
     $gestionPages->setPageActuelle($currentPage);

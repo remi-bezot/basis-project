@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\model ;
 
 class Menu
 {
     //public string $langue_pays_abrege;
     public int $menu_disposition;
-    private int $etat = 1;
 
     public function __construct()
     {

@@ -1,13 +1,23 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
 
-class DateClass implements InterfaceDateClass
+use \DateTimeImmutable ;
+
+class DateClass implements DateClassInterface
 {
     function showDate($date)
     {
-        $showDate = new DateTimeImmutable($date);
-        //$newDate = $date->setDate($date);
-        return $showDate->format('d-m-Y H:i:s');
+        if(is_string($date))
+        {
+            $dateTimeImmutable = new DateTimeImmutable($date);
+            $showDate = $dateTimeImmutable->format('d-m-Y H:i:s');
+        }
+        else
+        {
+            $showDate = '';
+        }
+
+        return $showDate;
     }
 }

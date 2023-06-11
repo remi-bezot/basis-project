@@ -1,31 +1,31 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
 
 class MenuManager implements MenuManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private int $status = 1;
     private static $menuPrepare;
 
-    public function __construct()
+    private function langageCountryInterface(LangueSelectionneeInterface $langageCountry)
     {
+        $this->langageCountry=$langageCountry;
+        //return $this->langueSelectionnee;
     }
 
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
+    protected function langageCountry()
     {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
+        return self::langageCountryInterface(new LangueSelectionnee);
     }
 
     private function menuPrepare()
     {
         if(empty(self::$menuPrepare))
         {
-            //$db = PDO2::getInstance();
             self::$menuPrepare = self::getDbInstance()->prepare('SELECT menu_id,menu_nom,menu_niveau,menu_pages,
             menu_groupe,menu_url,menu_rights,menu_plugins,
             pays_langues_abrege,(SELECT COUNT(*) FROM menu LEFT JOIN pays_langues ON pays_langues_id = menu_pays_langues

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
 
 class Form
 {

@@ -1,16 +1,20 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classesManager ;
 
-interface LangueSelectionneeManagerInterface
-{
-    public function langueSelectionneeNb($debut_url);
-}
+namespace Plugins\multiLanguage\hybrid\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+use \Core\hybrid\src\model\GestionUrlLanguesInterface ;
+use \Core\hybrid\src\model\GestionUrlLangues ;
+
+use \Plugins\multiLanguage\hybrid\src\modelManager\LangueSelectionneeManagerInterface ;
 
 class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
 {
-    private int $pays_langues_defaut = 1;
-    private int $etat = 1;
+    use DataBaseRequestsPDOTrait;
+
+    private int $valueCountryLanguageDefault = 1;
+    private int $status = 1;
 
     private static $langue_region_defaut;
     private static $verification_langue_url;
@@ -24,40 +28,45 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
     }
 
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
+    private function gestionUrlCountryLanguageInterface(GestionUrlLanguesInterface $gestionUrlLangues)
     {
-        $this->dbInstance=$dbInstance;
-
-        return $this->dbInstance;
+        $this->gestionUrlLangues=$gestionUrlLangues;
+        return $this->gestionUrlLangues;
     }
-
-    protected function getDbInstance()
+    
+    protected function gestionUrlCountryLanguage()
     {
-        return self::setDbInstance(new DataBaseRequestsPDO);
+        return self::gestionUrlCountryLanguageInterface(new GestionUrlLangues);
+    }
+    
+    protected function languageCountryPart()
+    {
+        return self::gestionUrlCountryLanguage()->languageCountryPart();
     }
 
     private function langeSelectionneeDefautPrepare()
     {
         if(empty(self::$langue_region_defaut))
         {
-        $db = PDO2::getInstance();
-
-        self::$langue_region_defaut = $db->prepare('SELECT pays_langues_id,pays_langues_abrege FROM pays_langues
-        WHERE pays_langues_defaut = :pays_langues_defaut');
+            self::$langue_region_defaut = self::getDbInstance()->prepare('SELECT
+                pays_langues_id,pays_langues_abrege,
+                (SELECT COUNT(pays_langues_id) FROM pays_langues
+                WHERE pays_langues_defaut = :pays_langues_defaut) AS count
+                FROM pays_langues
+                WHERE pays_langues_defaut = :pays_langues_defaut');
         }
         return self::$langue_region_defaut;
     }
 
-    private function langueSelectionneeDefautResultat()
+    public function langueSelectionneeDefautResultat()
     {
         $langue_region_defaut = self::langeSelectionneeDefautPrepare();
-        $langue_region_defaut->bindParam(':pays_langues_defaut', $this->pays_langues_defaut, PDO::PARAM_INT);
+        
+        $attributes = array(
+            'pays_langues_defaut'=>$this->valueCountryLanguageDefault
+            );
 
-        $langue_region_defaut->execute();
-
-        $langue_region_defaut_d = $langue_region_defaut->fetch(PDO::FETCH_ASSOC);
-
-        $langue_region_defaut->closeCursor();
+        $langue_region_defaut_d = self::getDbInstance()->execute($langue_region_defaut,$attributes,1);
 
         return $langue_region_defaut_d;
     }
@@ -66,25 +75,25 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$select_langues_pays))
         {
-            $db = PDO2::getInstance();
-
-            self::$select_langues_pays = $db->prepare('SELECT pays_langues_id,pays_langues_abrege FROM pays_langues
-            WHERE pays_langues_abrege = :pays_langues_abrege');
+            self::$select_langues_pays = self::getDbInstance()->prepare('SELECT
+                pays_langues_id,pays_langues_abrege,
+                (SELECT COUNT(pays_langues_id) FROM pays_langues
+                WHERE pays_langues_abrege = :pays_langues_abrege) AS count
+                FROM pays_langues
+                WHERE pays_langues_abrege = :pays_langues_abrege');
         }
         return self::$select_langues_pays;
     }
 
-    private function langueSelectionneeValeurAttribuee($debut_url)
+    public function langueSelectionneeValeurAttribueeManager()
     {
         $select_langues_pays = self::langueSelectionneeValeurAttribueePrepare();
-        $select_langues_pays->bindParam(':pays_langues_abrege', $debut_url, PDO::PARAM_STR);
 
-        $select_langues_pays->execute();
-        unset($debut_url);
+        $attributes = array(
+            'pays_langues_abrege'=>self::languageCountryPart()
+            );
 
-        $select_langues_pays_do = $select_langues_pays->fetch(PDO::FETCH_ASSOC);
-
-        $select_langues_pays->closeCursor();
+        $select_langues_pays_do = self::getDbInstance()->execute($select_langues_pays,$attributes,1);
 
         return $select_langues_pays_do;
     }
@@ -93,6 +102,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         $langue_region_defaut_d = self::langueSelectionneeDefautResultat();
         $pays_langues_abrege = $langue_region_defaut_d['pays_langues_abrege'];
+        //$pays_langues_abrege = 'fr-FR';
         return $pays_langues_abrege;
     }
 
@@ -100,6 +110,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         $langue_region_defaut_d = self::langueSelectionneeDefautResultat();
         $pays_langues_id = $langue_region_defaut_d['pays_langues_id'];
+        //$pays_langues_id = 1;
         return $pays_langues_id;
     }
 
@@ -107,12 +118,13 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$langueTraductionManagerPrepare))
         {
-            self::$langueTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT pays_langues_langue,langues_abrege,langues_nom
-            FROM pays_langues
-            LEFT JOIN langues ON pays_langues_langue = langues_id
-            WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat AND
-            pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
-            AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
+            self::$langueTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
+                pays_langues_langue,langues_abrege,langues_nom
+                FROM pays_langues
+                LEFT JOIN langues ON pays_langues_langue = langues_id
+                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat AND
+                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
+                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
         }
         return self::$langueTraductionManagerPrepare;
     }
@@ -122,7 +134,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         $langueTraductionManagerPrepare=self::langueSelectionneeFormulairesTraductionManagerPrepare();
         $un = 1;
         $attributes = array(
-            'langues_etat'=>$this->etat,
+            'langues_etat'=>$this->status,
             'group'=>$group,
             'home'=>$un
             );
@@ -136,10 +148,12 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$langueManagerPrepare))
         {
-            self::$langueManagerPrepare = self::getDbInstance()->prepare('SELECT pays_langues_langue,langues_abrege,langues_nom
-            FROM pays_langues
-            LEFT JOIN langues ON pays_langues_langue = langues_id
-            WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat');
+            self::$langueManagerPrepare = self::getDbInstance()->prepare('SELECT
+                pays_langues_langue,
+                langues_abrege,langues_nom
+                FROM pays_langues
+                LEFT JOIN langues ON pays_langues_langue = langues_id
+                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat');
         }
         return self::$langueManagerPrepare;
     }
@@ -149,7 +163,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         $langueManagerPrepare=self::langueSelectionneeFormulairesManagerPrepare();
 
         $attributes = array(
-            'langues_etat'=>$this->etat,
+            'langues_etat'=>$this->status,
             );
 
         $langueManager = self::getDbInstance()->execute($langueManagerPrepare,$attributes);
@@ -161,9 +175,11 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$paysManagerPrepare))
         {
-            self::$paysManagerPrepare = self::getDbInstance()->prepare('SELECT pays_langues_pays,pays_abrege,pays_nom FROM pays_langues
-            LEFT JOIN pays ON pays_langues_pays = pays_id
-            WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat');
+            self::$paysManagerPrepare = self::getDbInstance()->prepare('SELECT
+                pays_langues_pays,pays_abrege,pays_nom
+                FROM pays_langues
+                LEFT JOIN pays ON pays_langues_pays = pays_id
+                WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat');
         }
         return self::$paysManagerPrepare;
     }
@@ -173,7 +189,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         $paysManagerPrepare=self::paysSelectionneeFormulairesManagerPrepare();
 
         $attributes = array(
-            'pays_etat'=>$this->etat,
+            'pays_etat'=>$this->status,
             );
 
         $paysManager = self::getDbInstance()->execute($paysManagerPrepare,$attributes);
@@ -185,12 +201,14 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$paysTraductionManagerPrepare))
         {
-            self::$paysTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT pays_langues_pays,pays_abrege,pays_nom
-            FROM pays_langues
-            LEFT JOIN pays ON pays_langues_pays = pays_id
-            WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat AND
-            pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
-            AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
+            self::$paysTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
+                pays_langues_pays,
+                pays_abrege,pays_nom
+                FROM pays_langues
+                LEFT JOIN pays ON pays_langues_pays = pays_id
+                WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat AND
+                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
+                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
         }
         return self::$paysTraductionManagerPrepare;
     }
@@ -200,7 +218,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         $paysTraductionManagerPrepare=self::paysSelectionneeFormulairesTraductionManagerPrepare();
         $un = 1;
         $attributes = array(
-            'pays_etat'=>$this->etat,
+            'pays_etat'=>$this->status,
             'group'=>$group,
             'home'=>$un
             );
@@ -214,10 +232,10 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         if(empty(self::$verification_langue_url))
         {
-            $db = PDO2::getInstance();
-
-            self::$verification_langue_url = $db->prepare('SELECT pays_langues_abrege FROM pays_langues
-            WHERE pays_langues_abrege = :pays_langues_abrege');
+            self::$verification_langue_url = self::getDbInstance()->prepare('SELECT
+                pays_langues_abrege
+                FROM pays_langues
+                WHERE pays_langues_abrege = :pays_langues_abrege');
         }
         return self::$verification_langue_url;
     }
@@ -226,14 +244,12 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
     {
         $verification_langue_url = self::langueSelectionneeNbPrepare();
 
-        $verification_langue_url->bindParam(':pays_langues_abrege', $debut_url, PDO::PARAM_STR);
+        $attributes = array(
+            'pays_langues_abrege'=>$debut_url,
+            );
 
-        $verification_langue_url->execute();
-        unset($debut_url);
-        $nb_pays_langue = $verification_langue_url->rowCount();
-        $verification_langue_url->closeCursor();
-
+        $pays_langue = self::getDbInstance()->execute($verification_langue_url,$attributes);
+        $nb_pays_langue = rowCount($pays_langue);
         return $nb_pays_langue;
     }
 }
-?>

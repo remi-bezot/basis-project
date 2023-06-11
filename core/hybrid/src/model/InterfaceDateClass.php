@@ -1,4 +1,6 @@
 <?php
-interface InterfaceDateClass
+namespace Core\hybrid\src\model ;
+
+interface DateClassInterface
 {
 }

@@ -1,5 +1,11 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\model ;
+
+use \Core\public\src\modelManager\InclusionFichiersSystemePluginsCssManagerInterface ;
+use \Core\public\src\modelManager\InclusionFichiersSystemePluginsCssManager ;
+use \Core\hybrid\src\model\PluginsInterface ;
+use \Core\hybrid\src\model\Plugins ;
 
 class InclusionFichiersSystemePluginsCss
 {
@@ -11,7 +17,7 @@ class InclusionFichiersSystemePluginsCss
     {
     }
 
-    public function setPlugins(PluginsInterface $plugins)
+    public function pluginsInterface(PluginsInterface $plugins)
     {
         $this->plugins=$plugins;
         return $this->plugins;
@@ -53,14 +59,14 @@ class InclusionFichiersSystemePluginsCss
        return self::getInclusionFichiersSystemePlugins()->elementsPluginsCssManager($this->sitePart,$this->structuralCutting,$this->typesExtension);
     }
 
-    public function getPlugins()
+    public function plugins()
     {
-        return self::setPlugins(new Plugins);
+        return self::pluginsInterface(new Plugins);
     }
 
     public function PluginsId()
     {
-        return self::getPlugins()->getPluginsId();
+        return self::plugins()->getPluginsId();
     }
 
     private function elementsPluginFusion()

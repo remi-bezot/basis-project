@@ -8,7 +8,7 @@ function gestion_pages()
             var variable2 = $('.formulaire_gestion_general').serialize();
             $.ajax({
                 type: 'POST',
-		url: "plugins/partie_site/principal/php/recherche_menu.php",
+		url: "plugins/website/private/src/php/recherche_menu2.php",
 		dataType: 'json', // JSON
 		data: variable2,
             }).done(function(arg)

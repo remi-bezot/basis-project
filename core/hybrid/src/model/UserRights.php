@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
+
+use \Core\hybrid\src\modelManager\UserRightsManagerInterface ;
+use \Core\hybrid\src\modelManager\UserRightsManager ;
+use \Plugins\membersShip\hybrid\src\model\UserDatasInterface ;
+use \Plugins\membersShip\hybrid\src\model\UserDatas ;
 
 class UserRights implements UserRightsInterface
 {

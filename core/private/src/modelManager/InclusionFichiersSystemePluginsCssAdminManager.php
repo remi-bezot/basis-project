@@ -1,34 +1,32 @@
 <?php
 declare(strict_types=1);
 
-class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager implements InclusionFichiersSystemPluginsAdminCssManagerInterface
+namespace Core\private\src\modelManager ;
+
+use \Core\private\src\modelManager\InclusionFichiersSystemPluginsAdminCssManagerInterface ;
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+
+class InclusionFichiersSystemePluginsCssAdminManager implements InclusionFichiersSystemPluginsAdminCssManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private int $etat = 1;
     public int $types_sous_extension = 0;
     public int $partie_site;
     public int $types_extension;
-    public string $langue_pays_abrege = '';
+    public string $countryLangageAbbreviated = '';
     public int $affichage_multiple = 0;
 
     private static $plugins_elements_totaux_css;
     private static $plugins_elements_css_manager;
-
-    public function __construct()
+    
+    public function setLanguePaysAbrege($countryLangageAbbreviated)
     {
-        parent::setLangueSelectionnee(new LangueSelectionnee);
-
-        $this->langue_pays_abrege=$this->langue_selectionnee->langueSelectionneePaysLanguesAbregeDisplay();
-    }
-
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
+        if(!is_string($countryLangageAbbreviated))
+        {
+            $countryLangageAbbreviated = '';
+        }
+        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
     }
 
     private function elementsTotauxPrepareCssAdminManager()
@@ -103,7 +101,7 @@ class InclusionFichiersSystemePluginsCssAdminManager extends PluginsManager impl
             'plugins_elements_css_decoupage_structurel'=>$decoupage_structurel,
             'plugins_elements_css_site'=>$partie_site,
             'plugins_elements_css_types_extension'=>$types_extension,
-            'pays_langues_abrege'=>$this->langue_pays_abrege,
+            'pays_langues_abrege'=>$this->countryLangageAbbreviated,
             'plugins_elements_css_etat'=>$this->etat,
             'plugins_etat'=>$this->etat,
             'plugins_id'=>$plugins_id

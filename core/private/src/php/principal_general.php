@@ -1,30 +1,41 @@
 <?php
-$gestionbbcode = new GestionBbCode;
-
+/*
 if(!empty($_POST['plugin_id']))
 {
     $pluginId=$_POST['plugin_id'];
 }
+*/
 if(empty($_POST['action']))
 {
     unset($action);
 }
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 
-$inclusionfichierssystemeplugins1 = new InclusionFichiersSystemePluginsAdmin();
+use \Core\private\src\model\InclusionFichiersSystemePluginsAdmin ;
+
+$inclusionfichierssystemeplugins1 = new InclusionFichiersSystemePluginsAdmin;
 $inclusionfichierssystemeplugins1->setPartieSite(2);
 $inclusionfichierssystemeplugins1->setDecoupageStructurel(11);
 $inclusionfichierssystemeplugins1->setTypesExtension(3);
+if(!empty($plugin_id_post))
+{
+    $inclusionfichierssystemeplugins1->setPluginId($plugin_id_post);
+}
 
-[$valeur_finale1,$types_extension1,$pluginId1] = $inclusionfichierssystemeplugins1->elementsPlugin();
+[$finalValue1,$typeExtension1,$pluginId1] = $inclusionfichierssystemeplugins1->elementsPlugin();
 
-$inclusionfichierssystemeplugins2 = new InclusionFichiersSystemePluginsAdmin();
+$inclusionfichierssystemeplugins2 = new InclusionFichiersSystemePluginsAdmin;
 $inclusionfichierssystemeplugins2->setPartieSite(2);
 $inclusionfichierssystemeplugins2->setDecoupageStructurel(7);
 $inclusionfichierssystemeplugins2->setTypesExtension(3);
+if(!empty($plugin_id_post))
+{
+    $inclusionfichierssystemeplugins2->setPluginId($plugin_id_post);
+}
 
 [$valeur_finale2,$types_extension2,$pluginId2] = $inclusionfichierssystemeplugins2->elementsPlugin();
-if($userRights->isAdmin())
+
+if($userRights->isAdmin()==false)
 {
     ?>
     <script>
@@ -36,7 +47,7 @@ if($userRights->isAdmin())
                 var message_titre = $('#titre_page').val();
                 $.ajax({
                     type: 'POST',
-                    url: "plugins/structure_base/mixte/ajax/aj_ajoutpageprevisualisation.php",
+                    url: "core/hybrid/src/ajax/aj_ajoutpageprevisualisation.php",
                     dataType: 'json', // JSON
                     data: 'message_envoi='+message_envoi+'&message_titre='+message_titre,
                 }).done(function(arg)
@@ -51,7 +62,7 @@ if($userRights->isAdmin())
                 var message_titre = $('#titre_page').val();
                 $.ajax({
                     type: 'POST',
-                    url: "modules/ajax/aj_ajoutpageprevisualisation.php",
+                    url: "core/hybrid/src/ajax/aj_ajoutpageprevisualisation.php",
                     dataType: 'json', // JSON
                     data: 'message_envoi='+message_envoi+'&message_titre='+message_titre,
                 }).done(function(arg)
@@ -119,7 +130,7 @@ switch($action)
 
                     $.ajax({
                         type: 'POST',
-                        url: "modules/prive/installation/ajax/installation_plugins.php",
+                        url: "modules/private/installation/ajax/installation_plugins.php",
                         dataType: 'json', // JSON
                         data: 'dossier='+page_cou, 
                     }).done(function(arg)
@@ -133,7 +144,7 @@ switch($action)
 
                             $.ajax({
                                 type: 'POST',
-                                url: "modules/prive/installation/ajax/installation_plugins.php",
+                                url: "modules/private/installation/ajax/installation_plugins.php",
                                 dataType: 'json', // JSON
                                 data: 'dossier='+page_cou+'&plugins='+plugins,
                             }).done(function(arg)
@@ -281,6 +292,6 @@ switch($action)
 else
 {
     echo'Vous n\'êtes pas administrateur, veuillez vous connecter';
-    include'plugins/espace_membres/mixte/php/login.php';
+    include'plugins/membersShip/hybrid/src/php/login.php';
 }
 echo'</div>';

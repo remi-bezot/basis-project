@@ -1,6 +1,11 @@
 <?php
-$traduction_statique_blog = filetotab("traduction_statique_blog.txt");
+use \Core\hybrid\src\model\Arrays ;
 
-$pblog = new Blog;
-$pblog->setTraductionStatiqueBlog($traduction_statique_blog);
-$affichage_blog_menu=$pblog->affichageExtraitArticlesAccueil();
+$arrays = new Arrays;
+$traduction_statique_blog = $arrays->filetotab("plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+
+use Plugins\blog\hybrid\views\BlogViews ;
+$blogViews = new BlogViews;
+$blogViews->setTraductionStatiqueBlog($traduction_statique_blog);
+$blogViews->setLanguePaysAbrege($langageCountryAbbreviated);
+echo $affichage_blog_menu=$blogViews->showHomePages();

@@ -1,58 +1,102 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\model ;
+
+use \Core\public\src\modelManager\MetaDataManagerInterface ;
+use \Core\public\src\modelManager\MetaDataManager ;
 
 class MetaData
 {
-    private string $var_titre_url;
-    private $meta_data_display;
+    private string $_urlTitle;
+    private $_queryParams;
+    private $_url;
+    private $_countryLangageAbbreviated;
 
-    public function __construct($var_titre_url,$langue_pays_abrege,$query_params,$url_en_cours,MetaDataManagerInterface $meta_data_manager)
+    public function __construct()
     {
-        $this->var_titre_url=$var_titre_url;
-        $this->langue_pays_abrege=$langue_pays_abrege;
-        $this->query_params=$query_params;
-        $this->url_en_cours=$url_en_cours;
+    }
+    //setter modifications et controle
+    public function setLanguePaysAbrege($countryLangageAbbreviated)
+    {
+        $this->_countryLangageAbbreviated=$countryLangageAbbreviated;
+    }
+    
+    public function setTitreUrl($urlTitle)
+    {
+        $this->_urlTitle=$urlTitle;
+    }
+    
+    public function setQueryParams($queryParams)
+    {
+        $this->_queryParams=$queryParams;
+    }
+    
+    public function setUrl($url)
+    {
+        $this->_url=$url;
+    }
+    
+    /*
+    get return pour utilisation externe
+    public function getLanguePaysAbrege()
+    {
+        return $this->countryLangageAbbreviated;
+    }
+    */
+    private function setMetaDataManager(MetaDataManagerInterface $meta_data_manager)
+    {
+        $this->meta_data_manager=$meta_data_manager;
+        return $this->meta_data_manager;
+    }
 
-        $this->meta_data_display=$meta_data_manager->MetaDataDisplayExecute($var_titre_url,$langue_pays_abrege);
+    private function getMetaDataManager()
+    {
+        return self::setMetaDataManager(new MetaDataManager);
+    }
+    
+    private function MetaDataDisplayExecute()
+    {
+        $meta=$this->getMetaDataManager();
+        $meta->setLanguePaysAbrege($this->_countryLangageAbbreviated);
+        $meta->setTitreUrl($this->_urlTitle);
+        return $meta->MetaDataDisplayExecute();
     }
 
     public function MetaDataDisplay()
     {
-        $meta_title = '';
+        $metaTitle = '';
         $description = '';
-        $page_title = '';
-        $message_page = '';
+        $pageTitle = '';
+        $messagePage = '';
         $includes = '';
         $robots = '';
-        $canonique = '';
+        $canonical = '';
+        $metaData = self::MetaDataDisplayExecute();
 
-        //$datas = $this->meta_data_display();
-
-        if(!empty($this->meta_data_display))
+        if(!empty($metaData))
         {
-            foreach($this->meta_data_display as $meta_data_display_data)
-            //while($meta_data_display_data = $this->meta_data_display->fetch(PDO::FETCH_ASSOC))
+            foreach($metaData as $meta_data_display_data)
             {
-                $meta_title = $meta_data_display_data->donnees_structure_titre_meta;
+                $metaTitle = $meta_data_display_data->donnees_structure_titre_meta;
                 $description = $meta_data_display_data->donnees_structure_description_meta;
-                $page_title = $meta_data_display_data->donnees_structure_titre_page;
-                $message_page = $meta_data_display_data->donnees_structure_message;
+                $pageTitle = $meta_data_display_data->donnees_structure_titre_page;
+                $messagePage = $meta_data_display_data->donnees_structure_message;
                 $includes = $meta_data_display_data->donnees_structure_fichier;
 
-                if($meta_data_display_data->donnees_structure_etat == 2 OR (empty($this->query_params)))
+                if($meta_data_display_data->donnees_structure_etat == 2 OR (empty($this->_queryParams)))
                 {
                     $robots = '<meta name="robots" content="noindex" />';
                 }
 
-                if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->url_en_cours != $meta_data_display_data->canonical_nouveau_url))
+                if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->_url != $meta_data_display_data->canonical_nouveau_url))
                 {
-                    $canonique = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
+                    $canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
                 }
             }
         }
 
         $count = '';
 
-        return [$count,$meta_title,$description,$page_title,$robots,$canonique,$includes,$message_page];
+        return [$count,$metaTitle,$description,$pageTitle,$robots,$canonical,$includes,$messagePage];
     }
 }

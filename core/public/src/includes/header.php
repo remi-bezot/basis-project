@@ -5,6 +5,7 @@
             $menuView->setMenuDisposition(1);
 
             echo $menuView->affichageMenu("navDiv1","liClassSubmenu1","ulClassMenu1","liClassMenu1");
+            use \Core\public\src\model\InclusionFichiersSystemePlugins ;
             $includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
             $includeFilesSystemPlugins->setPartieSite(1);
             $includeFilesSystemPlugins->setDecoupageStructurel(1);

@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+namespace Core\private\src\model ;
+
+use Core\private\src\modelManager\InclusionFichiersSystemPluginsAdminManagerInterface ;
+use Core\private\src\modelManager\InclusionFichiersSystemePluginsAdminManager ;
+
 class InclusionFichiersSystemePluginsAdmin
 {
     private int $partie_site;
@@ -8,8 +13,8 @@ class InclusionFichiersSystemePluginsAdmin
     private int $types_extension;
     private $post;
     private $pluginId;
+    private $countryLangageAbbreviated;
 
-    public string $langue_pays_abrege = '';
     public int $affichage_multiple = 0;
     public $plugin_id = '';
 
@@ -52,6 +57,11 @@ class InclusionFichiersSystemePluginsAdmin
     {
         $this->pluginId=$pluginId;
     }
+    
+    public function setLanguePaysAbrege($countryLangageAbbreviated)
+    {
+        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+    }
 
     private function setElementsTotaux2()
     {
@@ -73,11 +83,11 @@ class InclusionFichiersSystemePluginsAdmin
        return self::getInclusionFichiersSystemePlugins()->elementsPluginsAdminManager($this->partie_site,$this->decoupage_structurel,$this->types_extension,$this->pluginId);
     }
 
-    public function getElementsTotaux()
+    private function getElementsTotaux()
     {
         if(!empty($this->pluginId))
         {
-        $plugins_elements_totaux = self::setElementsTotaux();
+            $plugins_elements_totaux = self::setElementsTotaux();
         }
         else
         {
@@ -194,7 +204,7 @@ class InclusionFichiersSystemePluginsAdmin
         if(is_array($arrayIncludes))
         {
             $elementsPluginSpecifics = self::elementsPluginSpecifics($arrayIncludes,$plugins_elements_totaux_fichiers);
-         
+
             if(is_array($elementsPluginSpecifics))
             {
                 foreach($elementsPluginSpecifics[4][$this->decoupage_structurel] as $sousDecoupage=>$elementsPluginSpecificsForeach2)
@@ -205,9 +215,7 @@ class InclusionFichiersSystemePluginsAdmin
                         $plugins_elements_totaux_fichiers[1][$this->decoupage_structurel][$sousDecoupage][$ordre]=$elementsPluginSpecifics[1][$this->decoupage_structurel][$sousDecoupage][$ordre];
                         $plugins_elements_totaux_fichiers[2][$this->decoupage_structurel][$sousDecoupage][$ordre]=$elementsPluginSpecifics[2][$this->decoupage_structurel][$sousDecoupage][$ordre];
                     }
-                    
                 }
-
             }
         }
         return $plugins_elements_totaux_fichiers;

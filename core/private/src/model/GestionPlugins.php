@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+namespace Core\private\src\model ;
+
 class GestionPlugins
 {
     public int $etat = 0;
@@ -13,7 +15,10 @@ class GestionPlugins
 
     public function setPluginId($pluginId)
     {
+        if(is_int($pluginId))
+        {
         $this->pluginId=$pluginId;
+        }
     }
     
     public function gestionPluginsAdministration($langue_pays_abrege)

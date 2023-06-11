@@ -1,52 +1,29 @@
 <?php
 declare(strict_types=1);
 
-class BlogAdmin
+namespace Plugins\blog\private\src\model ;
+
+use \Plugins\blog\private\src\modelManager\BlogManagerAdminInterface ;
+use \Plugins\blog\private\src\modelManager\BlogManagerAdmin ;
+use \Plugins\blog\hybrid\src\model\Blog ;
+
+class BlogAdmin extends Blog implements BlogAdminInterface
 {
-    private static $GetGestionBbCode;
     private static $GetLangueSelectionnee;
 
     private $retour_d = '';
-    private $debut;
     private int $boucle = 1;
-    private $nb_afficher = 2;
-    private $niveau_courant = 1;
-    private $numberPages;
-    private $end;
-    private $suivant_lien='';
-    private $precedent_lien='';
     private $urlTitle;
-    private $langageCountryAbbreviated;
     private int $precedent;
     private int $suivant;
-    private $mini;
-    private $maxi;
-    private $page_actuelle;
-    private $retour2='';
-    private $categorieok='';
-    private $page_courante_categorie='';
     private $blogId;
     private $donneesStructureId;
     private $group;
-
-
-    public function __construct()
-    {
-    }
-
-    public function setSuivantLien($suivant_lien)
-    {
-        $this->suivant_lien=$suivant_lien;
-    }
+    private $pluginId;
 
     public function setPrecedent($precedent)
     {
         $this->precedent=$precedent;
-    }
-
-    public function getTitreUrl()
-    {
-        return $this->urlTitle;
     }
 
     public function setSuivant($suivant)
@@ -55,16 +32,6 @@ class BlogAdmin
     }
 
     //debut setters
-
-    public function setTitreUrl($urlTitle)
-    {
-        $this->urlTitle=$urlTitle;
-    }
-
-    public function setLanguePaysAbrege($langageCountryAbbreviated)
-    {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
-    }
 
     public function setBlogId($blogId)
     {
@@ -135,7 +102,7 @@ class BlogAdmin
 
     public function setArticlesBlogCommentaires()
     {
-        return $this->getBlogManager()->articlesBlogCommentairesManager($this->urlTitle,$this->langageCountryAbbreviated);
+        return $this->getBlogManager()->parent::articlesBlogCommentairesManager($this->urlTitle,$this->langageCountryAbbreviated);
     }
 
     public function setArticlesBlog()
@@ -145,7 +112,7 @@ class BlogAdmin
 
     public function setArticlesBlogAdmin()
     {
-        return $this->getBlogManager()->articlesBlogAdminManager($this->langageCountryAbbreviated);
+        return $this->getBlogManager()->articlesBlogAdminManager($this->countryLanguageAbbreviated);
     }
 
     public function setGestionArticlesBlogAdmin()
@@ -169,16 +136,6 @@ class BlogAdmin
         return $this->FormatageTextes;
     }
 
-    public function getFormatageTextes()
-    {
-        return $this->setFormatageTextes(new FormatageTextes);
-    }
-
-    public function ajoutCode($texte)
-    {
-        return $this->getFormatageTextes()->traitementAjoutCode($texte);
-    }
-
     public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
     {
         $this->langueSelectionnee=$langueSelectionnee;
@@ -199,76 +156,16 @@ class BlogAdmin
         return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
     }
 
-    public function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
-    {
-        $this->GestionBbCode=$GestionBbCode;
-        return $this->GestionBbCode;
-    }
-
-    public function getGestionBbCode()
-    {
-        if(empty(self::$GetGestionBbCode))
-        {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
-        }
-        return self::$GetGestionBbCode;
-    }
-
-    public function bbcode($texte)
-    {
-        return $this->getGestionBbCode()->code($texte);
-    }
-
-    private function bbcode_include($formulaire,$champsReception)
-    {
-        $langueAbrege=self::langueAbrege();
-        return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->root);
-    }
-    
-    public function setBegin($debut)
-    {
-        $this->debut=$debut;
-    }
-
-    public function getBegin()
-    {
-        return $this->debut;
-    }
-
-    public function setEnd($end)
-    {
-        $this->end=$end;
-    }
-
-    public function setCategorie($categorie)
-    {
-        $this->categorie=$categorie;
-    }
-
-    public function setPageActuelle($page_actuelle)
-    {
-        $this->page_actuelle=$page_actuelle;
-    }
-
     public function setTraductionStatiqueBlog($traduction_statique_blog)
     {
         $this->traduction_statique_blog=$traduction_statique_blog;
     }
 
-    public function setMini()
+    public function afficherExtraitArticlesBlog()
     {
-        $mini =$this->page_actuelle-2;
-        $this->mini=$mini;
-    }
+        parent::valueBegin();
+        parent::valueEnd();
 
-    public function setMaxi()
-    { 
-        $maxi =$this->page_actuelle+2;
-        $this->maxi=$maxi;
-    }
-
-    public function afficherExtraitArticlesBlogAdmin()
-    {
         $affichage_blog_menu_ctx=self::setArticlesBlogAdmin();
 
         $this->retour_d .='<div id = "corps_page_blog"><article>';
@@ -281,7 +178,7 @@ class BlogAdmin
             {
                 $this->numberPages++;
 
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->debut && $this->numberPages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
                 {
                     $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
 
@@ -335,55 +232,21 @@ class BlogAdmin
                 }
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
-            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->debut && $this->numberPages <= $this->end))
+            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->begin && $this->numberPages <= $this->end))
             {
                 $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
             if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
             {
-                $numberPagesShow = ceil($nb_total_mess/$this->nb_afficher);
-
-                for($i=1;$i<=$numberPagesShow;$i++)
-                {
-                    if((($this->page_actuelle-1) != 0) && ($this->page_actuelle != ($i-1)))
-                    {
-                        $valeur_precedent = $this->page_actuelle - 1;
-                        $precedent_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_precedent.','.$this->niveau_courant.''.$this->categorieok.''.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.ucfirst('Précédent').'">
-                        </form>';
-                    }
-                    if($i != $this->page_actuelle)
-                    {
-                        $this->retour2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$i.','.$this->niveau_courant.''.$this->categorieok.''.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.$i.'">
-                        </form>';
-                    }
-                    else
-                    {
-                        $this->retour2 .= ''.$i.' ';
-                    }
-
-                    if($this->page_actuelle != $numberPagesShow && ($this->page_actuelle != ($i+1)))
-                    {
-                        $valeur_suivant = $this->page_actuelle + 1;
-                        $this->suivant_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_suivant.','.$this->niveau_courant.''.$this->categorieok.''.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.ucfirst('Suivant').'">
-                        </form>';
-                    }
-                    if($i == $numberPagesShow)
-                    {
-                        $this->retour_d .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$this->retour2.''.$this->suivant_lien.'</div>';
-                    }
-
-                }
-
             break;
             }
 
             $this->boucle++;
+        }
+        if(!empty($affichage_blog_menu_d_2))
+        {
+            $numberPages_afficher=parent::numberShowPages($affichage_blog_menu_d_2->nb_ct);
+            $this->retour_d .= parent::numberPages($numberPages_afficher);
         }
 
         return $this->retour_d;
@@ -487,7 +350,7 @@ class BlogAdmin
     {        
         $retour = '<input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->countryLanguageAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="ancienne_url" value="'.$ancienneUrl.'" class="valeur_action"/>
         <input type="hidden" name="donnees_structure_home" value="'.$donneesStructureHome.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Modifier" />
@@ -613,7 +476,7 @@ class BlogAdmin
     {
         $retour ='<input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->countryLanguageAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Créer" />
         <input type="reset" value="Réinitialiser">';
         return $retour;
@@ -684,7 +547,7 @@ class BlogAdmin
         $retour ='<input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>
         <input type="hidden" name="sous_action" value="gestion_blog_traduction3" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$this->countryLanguageAbbreviated.'" class="valeur_action"/>
         <input type="hidden" name="blog_messages_id" value="'.$this->blogId.'" class="valeur_action"/>
         <input type="hidden" name="group" value="'.$this->group.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_transmission" value="Traduire" />
@@ -727,7 +590,7 @@ class BlogAdmin
         <fieldset>
         <legend>Corps de la page</legend>
         <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br/>'.$titrePageFormulairesDb.'</p>
-        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>'.self::bbcode($messageFormulairesDb).'</p></fieldset>';
+        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>'.parent::bbcode($messageFormulairesDb).'</p></fieldset>';
         //$retour .= self::formulaireBlogAdminSubmitTraduction();
         //$retour .= '</form>';
         //$retour .='<div class="affichage_message"></div>';

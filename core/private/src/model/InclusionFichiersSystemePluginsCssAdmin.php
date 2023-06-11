@@ -1,11 +1,19 @@
 <?php
 declare(strict_types=1);
 
+namespace Core\private\src\model ;
+
+use \Core\private\src\modelManager\InclusionFichiersSystemPluginsAdminCssManagerInterface ;
+use \Core\private\src\modelManager\InclusionFichiersSystemePluginsCssAdminManager ;
+use \Core\hybrid\src\model\PluginsInterface ;
+use \Core\hybrid\src\model\Plugins ;
+
 class InclusionFichiersSystemePluginsCssAdmin
 {
     private int $partie_site;
     private int $decoupage_structurel;
     private int $types_extension;
+    private $countryLangageAbbreviated;
 
     public function __construct()
     {
@@ -47,6 +55,11 @@ class InclusionFichiersSystemePluginsCssAdmin
     {
         $this->plugins_id=$plugins_id;
     }
+    
+    public function setLanguePaysAbrege($countryLangageAbbreviated)
+    {
+        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+    }
 
     private function setElementsTotauxCss()
     {
@@ -55,7 +68,9 @@ class InclusionFichiersSystemePluginsCssAdmin
 
     private function setElementsCssAdapte()
     {
-       return self::getInclusionFichiersSystemePlugins()->elementsPluginAdminCssManager($this->partie_site,$this->decoupage_structurel,$this->types_extension,$this->plugins_id);
+        $elements = self::getInclusionFichiersSystemePlugins();
+        $elements->setLanguePaysAbrege($this->countryLangageAbbreviated);
+       return $elements->elementsPluginAdminCssManager($this->partie_site,$this->decoupage_structurel,$this->types_extension,$this->plugins_id);
     }
 
     public function getPlugins()

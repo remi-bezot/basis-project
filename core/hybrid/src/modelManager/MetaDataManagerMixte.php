@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classesManager ;
+
+namespace Core\hybrid\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsInterface ;
+use \Core\hybrid\src\model\DataBaseRequestsPDO ;
 
 class MetaDataManagerMixte implements MetaDataManagerMixteInterface
 {

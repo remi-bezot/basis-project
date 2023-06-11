@@ -1,18 +1,20 @@
 <?php
 declare(strict_types=1);
+namespace Core\private\src\modelManager ;
 
-class InclusionFichiersSystemePluginsAdminManager extends PluginsManager implements InclusionFichiersSystemPluginsAdminManagerInterface
+use \Core\private\src\modelManager\InclusionFichiersSystemPluginsAdminManagerInterface ;
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+
+class InclusionFichiersSystemePluginsAdminManager implements InclusionFichiersSystemPluginsAdminManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private int $etat = 1;
 
     private static $plugins_elements_totaux_prepare;
     private static $elementsPluginAdminPluginManagerPrepare;
     private static $elementsTotauxAdminPrepare;
     private static $elementsPluginAdapteAdminPrepare;
-
-    public function __construct()
-    {
-    }
 
     private function elementsPluginAdminManagerPrepare()
     {

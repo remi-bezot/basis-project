@@ -1,7 +1,8 @@
 {
 	"autoload": {
         "psr-4": {
-		"StructureBase\\": "plugins/structure_base/"
+		"Core\\": "core/",
+                "Plugins\\": "plugins/"
         }
     },
     "require": {

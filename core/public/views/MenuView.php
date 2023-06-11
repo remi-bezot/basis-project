@@ -1,5 +1,11 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\views ;
+
+use \Core\public\src\modelManager\MenuManagerInterface ;
+use \Core\public\src\modelManager\MenuManager ;
+use \Core\hybrid\src\model\UserRightsInterface ;
+use \Core\hybrid\src\model\UserRights ;
 
 class MenuView
 {

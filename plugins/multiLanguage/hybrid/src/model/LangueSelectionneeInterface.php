@@ -1,8 +1,6 @@
 <?php
-namespace StructureBase\mixte\classesManager ;
+namespace Plugins\multiLanguage\hybrid\src\model ;
 
 interface LangueSelectionneeInterface
 {
-    public function langueSelectionneePaysLanguesAbregeDisplay();
-    public function langueSelectionneePaysLanguesIdDisplay();
 }

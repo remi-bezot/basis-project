@@ -40,4 +40,4 @@ function autoloadClassesMixte($class)
     }
 }
  
-spl_autoload_register('autoloadClassesMixte');
+//spl_autoload_register('autoloadClassesMixte');

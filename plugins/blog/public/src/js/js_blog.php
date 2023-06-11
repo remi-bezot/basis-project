@@ -15,7 +15,7 @@ function clic_lien_num(langue_pays_abrege,titre_url)
 
 		$.ajax({
 			type: 'POST',
-			url: "plugins/partie_blog/public/ajax/aj_recherche_lien_blog2.php",
+			url: "plugins/blog/public/src/ajax/aj_recherche_lien_blog2.php",
 			dataType: 'json', // JSON
 			data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante='+page_courante+'&titre_url='+titre_url+'&nb_titre='+nb_titre,
 		}).done(function (arg)
@@ -45,7 +45,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 
 			$.ajax({
 				type: 'POST',
-				url: "plugins/partie_blog/public/ajax/aj_menu_blog.php",
+				url: "plugins/blog/public/src/ajax/aj_menu_blog.php",
 				dataType: 'json', // JSON
 				data: 'langue_pays_abrege='+langue_pays_abrege+'&titre_url='+titre_url+'&page_courante_categorie='+page_courante_categorie+'&nb_titre='+nb_titre,
 			}).done(function (arg)
@@ -55,7 +55,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 
 			$.ajax({
 			type: 'POST',
-			url: "plugins/partie_blog/public/ajax/aj_recherche_lien_blog2.php",
+			url: "plugins/blog/public/src/ajax/aj_recherche_lien_blog2.php",
 			dataType: 'json', // JSON
 			data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante_categorie='+page_courante_categorie+'&nb_titre='+nb_titre,
 			}).done(function (arg)
@@ -78,7 +78,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 
 			$.ajax({
 				type: 'POST',
-				url: "plugins/partie_blog/public/ajax/aj_menu_blog.php",
+				url: "plugins/blog/public/ajax/src/aj_menu_blog.php",
 				dataType: 'json', // JSON
 				data: 'page_courante_categorie='+page_courante_categorie+'&langue_pays_abrege='+langue_pays_abrege+'&titre_url='+titre_url+'&nb_titre='+nb_titre,
 			}).done(function (arg)
@@ -88,7 +88,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 
 			$.ajax({
 			type: 'POST',
-			url: "plugins/partie_blog/public/ajax/aj_recherche_lien_blog2.php",
+			url: "plugins/blog/public/src/ajax/aj_recherche_lien_blog2.php",
 			dataType: 'json', // JSON
 			data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante_categorie='+page_courante_categorie+'&titre_url='+titre_url+'&nb_titre='+nb_titre, 
 
@@ -112,7 +112,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 
 			$.ajax({
 				type: 'POST',
-				url: "plugins/partie_blog/public/ajax/aj_menu_blog.php",
+				url: "plugins/blog/public/src/ajax/aj_menu_blog.php",
 				dataType: 'json', // JSON
 				data: 'page_retour='+page_retour+'&langue_pays_abrege='+langue_pays_abrege+'&titre_url='+titre_url+'&nb_titre='+nb_titre,
 			}).done(function (arg)
@@ -142,7 +142,7 @@ function formulaire_commentaires(langue_pays_abrege,titre_url)
 
 			$.ajax({
 				type: 'POST',
-				url: "plugins/partie_blog/public/ajax/formulaire_gestion_commentaires.php",
+				url: "plugins/blog/public/ajax/src/formulaire_gestion_commentaires.php",
 				dataType: 'json', // JSON
 				data: 'langue_pays_abrege='+langue_pays_abrege+'&langue_pays_id='+langue_pays_id+'&titre_url='+titre_url+'&nb_titre='+nb_titre+'&'+datas,
 			}).done(function (arg)
@@ -167,7 +167,7 @@ function clic_lien_num_commentaires(langue_pays_abrege,titre_url)
 
 		$.ajax({
 			type: 'POST',
-			url: "plugins/partie_blog/public/ajax/commentaires.php",
+			url: "plugins/blog/public/src/ajax/commentaires.php",
 			dataType: 'json', // JSON
 			data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante='+page_courante+'&titre_url='+titre_url+'&nb_titre='+nb_titre, 
 		}).done(function (arg)
@@ -189,7 +189,7 @@ function afficherCommentaires(langue_pays_abrege,titre_url)
 
 		$.ajax({
 			type: 'POST',
-			url: "plugins/partie_blog/public/ajax/commentaires.php",
+			url: "plugins/blog/public/src/ajax/commentaires.php",
 			dataType: 'json', // JSON
 			data: 'langue_pays_abrege='+langue_pays_abrege+'&titre_url='+titre_url+'&nb_titre='+nb_titre, 
 		}).done(function (arg)
@@ -212,7 +212,7 @@ var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
 $.ajax({
 	type: 'POST',
-		url: "plugins/partie_blog/public/ajax/aj_menu_blog.php",
+		url: "plugins/blog/public/src/ajax/aj_menu_blog.php",
 		dataType: 'json', // JSON
 		data: 'langue_pays_abrege='+langue_pays_abrege+'&langue_pays_id='+langue_pays_id+'&titre_url='+titre_url+'&nb_titre='+nb_titre,
 
@@ -230,7 +230,7 @@ window.location.replace(racine+'/'+langue_pays_abrege+'/'+racine_titre);
 $.ajax({
 	
 	type: 'POST',
-		url: "plugins/partie_blog/public/ajax/aj_recherche_lien_blog2.php",
+		url: "plugins/blog/public/src/ajax/aj_recherche_lien_blog2.php",
 		dataType: 'json', // JSON
 		data: 'langue_pays_abrege='+langue_pays_abrege+'&titre_url='+titre_url+'&nb_titre='+nb_titre, 
 
@@ -257,7 +257,7 @@ $.ajax({
 				$.ajax({
 
 					type: 'POST',
-					url: "plugins/partie_blog/public/ajax/formulaire_gestion_commentaires.php",
+					url: "plugins/blog/public/src/ajax/formulaire_gestion_commentaires.php",
 					dataType: 'json', // JSON
 					data: 'langue_pays_abrege=' + langue_pays_abrege + '&titre_url=' + titre_url + '&nb_titre=' + nb_titre,
 				}).done(function (arg) {

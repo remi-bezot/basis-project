@@ -25,9 +25,14 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
                     {
                         var pays_ok = $(this).children("option:selected").val();
                         var pays_langue = langues_ok.concat('-', pays_ok);
-                        if(url_location != false)
+
+                        if(url_location !== false)
                         {
-                            window.location.href = 'http://amacvpasas15/'+pays_langue+'/'+url_location;
+                            window.location.href = 'http://cmsv2/'+pays_langue+'/'+url_location;
+                        }
+                        else
+                        {
+                            //window.location.href = 'http://cmsv2/'+pays_langue+'/';
                         }
 			});
                 });

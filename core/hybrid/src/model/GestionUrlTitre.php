@@ -1,21 +1,26 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
+
+use Core\hybrid\src\model\GestionUrl ;
+use Core\hybrid\src\model\GestionUrlTitreInterface ;
 
 class GestionUrlTitre extends GestionUrl implements GestionUrlTitreInterface
 {
     private int $i=1;
+
     public function __construct()
     {
-        $this->decompositionUrlServerConcatenation();
+        //$this->decompositionUrlServerConcatenation();
     }
     private function partieTitre()
     {
-        if(!empty(parent::$query_params))
+        $queryParams = parent::decompositionUrlServerConcatenation();
+        if(!empty($queryParams))
         {
-            if(!empty(parent::$query_params['titre_url']))
+            if(!empty($queryParams['titre_url']))
             {
-                $urlTitle = parent::$query_params['titre_url'];
+                $urlTitle = $queryParams['titre_url'];
             }
             else
             {
@@ -71,21 +76,6 @@ class GestionUrlTitre extends GestionUrl implements GestionUrlTitreInterface
         return $finalExplodeTitle;
     }
 
-    public function explodeTitreRacine($titlePart)
-    {
-        if(!empty($titlePart))
-        {
-            $finalExplodeTitle=explode('/',$titlePart);
-
-            $root = $finalExplodeTitle[0];
-        }
-        else
-        {
-            $root = '';
-        }
-        return $root;
-    }
-
     public function nbTitre()
     {
         $explodeTitle=self::explodeTitre2();
@@ -133,5 +123,22 @@ class GestionUrlTitre extends GestionUrl implements GestionUrlTitreInterface
             $urlTitle = str_replace("/", "", $explodeTitle);
         }
         return $urlTitle;
+    }
+    
+    public function explodeTitreRacine()
+    {
+        $titlePart=self::titreUrl();
+
+        if(!empty($titlePart))
+        {
+            $finalExplodeTitle=explode('/',$titlePart);
+
+            $root = $finalExplodeTitle[0];
+        }
+        else
+        {
+            $root = '';
+        }
+        return $root;
     }
 }

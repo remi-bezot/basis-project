@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\blog\private\views ;
+
+use \Plugins\blog\private\src\model\BlogAdminFormControlInterface ;
+use \Plugins\blog\private\src\model\BlogAdminFormControl ;
+
 class BlogAdminFormControlView
 {
     private $metaUrl;

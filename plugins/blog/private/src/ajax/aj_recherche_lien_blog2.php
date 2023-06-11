@@ -1,11 +1,14 @@
 <?php
 header('content-type: text/html; charset=utf-8');
+use \Plugins\blog\private\views\BlogPrivateViews ;
+use \Core\hybrid\src\model\Arrays ;
 
-include '../../../../includes_generales_prive.php';
-$db = PDO2::getInstance();
+include $_SERVER['DOCUMENT_ROOT'].'/core/private/src/php/includes_generales_prive.php';
 
-$blogStaticTranslation = filetotab("../../../../traduction_statique_blog.txt");
-$blogSetupBoard = filetotab("../../../../tableau_configuration_blog.txt");
+$arrays = new Arrays;
+
+$blogStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 $blogSetupBoard['commentaires_activation']=1;
 
 $pluginId=$_POST['plugin_id'];
@@ -53,23 +56,23 @@ elseif($numberShow > 1 && $currentPage != 1)
 
 if($_POST['nb_titre'] == 1)
 {
-    $gestionBlog=new BlogAdmin;
+    $gestionBlog=new BlogPrivateViews;
     $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
-    $gestionBlog->setPrecedent($previous);
-    $gestionBlog->setSuivant($next);
-    $gestionBlog->setBegin($begin);
+    //$gestionBlog->setPrecedent($previous);
+    //$gestionBlog->setSuivant($next);
+    //$gestionBlog->setBegin($begin);
     $gestionBlog->setCategorie($category);
-    $gestionBlog->setEnd($end);
+    //$gestionBlog->setEnd($end);
     $gestionBlog->setPageActuelle($currentPage);
     $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
     $gestionBlog->setPluginId($pluginId);
-    $return .=$gestionBlog->afficherExtraitArticlesBlogAdmin();
+    $return .=$gestionBlog->afficherExtraitArticlesBlog();
 }
 else
 {
     if($blogSetupBoard['commentaires_activation'] == 1)
     {
-        $gestionBlog=new Blog;
+        $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
         $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
         $gestionBlog->setPrecedent($previous);
@@ -79,7 +82,7 @@ else
     }
     else
     {
-        $gestionBlog=new Blog;
+        $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
         $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
         $gestionBlog->setPrecedent($previous);

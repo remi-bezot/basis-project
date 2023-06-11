@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\website\private\src\model ;
+
+use \Plugins\website\private\src\modelManager\PagesManagerAdminInterface ;
+use \Plugins\website\private\src\modelManager\PagesManagerAdmin ;
+
 class PagesAdmin
 {
     private static $GetGestionBbCode;

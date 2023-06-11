@@ -40,4 +40,4 @@ function autoloadClassesPrive($class)
     }
 }
  
-spl_autoload_register('autoloadClassesPrive');
+//spl_autoload_register('autoloadClassesPrive');

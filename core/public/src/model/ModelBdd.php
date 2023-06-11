@@ -1,8 +1,9 @@
 <?php
+namespace Core\public\src\model ;
 
 class ModelBdd extends PDO2
 {
-    // Table de la base de données
+    // Table de la base de donnï¿½es
     protected $table;
 
     // Instance de connexion
@@ -10,20 +11,20 @@ class ModelBdd extends PDO2
 
     public function requete(string $sql, array $attributs = null)
     {
-    // On récupère l'instance de Db
+    // On rï¿½cupï¿½re l'instance de Db
         $this->db = Db::getInstance();
 
-    // On vérifie si on a des attributs
+    // On vï¿½rifie si on a des attributs
         if($attributs !== null)
         {
-            // Requête préparée
+            // Requï¿½te prï¿½parï¿½e
             $query = $this->db->prepare($sql);
             $query->execute($attributs);
             return $query;
         }
         else
         {
-            // Requête simple
+            // Requï¿½te simple
             return $this->db->query($sql);
         }
     }

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\blog\private\src\model ;
+
+use \Plugins\blog\private\src\model\BlogAdminFormControlInterface ;
+use \Core\hybrid\src\model\MetaDataMixteInterface ;
+use \Core\hybrid\src\model\MetaDataMixte ;
+
 class BlogAdminFormControl implements BlogAdminFormControlInterface
 {
     private $metaUrl;

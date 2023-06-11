@@ -2,6 +2,10 @@
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $subAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
+use \Plugins\blog\private\src\model\BlogAdmin ;
+use \Plugins\blog\private\src\model\BlogAdminFormControl ;
+use \Plugins\blog\private\views\BlogAdminFormControlView ;
+
 switch($action)
 {
     case "gestion_partie_blog":
@@ -31,7 +35,7 @@ switch($action)
         <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
-        include'./plugins/multi_lingues/prive/php/formulaire_langues.php';
+        include'plugins/multiLanguage/private/src/php/formulaire_langues.php';
         echo'<input type="submit" name="gestion_blog" value="Suivant" />
         </form></p>';
 
@@ -40,7 +44,7 @@ switch($action)
     case"gestion_blog_p2":
 
         $scriptjs = [
-                        ["7","3","plugins/partie_blog/prive/js/js_blog.php","2"]
+                        ["7","3","plugins/blog/private/src/js/js_blog.php","2"]
                     ];
 
         if(!empty($_POST['langues_formulaires']) && !empty($_POST['pays_formulaires']))
@@ -198,7 +202,7 @@ switch($action)
                 $blog->setSousAction($subAction);
                 $blog->setPost($_POST);
             }
-            $blog->setRacine($racine);
+            $blog->setRacine($root);
             echo $blog->formulaireBlogAdminAlimentationAjout();
             echo'<script>
             var textarea = document.getElementById(\'message\');
@@ -437,7 +441,7 @@ switch($action)
             <input type="hidden" name="blog_messages_id" value="'.$blogMessagesId.'" class="valeur_action"/>
             <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
-            include'./plugins/multi_lingues/prive/php/formulaire_langues_traduction.php';
+            include'plugins/multiLanguage/private/src/php/formulaire_langues.php';
             echo'<input type="submit" name="gestion_blog" value="Suivant" />
             </form></p>';
         }

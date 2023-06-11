@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
+
+use \Core\hybrid\src\modelManager\PluginsManagerInterface ;
+use \Core\hybrid\src\modelManager\PluginsManager ;
 
 class Plugins implements PluginsInterface
 {

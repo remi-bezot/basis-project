@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
+
+use \PDO ;
 
 class DataBaseRequestsPDO implements DataBaseRequestsInterface
 {
@@ -14,40 +16,42 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         return self::setDbConnexion(new DataBaseConnexion)->getInstanceBdd();
     }
 
-    public function query($statement)
+    public function query($sql)
     {
-       $req = self::getDbConnexion()->query();
-       $datas = $req->fetchAll(PDO::FETCH_OBJ);
-       return $datas;
+       $statement = self::getDbConnexion()->query($sql);
+       //$datas = $req->fetchAll(\PDO::FETCH_OBJ);
+       return $statement;
     }
 
-    public function prepare($statement)
+    public function prepare($sql)
     {
-        $req=self::getDbConnexion()->prepare($statement);
-        return $req;
+        $statement=self::getDbConnexion()->prepare($sql);
+        return $statement;
     }
     
     public function execute($statement,$attributes=null,$countSimple=null)
     {
-       $req = $statement;
+       //$req = $statement;
 
        if($attributes !== null)
        {
-           $req->execute($attributes);
+           $statement->execute($attributes);
        }
        else
        {
-           $req->execute();
+           $statement->execute();
        }
        if($countSimple===null)
        {
-           $req->setFetchMode(PDO::FETCH_OBJ);
+           $statement->setFetchMode(\PDO::FETCH_OBJ);
 
-           $datas = $req->fetchAll();
+           $datas = $statement->fetchAll();
        }
        else
        {
-           $datas=$req->rowCount();
+           $statement->setFetchMode(\PDO::FETCH_OBJ);
+
+           $datas = $statement->fetch();
        }
 
        return $datas;
@@ -55,25 +59,23 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
     
     public function executeUnic($statement,$attributes=null,$countSimple=null)
     {
-       $req = $statement;
-
        if($attributes !== null)
        {
-           $req->execute($attributes);
+           $statement->execute($attributes);
        }
        else
        {
-           $req->execute();
+           $statement->execute();
        }
        if($countSimple===null)
        {
-           $req->setFetchMode(PDO::FETCH_OBJ);
+           $statement->setFetchMode(\PDO::FETCH_OBJ);
 
-           $datas = $req->fetch();
+           $datas = $statement->fetch();
        }
        else
        {
-           $datas=$req->rowCount();
+           $datas=$statement->rowCount();
        }
 
        return $datas;

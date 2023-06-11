@@ -1,5 +1,7 @@
 <?php
+namespace Core\public\src\modelManager ;
+
 interface MetaDataManagerInterface
 {
-    public function MetaDataDisplayExecute($var_titre_url,$langue_pays_abrege);
+    public function MetaDataDisplayExecute();
 }

@@ -1,4 +1,5 @@
 <?php
+use \Plugins\website\private\src\model\PagesAdmin ;
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
@@ -28,7 +29,7 @@ switch($action) //1er switch
         <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
-        include'./plugins/multi_lingues/prive/php/formulaire_langues.php';
+        include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/private/src/php/formulaire_langues.php';
         echo'<input type="submit" name="gestion_blog" value="Suivant" />
         </form></p>';
 
@@ -85,7 +86,7 @@ switch($action) //1er switch
                 $pages->setLanguePaysAbrege($langageCountryAbbreviated);
             }
 
-            $pages->setPluginId($plugin_id);
+            $pages->setPluginId($pluginId);
             $pages->setAction($action);
             
             if(!empty($sousAction))
@@ -93,7 +94,7 @@ switch($action) //1er switch
                 $pages->setSousAction($sousAction);
                 $pages->setPost($_POST);
             }
-            $pages->setRacine($racine);
+            $pages->setRacine($root);
             echo $pages->formulairePagesAdminAlimentationModification();
             echo'<script>
                 var textarea = document.getElementById(\'message\');

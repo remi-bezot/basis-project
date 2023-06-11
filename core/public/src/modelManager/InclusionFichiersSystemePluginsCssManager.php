@@ -1,8 +1,17 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Core\hybrid\src\model\GestionUrlTitreInterface ;
+use \Core\hybrid\src\model\GestionUrlTitre ;
+use \Core\hybrid\src\modelManager\PluginsManager ;
 
 class InclusionFichiersSystemePluginsCssManager extends PluginsManager implements InclusionFichiersSystemePluginsCssManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private int $status = 1;
     private int $plugin = 0;
     public int $sitePart;
@@ -16,18 +25,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
     {
         parent::setLangueSelectionnee(new LangueSelectionnee);
 
-        $this->langageCountryAbbreviated=$this->langue_selectionnee->langueSelectionneePaysLanguesAbregeDisplay();
-    }
-
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
+        $this->langageCountryAbbreviated=$this->langue_selectionnee->languageCountryAbbreviated();
     }
 
     private function setTitleUrlManagement(GestionUrlTitreInterface $titleUrlManagement)
@@ -50,7 +48,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
     {
         if(empty(self::$cssTotalElementsPlugins))
         {
-	        self::$cssTotalElementsPlugins = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
+	    self::$cssTotalElementsPlugins = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
             plugins_elements_css_sous_decoupage,plugins_elements_css_chemin,plugins_elements_css_caracteristique,
             plugins_elements_css_types_extension,plugins_elements_css_ordre,plugins_elements_css_plugin,
             plugins_id,plugins_type,
@@ -71,7 +69,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
         return self::$cssTotalElementsPlugins;
     }
 
-	public function elementsTotauxCssManager($sitePart,$structuralCutting,$typeExtension)
+    public function elementsTotauxCssManager($sitePart,$structuralCutting,$typeExtension)
     {
         $cssTotalElementsPlugins_prepare = self::elementsTotauxPrepareCssManager($sitePart,$structuralCutting,$typeExtension);
         

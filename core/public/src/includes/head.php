@@ -4,12 +4,13 @@
         <meta charset="utf-8" />
 	<base href="<?php echo $root?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-        <script src="jquery_dernier.js"></script>
+        <script src="core/libs/jquery/jquery_dernier.js"></script>
 <?php
-	include 'jqueryuimin.php';
-	echo'<link rel="stylesheet" href="jquery-ui.min.css"/>';
-
-	$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+	include 'core/libs/jquery/jqueryuimin.php';
+	echo'<link rel="stylesheet" href="core/libs/jquery/jquery-ui.min.css"/>';
+        
+        use \Core\public\src\model\InclusionFichiersSystemePlugins ;
+	$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins;
 	$includeFilesSystemPlugins->setPartieSite(1);
 	$includeFilesSystemPlugins->setDecoupageStructurel(1);
 	$includeFilesSystemPlugins->setTypesExtension(2);
@@ -30,7 +31,7 @@
         }
         unset($includeFilesSystemPlugins);
 
-		$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins();
+		$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins;
 		$includeFilesSystemPlugins->setPartieSite(1);
 		$includeFilesSystemPlugins->setDecoupageStructurel(15);
 		$includeFilesSystemPlugins->setTypesExtension(3);
@@ -50,7 +51,13 @@
             unset($key);
         }
         unset($includeFilesSystemPlugins);
-        $metaData = new MetaData($urlTitle,$langageCountryAbbreviated,$queryParams,$currentUrl,new MetaDataManager($dataBaseRequestsPdo));
+        use \Core\public\src\model\MetaData ;
+
+        $metaData = new MetaData($currentUrl);
+        $metaData->setTitreUrl($urlTitle);
+        $metaData->setLanguePaysAbrege($langageCountryAbbreviated);
+        $metaData->setQueryParams($queryParams);
+        $metaData->setUrl($currentUrl);
         [$count,$metaTitle,$description,$pageTitle,$bots,$canonical,$includes,$messagePage] = $metaData->MetaDataDisplay();
 
         echo'<title>'.$metaTitle.'</title>
@@ -58,6 +65,7 @@
         unset($metaTitle);
         unset($description);
 
+        use \Core\public\src\model\InclusionFichiersSystemePluginsCss ;
         $inclusionFilesSystemPluginsCss = new InclusionFichiersSystemePluginsCss();
         $inclusionFilesSystemPluginsCss->setPartieSite(1);
         $inclusionFilesSystemPluginsCss->setDecoupageStructurel(15);
@@ -106,6 +114,6 @@
         echo $bots;
         unset($bots);
 ?>
-        <link rel="icon" type="image/x-icon" href="images/amacvpav6.ico" />
-        <script src="plugins/structure_base/public/js/menu.js"></script>
+        <link rel="icon" type="image/x-icon" href="core/allFiles/pictures/amacvpav6.ico" />
+        <script src="core/public/src/js/menu.js"></script>
     </head>

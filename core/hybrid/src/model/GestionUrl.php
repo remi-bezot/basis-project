@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
 
 class GestionUrl
 {
     private static $root;
-    protected static $query_params;
+
+    protected static $queryParams;
 
     public function __construct()
     {
@@ -25,6 +26,34 @@ class GestionUrl
         return self::$root;
     }
 
+    public function decompositionUrlServerConcatenation()
+    {
+        if(empty(self::$queryParams))
+        {
+            if(!empty($_SERVER['QUERY_STRING']))
+            {
+                $serverQueryString = $_SERVER['QUERY_STRING'];
+                parse_str($serverQueryString, self::$queryParams);
+            }
+            else
+            {
+                self::$queryParams = '';
+            }
+        }
+        unset($serverQueryString);
+        return self::$queryParams;
+    }
+
+    public function urlEnCours()
+    {
+        $urlCurrentPageUri=self::urlEnCoursUri();
+        $urlRoot=self::urlRacine();
+        $currentUrl = ''.$urlRoot.''.$urlCurrentPageUri.'';
+        unset($urlCurrentPageUri);
+        unset($urlRoot);
+        return $currentUrl;
+    }
+    
     private function decompositionUrlEnCours()
     {
         $urlCurrentPageUri=self::urlEnCours();
@@ -32,7 +61,7 @@ class GestionUrl
         unset($urlCurrentPageUri);
         return $url_explode;
     }
-
+    
     private function nbUrlEnCours()
     {
         $urlExplode=self::decompositionUrlEnCours();
@@ -47,33 +76,5 @@ class GestionUrl
         $beginUrl = $urlExplode[2];
         unset($urlExplode);
         return $beginUrl;
-    }
-
-    public function decompositionUrlServerConcatenation()
-    {
-        if(empty(self::$query_params))
-        {
-            if(!empty($_SERVER['QUERY_STRING']))
-            {
-                $serverQueryString = $_SERVER['QUERY_STRING'];
-                parse_str($serverQueryString, self::$query_params);
-            }
-            else
-            {
-                self::$query_params = '';
-            }
-        }
-        unset($serverQueryString);
-        return self::$query_params;
-    }
-
-    public function urlEnCours()
-    {
-        $urlCurrentPageUri=self::urlEnCoursUri();
-        $urlRoot=self::urlRacine();
-        $currentUrl = ''.$urlRoot.''.$urlCurrentPageUri.'';
-        unset($urlCurrentPageUri);
-        unset($urlRoot);
-        return $currentUrl;
     }
 }

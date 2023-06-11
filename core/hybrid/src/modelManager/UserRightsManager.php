@@ -1,23 +1,18 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classesManager ;
+namespace Core\hybrid\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsInterface ;
+use \Core\hybrid\src\model\DataBaseRequestsPDO ;
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
  
 class UserRightsManager implements UserRightsManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private static $checkAdminPrepare;
     private static $emailManagerPrepare;
     private static $pseudoManagerPrepare;
-    
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
-    }
 
     private function checkAdminPrepare()
     {

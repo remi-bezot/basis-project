@@ -64,4 +64,4 @@ function standardAutoloadFunc($className)
 }
 
 // Déclaration de la fonction d'autoloader.
-spl_autoload_register("standardAutoloadFunc");
+//spl_autoload_register("standardAutoloadFunc");

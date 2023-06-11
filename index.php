@@ -1,8 +1,7 @@
 <?php
 session_start();
-use Plugins\StructureBase\Public\Classes ;
-require 'vendor/autoload.php';
-include 'includes_generales.php';
+
+include 'core/public/src/php/includes_generales.php';
 
 if(!empty($_COOKIE['LOGGED_USER']))
 {
@@ -17,40 +16,60 @@ else
     $loggedUser = null;
 }
 
+use \Core\hybrid\src\model\Filter ;
 $filter=new Filter;
-$db = PDO2::getInstance();
+
+use \Core\hybrid\src\model\DataBaseConnexion ;
 $dataBaseConnexion = new DataBaseConnexion;
-//$dataBaseRequests = new StructureBase\public\classes\DataBaseRequests($db);
-$dataBaseRequestsPdo = new StructureBase\mixte\classes\DataBaseRequestsPDO($dataBaseConnexion);
 
-$userRights = new UserRights;
-$userRights->setLoggedUser($loggedUser);
+use \Core\hybrid\src\model\DataBaseRequestsPDO ;
+$dataBaseRequestsPdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
+use \Core\hybrid\src\model\GestionUrl ;
 $urlManagement = new GestionUrl;
 $root=$urlManagement->urlRacine();
 $currentUrl=$urlManagement->urlEnCours();
 $queryParams=$urlManagement->decompositionUrlServerConcatenation();
 
+use \Core\hybrid\src\model\GestionUrlTitre ;
 $titleUrlManagement = new GestionUrlTitre;
 $urlTitle=$titleUrlManagement->titreUrl();
-$explodeTitle=$titleUrlManagement->explodeTitre2($urlTitle);
-$numberTitle=$titleUrlManagement->nbTitre($explodeTitle);
-$rootTitle=$titleUrlManagement->explodeTitreRacine($urlTitle);
+//$explodeTitle=$titleUrlManagement->explodeTitre2();
+$numberTitle=$titleUrlManagement->nbTitre();
+$rootTitle=$titleUrlManagement->explodeTitreRacine();
 
-$langageSelected = new LangueSelectionnee();
-$langageCountryAbbreviated = $langageSelected->langueSelectionneePaysLanguesAbregeDisplay();
-$langageCountryId = $langageSelected->langueSelectionneePaysLanguesIdDisplay();
-
+use \Core\public\src\model\FormatageTextes ;
 $textFormatting = new FormatageTextes;
 
+use \Core\hybrid\src\model\GestionBbCode ;
 $bbcodeManagement = new GestionBbCode;
 
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+$langageSelected = new LangueSelectionnee();
+$langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
+$langageCountryId = $langageSelected->languageCountryId();
+
+use \Core\hybrid\src\model\UserRights ;
+$userRights = new UserRights;
+$userRights->setLoggedUser($loggedUser);
+
+use \Core\public\views\MenuView ;
 $menuView = new MenuView;
 $menuView->setLanguePaysAbrege($langageCountryAbbreviated);
 $menuView->setLoggedUser($loggedUser);
 
-$array = filetotab("fichier.txt");
-$arrayConfiguration = filetotab("pages_config.txt");
+use \Core\public\src\model\InclusionFichiersSystemePlugins ;
+
+/*
+$userRights = new UserRights;
+$userRights->setLoggedUser($loggedUser);
+*/
+use \Core\hybrid\src\model\Arrays ;
+
+$arrays = new Arrays;
+
+$array = $arrays->filetotab("fichier.txt");
+$arrayConfiguration = $arrays->filetotab("pages_config.txt");
 
 if(!empty($_POST) OR !empty($_FILES))
 {
@@ -90,16 +109,18 @@ if (!empty($_GET['module']))
 }
 
 $content = ob_get_clean();
-include 'plugins/structure_base/public/includes/head.php';
-include 'plugins/structure_base/public/includes/header.php';
+include 'core/public/src/includes/head.php';
+include 'core/public/src/includes/header.php';
 
 echo"<div id = 'center'>";
+use Core\hybrid\src\model\Plugins ;
 $plugins=new Plugins;
 $pluginId = $plugins->getPluginsId();
 
 $menuView->setMenuDisposition(5);
 $menuView->setPluginId($pluginId);
 echo $menuView->affichageMenu("navDiv4","liClassSubmenu4","ulClassMenu4","liClassMenu4");
+
 if(empty($valeur_index))
 {
     if($numberTitle == 0)
@@ -189,5 +210,5 @@ else
     echo $content;
 }
 echo"</div>";
-include 'plugins/structure_base/public/includes/footer.php';
-include 'plugins/structure_base/public/includes/foot.php';
+include 'core/public/src/includes/footer.php';
+include 'core/public/src/includes/foot.php';

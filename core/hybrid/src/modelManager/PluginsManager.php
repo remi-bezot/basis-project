@@ -1,12 +1,20 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classesManager ;
+namespace Core\hybrid\src\modelManager ;
+
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionneeInterface ;
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+use \Core\hybrid\src\model\GestionUrlTitreInterface ;
+use \Core\hybrid\src\model\GestionUrlTitre ;
 
 class PluginsManager implements PluginsManagerInterface
 {
-    private int $etat = 1;
-    private int $defaut = 1;
-    public string $langue_pays_abrege;
+    use DataBaseRequestsPDOTrait;
+
+    private int $status = 1;
+    private int $default = 1;
+    private string $langageCountryAbbreviated;
     public int $affichage_multiple = 0;
 
     private static $plugins_defaut;
@@ -20,19 +28,7 @@ class PluginsManager implements PluginsManagerInterface
 
     protected function setLangueAbrege()
     {
-       return self::setLangueSelectionnee(new LangueSelectionnee)->langueSelectionneePaysLanguesAbregeDisplay();
-    }
-
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
+       $this->langageCountryAbbreviated = self::setLangueSelectionnee(new LangueSelectionnee)->languageCountryAbbreviated();
     }
 
     private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
@@ -72,8 +68,8 @@ class PluginsManager implements PluginsManagerInterface
         $plugins_defaut_prepare=self::pluginParDefautPrepare();
 
         $attributes = array(
-            'plugins_etat'=>$this->etat,
-            'plugins_defaut'=>$this->defaut
+            'plugins_etat'=>$this->status,
+            'plugins_defaut'=>$this->default
             );
 
         $plugins_default = self::getDbInstance()->execute($plugins_defaut_prepare,$attributes);
@@ -88,10 +84,9 @@ class PluginsManager implements PluginsManagerInterface
         {
             return $plugins->plugins_id;
         }
-        
     }
 
-	private function verificationPluginsPrepare()
+    private function verificationPluginsPrepare()
     {
         if(empty(self::$plugins_verif))
         {        
@@ -107,8 +102,9 @@ class PluginsManager implements PluginsManagerInterface
 
     public function verificationPluginsManager()
     {
-        $langue_pays_abrege = self::setLangueAbrege();
+        self::setLangueAbrege();
         $plugins_verif_prepare = self::verificationPluginsPrepare();
+
         $titre_explode=self::getExplodeTitre();
 
         $pli = 0;
@@ -117,9 +113,11 @@ class PluginsManager implements PluginsManagerInterface
         {
             foreach($titre_explode as $titre_explode_result)
             {
-                $attributes['plugins_etat'] = $this->etat;
-                $attributes['plugins_traduction_url'] = $titre_explode_result;
-                $attributes['pays_langues_abrege'] = $langue_pays_abrege;
+                $attributes = array(
+                'plugins_etat'=>$this->status,
+                'plugins_traduction_url'=>$titre_explode_result,
+                'pays_langues_abrege'=>$this->langageCountryAbbreviated
+                );
                 $plugins_verif=self::getDbInstance()->execute($plugins_verif_prepare,$attributes);
 
                 unset($titre_explode_result);
@@ -143,16 +141,18 @@ class PluginsManager implements PluginsManagerInterface
         }
         else
         {
-            $attributes['plugins_etat'] = $this->etat;
-            $attributes['plugins_traduction_url'] = $titre_explode;
-            $attributes['pays_langues_abrege'] = $langue_pays_abrege;
+            $attributes = array(
+                'plugins_etat'=>$this->status,
+                'plugins_traduction_url'=>$titre_explode,
+                'pays_langues_abrege'=>$this->langageCountryAbbreviated
+                );
 
             $plugins_verif=self::getDbInstance()->execute($plugins_verif_prepare,$attributes);
 
             $nb_total_plugins = self::getDbInstance()->rowCount($plugins_verif);
         }
         unset($titre_explode);
-        unset($langue_pays_abrege);
+        unset($this->langageCountryAbbreviated);
         if($pli != 1)
         {
             if($nb_total_plugins != 0)

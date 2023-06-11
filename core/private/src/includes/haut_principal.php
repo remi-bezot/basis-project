@@ -10,7 +10,7 @@
         <title>Partie administration</title>
         <meta name="description" content="Partie administration"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-	<script src="jquery_dernier.js"></script>
+	<script src="core/libs/jquery/jquery_dernier.js"></script>
         <?php
         $scriptok =(isset($scriptok))?htmlspecialchars($scriptok):'';
         if(empty($scriptjs))
@@ -27,6 +27,7 @@
         }
         $etat = 1;
 
+        use \Core\private\src\model\InclusionFichiersSystemePluginsAdmin ;
 	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
         //private
         $inclusionfichierssystemeplugins->setPartieSite(2);
@@ -35,7 +36,7 @@
         //js
         $inclusionfichierssystemeplugins->setTypesExtension(2);
         //$inclusionfichierssystemeplugins->setPost($_POST);
-        if(!empty($_POST['plugin_id']))
+        if(!empty($plugin_id_post))
         {
             $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
         }
@@ -63,7 +64,7 @@
 	$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
         //php
 	$inclusionfichierssystemeplugins->setTypesExtension(3);
-        if(!empty($_POST['plugin_id']))
+        if(!empty($plugin_id_post))
         {
             $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
         }
@@ -75,7 +76,7 @@
             foreach($valeur_finale as $key=>$valeur)
             {
 		$pluginId=$pluginId1[$key];
-                include''.($valeur).'';
+                include ''.($valeur).'';
             }
             unset($valeur);
             unset($valeur_finale);
@@ -83,6 +84,8 @@
             unset($pluginId1);
             unset($key);
         }
+        
+        use \Core\private\src\model\InclusionFichiersSystemePluginsCssAdmin ;
         $inclusionfichierssystemepluginscss = new InclusionFichiersSystemePluginsCssAdmin();
         //private
         $inclusionfichierssystemepluginscss->setPartieSite(2);
@@ -93,7 +96,7 @@
         $inclusionfichierssystemepluginscss->setPluginsId($plugin_id_post);
         $inclusionfichierssystemepluginscss->elementsPluginCssAdmin();
         ?>
-        <script src="plugins/sceditor_v3.1.1/mixte/languages/fr.js"></script>
+        <script src="plugins/sceditor_v3.1.1/hybrid/languages/fr.js"></script>
         <script src="<?php echo $scriptok ?>"></script>
         <?php
         if(!empty($scriptjs))
@@ -113,7 +116,7 @@
         $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
         //js
         $inclusionfichierssystemeplugins->setTypesExtension(2);
-        if(!empty($_POST['plugin_id']))
+        if(!empty($plugin_id_post))
         {
             $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
         }
@@ -139,7 +142,7 @@
         $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
         //php
         $inclusionfichierssystemeplugins->setTypesExtension(3);
-        if(!empty($_POST['plugin_id']))
+        if(!empty($plugin_id_post))
         {
             $inclusionfichierssystemeplugins->setPluginId($plugin_id_post);
         }

@@ -1,22 +1,36 @@
 <?php
 declare(strict_types=1);
+namespace Core\public\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
 
 class MetaDataManager implements MetaDataManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
+    private $countryLangageAbbreviated;
+    private $urlTitle;
+
     private static $metaDataPrepare;
 
-    public function __construct(DataBaseRequestsInterface $dbInstance)
+    public function setLanguePaysAbrege($countryLangageAbbreviated)
     {
-        $this->dbInstance = $dbInstance;
+        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+    }
+
+    public function setTitreUrl($urlTitle)
+    {
+        $this->urlTitle=$urlTitle;
     }
 
     private function metaDisplayPrepare()
     {
         if(empty(self::$metaDataPrepare))
         {
-            self::$metaDataPrepare = $this->dbInstance->prepare('SELECT donnees_structure_id,donnees_structure_fichier,
-                donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
-                donnees_structure_message,donnees_structure_etat
+            self::$metaDataPrepare = self::getDbInstance()->prepare('SELECT
+                donnees_structure_id,donnees_structure_fichier,donnees_structure_titre_meta,
+                donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
+                donnees_structure_etat
             FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_groupe = (SELECT donnees_structure_groupe FROM donnees_structure
@@ -27,17 +41,16 @@ class MetaDataManager implements MetaDataManagerInterface
         return self::$metaDataPrepare;
     }
 
-    public function MetaDataDisplayExecute($urlTitle,$langageCountryAbbreviated)
+    public function MetaDataDisplayExecute()
     {
         $metaDataPrepare=self::metaDisplayPrepare();
 
         $attributes = array(
-            'donnees_structure_url'=>$urlTitle,
-            'pays_langues_abrege'=>$langageCountryAbbreviated
+            'donnees_structure_url'=>$this->urlTitle,
+            'pays_langues_abrege'=>$this->countryLangageAbbreviated
             );
-        $metaDataDisplay = $this->dbInstance->execute($metaDataPrepare,$attributes);
-        unset($urlTitle);
-        unset($langageCountryAbbreviated);
+        $metaDataDisplay = self::getDbInstance()->execute($metaDataPrepare,$attributes);
+
         return $metaDataDisplay;
     }
 }

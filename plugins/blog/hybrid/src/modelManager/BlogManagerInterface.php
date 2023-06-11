@@ -1,5 +1,5 @@
 <?php
-namespace StructureBase\mixte\classesManager ;
+namespace Plugins\blog\hybrid\src\modelManager ;
 
 interface BlogManagerInterface
 {

@@ -1,8 +1,14 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\website\private\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+
 class PagesManagerAdmin implements PagesManagerAdminInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     public int $menu_disposition;
 
     //debut variables setters getters
@@ -27,21 +33,6 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
     private static $gestionTraductionPagesAdminManagerPrepare;
 
     private int $canonical = 1;
-
-    public function __construct()
-    {
-    }
-
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
-    }
 
     public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
     {
@@ -147,9 +138,10 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
         if(empty(self::$pagesManagerAdminPrepare))
         {
             self::$pagesManagerAdminPrepare = self::getDbInstance()->prepare('SELECT
-            pages_id,pages_titre_page, pages_message,
-            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_langue_pays,
-            donnees_structure_url,donnees_structure_etat,donnees_structure_groupe,
+            pages_id,
+            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
+            donnees_structure_message,donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,
+            donnees_structure_groupe,
             pays_langues_abrege,(SELECT DISTINCT COUNT(donnees_structure_id) FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
@@ -182,12 +174,13 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
         if(empty(self::$pagesAdminManagerPrepare))
         {
             self::$pagesAdminManagerPrepare = self::getDbInstance()->prepare('SELECT pages_id,
-                donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
-            donnees_structure_groupe,donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,
+                donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
+                donnees_structure_message,donnees_structure_groupe,donnees_structure_langue_pays,
+                donnees_structure_url,donnees_structure_etat,
             pays_langues_abrege
             FROM pages
-            LEFT JOIN pays_langues ON pays_langues_id = pages_langue_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat IN(2,3)
             ORDER BY pages_id DESC');
         }
@@ -216,8 +209,8 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
             donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM pages
-            LEFT JOIN pays_langues ON pays_langues_id = pages_langue_pays
-            LEFT JOIN donnees_structure ON donnees_structure_url = pages_url
+            LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE pages_id = :pages_id
             ORDER BY pages_id DESC');
         }
@@ -247,8 +240,8 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
             donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM pages
-            LEFT JOIN pays_langues ON pays_langues_id = pages_langue_pays
-            LEFT JOIN donnees_structure ON donnees_structure_url = pages_url
+            LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE pages_id = :pages_id
             ORDER BY pages_id DESC');
         }
@@ -350,13 +343,12 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
 
         $insertPages = self::getDbInstance()->prepare('INSERT INTO
         pages
-        (pages_url,pages_donnees_structure,pages_langue_pays)
+        (pages_url,pages_donnees_structure)
         SELECT :pages_url,
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
-        (SELECT pages_langue_pays FROM pages WHERE pages_url = :pages_url_old)');
+        ');
 
 	$insertPages->bindParam(':pages_url',$this->url,PDO::PARAM_STR);
-        $insertPages->bindParam(':pages_url_old',$this->oldUrl,PDO::PARAM_STR);
 
 	$insertPages->execute();
 
@@ -364,12 +356,12 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
         $state = 1;
         $canonicalState = '';
 
-        $updateOldUrl = self::getDbInstance()->prepare('UPDATE pages,donnees_structure
+        $updateOldUrl = self::getDbInstance()->prepare('UPDATE donnees_structure
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
         donnees_structure_canonical=:canonical
-        WHERE pages_url=:pages_url_old');
+        WHERE donnees_structure_url=:donnees_structure_url');
 
-        $updateOldUrl->bindParam(':pages_url_old',$this->oldUrl,PDO::PARAM_STR);
+        $updateOldUrl->bindParam(':donnees_structure_url',$this->oldUrl,PDO::PARAM_STR);
         $updateOldUrl->bindParam(':etat_indexation',$indexationState,PDO::PARAM_INT);
         $updateOldUrl->bindParam(':etat',$state,PDO::PARAM_INT);
         $updateOldUrl->bindParam(':canonical',$canonicalState,PDO::PARAM_STR);
@@ -406,14 +398,12 @@ class PagesManagerAdmin implements PagesManagerAdminInterface
 
         $insertPages = self::getDbInstance()->prepare('INSERT INTO
         pages
-        (pages_url,
-        pages_donnees_structure,pages_langue_pays)
+        (pages_url,pages_donnees_structure)
         SELECT :pages_url,
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
-        (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
+        ');
 
 	$insertPages->bindParam(':pages_url',$this->url,PDO::PARAM_STR);
-        $insertPages->bindParam(':pays_langues_abrege',$this->pays_langues_abrege,PDO::PARAM_STR);
 	$insertPages->execute();
     }
 

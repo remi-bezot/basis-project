@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+
+namespace Core\hybrid\src\model ;
+
+use \Core\hybrid\src\modelManager\MetaDataManagerMixteInterface;
+use \Core\hybrid\src\modelManager\MetaDataManagerMixte;
 
 class MetaDataMixte implements MetaDataMixteInterface
 {

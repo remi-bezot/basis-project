@@ -1,7 +1,7 @@
 <?php
- 
 declare(strict_types=1);
- 
+namespace Core\public\src\model ;
+
 class Admin extends User
 {
     // Ajout d'un tableau de roles pour affiner les droits des administrateurs :)

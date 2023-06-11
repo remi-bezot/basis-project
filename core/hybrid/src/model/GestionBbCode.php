@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
 
 class GestionBbCode implements GestionBbCodeInterface
 {
@@ -43,14 +43,7 @@ class GestionBbCode implements GestionBbCodeInterface
         $texte=preg_replace("/(\[url=(.[^\"\'\(\)\<\>\]\[]*?)\])(.*?)(\[\/url\])/i", "<a href=\"\\2/\">\\3</a>", $texte);
         $texte=preg_replace("/(\[url ext=(.[^\"\'\(\)\<\>\]\[]*?)\])(.*?)(\[\/url\])/i", "<a href=\"\\2\" target=\"_blank\">\\3</a>", $texte);
 
-        //$texte=preg_replace('#(\[color=(.*)\](.*)\[/color\])#ui','$2',$texte);
-
         $texte=preg_replace('#\[color=(.*)\](.*)\[/color\]#Us','<font color="$1">$2</font>',$texte);
-
-        /*
-        $texte=preg_replace("/(\[color=([#a-zA-Z0-9]*)\])/i", "<span style=\"color:\\$2\">", $texte);
-        $texte=str_replace("[/color]", "</span>", $texte);
-        */
 
         $texte = str_replace('[quote]','<br><br>Citation:<br><br><table border="1" cellspacing="3" cellpadding="1" bgcolor="#FDCA00" width="300" height="100%" align="center" bordercolor="#000000" style="border-collapse:collapse"><tr><td><font class="texte">',$texte);
         $texte = str_replace('[/quote]','</font></td></tr></table>',$texte);
@@ -84,14 +77,6 @@ class GestionBbCode implements GestionBbCodeInterface
 
         $texte = preg_replace('#\[tel=(.+?)](.+?)\[/tel]#si','<a href="tel:$1">$2</a>',$texte);
 
-
-
-
-
-        /*
-        $texte = preg_replace('#\n{0,}\[p\]#','<p>',$texte);
-        $texte = preg_replace('#\[/p\]\n{0,}#','</p>',$texte);
-        */
         // Bloc des balises [size]-[/size]
         $texte = preg_replace('#\[size=([0-9]{1,2})](.+?)\[/size]#Usi','<font size="$1px">$2</font>',$texte);
         $texte = preg_replace('#\[font=(.+?)](.+?)\[/font]#si','<font face="$1">$2</font>',$texte);
@@ -105,7 +90,6 @@ class GestionBbCode implements GestionBbCodeInterface
         // Bloc des balises [weight]-[/weight]
         $texte = preg_replace('#\[weight=(lighter|bold|bolder)](.+?)\[/weight]#si','<span style="font-weight:$1;">$2</span>',$texte);
         // Bloc des balises [font]-[/font]
-        
 
         // Bloc des balises [decoration]-[/decoration]
         $texte = preg_replace('#\[decoration=(underline|line-through|overline|blink)](.+?)\[/decoration]#si','<span style="font-weight:$1;">$2</span>',$texte);
@@ -138,17 +122,9 @@ class GestionBbCode implements GestionBbCodeInterface
         <object width="80%" height="400"><param name="movie" value="$1&amp;hl=fr_FR&amp;fs=1"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="$1&amp;hl=fr_FR&amp;fs=1"type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="80%" height="400"></embed></object>', $texte);
 
         preg_replace("#\[html\](.*?)\[/html\]#si", "<span class=\"html\">\\1</span>", $texte);
-        //$texte = preg_replace('#\[/p\]\n\[p\]#s', '[/p][p]', $texte);
-        //$texte = preg_replace('#\[p\]\[align=(left|center|right|justify)\](.+?)\[/align\]\[/p\]\n{1,2}#s', '<p class="bbcode$1">$2</p> ', $texte);
-        //$texte = preg_replace('#\[p\](.*)\[/p\]\n{1,2}#s', '<p>$1</p>', $texte);
-
 
         $texte = preg_replace('#\[(left|center|right|justify)\](.+?)\[/(left|center|right|justify)\]#s', '<div align="$1">$2</div> ', $texte);
-        //$texte = preg_replace('#\[p\](.*)\[/p\]#s', '<p>$1</p>', $texte);
 
-        //$texte = preg_replace('#\n{1,}#','<br/>',$texte);
-        //unset($pattern);
-        
             return nl2br($texte);
         }
     }
@@ -192,10 +168,11 @@ class GestionBbCode implements GestionBbCodeInterface
         $texte = preg_replace('#\[mail]([mailto:].+?)\[/mail]#si','<a href="$1">$1</a>',$texte);
         $texte = preg_replace('#\[mail](.+?)\[/mail]#si','<a href="mailto:$1">$1</a>',$texte);
 
-	    //$texte = preg_replace('#\[align=(left|center|right)\](.+?)\[/align\]#Usg', '<div class="bbcode$1">$2</div> ', $texte);
-        $texte = preg_replace('#\[align=(left|center|right|justify)\]#Usg','<div class="bbcode$1">',$texte);
+        /*
+	$texte = preg_replace('#\[align=(left|center|right|justify)\]#Usg','<div class="bbcode$1">',$texte);
         $texte = preg_replace('\[/align\]#Usg','</div>',$texte);
-
+*/
+        $texte = preg_replace('#\[(left|center|right|justify)\](.+?)\[/(left|center|right|justify)\]#s', '<div align="$1">$2</div> ', $texte);
         // Bloc des balises [size]-[/size]
         $texte = preg_replace('#\[size=([0-9]{1,2})](.+?)\[/size]#si','$2',$texte);
 

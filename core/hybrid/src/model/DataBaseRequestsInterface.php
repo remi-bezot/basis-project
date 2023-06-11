@@ -1,5 +1,5 @@
 <?php
-namespace StructureBase\mixte\classes ;
+namespace Core\hybrid\src\model ;
 
 interface DataBaseRequestsInterface
 {
