@@ -10,10 +10,11 @@ use Core\hybrid\src\model\Plugins ;
 use Core\hybrid\src\modelManager\PluginsManager ;
 use Core\hybrid\src\model\GestionUrlTitreInterface ;
 use Core\hybrid\src\model\GestionUrlTitre ;
+use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
 
 class InclusionFichiersSystemePluginsManager extends PluginsManager implements InclusionFichiersSystemePluginsManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     private int $etat = 1;
     private int $types_sous_extension = 0;
@@ -33,22 +34,6 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
     protected function getGestionUrlTitre()
     {
         return self::setGestionUrlTitre(new GestionUrlTitre);
-    }
-
-    public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
-    {
-        $this->langueSelectionnee=$langueSelectionnee;
-        return $this->langueSelectionnee;
-    }
-
-    public function getLangueSelectionnee()
-    {
-        return self::setLangueSelectionnee(new LangueSelectionnee);
-    }
-
-    public function langueAbrege()
-    {
-        return self::getLangueSelectionnee()->languageCountryAbbreviated();
     }
 
     public function getNbTitre()
@@ -166,7 +151,7 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
         $plugins_elements_prepare_manager = self::elementsPluginAdaptePrepare($decoupage_structurel,$types_extension);
         $plugin_id=self::getPluginsId();
         $nb_total_plugins=self::getPluginsNb();
-        $langue_pays_abrege=self::langueAbrege();
+        $langue_pays_abrege=self::languageCountryAbbreviated();
 
         $attributes['plugins_elements_site'] = $partie_site;
         $attributes['plugins_elements_decoupage_structurel'] = $decoupage_structurel;

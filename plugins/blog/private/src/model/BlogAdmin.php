@@ -156,11 +156,6 @@ class BlogAdmin extends Blog implements BlogAdminInterface
         return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
     }
 
-    public function setTraductionStatiqueBlog($traduction_statique_blog)
-    {
-        $this->traduction_statique_blog=$traduction_statique_blog;
-    }
-
     public function afficherExtraitArticlesBlog()
     {
         parent::valueBegin();

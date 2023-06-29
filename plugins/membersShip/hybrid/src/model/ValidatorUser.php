@@ -2,6 +2,11 @@
 declare(strict_types=1);
 namespace Plugins\membersShip\hybrid\src\model ;
 
+use Plugins\membersShip\hybrid\src\modelManager\UserManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\UserManager ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManager ;
+
 class ValidatorUser implements ValidatorUserInterface
 {
     private $firstName;

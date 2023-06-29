@@ -2,33 +2,22 @@
 declare(strict_types=1);
 namespace Plugins\membersShip\hybrid\src\modelManager ;
 
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+
 class AuthentificationManager implements AuthentificationManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private $nickname;
 
     private static $confirmEmailPrepare;
     private static $checkLoginPrepare;
 
-    public function __construct()
-    {
-    }
-
     public function setNickname($nickname)
     {
         $this->nickname=$nickname;
     }
-    
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
 
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
-    }
-    
     private function confirmEmailPrepare()
     {
         if(empty(self::$confirmEmailPrepare))

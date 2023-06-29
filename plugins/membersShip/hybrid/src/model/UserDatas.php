@@ -3,16 +3,11 @@ declare(strict_types=1);
 namespace Plugins\membersShip\hybrid\src\model ;
 
 use \Plugins\membersShip\hybrid\src\model\UserDatasInterface ;
-use \Plugins\membersShip\hybrid\src\model\UserDatas ;
 
 class UserDatas implements UserDatasInterface
 {
     private static $userId;
     private static $userType;
-
-    public function __construct()
-    {
-    }
 
     private function userDatas($datas)
     {

@@ -3,27 +3,28 @@ declare(strict_types=1);
 namespace Plugins\blog\hybrid\src\modelManager ;
 
 use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
 
 class BlogManager implements BlogManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     //public string $langue_pays_abrege;
     public int $menu_disposition;
     private int $etatStructuralDatas = 2;
     private int $etat = 1;
     private int $mise_avant = 1;
-    private $countryLanguageAbbreviated;
-    private $urlTitle;
+    protected $countryLanguageAbbreviated;
+    protected $urlTitle;
 
     private static $extraitArticlesAccueilManagerPrepare;
     private static $extraitArticlesBlogManagerPrepare;
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
     
-    public function setLanguePaysAbrege($countryLangageAbbreviated)
+    public function setLanguePaysAbrege($countryLanguageAbbreviated)
     {
-        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
     
     public function setTitreUrl($urlTitle)

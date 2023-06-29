@@ -3,119 +3,23 @@ declare(strict_types=1);
 
 namespace Plugins\website\private\src\model ;
 
+use \Plugins\website\hybrid\src\model\Pages ;
 use \Plugins\website\private\src\modelManager\PagesManagerAdminInterface ;
 use \Plugins\website\private\src\modelManager\PagesManagerAdmin ;
 
-class PagesAdmin
+class PagesAdmin extends Pages
 {
-    private static $GetGestionBbCode;
-    private static $GetLangueSelectionnee;
-
     private $retour_d = '';
-    private $debut;
     private int $boucle = 1;
-    private $nb_afficher = 2;
-    private $numberPages;
-    private $end;
     private $suivant_lien='';
     private $precedent_lien='';
-    private $titre_url;
-    private $langageCountryAbbreviated;
-    private int $precedent;
-    private int $suivant;
-    private $mini;
-    private $maxi;
-    private $page_actuelle;
     private $retour2='';
     private $page_courante_categorie='';
     private $blogId;
     private $donneesStructureId;
     private $group;
 
-    public function __construct()
-    {
-    }
-
-    public function setSuivantLien()
-    {
-        $this->suivant_lien=$suivant_lien;
-    }
-
-    public function setPrecedent($precedent)
-    {
-        $this->precedent=$precedent;
-    }
-
-    public function getTitreUrl()
-    {
-        return $this->titre_url;
-    }
-
-    public function setSuivant($suivant)
-    {
-        $this->suivant=$suivant;
-    }
-
-    //debut setters
-
-    public function setTitreUrl($titre_url)
-    {
-        $this->titre_url=$titre_url;
-    }
-
-    public function setLanguePaysAbrege($langageCountryAbbreviated)
-    {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
-    }
-
-    public function setPagesId($pagesId)
-    {
-        $this->pagesId=$pagesId;
-    }
-
-    public function setDonneesStructureId($donneesStructureId)
-    {
-        $this->donneesStructureId=$donneesStructureId;
-    }
-
-    public function setPluginId($pluginId)
-    {
-        $this->pluginId=$pluginId;
-    }
-
-    public function setAction($action)
-    {
-        $this->action=$action;
-    }
-
-    public function setSousAction($sousAction)
-    {
-        $this->sousAction=$sousAction;
-    }
-
-    public function setPost($post)
-    {
-        $this->post=$post;
-    }
-
-    public function setRacine($racine)
-    {
-        $this->racine=$racine;
-    }
-    
-    public function setGroup($group)
-    {
-        $this->group=$group;
-    }
-
-    //fin setters
-
-    public function getLanguePaysAbrege()
-    {
-        return $this->langue_pays_abrege;
-    }
-
-    public function setPagesManager(PagesManagerAdminInterface $pagesManager)
+    public function setPagesManagerPrivate(PagesManagerAdminInterface $pagesManager)
     {
         $this->pagesManager=$pagesManager;
         return $this->pagesManager;
@@ -123,22 +27,7 @@ class PagesAdmin
 
     public function getPagesManager()
     {
-        return self::setPagesManager(new PagesManagerAdmin);
-    }
-
-    public function setExtraitPagesAccueil()
-    {
-        return $this->getPagesManager()->extraitPagesAccueilManager();
-    }
-
-    public function setExtraitPages()
-    {
-        return $this->getPagesManager()->extraitPagesManager($this->langageCountryAbbreviated);
-    }
-
-    public function setPages()
-    {
-        return $this->getPagesManager()->pagesManager();
+        return self::setPagesManagerPrivate(new PagesManagerAdmin);
     }
 
     public function setPagesAdmin()
@@ -161,93 +50,6 @@ class PagesAdmin
         return $this->getPagesManager()->pagesCount($datas);
     }
 
-    public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
-    {
-        $this->FormatageTextes=$FormatageTextes;
-        return $this->FormatageTextes;
-    }
-
-    public function getFormatageTextes()
-    {
-        return $this->setFormatageTextes(new FormatageTextes);
-    }
-
-    public function ajoutCode($texte)
-    {
-        return $this->getFormatageTextes()->traitementAjoutCode($texte);
-    }
-
-    public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
-    {
-        $this->langueSelectionnee=$langueSelectionnee;
-        return $this->langueSelectionnee;
-    }
-
-    public function getLangueSelectionnee()
-    {
-        if(empty(self::$GetLangueSelectionnee))
-        {
-            self::$GetLangueSelectionnee=$this->setLangueSelectionnee(new LangueSelectionnee);
-        }
-        return self::$GetLangueSelectionnee;
-    }
-
-    public function langueAbrege()
-    {
-        return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
-    }
-
-    public function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
-    {
-        $this->GestionBbCode=$GestionBbCode;
-        return $this->GestionBbCode;
-    }
-
-    public function getGestionBbCode()
-    {
-        if(empty(self::$GetGestionBbCode))
-        {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
-        }
-        return self::$GetGestionBbCode;
-    }
-
-    public function bbcode($texte)
-    {
-        return $this->getGestionBbCode()->code($texte);
-    }
-
-    private function bbcode_include($formulaire,$champsReception)
-    {
-        $langueAbrege=self::langueAbrege();
-        return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->racine);
-    }
-    
-    public function setBegin($debut)
-    {
-        $this->debut=$debut;
-    }
-
-    public function getBegin()
-    {
-        return $this->debut;
-    }
-
-    public function setEnd($end)
-    {
-        $this->end=$end;
-    }
-
-    public function setCategorie($categorie)
-    {
-        $this->categorie=$categorie;
-    }
-
-    public function setPageActuelle($page_actuelle)
-    {
-        $this->page_actuelle=$page_actuelle;
-    }
-
     public function setTraductionStatiquePages($traduction_statique_pages)
     {
         $this->traduction_statique_pages=$traduction_statique_pages;
@@ -259,70 +61,13 @@ class PagesAdmin
         $this->traductionStatique = $traductionStatique;
     }
 
-    public function setMini()
-    {
-        $mini =$this->page_actuelle-2;
-        $this->mini=$mini;
-    }
-
-    public function setMaxi()
-    { 
-        $maxi =$this->page_actuelle+2;
-        $this->maxi=$maxi;
-    }
-
-    private function precedent()
-    {
-        $precedent = $this->page_actuelle-1;
-        $this->precedent=$precedent;
-        return $this->precedent;
-    }
-
-    private function suivant()
-    {
-        $suivant = $this->page_actuelle+1;
-        $this->suivant=$suivant;
-        return $this->suivant;
-    }
-
-    public function valueBeginEnd()
-    {
-        $precedent = self::precedent();
-        if($this->nb_afficher == 1)
-        {
-            $begin = $this->page_actuelle;
-            $end = $this->page_actuelle;
-        }
-        if($this->nb_afficher > 1 && $this->page_actuelle == 1)
-        {
-            $begin = 1;
-            $end = $begin*$this->nb_afficher;
-        }
-        elseif($this->nb_afficher > 1 && $this->page_actuelle != 1)
-        {
-            $begin = ($precedent * $this->nb_afficher)+1;
-            $end = ($precedent * $this->nb_afficher)+$this->nb_afficher;
-        }
-        return [$begin,$end];
-    }
-
-    public function valueBegin()
-    {
-        [$begin,$end]=self::valueBeginEnd();
-        $this->begin=$begin;
-    }
-
-    public function valueEnd()
-    {
-        [$begin,$end]=self::valueBeginEnd();
-        $this->end=$end;
-    }
-
     public function afficherExtraitPagesAdmin()
     {
         $pagesAdmin=self::setPagesAdmin();
-        self::valueBegin();
-        self::valueEnd();
+
+        parent::valueBegin();
+        parent::valueEnd();
+
         self::traductionStatiquePagesLangue();
 
         $this->retour_d .='<div id = "corps_page"><article>';
@@ -339,9 +84,9 @@ class PagesAdmin
                 {
                     $nb_moins1 = $this->numberPages-1;
                     //echo 'pas vide '.$partie1[$nb_moins1].' * et '.$nb_moins1.' supérieur ou égal '.$this->begin.' * et inférieur ou égal '.$this->end.' --'.$pagesAdminDatas->donnees_structure_titre_page.' <br/>';
-                    $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
-                    unset($partie1[$this->numberPages-1]);
-                    unset($partie2[$this->numberPages-1]);
+                    $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$nb_moins1];
+                    unset($partie1[$nb_moins1]);
+                    unset($partie2[$nb_moins1]);
                 }
 
                 $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
@@ -396,13 +141,13 @@ class PagesAdmin
 
             if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
             {
-                $numberPagesShow = ceil($nb_total_mess/$this->nb_afficher);
+                $numberPagesShow = ceil($nb_total_mess/$this->numberShow);
 
                 for($i=1;$i<=$numberPagesShow;$i++)
                 {
-                    if((($this->page_actuelle-1) != 0) && ($this->page_actuelle != ($i-1)))
+                    if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
                     {
-                        $valeur_precedent = $this->page_actuelle - 1;
+                        $valeur_precedent = $this->currentPage - 1;
                         $precedent_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_precedent.','.$this->page_courante_categorie.'">
                         <input type="submit" value="'.ucfirst('Précédent').'">
@@ -410,7 +155,7 @@ class PagesAdmin
 
                     }
 
-                    if($i != $this->page_actuelle)
+                    if($i != $this->currentPage)
                     {
                         $this->retour2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$i.','.$this->page_courante_categorie.'">
@@ -422,9 +167,9 @@ class PagesAdmin
                         $this->retour2 .= ''.$i.' ';
                     }
 
-                    if($this->page_actuelle != $numberPagesShow && ($this->page_actuelle != ($i+1)))
+                    if($this->currentPage != $numberPagesShow && ($this->currentPage != ($i+1)))
                     {
-                        $valeur_suivant = $this->page_actuelle + 1;
+                        $valeur_suivant = $this->currentPage + 1;
                         $this->suivant_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
                         <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_suivant.','.$this->page_courante_categorie.'">
                         <input type="submit" value="'.ucfirst('Suivant').'">

@@ -1,5 +1,7 @@
 <?php
 use \Plugins\website\private\src\model\PagesAdmin ;
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
@@ -30,29 +32,16 @@ switch($action) //1er switch
         <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
         include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/private/src/php/formulaire_langues.php';
-        echo'<input type="submit" name="gestion_blog" value="Suivant" />
+        echo'<input type="submit" name="pagesNext" value="Suivant" />
         </form></p>';
 
     break;
 
     case"gestion_pages_p2":
 
-        if(!empty($_POST['langues_formulaires']) && !empty($_POST['pays_formulaires']))
-        {
-            if(!empty($_POST['langues_formulaires']))
-            {
-                $langue = $_POST['langues_formulaires'];
-            }
-            if(!empty($_POST['pays_formulaires']))
-            {
-                $pays = $_POST['pays_formulaires'];
-            }
-            $langageCountryAbbreviated = "$langue-$pays";
-        }
-        else
-        {
-            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-        }
+        $langageCountrySelected = new LangueSelectionnee;
+        $langageCountrySelected->setPost($_POST);
+        $langageCountryAbbreviated = $langageCountrySelected->languageCountrySelected();
 
         echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>

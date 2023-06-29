@@ -5,7 +5,7 @@ header('content-type: text/html; charset=utf-8');
 include $_SERVER['DOCUMENT_ROOT'].'/core/private/src/php/includes_generales_prive.php';
 $db = PDO2::getInstance();
 
-$traductionStatiqueBlog = filetotab("../../../../traduction_statique_blog.txt");
+$blogStaticTranslation = $_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $currentPage = 1;
 
 if(!empty($_POST['page_courante']))

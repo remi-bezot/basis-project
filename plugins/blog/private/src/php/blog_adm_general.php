@@ -5,6 +5,7 @@ $subAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action'
 use \Plugins\blog\private\src\model\BlogAdmin ;
 use \Plugins\blog\private\src\model\BlogAdminFormControl ;
 use \Plugins\blog\private\views\BlogAdminFormControlView ;
+use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
 
 switch($action)
 {
@@ -47,22 +48,9 @@ switch($action)
                         ["7","3","plugins/blog/private/src/js/js_blog.php","2"]
                     ];
 
-        if(!empty($_POST['langues_formulaires']) && !empty($_POST['pays_formulaires']))
-        {
-            if(!empty($_POST['langues_formulaires']))
-            {
-                $langage = $_POST['langues_formulaires'];
-            }
-            if(!empty($_POST['pays_formulaires']))
-            {
-                $country = $_POST['pays_formulaires'];
-            }
-            $langageCountryAbbreviated = "$langage-$country";
-        }
-        else
-        {
-            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-        }
+        $langageCountrySelected = new LangueSelectionnee;
+        $langageCountrySelected->setPost($_POST);
+        $langageCountryAbbreviated = $langageCountrySelected->languageCountrySelected();
 
         echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>

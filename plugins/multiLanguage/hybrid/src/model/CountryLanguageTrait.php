@@ -8,6 +8,8 @@ use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
 
 trait CountryLanguageTrait
 {
+    private $countryLangageAbbreviated;
+
     private function setLangueSelectionnee(LangueSelectionneeInterface $langageSelected)
     {
         $this->langageSelected=$langageSelected;

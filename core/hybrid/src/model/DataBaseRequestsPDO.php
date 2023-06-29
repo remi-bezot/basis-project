@@ -32,9 +32,9 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
     public function execute($statement,$attributes=null,$countSimple=null)
     {
        //$req = $statement;
-
        if($attributes !== null)
        {
+           //if(!empty($attributes))
            $statement->execute($attributes);
        }
        else

@@ -1,12 +1,11 @@
 <?php
 header('content-type: text/html; charset=utf-8');
 use \Plugins\blog\public\views\BlogViewsPublic ;
-use \Core\hybrid\src\model\Link ;
 use \Core\hybrid\src\model\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
 $arrays = new Arrays;
-$blogStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$blogStaticTranslation = $_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';
@@ -14,7 +13,6 @@ $category = 0;
 $urlTitle = $_POST['titre_url'];
 $langageCountryAbbreviated=$_POST['langue_pays_abrege'];
 $currentPage = 1;
-$link = new Link;
 
 if(!empty($_POST['page_courante_categorie']))
 {

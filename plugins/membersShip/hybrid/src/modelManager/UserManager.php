@@ -1,9 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace Plugins\membersShip\hybrid\src\modelManager ;
+
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
  
 class UserManager implements UserManagerInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private $firstName;
     private $lastName;
     private $email;
@@ -14,18 +18,7 @@ class UserManager implements UserManagerInterface
     private static $emailManagerPrepare;
     private static $pseudoManagerPrepare;
     private static $valuesLoginPrepare;
-    
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
 
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
-    }
-    
     private function validatorUser(ValidatorUserInterface $validatorUser)
     {
         $this->validatorUser=$validatorUser;

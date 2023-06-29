@@ -1,11 +1,11 @@
 <?php
 if(!empty($page_title))
 {
-		$formatted_page_title = $FormatageTextes->traitementAjoutCode($page_title);
+    $formatted_page_title = $FormatageTextes->traitementAjoutCode($page_title);
 }
 else
 {
-  $formatted_page_title='';  
+    $formatted_page_title='';  
 }
 
 echo "<div id = 'corps_page'>

@@ -3,8 +3,12 @@ declare(strict_types=1);
 
 namespace plugins\membersShip\hybrid\views ;
 
+use Plugins\membersShip\hybrid\src\modelManager\UserManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\UserManager ;
 use \Plugins\membersShip\hybrid\src\model\ValidatorUserInterface ;
 use \Plugins\membersShip\hybrid\src\model\ValidatorUser ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManager ;
 
 class ViewValidatorUser
 {
@@ -206,28 +210,7 @@ class ViewValidatorUser
     {
         return self::authentificationManagerAffectation()->loginUpdate($this->nickname);
     }
-    /*
-    public function 
 
-    public function registerMailConfirm()
-    {
-        
-	                     }
-        if(self::userManagerNewMember($key) == true)
-        {
-            $return = 'Inscription réalisée avec succès<br/>
-            <a href="'.$this->langue_pays_abrege.'/espace-membres/authentification/connexion">connexion</a>';
-            
-            if(self::mailConfirm() == true)
-            {
-                $return .= 'Vous devez confirmer votre adresse email pour utiliser votre compte';
-                return $return;
-            }
-        }
-
-        return $return;
-    }
-    */
     public function mailConfirmTrue()
     {
         $return = '<p>Votre adresse email a bien été validée, merci</p>';

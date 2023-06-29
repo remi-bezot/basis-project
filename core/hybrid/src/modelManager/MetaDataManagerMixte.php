@@ -3,29 +3,16 @@ declare(strict_types=1);
 
 namespace Core\hybrid\src\modelManager ;
 
-use \Core\hybrid\src\model\DataBaseRequestsInterface ;
-use \Core\hybrid\src\model\DataBaseRequestsPDO ;
+use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
+use \Core\hybrid\src\modelManager\MetaDataManagerMixteInterface ;
 
 class MetaDataManagerMixte implements MetaDataManagerMixteInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private static $verificationUrlPrepare;
     private static $verificationUrlCreatingPrepare;
     private static $checkHomePagePrepare;
-
-    public function __construct()
-    {
-    }
-    
-    private function setDbInstance(DataBaseRequestsInterface $dbInstance)
-    {
-        $this->dbInstance=$dbInstance;
-        return $this->dbInstance;
-    }
-
-    protected function getDbInstance()
-    {
-        return self::setDbInstance(new DataBaseRequestsPDO);
-    }
 
     private function verificationUrlPrepare()
     {

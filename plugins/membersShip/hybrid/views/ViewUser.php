@@ -3,8 +3,16 @@ declare(strict_types=1);
 
 namespace plugins\membersShip\hybrid\views ;
 
+use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManager ;
+use Plugins\membersShip\hybrid\src\modelManager\UserManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\UserManager ;
+
 class ViewUser
 {
+    use CountryLanguageTrait;
+
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -15,11 +23,6 @@ class ViewUser
     private $adress2;
     private $adress3;
     private $key;
-
-
-    public function __construct()
-    {
-    }
 
     //debut setters
 
@@ -104,22 +107,6 @@ class ViewUser
     }
 
     //fin setters
-    
-    private function languageSelected(LangueSelectionneeInterface $languageSelected)
-    {
-        $this->languageSelected=$languageSelected;
-        return $this->languageSelected;
-    }
-
-    protected function languageSelectedAffectation()
-    {
-       return self::languageSelected(new LangueSelectionnee);
-    }
-
-    private function langueSelectionneePaysLanguesAbregeDisplay()
-    {
-        return self::languageSelectedAffectation()->langueSelectionneePaysLanguesAbregeDisplay();
-    }
 
     private function userManager(UserManagerInterface $userManager)
     {
@@ -209,7 +196,7 @@ class ViewUser
     
     public function logoutTrue()
     {
-        $languageSelected = self::langueSelectionneePaysLanguesAbregeDisplay();
+        $languageSelected = self::languageCountryAbbreviated();
         $return = 'Déconnexion réalisée avec succès<br/>
             <a href="'.$languageSelected.'">Accueil</a>';
         return $return;

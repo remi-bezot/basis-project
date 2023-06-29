@@ -1,11 +1,13 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\membersShip\hybrid\views ;
+
+use Plugins\membersShip\hybrid\src\model\AuthentificationInterface ;
+use Plugins\membersShip\hybrid\src\model\Authentification ;
+
 class ViewFormControlAuthentification
 {
-    private static $GetGestionBbCode;
-    private static $GetLangueSelectionnee;
-
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -16,11 +18,6 @@ class ViewFormControlAuthentification
     private $adress1;
     private $adress2;
     private $adress3;
-
-
-    public function __construct()
-    {
-    }
 
     //debut setters
 
@@ -116,12 +113,4 @@ class ViewFormControlAuthentification
     {
        return self::authentification(new Authentification);
     }
-    
-    
-    
-    
-    
-    
-    
-    
 }

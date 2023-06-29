@@ -3,29 +3,26 @@ declare(strict_types=1);
 namespace Core\public\src\modelManager ;
 
 use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
-use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
 use \Core\hybrid\src\model\GestionUrlTitreInterface ;
 use \Core\hybrid\src\model\GestionUrlTitre ;
 use \Core\hybrid\src\modelManager\PluginsManager ;
+use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
 
 class InclusionFichiersSystemePluginsCssManager extends PluginsManager implements InclusionFichiersSystemePluginsCssManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     private int $status = 1;
     private int $plugin = 0;
     public int $sitePart;
     public int $typeExtension;
-    public string $langageCountryAbbreviated = '';
+    //public string $langageCountryAbbreviated = '';
 
     private static $cssTotalElementsPlugins;
     private static $pluginsElementsCssManager;
 
     public function __construct()
     {
-        parent::setLangueSelectionnee(new LangueSelectionnee);
-
-        $this->langageCountryAbbreviated=$this->langue_selectionnee->languageCountryAbbreviated();
     }
 
     private function setTitleUrlManagement(GestionUrlTitreInterface $titleUrlManagement)
@@ -132,6 +129,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
         plugins_elements_css_types_extension = :plugins_elements_css_types_extension AND plugins_elements_css_etat = :plugins_elements_css_etat AND plugins_etat = :plugins_etat
         AND pays_langues_abrege = :pays_langues_abrege '.$underQuery.' ORDER BY plugins_elements_css_decoupage_structurel ASC,plugins_elements_css_ordre ASC,plugins_elements_css_sous_decoupage ASC');
         }
+
         return self::$pluginsElementsCssManager;
     }
 
@@ -139,11 +137,12 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
     {
         $pluginsElementsCssPrepareManager = self::elementsPluginsCssPrepareManager($sitePart,$structuralCutting,$typeExtension);
         [$nbTotalPlugins,$pluginId] = self::verificationPluginsManager();
+        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
 
         $attributes['plugins_elements_css_site'] = $sitePart;
         $attributes['plugins_elements_css_decoupage_structurel'] = $structuralCutting;
         $attributes['plugins_elements_css_types_extension'] = $typeExtension;
-        $attributes['pays_langues_abrege'] = $this->langageCountryAbbreviated;
+        $attributes['pays_langues_abrege'] = $this->countryLanguageAbbreviated;
         $attributes['plugins_elements_css_etat'] = $this->status;
         $attributes['plugins_etat'] = $this->status;
 
@@ -155,6 +154,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
         {
             $attributes['plugins_elements_css_plugin'] = $pluginId;
         }
+
         unset($nbTotalPlugins);
         unset($pluginId);
         $pluginsElements=self::getDbInstance()->execute($pluginsElementsCssPrepareManager,$attributes);

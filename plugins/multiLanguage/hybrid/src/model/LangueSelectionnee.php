@@ -19,6 +19,7 @@ class LangueSelectionnee implements LangueSelectionneeInterface
 
     protected $array;
     protected $postLanguageCountry;
+    protected $post;
     protected $arrays;
     protected $group;
 
@@ -38,6 +39,11 @@ class LangueSelectionnee implements LangueSelectionneeInterface
     public function setPostUrl($postLanguageCountry)
     {
         $this->postLanguageCountry=$postLanguageCountry;
+    }
+    
+    public function setPost($post)
+    {
+        $this->post=$post;
     }
     
     public function setGroup($group)
@@ -191,5 +197,26 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         }
         $this->arrays=$array;
         //return $array;
+    }
+    
+    public function languageCountrySelected()
+    {
+        if(!empty($this->post['langues_formulaires']) && !empty($this->post['pays_formulaires']))
+        {
+            if(!empty($this->post['langues_formulaires']))
+            {
+                $langue = $this->post['langues_formulaires'];
+            }
+            if(!empty($this->post['pays_formulaires']))
+            {
+                $pays = $this->post['pays_formulaires'];
+            }
+            $langageCountryAbbreviated = "$langue-$pays";
+        }
+        else
+        {
+            $langageCountryAbbreviated = $this->post['langue_pays_abrege'];
+        }
+        return $langageCountryAbbreviated;
     }
 }

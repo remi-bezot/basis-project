@@ -2,8 +2,6 @@
 declare(strict_types=1);
 namespace Core\hybrid\src\modelManager ;
 
-use \Core\hybrid\src\model\DataBaseRequestsInterface ;
-use \Core\hybrid\src\model\DataBaseRequestsPDO ;
 use \Core\hybrid\src\model\DataBaseRequestsPDOTrait ;
  
 class UserRightsManager implements UserRightsManagerInterface

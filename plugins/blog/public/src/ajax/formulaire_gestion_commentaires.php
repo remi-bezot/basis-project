@@ -2,16 +2,18 @@
 header('content-type: text/html; charset=utf-8');
 
 use Plugins\blog\public\src\model\Commentaires ;
+use \Core\hybrid\src\model\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
 
 $return = '';
-$blogSetupBoard = filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
+$arrays = new Arrays;
+$blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 $blogSetupBoard['formulaire_commentaires_activation'] = 1;
 
 if($blogSetupBoard['formulaire_commentaires_activation'] == 1)
 {
-    $blogStaticTranslation = filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+    $blogStaticTranslation = $_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
     $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
     $comments = new Commentaires;
 

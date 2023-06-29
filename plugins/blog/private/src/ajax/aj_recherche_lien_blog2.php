@@ -7,7 +7,7 @@ include $_SERVER['DOCUMENT_ROOT'].'/core/private/src/php/includes_generales_priv
 
 $arrays = new Arrays;
 
-$blogStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$blogStaticTranslation = $_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 $blogSetupBoard['commentaires_activation']=1;
 
@@ -15,11 +15,8 @@ $pluginId=$_POST['plugin_id'];
 $_POST['nb_titre'] = 1;
 $return = '';
 $category = 0;
-$begin = 0;
 $urlTitle = $_POST['titre_url'];
-$langageCountryAbbreviated=$_POST['langue_pays_abrege'];
-$currentPage = 1;
-$numberShow = 2;
+$countryLanguageAbbreviated=$_POST['langue_pays_abrege'];
 $currentLevel = 1;
 
 if(!empty($_POST['page_courante_categorie']))
@@ -35,34 +32,11 @@ if(!empty($_POST['page_courante']))
     $currentLevel = $currentPageExplode[0];
 }
 
-$previous = $currentPage-1;
-$next = $currentPage+1;
-
-if($numberShow == 1)
-{
-    $begin = $currentPage;
-    $end = $currentPage;
-}
-if($numberShow > 1 && $currentPage == 1)
-{
-    $begin = 1;
-    $end = $begin*$numberShow;
-}
-elseif($numberShow > 1 && $currentPage != 1)
-{
-    $begin = ($previous * $numberShow)+1;
-    $end = ($previous * $numberShow)+$numberShow;
-}
-
 if($_POST['nb_titre'] == 1)
 {
     $gestionBlog=new BlogPrivateViews;
-    $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
-    //$gestionBlog->setPrecedent($previous);
-    //$gestionBlog->setSuivant($next);
-    //$gestionBlog->setBegin($begin);
+    $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
     $gestionBlog->setCategorie($category);
-    //$gestionBlog->setEnd($end);
     $gestionBlog->setPageActuelle($currentPage);
     $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
     $gestionBlog->setPluginId($pluginId);
@@ -74,9 +48,8 @@ else
     {
         $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
-        $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
-        $gestionBlog->setPrecedent($previous);
-        $gestionBlog->setSuivant($next);
+        $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
+        $gestionBlog->setPageActuelle($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
         $return .=$gestionBlog->afficherArticlesBlogCommentaires();
     }
@@ -84,12 +57,8 @@ else
     {
         $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
-        $gestionBlog->setLanguePaysAbrege($langageCountryAbbreviated);
-        $gestionBlog->setPrecedent($previous);
-        $gestionBlog->setSuivant($next);
-        $gestionBlog->setBegin($begin);
+        $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
         $gestionBlog->setCategorie($category);
-        $gestionBlog->setEnd($end);
         $gestionBlog->setPageActuelle($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
         $return .=$gestionBlog->afficherArticlesBlog();

@@ -10,6 +10,8 @@ use \Core\hybrid\src\model\NumberingManagement ;
 use \Core\hybrid\src\model\NumberingManagementInterface ;
 use \Core\hybrid\src\model\GestionBbCodeInterface ;
 use \Core\hybrid\src\model\GestionBbCode ;
+use \Core\hybrid\src\model\ArraysInterface ;
+use \Core\hybrid\src\model\Arrays ;
 
 class Commentaires
 {
@@ -24,7 +26,7 @@ class Commentaires
     private $adress1 = '';
     private $adress2 = '';
     private $adress3 = '';
-    private array $traductionStatiqueBlog;
+    protected $traductionStatiqueBlog;
     private $action;
     private string $titreUrl;
     private $currentPage;
@@ -74,11 +76,6 @@ class Commentaires
     public function setPaysLanguesAbrege($paysLanguesAbrege)
     {
         $this->paysLanguesAbrege=$paysLanguesAbrege;
-    }
-
-    public function setTraductionStatiqueBlog($traductionStatiqueBlog)
-    {
-        $this->traductionStatiqueBlog=$traductionStatiqueBlog;
     }
 
     public function setPageActuelle($currentPage)
@@ -211,6 +208,27 @@ class Commentaires
     public function valueEnd()
     {
         return $this->end = $this->getNumberingManagement()->valueEnd($this->currentPage,$this->numberShow);
+    }
+    
+    private function arraysInterface(ArraysInterface $arrays)
+    {
+        $this->arrays=$arrays;
+        return $this->arrays;
+    }
+
+    private function arrays()
+    {
+        return self::arraysInterface(new Arrays);
+    }
+    
+    protected function filetotab($array)
+    {
+        return self::arrays()->filetotab($array);
+    }
+
+    public function setTraductionStatiqueBlog($traductionStatiqueBlog)
+    {
+        $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
 
     public function affichageCommentaires()

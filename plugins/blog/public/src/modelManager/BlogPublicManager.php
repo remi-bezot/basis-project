@@ -11,17 +11,16 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
     private int $etatStructuralDatas = 2;
     private int $etat = 1;
     private int $mise_avant = 1;
-    private $countryLanguageAbbreviated;
-    private $urlTitle;
+    protected $countryLanguageAbbreviated;
 
     private static $extraitArticlesAccueilManagerPrepare;
     private static $extraitArticlesBlogManagerPrepare;
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
-
-    public function setLanguePaysAbrege($countryLangageAbbreviated)
+    
+    public function __construct()
     {
-        $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
     }
 
     private function extraitArticlesAccueilManagerPrepare()
@@ -149,6 +148,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
             'blog_messages_commentaires_etat'=>$this->etat
             );
+
         $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;

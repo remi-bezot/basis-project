@@ -4,27 +4,30 @@ namespace Plugins\blog\hybrid\views ;
 
 use \Plugins\blog\hybrid\src\model\BlogInterface ;
 use \Plugins\blog\hybrid\src\model\Blog ;
+use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
 
 class BlogViews
 {
-    protected $_traduction_statique_blog;
-    protected $_category;
+    use CountryLanguageTrait;
+
+    protected $traductionStatiqueBlog;
+    protected $category;
     protected $currentPage;
-    protected $_urlTitle;
+    protected $urlTitle;
     protected $countryLanguageAbbreviated;
 
     public function __construct()
     {
     }
 
-    public function setTraductionStatiqueBlog($_traduction_statique_blog)
+    public function setTraductionStatiqueBlog($traductionStatiqueBlog)
     {
-        $this->_traduction_statique_blog=$_traduction_statique_blog;
+        $this->traductionStatiqueBlog=$traductionStatiqueBlog;
     }
     
-    public function setCategorie($_category)
+    public function setCategorie($category)
     {
-        $this->_category=$_category;
+        $this->category=$category;
     }
     
     public function setPageActuelle($currentPage)
@@ -32,14 +35,14 @@ class BlogViews
         $this->currentPage=$currentPage;
     }
     
-    public function setTitreUrl($_urlTitle)
+    public function setTitreUrl($urlTitle)
     {
-        $this->_urlTitle=$_urlTitle;
+        $this->urlTitle=$urlTitle;
     }
 
     public function getTitreUrl()
     {
-        return $this->_urlTitle;
+        return $this->urlTitle;
     }
     
     public function setLanguePaysAbrege($countryLanguageAbbreviated)
@@ -57,72 +60,4 @@ class BlogViews
     {
         return self::setBlog(new Blog);
     }
-
-    public function showHomePagesBlog()
-    {
-        $blog=$this->getBlog();
-        $blog->setLanguePaysAbrege($this->countryLanguageAbbreviated);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
-        return $blog->showHomePagesBlog();
-    }
-
-    public function afficherExtraitArticlesBlog()
-    {
-        $blog=$this->getBlog();
-        $blog->setCategorie($this->_category);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
-        $blog->setPageActuelle($this->currentPage);
-        $blog->setLanguePaysAbrege($this->countryLanguageAbbreviated);
-        return $blog->afficherExtraitArticlesBlog();
-    }
-
-    public function afficherArticlesBlog()
-    {
-        $blog=$this->getBlog();
-        $blog->setTitreUrl($this->_urlTitle);
-        $blog->setCategorie($this->_category);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
-        $blog->setPageActuelle($this->currentPage);
-        return $blog->afficherArticlesBlog();
-    }
-    
-    public function afficherArticlesBlogCommentaires()
-    {
-        $blog=$this->getBlog();
-        $blog->setCategorie($this->_category);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
-        $blog->setTitreUrl($this->_urlTitle);
-        $blog->setLanguePaysAbrege($this->countryLanguageAbbreviated);
-        //$blog->setPageActuelle($this->currentPage);
-        return $blog->afficherArticlesBlogCommentaires();
-    }
-
-    public function showHomePages()
-    {
-        $return ='<div id = "corps_page_blog"><article>
-        <h2 class = "titre2">Eléments du blog</h2>';
-        $return.=self::showHomePagesBlog();
-        $return .='</article></div>';
-        return $return;
-    }
-
-    public function showHomeBlog()
-    {
-        $return='<div id = "corps_page_blog"><article>';
-
-        $return.=self::afficherExtraitArticlesBlog();
-        
-        return $return;
-    }
-
-    public function showBlogArticles()
-    {
-        return self::afficherArticlesBlog();
-    }
-
-    public function showBlogArticlesComments()
-    {
-        return self::afficherArticlesBlogCommentaires();
-    }
-    
 }

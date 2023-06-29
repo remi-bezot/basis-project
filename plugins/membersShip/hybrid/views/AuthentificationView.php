@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 namespace plugins\membersShip\hybrid\views ;
 
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManagerInterface ;
+use Plugins\membersShip\hybrid\src\modelManager\AuthentificationManager ;
+use Plugins\membersShip\hybrid\src\model\ValidatorUserInterface ;
+use Plugins\membersShip\hybrid\src\model\ValidatorUser ;
+
 class AuthentificationView
 {
     private $langue_pays_abrege;
@@ -15,11 +20,6 @@ class AuthentificationView
     private $adress2;
     private $adress3;
     private $key;
-
-
-    public function __construct()
-    {
-    }
 
     //debut setters
 
@@ -121,7 +121,7 @@ class AuthentificationView
         return self::userManagerAffectation()->newMember($this->firstName,$this->lastName,$this->email,$this->nickname,$this->password,$key);
     }
     
-    private function authentification(AuthentificationInterface $authentification)
+    private function authentification(ValidatorUserInterface $authentification)
     {
         $this->authentification=$authentification;
         return $this->authentification;
@@ -129,7 +129,22 @@ class AuthentificationView
 
     private function authentificationAffectation()
     {
-        return self::authentification(new Authentification);
+        return self::authentification(new ValidatorUser);
+    }
+
+    private function mailConfirm()
+    {
+        return self::authentificationAffectation()->mailConfirm($this->email,$this->key,$this->nickname,$this->langue_pays_abrege);
+    }
+
+    private function nbErrorsValidationEmail()
+    {
+        return self::authentificationAffectation()->nbErrorsValidationEmail($this->nickname,$this->key);
+    }
+
+    private function errorsListingValidationEmail()
+    {
+        return self::authentificationAffectation()->errorsListingValidationEmail($this->nickname,$this->key);
     }
     
     private function authentificationManager(AuthentificationManagerInterface $authentificationManager)
@@ -152,22 +167,7 @@ class AuthentificationView
     {
         return self::authentificationManagerAffectation()->loginUpdate($this->nickname);
     }
-    
-    private function mailConfirm()
-    {
-        return self::authentificationAffectation()->mailConfirm($this->email,$this->key,$this->nickname,$this->langue_pays_abrege);
-    }
-    
-    private function nbErrorsValidationEmail()
-    {
-        return self::authentificationAffectation()->nbErrorsValidationEmail($this->nickname,$this->key);
-    }
-    
-    private function errorsListingValidationEmail()
-    {
-        return self::authentificationAffectation()->errorsListingValidationEmail($this->nickname,$this->key);
-    }
-    
+
     public function registerMailConfirm()
     {
         $longueurKey = 15;
