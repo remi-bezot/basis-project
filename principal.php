@@ -1,5 +1,5 @@
 <?php
-include 'core/private/src/php/includes_generales_prive.php';
+include 'core/privates/src/php/includes_generales_prive.php';
 session_start();
 if(!empty($_COOKIE['LOGGED_USER']))
 {
@@ -14,38 +14,38 @@ else
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\model\DataBaseConnexion ;
+use \Core\hybrid\src\modelManager\classes\DataBaseConnexion ;
 $dataBaseConnexion = new DataBaseConnexion;
 
-use \Core\hybrid\src\model\DataBaseRequestsPDO ;
+use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO ;
 $dataBaseRequestspdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
-use \Core\hybrid\src\model\UserRights ;
+use \Core\hybrid\src\model\classes\UserRights ;
 $userRights=new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-use \Core\hybrid\src\model\GestionUrl ;
+use \Core\hybrid\src\model\classes\GestionUrl ;
 $urlManagement = new GestionUrl;
 $root=$urlManagement->urlRacine();
 $currentUrl=$urlManagement->urlEnCours();
 $queryParams=$urlManagement->decompositionUrlServerConcatenation();
 
-use \Core\hybrid\src\model\GestionUrlTitre ;
+use \Core\hybrid\src\model\classes\GestionUrlTitre ;
 $GestionUrlTitre = new GestionUrlTitre;
 $urlTitle=$GestionUrlTitre->titreUrl();
 $explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
 $numberTitle=$GestionUrlTitre->nbTitre($explodeTitle);
 $rootTitle=$GestionUrlTitre->explodeTitreRacine($urlTitle);
 
-use \Core\hybrid\src\model\GestionBbCode ;
+use \Core\hybrid\src\model\classes\GestionBbCode ;
 $gestionbbcode = new GestionBbCode;
 
-use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
 $langageSelected = new LangueSelectionnee;
 $langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
 $langageCountryId = $langageSelected->languageCountryId();
 
-use \Core\private\src\model\InclusionFichiersSystemePluginsAdmin ;
+use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
 $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
 
 use \Core\hybrid\src\model\Arrays ;
@@ -71,13 +71,13 @@ if(!empty($_GET['module']))
     }
     else
     {
-        include 'core/private/src/php/principal_general.php';
+        include 'core/privates/src/php/principal_general.php';
     }
     // Module non specifié ou invalide ? On affiche la page d'accueil !
 }
 else
 {
-    include 'core/private/src/php/principal_general.php';
+    include 'core/privates/src/php/principal_general.php';
 }
 // Fin de la tamporisation de sortie
 $contenu = ob_get_clean();

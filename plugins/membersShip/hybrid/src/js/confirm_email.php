@@ -3,7 +3,7 @@
             var post = $("#mailConfirmation").serialize();
 $.ajax({
 	type: 'POST',
-		url: "plugins/espace_membres/public/ajax/confirm_email.php",
+		url: "plugins/membersShip/publics/src/ajax/confirm_email.php",
 		dataType: 'json', // JSON
 		data: post
 }).done(function( arg ) {

@@ -6,7 +6,7 @@ use \Plugins\membersShip\hybrid\views\ViewFormUser ;
 use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
 use \Core\hybrid\src\model\Arrays ;
 
-include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
+include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 $arrays = new Arrays;
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';

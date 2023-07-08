@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-include 'core/public/src/php/includes_generales.php';
+include 'core/publics/src/php/includes_generales.php';
 
 if(!empty($_COOKIE['LOGGED_USER']))
 {
@@ -16,55 +16,55 @@ else
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\model\Filter ;
+use \Core\hybrid\src\model\classes\Filter ;
 $filter=new Filter;
 
-use \Core\hybrid\src\model\DataBaseConnexion ;
+use \Core\hybrid\src\modelManager\classes\DataBaseConnexion ;
 $dataBaseConnexion = new DataBaseConnexion;
 
-use \Core\hybrid\src\model\DataBaseRequestsPDO ;
+use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO ;
 $dataBaseRequestsPdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
-use \Core\hybrid\src\model\GestionUrl ;
+use \Core\hybrid\src\model\classes\GestionUrl ;
 $urlManagement = new GestionUrl;
 $root=$urlManagement->urlRacine();
 $currentUrl=$urlManagement->urlEnCours();
 $queryParams=$urlManagement->decompositionUrlServerConcatenation();
 
-use \Core\hybrid\src\model\GestionUrlTitre ;
+use \Core\hybrid\src\model\classes\GestionUrlTitre ;
 $titleUrlManagement = new GestionUrlTitre;
 $urlTitle=$titleUrlManagement->titreUrl();
 //$explodeTitle=$titleUrlManagement->explodeTitre2();
 $numberTitle=$titleUrlManagement->nbTitre();
 $rootTitle=$titleUrlManagement->explodeTitreRacine();
 
-use \Core\public\src\model\FormatageTextes ;
+use \Core\publics\src\model\classes\FormatageTextes ;
 $textFormatting = new FormatageTextes;
 
-use \Core\hybrid\src\model\GestionBbCode ;
+use \Core\hybrid\src\model\classes\GestionBbCode ;
 $bbcodeManagement = new GestionBbCode;
 
-use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
 $langageSelected = new LangueSelectionnee();
 $langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
 $langageCountryId = $langageSelected->languageCountryId();
 
-use \Core\hybrid\src\model\UserRights ;
+use \Core\hybrid\src\model\classes\UserRights ;
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-use \Core\public\views\MenuView ;
+use \Core\publics\views\MenuView ;
 $menuView = new MenuView;
 $menuView->setLanguePaysAbrege($langageCountryAbbreviated);
 $menuView->setLoggedUser($loggedUser);
 
-use \Core\public\src\model\InclusionFichiersSystemePlugins ;
+use \Core\publics\src\model\classes\InclusionFichiersSystemePlugins ;
 
 /*
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
 */
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 
 $arrays = new Arrays;
 
@@ -109,11 +109,11 @@ if (!empty($_GET['module']))
 }
 
 $content = ob_get_clean();
-include 'core/public/src/includes/head.php';
-include 'core/public/src/includes/header.php';
+include 'core/publics/src/includes/head.php';
+include 'core/publics/src/includes/header.php';
 
 echo"<div id = 'center'>";
-use Core\hybrid\src\model\Plugins ;
+use Core\hybrid\src\model\classes\Plugins ;
 $plugins=new Plugins;
 $pluginId = $plugins->getPluginsId();
 
@@ -210,5 +210,5 @@ else
     echo $content;
 }
 echo"</div>";
-include 'core/public/src/includes/footer.php';
-include 'core/public/src/includes/foot.php';
+include 'core/publics/src/includes/footer.php';
+include 'core/publics/src/includes/foot.php';
