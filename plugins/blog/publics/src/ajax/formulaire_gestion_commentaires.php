@@ -1,7 +1,7 @@
 <?php
 header('content-type: text/html; charset=utf-8');
 
-use Plugins\blog\publics\src\model\classes\Commentaires ;
+use \Plugins\blog\publics\src\model\classes\Commentaires ;
 use \Core\hybrid\src\model\classes\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';

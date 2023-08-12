@@ -2,9 +2,10 @@
 declare(strict_types=1);
 namespace Plugins\blog\hybrid\src\model\classes ;
 
+use \Plugins\blog\hybrid\src\model\interfaces\BlogInterface ;
 use \Plugins\blog\hybrid\src\modelManager\interfaces\BlogManagerInterface ;
 use \Plugins\blog\hybrid\src\modelManager\classes\BlogManager ;
-use \Core\hybrid\src\model\classes\FilterInterface ;
+use \Core\hybrid\src\model\interfaces\FilterInterface ;
 use \Core\hybrid\src\model\classes\Filter ;
 use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
 use \Core\publics\src\model\classes\FormatageTextes ;
@@ -80,7 +81,7 @@ class Blog implements BlogInterface
         return $this->titleUrl;
     }
 
-    public function setLanguePaysAbrege($countryLanguageAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }

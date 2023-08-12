@@ -6,7 +6,7 @@ namespace Plugins\website\publics\src\modelManager\classes ;
 use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
 use \Plugins\website\publics\src\modelManager\interfaces\PagesManagerInterface ;
 
-class PagesManager extends PagesManager implements PagesManagerInterface
+class PagesPublicManager extends PagesManager implements PagesManagerInterface
 {
     private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
     {

@@ -2,10 +2,14 @@
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $subAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
-use \Plugins\blog\private\src\model\BlogAdmin ;
-use \Plugins\blog\private\src\model\BlogAdminFormControl ;
-use \Plugins\blog\private\views\BlogAdminFormControlView ;
-use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Plugins\blog\privates\src\model\classes\BlogAdmin ;
+use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl ;
+use \Plugins\blog\privates\views\BlogAdminFormControlView ;
+use \Plugins\blog\privates\src\modelManager\classes\BlogManagerAdmin ;
+use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
+use \Core\hybrid\src\model\classes\FormatagePost ;
+
+$formatagePost = new FormatagePost;
 
 switch($action)
 {
@@ -30,13 +34,15 @@ switch($action)
     break;
 
     case"gestion_blog_p1":
-
+$scriptjs = [
+                ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+            ];
         echo'<p>Gestion du blog :</p>
         <p>Veuillez sélectionner la langue et le pays des articles à afficher</p>
         <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
-        include'plugins/multiLanguage/private/src/php/formulaire_langues.php';
+        include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues.php';
         echo'<input type="submit" name="gestion_blog" value="Suivant" />
         </form></p>';
 
@@ -45,7 +51,7 @@ switch($action)
     case"gestion_blog_p2":
 
         $scriptjs = [
-                        ["7","3","plugins/blog/private/src/js/js_blog.php","2"]
+                        ["7","3","plugins/blog/privates/src/js/js_blog.php","2"]
                     ];
 
         $langageCountrySelected = new LangueSelectionnee;
@@ -81,7 +87,7 @@ switch($action)
             if(!empty($_POST['langue_pays_abrege']))
             {
                 $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-                $blog->setLanguePaysAbrege($langageCountryAbbreviated);
+                $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             }
 
             $blog->setPluginId($pluginId);
@@ -98,7 +104,7 @@ switch($action)
                     var textarea = document.getElementById(\'message\');
                     sceditor.create(textarea, {
                         format: \'bbcode\',
-                        style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                        style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
                         locale: \'fr-FR\',
                         toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                     });
@@ -107,24 +113,29 @@ switch($action)
         else
         {
             $blogAdminFormControl=new BlogAdminFormControl;
-            $blogAdminFormControl->setMetaTitle($_POST['metaTitle']);
-            $blogAdminFormControl->setMetaDescription($_POST['metaDescription']);
-            $blogAdminFormControl->setMetaUrl($_POST['url']);
-            $blogAdminFormControl->setBlogMessagesId($_POST['blog_messages_id']);
-            $blogAdminFormControl->setOldUrl($_POST['ancienne_url']);
+            $blogAdminFormControl->setMetaTitle($formatagePost->postEmpty($_POST['metaTitle']));
+            $blogAdminFormControl->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
+            $blogAdminFormControl->setMetaUrl($formatagePost->postEmpty($_POST['url']));
+            $blogAdminFormControl->setBlogMessagesId($formatagePost->postEmpty($_POST['blog_messages_id']));
+            $blogAdminFormControl->setOldUrl($formatagePost->postEmpty($_POST['ancienne_url']));
+            $blogAdminFormControl->setPageTitle($_POST['titre_page']);
+            $blogAdminFormControl->setPageMessage($_POST['message']);
+            $blogAdminFormControl->setIndexationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
+            $blogAdminFormControl->setPublicationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
 
-            if($blogAdminFormControl->errorsValidation()==true)
+            if($blogAdminFormControl->noErrorsValidation()==true)
             {
                 $blogManagerAdminUpdate=new BlogManagerAdmin;
-                $blogManagerAdminUpdate->setDonneesStructureId($_POST['donnees_structure_id']);
-                $blogManagerAdminUpdate->setBlogMessagesId($_POST['blog_messages_id']);
-                $blogManagerAdminUpdate->setFichiers($_POST['fichiers']);
-                $blogManagerAdminUpdate->setUrl($_POST['url']);
-                $blogManagerAdminUpdate->setMetaTitle($_POST['metaTitle']);
-                $blogManagerAdminUpdate->setMetaDescription($_POST['metaDescription']);
-                $blogManagerAdminUpdate->setTitrePage($_POST['titre_page']);
-                $blogManagerAdminUpdate->setMessage($_POST['message']);
-                $blogManagerAdminUpdate->setEtatIndexation($_POST['etat_indexation']);
+                $blogManagerAdminUpdate->setDonneesStructureId($formatagePost->postEmpty($_POST['donnees_structure_id']));
+                $blogManagerAdminUpdate->setBlogMessagesId($formatagePost->postEmpty($_POST['blog_messages_id']));
+                $blogManagerAdminUpdate->setFichiers($formatagePost->postEmpty($_POST['fichiers']));
+                $blogManagerAdminUpdate->setUrl($formatagePost->postEmpty($_POST['url']));
+                $blogManagerAdminUpdate->setMetaTitle($formatagePost->postEmpty($_POST['metaTitle']));
+                $blogManagerAdminUpdate->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
+                $blogManagerAdminUpdate->setPageTitle($formatagePost->postEmpty($_POST['titre_page']));
+                $blogManagerAdminUpdate->setMessage($formatagePost->postEmpty($_POST['message']));
+                $blogManagerAdminUpdate->setIndexationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
+                $blogManagerAdminUpdate->setPublicationStatus($formatagePost->postEmpty($_POST['publicationStatus']));
 
                 if($_POST['url']==$_POST['ancienne_url'])
                 {
@@ -143,12 +154,22 @@ switch($action)
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
-                <input type="submit" name="gestion_blog" value="Modifier avec les mêmes informations" />
+                <input type="submit" name="gestion_blog" value="Retour aux articles" />
                 </form></p>';
             }
             else
             {
-                $blogAdminFormControl->showErrors();
+                $blogAdminFormControlViews = new BlogAdminFormControlView;
+                $blogAdminFormControlViews->setMetaTitle($_POST['metaTitle']);
+                $blogAdminFormControlViews->setMetaDescription($_POST['metaDescription']);
+                $blogAdminFormControlViews->setMetaUrl($_POST['url']);
+                $blogAdminFormControlViews->setPageTitle($_POST['titre_page']);
+                $blogAdminFormControlViews->setPageMessage($_POST['message']);
+                $blogAdminFormControlViews->setIndexationStatus($_POST['indexationStatus']);
+                $blogAdminFormControlViews->setPublicationStatus($_POST['publicationStatus']);
+                //$blogAdminFormControlViews->setBlogMessagesId($_POST['blog_messages_id']);
+                $blogAdminFormControlViews->setOldUrl($_POST['ancienne_url']);
+                $blogAdminFormControlViews->showErrors();
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
@@ -159,19 +180,17 @@ switch($action)
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_id" value="'.$_POST['donnees_structure_id'].'" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$_POST['blog_messages_id'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="ancienne_url" value="'.$_POST['ancienne_url'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_publication" value="'.$_POST['etat_publication'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_home" value="'.$_POST['donnees_structure_home'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Retour" />
                 </form>';
             }
         }
-
     break;
 
     case"gestion_blog_creation":
@@ -181,7 +200,7 @@ switch($action)
         if(empty($_POST['gestion_blog_transmission']))
         {
             $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-            $blog->setLanguePaysAbrege($langageCountryAbbreviated);
+            $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             $blog->setPluginId($pluginId);
             $blog->setAction($action);
 
@@ -196,7 +215,7 @@ switch($action)
             var textarea = document.getElementById(\'message\');
             sceditor.create(textarea, {
             format: \'bbcode\',
-            style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+            style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
             locale: \'fr-FR\',
             toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             });
@@ -208,26 +227,31 @@ switch($action)
             $blogAdminFormControl->setMetaTitle($_POST['metaTitle']);
             $blogAdminFormControl->setMetaDescription($_POST['metaDescription']);
             $blogAdminFormControl->setMetaUrl($_POST['url']);
+            $blogAdminFormControl->setPageTitle($_POST['titre_page']);
+            $blogAdminFormControl->setPageMessage($_POST['message']);
+            $blogAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
+            $blogAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($blogAdminFormControl->errorsValidation()===true)
+            if($blogAdminFormControl->noErrorsValidation()===true)
             {
                 $blogManagerAdminAjout=new BlogManagerAdmin;
                 $blogManagerAdminAjout->setFichiers($_POST['fichiers']);
                 $blogManagerAdminAjout->setUrl($_POST['url']);
                 $blogManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdminAjout->setMetaDescription($_POST['metaDescription']);
-                $blogManagerAdminAjout->setTitrePage($_POST['titre_page']);
+                $blogManagerAdminAjout->setPageTitle($_POST['titre_page']);
                 $blogManagerAdminAjout->setMessage($_POST['message']);
-                $blogManagerAdminAjout->setEtatIndexation($_POST['etat_indexation']);
-                $blogManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);         
-                $blogManagerAdminAjout->blogAjout();
+                $blogManagerAdminAjout->setIndexationStatus($_POST['indexationStatus']);
+                $blogManagerAdminAjout->setPublicationStatus($_POST['publicationStatus']);
+                $blogManagerAdminAjout->setCountryLanguageAbbreviated($_POST['langue_pays_abrege']);      
+                $blogManagerAdminAjout->addArticles();
     
                 echo 'Ajout effectué avec succès
                 <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
-                <input type="submit" name="gestion_blog" value="Ajout avec les mêmes informations" />
+                <input type="submit" name="gestion_blog" value="Retour aux articles" />
                 </form></p>';
             }
             else
@@ -236,6 +260,10 @@ switch($action)
                 $blogAdminFormControlView->setMetaTitle($_POST['metaTitle']);
                 $blogAdminFormControlView->setMetaDescription($_POST['metaDescription']);
                 $blogAdminFormControlView->setMetaUrl($_POST['url']);
+                $blogAdminFormControlView->setPageTitle($_POST['titre_page']);
+                $blogAdminFormControlView->setPageMessage($_POST['message']);
+                $blogAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
+                $blogAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
                 $blogAdminFormControlView->showErrors();
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
@@ -247,8 +275,8 @@ switch($action)
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_publication" value="'.$_POST['etat_publication'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Retour" />
                 </form>';
@@ -288,7 +316,13 @@ switch($action)
             $blogManagerAdmin=new BlogManagerAdmin;
             $blogManagerAdmin->setUrl($_POST['url']);
             $blogManagerAdmin->deleteArticle();
-            echo'Suppression réalisée avec succès';
+            echo'Suppression réalisée avec succès
+            <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
+                <input type="submit" name="gestion_blog" value="Retour aux articles" />
+                </form></p>';
         }
         else
         {
@@ -311,7 +345,13 @@ switch($action)
             $blogManagerAdmin=new BlogManagerAdmin;
             $blogManagerAdmin->setUrl($_POST['donnees_structure_url']);
             $blogManagerAdmin->desactivateArticle();
-            echo'Désactivation réalisée avec succès';
+            echo'Désactivation réalisée avec succès
+            <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
+                <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
+                <input type="submit" name="gestion_blog" value="Retour aux articles" />
+                </form></p>';
         }
         else
         {
@@ -333,23 +373,27 @@ switch($action)
             // formulaire pour traduire
             $blog=new BlogAdmin;
 
-            $langageCountryAbbreviated = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
-            $blog->setLanguePaysAbrege($langageCountryAbbreviated);
+            if(!empty($_POST['gestion_blog_retour']))
+            {
+                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $blog->setPost($_POST);
+            }
+            else
+            {
+                $langageCountryAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
+            }
+            $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             $blog->setPluginId($pluginId);
             $blog->setAction($action);
             $blog->setSousAction($subAction);
             $blog->setblogId($blogMessagesId);
             $blog->setRacine($root);
-            if(!empty($_POST['gestion_blog_retour']))
-            {
-                $blog->setPost($_POST);
-            }
             echo $blog->formulaireBlogAdminAlimentationTraduction();
             echo'<script>
             var textarea = document.getElementById(\'message\');
             sceditor.create(textarea, {
             format: \'bbcode\',
-            style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+            style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
             locale: \'fr-FR\',
             toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
             });
@@ -362,8 +406,12 @@ switch($action)
             $blogAdminFormControl->setMetaTitle($_POST['metaTitle']);
             $blogAdminFormControl->setMetaDescription($_POST['metaDescription']);
             $blogAdminFormControl->setMetaUrl($_POST['url']);
+            $blogAdminFormControl->setPageTitle($_POST['pageTitle']);
+            $blogAdminFormControl->setPageMessage($_POST['message']);
+            $blogAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
+            $blogAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($blogAdminFormControl->errorsValidation()===true)
+            if($blogAdminFormControl->noErrorsValidation()===true)
             {
                 $blogManagerAdmin=new BlogManagerAdmin;
 
@@ -371,12 +419,11 @@ switch($action)
                 $blogManagerAdmin->setUrl($_POST['url']);
                 $blogManagerAdmin->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdmin->setMetaDescription($_POST['metaDescription']);
-                $blogManagerAdmin->setTitrePage($_POST['pageTitle']);
+                $blogManagerAdmin->setPageTitle($_POST['pageTitle']);
                 $blogManagerAdmin->setMessage($_POST['message']);
-                $blogManagerAdmin->setEtatIndexation($_POST['indexationState']);
-                $blogManagerAdmin->setEtatPublication($_POST['publicationState']);
-                $blogManagerAdmin->setPaysLanguesAbrege($_POST['langue_pays_abrege']);
-
+                $blogManagerAdmin->setIndexationStatus($_POST['indexationStatus']);
+                $blogManagerAdmin->setPublicationStatus($_POST['publicationStatus']);
+                $blogManagerAdmin->setCountryLanguageAbbreviated($_POST['langue_pays_abrege']);
                 $blogManagerAdmin->traductionArticle();
 
                 echo 'Traduction effectuée avec succès
@@ -395,6 +442,10 @@ switch($action)
                 $blogAdminFormControlView->setMetaTitle($_POST['metaTitle']);
                 $blogAdminFormControlView->setMetaDescription($_POST['metaDescription']);
                 $blogAdminFormControlView->setMetaUrl($_POST['url']);
+                $blogAdminFormControlView->setPageTitle($_POST['pageTitle']);
+                $blogAdminFormControlView->setPageMessage($_POST['message']);
+                $blogAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
+                $blogAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
                 $blogAdminFormControlView->showErrors();
 
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
@@ -407,8 +458,8 @@ switch($action)
                 <input type="hidden" name="metaDescription" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="pageTitle" value="'.$_POST['pageTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="indexationState" value="'.$_POST['indexationState'].'" class="valeur_action"/>
-                <input type="hidden" name="publicationState" value="'.$_POST['publicationState'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$_POST['blog_messages_id'].'" class="valeur_action"/>
                 <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>
@@ -419,6 +470,9 @@ switch($action)
         else
         {
             $group = $_POST['group'];
+            $scriptjs = [
+                        ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+                    ];
 
             echo'<p>Traduction :</p>
             <p>Veuillez sélectionner la langue et le pays des articles à traduire</p>
@@ -429,7 +483,7 @@ switch($action)
             <input type="hidden" name="blog_messages_id" value="'.$blogMessagesId.'" class="valeur_action"/>
             <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
-            include'plugins/multiLanguage/private/src/php/formulaire_langues.php';
+            include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_blog" value="Suivant" />
             </form></p>';
         }

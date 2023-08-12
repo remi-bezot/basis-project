@@ -1,12 +1,20 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\messaging\publics\views ;
+
+use \Core\hybrid\src\model\interfaces\DateClassInterface ;
+use \Core\hybrid\src\model\classes\DateClass ;
+
+use \Plugins\messaging\publics\src\model\interfaces\MessagingInterface ;
+use \Plugins\messaging\publics\src\model\classes\Messaging ;
+
 class ViewMessaging
 {
     public function __construct()
     {
     }
-    
+
     public function setLoggedUser($loggedUser)
     {
 	$this->loggedUser=$loggedUser;
@@ -43,7 +51,7 @@ class ViewMessaging
         return self::messagingAffectation()->listingEmail($this->loggedUser);
     }
     
-    private function dateClass(InterfaceDateClass $date)
+    private function dateClass(DateClassInterface $date)
     {
         $this->date=$date;
         return $this->date;

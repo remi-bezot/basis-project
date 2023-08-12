@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+namespace Plugins\messaging\publics\views ;
+
 class ViewMessagingForm
 {
     public function __construct()

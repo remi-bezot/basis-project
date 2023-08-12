@@ -81,7 +81,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $this->metaDescription=$metaDescription;
     }
 
-    public function setTitrePage($pageTitle)
+    public function setPageTitle($pageTitle)
     {
         $this->pageTitle=$pageTitle;
     }
@@ -91,7 +91,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $this->message=$message;
     }
 
-    public function setEtatIndexation($indexationStatus)
+    public function setIndexationStatus($indexationStatus)
     {
         $this->indexationStatus=$indexationStatus;
     }
@@ -101,7 +101,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $this->oldUrl=$oldUrl;
     }
 
-    public function setEtatPublication($publicationStatus)
+    public function setPublicationStatus($publicationStatus)
     {
         $this->publicationStatus=$publicationStatus;
     }
@@ -121,7 +121,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :countryLangageAbbreviated');
+            WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :countryLanguageAbbreviated');
         }
         return self::$articlesBlogManagerPrepare;
     }
@@ -134,7 +134,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
 
         $attributes = array(
             'blog_messages_url'=>$titleUrl,
-            'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated
+            'countryLanguageAbbreviated'=>$this->countryLanguageAbbreviated
             );
         $articlesBlogCommentairesManager = parent::getDbInstance()->execute($articlesBlogManagerPrepare,$attributes);
 
@@ -154,12 +154,12 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_messages
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE pays_langues_abrege = :countryLangageAbbreviated AND donnees_structure_etat IN(2,3)
+            WHERE pays_langues_abrege = :countryLanguageAbbreviated AND donnees_structure_etat IN(2,3)
             ) AS nb_ct
             FROM blog_messages
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE pays_langues_abrege = :countryLangageAbbreviated AND donnees_structure_etat IN(2,3)
+            WHERE pays_langues_abrege = :countryLanguageAbbreviated AND donnees_structure_etat IN(2,3)
             ORDER BY blog_messages_creation DESC');
         }
         return self::$articlesBlogAdminManagerPrepare;
@@ -182,14 +182,14 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         if(empty(self::$gestionArticlesBlogAdminManagerPrepare))
         {
             self::$gestionArticlesBlogAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT blog_messages_creation,
-            blog_messages_id, blog_messages_mise_jour, blog_messages_url,blog_messages_titre_page,blog_messages_etat,
+            blog_messages_id, blog_messages_mise_jour, blog_messages_url,blog_messages_page_title,blog_messages_message,
             donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
-            donnees_structure_url,blog_messages_message1_page,donnees_structure_id,donnees_structure_etat,
+            donnees_structure_url,blog_messages_message,donnees_structure_id,donnees_structure_etat,
             donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM blog_messages
-            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE blog_messages_id = :blog_messages_id
             ORDER BY blog_messages_creation DESC');
         }
@@ -213,14 +213,14 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         if(empty(self::$gestionArticlesTraductionBlogAdminManagerPrepare))
         {
             self::$gestionArticlesTraductionBlogAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT blog_messages_creation,
-            blog_messages_id, blog_messages_mise_jour, blog_messages_url,blog_messages_titre_page,blog_messages_etat,
+            blog_messages_id, blog_messages_mise_jour, blog_messages_url,blog_messages_page_title,blog_messages_message
             donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
-            donnees_structure_url,blog_messages_message1_page,donnees_structure_id,donnees_structure_etat,
+            donnees_structure_url,blog_messages_message,donnees_structure_id,donnees_structure_etat,
             donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM blog_messages
-            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE blog_messages_id = :blog_messages_id
             ORDER BY blog_messages_creation DESC');
         }
@@ -274,9 +274,9 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $blogUpdateSimplePrepare = parent::getDbInstance()->prepare('UPDATE blog_messages,donnees_structure
 	SET donnees_structure_fichier=:donnees_structure_fichier,donnees_structure_url=:donnees_structure_url,
         donnees_structure_titre_meta=:donnees_structure_titre_meta,donnees_structure_description_meta=:donnees_structure_description_meta,
-        donnees_structure_titre_page=:donnees_structure_titre_page,donnees_structure_message=:donnees_structure_message,
+        blog_messages_page_title=:blog_messages_page_title,blog_messages_message=:blog_messages_message,
         blog_messages_mise_jour=NOW(),donnees_structure_etat_indexation=:donnees_structure_etat_indexation,
-        blog_messages_etat : :etat,donnees_structure_etat=:etat
+        donnees_structure_etat=:etat
         WHERE blog_messages_id=:blog_messages_id AND donnees_structure_id=:donnees_structure_id');
         return $blogUpdateSimplePrepare;
     }
@@ -292,8 +292,8 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'blog_messages_id'=>$this->blogMessagesId,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
+            'blog_messages_page_title'=>$this->pageTitle,
+            'blog_messages_message'=>$this->message,
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'etat'=>$this->publicationStatus
             );
@@ -310,11 +310,11 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $insertSructuralDatasPrepare = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
         (donnees_structure_fichier,donnees_structure_url,donnees_structure_canonical,donnees_structure_etat,
-        donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
+        donnees_structure_titre_meta,donnees_structure_description_meta,blog_messages_page_title,blog_messages_message,
         donnees_structure_etat_indexation,donnees_structure_groupe,donnees_structure_langue_pays)
         SELECT :donnees_structure_fichier,:donnees_structure_url,:donnees_structure_canonical,:donnees_structure_etat,
-        :donnees_structure_titre_meta,:donnees_structure_description_meta,:donnees_structure_titre_page,
-        :donnees_structure_message,:donnees_structure_etat_indexation,
+        :donnees_structure_titre_meta,:donnees_structure_description_meta,:blog_messages_page_title,
+        :blog_messages_message,:donnees_structure_etat_indexation,
         (SELECT donnees_structure_groupe FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old),
         (SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old)');
         
@@ -325,8 +325,8 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
+            'blog_messages_page_title'=>$this->pageTitle,
+            'blog_messages_message'=>$this->message,
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'donnees_structure_url_old'=>$this->oldUrl
             );
@@ -340,9 +340,9 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
 
         $insertBlogMessagesPrepare = parent::getDbInstance()->prepare('INSERT INTO
         blog_messages
-        (blog_messages_url,blog_messages_etat,
+        (blog_messages_url,
         blog_messages_mise_jour,blog_messages_donnees_structure,blog_messages_creation,donnees_structure_langue_pays)
-        SELECT :blog_messages_url,:blog_messages_etat,
+        SELECT :blog_messages_url,
         NOW(),
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :blog_messages_url),
         (SELECT blog_messages_creation FROM blog_messages WHERE blog_messages_url = :blog_messages_url_old),
@@ -350,7 +350,6 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
 
         $attributes = array(
             'blog_messages_url'=>$this->blog_messages_url_old,
-            'blog_messages_etat'=>$this->publicationStatus,
             'blog_messages_url_old'=>$this->oldUrl
             );
         //$insertBlogMessages = parent::getDbInstance()->execute($insertBlogMessagesPrepare,$attributes);
@@ -365,14 +364,13 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         
         $updateBlogMessagesPrepare = parent::getDbInstance()->prepare('UPDATE blog_messages
         LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-	SET donnees_structure_etat_indexation=:etat_indexation,blog_messages_etat=:etat,donnees_structure_etat=:etat_indexation,
+	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat_indexation,
         donnees_structure_canonical=:canonical
         WHERE blog_messages_url=:blog_messages_url_old');
 
         $attributes = array(
             'blog_messages_url_old'=>$this->oldUrl,
             'etat_indexation'=>$indexationState,
-            'etat'=>$state,
             'canonical'=>$canonicalState
             );
         //$updateBlogMessages = parent::getDbInstance()->execute($updateBlogMessagesPrepare,$attributes);
@@ -385,7 +383,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         unset($canonicalState);
     }
 
-    public function blogAjout()
+    public function addArticles()
     {
         $addBlogPrepare = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
@@ -411,6 +409,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated
             );
+
         //$addBlog = parent::getDbInstance()->execute($addBlogPrepare,$attributes);
 
         unset($attributes);
@@ -439,48 +438,55 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
 
     public function deleteArticle()
     {
-        $deleteArticle = parent::getDbInstance()->prepare('DELETE FROM blog_messages
+        $deleteArticlePrepare = parent::getDbInstance()->prepare('DELETE FROM blog_messages
         WHERE blog_messages_url = :blog_messages_url');
 
-	$deleteArticle->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
-
-	//$deleteArticle->execute();
+        $attributes = array(
+            'blog_messages_url'=>$this->url
+            );
+        //$deleteArticle = parent::getDbInstance()->execute($deleteArticlePrepare,$attributes);
 
         //supprimé
         $status = 4;
         $indexationStatus = 2;
         $canonicalState = '';
 
-        $deleteArticle2 = parent::getDbInstance()->prepare('UPDATE donnees_structure
+        $updateStructuralDatasPrepare = parent::getDbInstance()->prepare('UPDATE donnees_structure
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
         donnees_structure_canonical=:canonical
         WHERE donnees_structure_url=:donnees_structure_url');
-
-        $deleteArticle2->bindParam(':donnees_structure_url',$this->url,PDO::PARAM_STR);
-        $deleteArticle2->bindParam(':etat',$status,PDO::PARAM_INT);
-        $deleteArticle2->bindParam(':etat_indexation', $indexationStatus,PDO::PARAM_INT);
-        $deleteArticle2->bindParam(':canonical',$canonicalState,PDO::PARAM_STR);
-	//$deleteArticle2->execute();
+        
+        $attributes = array(
+            'donnees_structure_url'=>$this->url,
+            'etat'=>$status,
+            'etat_indexation'=>$indexationStatus,
+            'canonical'=>$canonicalState
+            );
+        
+        //$updateStructuralDatas = parent::getDbInstance()->execute($updateStructuralDatasPrepare,$attributes);
     }
 
     public function desactivateArticle()
     {
         $desactivation = 2;
 
-        $blogDesactivate = parent::getDbInstance()->prepare('UPDATE blog_messages,donnees_structure
+        $allDesactivatePrepare = parent::getDbInstance()->prepare('UPDATE blog_messages,donnees_structure
         LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
 	SET donnees_structure_etat_indexation=:etat,blog_messages_etat=:etat,donnees_structure_etat=:etat
         WHERE blog_messages_url=:blog_messages_url AND donnees_structure_url=:donnees_structure_url');
-
-        $blogDesactivate->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
-        $blogDesactivate->bindParam(':donnees_structure_url',$this->url,PDO::PARAM_STR);
-        $blogDesactivate->bindParam(':etat',$desactivation,PDO::PARAM_INT);
-	//$blogDesactivate->execute();
+        
+        $attributes = array(
+            'blog_messages_url'=>$this->url,
+            'donnees_structure_url'=>$this->url,
+            'etat'=>$desactivation
+            );
+        
+        //$allDesactivate = parent::getDbInstance()->execute($allDesactivatePrepare,$attributes);
     }
 
     public function traductionArticle()
     {
-        $traductionArticle1 = parent::getDbInstance()->prepare('INSERT INTO
+        $insertStructuralDatasPrepare = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
         (donnees_structure_fichier,donnees_structure_url,donnees_structure_canonical,donnees_structure_etat,
         donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
@@ -491,29 +497,35 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         (SELECT donnees_structure_groupe FROM donnees_structure LEFT JOIN blog_messages ON blog_messages_donnees_structure = donnees_structure_id
         WHERE blog_messages_id = :blog_messages_id),
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :countryLangageAbbreviated)');
+        
+        $attributes = array(
+            'donnees_structure_fichier'=>$this->files,
+            'donnees_structure_url'=>$this->url,
+            'donnees_structure_canonical'=>$this->canonical,
+            'donnees_structure_etat'=>$this->publicationStatus,
+            'donnees_structure_titre_meta'=>$this->metaTitle,
+            'donnees_structure_description_meta'=>$this->metaDescription,
+            'donnees_structure_titre_page'=>$this->pageTitle,
+            'donnees_structure_message'=>$this->message,
+            'donnees_structure_etat_indexation'=>$this->indexationStatus,
+            'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated,
+            'blog_messages_id'=>$this->blogMessagesId
+            );
+        
+        //$insertStructuralDatas = parent::getDbInstance()->execute($insertStructuralDatasPrepare,$attributes);
 
-        $traductionArticle1->bindParam(':donnees_structure_fichier',$this->files,PDO::PARAM_STR);
-	$traductionArticle1->bindParam(':donnees_structure_url',$this->url,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_canonical',$this->canonical,PDO::PARAM_INT);
-        $traductionArticle1->bindParam(':donnees_structure_etat',$this->publicationStatus,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_titre_meta',$this->metaTitle,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_description_meta',$this->metaDescription,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_titre_page',$this->pageTitle,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_message',$this->message,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':donnees_structure_etat_indexation',$this->indexationStatus,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':countryLangageAbbreviated',$this->countryLanguageAbbreviated,PDO::PARAM_STR);
-        $traductionArticle1->bindParam(':blog_messages_id',$this->blogMessagesId,PDO::PARAM_STR);
-        //$traductionArticle1->execute();
-
-        $traductionArticle2 = parent::getDbInstance()->prepare('INSERT INTO
+        $insertArticlesPrepare = parent::getDbInstance()->prepare('INSERT INTO
         blog_messages
         (blog_messages_url,blog_messages_creation,blog_messages_donnees_structure,donnees_structure_langue_pays)
         SELECT :blog_messages_url,
         NOW(),
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :blog_messages_url),
         (SELECT pays_langues_id FROM pays_langues WHERE countryLangageAbbreviated = :countryLangageAbbreviated)');
-
-	$traductionArticle2->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
-	//$traductionArticle2->execute();
+        
+        $attributes = array(
+            'countryLangageAbbreviated'=>$this->url
+            );
+        
+        //$insertArticles = parent::getDbInstance()->execute($insertArticlesPrepare,$attributes);
     }
 }

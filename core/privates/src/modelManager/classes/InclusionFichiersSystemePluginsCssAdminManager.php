@@ -33,7 +33,7 @@ class InclusionFichiersSystemePluginsCssAdminManager implements InclusionFichier
     {
         if(empty(self::$plugins_elements_totaux_css))
         {
-	        self::$plugins_elements_totaux_css = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
+	    self::$plugins_elements_totaux_css = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
             plugins_elements_css_sous_decoupage,plugins_elements_css_chemin,plugins_elements_css_caracteristique,
             plugins_elements_css_types_extension,plugins_elements_css_ordre,plugins_id,plugins_type,
             media_nom,css_taille_variable,plugins_elements_css_plugin

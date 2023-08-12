@@ -29,15 +29,14 @@ class MetaDataManager implements MetaDataManagerInterface
         if(empty(self::$metaDataPrepare))
         {
             self::$metaDataPrepare = self::getDbInstance()->prepare('SELECT
-                donnees_structure_id,donnees_structure_fichier,donnees_structure_titre_meta,
-                donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
-                donnees_structure_etat
+                donnees_structure_id,donnees_structure_fichier,donnees_structure_url,donnees_structure_titre_meta,
+                donnees_structure_description_meta,
+                donnees_structure_etat,donnees_structure_etat_indexation
             FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_groupe = (SELECT donnees_structure_groupe FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE donnees_structure_url = :donnees_structure_url
-            AND pays_langues_abrege = :pays_langues_abrege)');
+            WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege)');
         }
         return self::$metaDataPrepare;
     }

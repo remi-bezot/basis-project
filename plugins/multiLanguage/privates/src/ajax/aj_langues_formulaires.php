@@ -1,20 +1,20 @@
 <?php
 header('content-type: text/html; charset=utf-8');
 
-include $_SERVER['DOCUMENT_ROOT'].'/core/private/src/php/includes_generales_prive.php';
+include $_SERVER['DOCUMENT_ROOT'].'/core/privates/src/php/includes_generales_prive.php';
 
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 $arrays = new Arrays;
 
 $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/admin_traduction.txt");
 
-$postUrl = $_POST['url_c'];
+//$postUrl = $_POST['url_c'];
 
-use \Plugins\multiLanguage\private\src\model\LangueSelectionneeAdmin ;
+use \Plugins\multiLanguage\privates\src\model\classes\LangueSelectionneeAdmin ;
 
 $LangueSelectionnee=new LangueSelectionneeAdmin;
 $LangueSelectionnee->setTableau($array);
-$LangueSelectionnee->setPostUrl($postUrl);
-$return=$LangueSelectionnee->langueSelectionneeFormulaireAdmin();
+//$LangueSelectionnee->setPostUrl($postUrl);
+$return=$LangueSelectionnee->languageSelectedFormAdmin();
 
 echo json_encode($return);

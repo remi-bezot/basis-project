@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Core\privates\src\modelManager\interfaces ;
+namespace Core\privates\src\modelManager\classes ;
 
 use \Core\privates\src\modelManager\interfaces\InclusionFichiersSystemPluginsAdminManagerInterface ;
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;

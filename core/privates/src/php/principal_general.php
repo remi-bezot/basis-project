@@ -11,7 +11,7 @@ if(empty($_POST['action']))
 }
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 
-use \Core\private\src\model\InclusionFichiersSystemePluginsAdmin ;
+use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
 
 $inclusionfichierssystemeplugins1 = new InclusionFichiersSystemePluginsAdmin;
 $inclusionfichierssystemeplugins1->setPartieSite(2);
@@ -130,7 +130,7 @@ switch($action)
 
                     $.ajax({
                         type: 'POST',
-                        url: "modules/private/installation/ajax/installation_plugins.php",
+                        url: "modules/privates/installation/ajax/installation_plugins.php",
                         dataType: 'json', // JSON
                         data: 'dossier='+page_cou, 
                     }).done(function(arg)
@@ -144,7 +144,7 @@ switch($action)
 
                             $.ajax({
                                 type: 'POST',
-                                url: "modules/private/installation/ajax/installation_plugins.php",
+                                url: "modules/privates/installation/ajax/installation_plugins.php",
                                 dataType: 'json', // JSON
                                 data: 'dossier='+page_cou+'&plugins='+plugins,
                             }).done(function(arg)

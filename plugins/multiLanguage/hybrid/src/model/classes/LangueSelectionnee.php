@@ -8,9 +8,12 @@ use \Core\hybrid\src\model\classes\GestionUrlLangues ;
 use Plugins\multiLanguage\hybrid\src\modelManager\interfaces\LangueSelectionneeManagerInterface ;
 use Plugins\multiLanguage\hybrid\src\modelManager\classes\LangueSelectionneeManager ;
 use Plugins\multiLanguage\hybrid\src\model\interfaces\LangueSelectionneeInterface ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class LangueSelectionnee implements LangueSelectionneeInterface
 {
+    use CountryLanguageTrait;
+
     private $languageSelectedManager;
     private $countryLanguageAbbreviated;
 
@@ -104,11 +107,6 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         return self::getLangueSelectionneeManager()->langueSelectionneeFormulairesManager();
     }
 
-    protected function setlangueSelectionneeFormulairesTraductionManager()
-    {
-        return self::getLangueSelectionneeManager()->langueSelectionneeFormulairesTraductionManager($this->group);
-    }
-
     public function setpaysSelectionneeFormulairesManager()
     {
         return self::getLangueSelectionneeManager()->paysSelectionneeFormulairesManager();
@@ -117,6 +115,11 @@ class LangueSelectionnee implements LangueSelectionneeInterface
     protected function setpaysSelectionneeFormulairesTraductionManager()
     {
         return self::getLangueSelectionneeManager()->paysSelectionneeFormulairesTraductionManager($this->group);
+    }
+    
+    protected function setlangueSelectionneeFormulairesTraductionManager()
+    {
+        return self::getLangueSelectionneeManager()->langueSelectionneeFormulairesTraductionManager($this->group);
     }
     
     protected function langueSelectionneeValeurAttribuee()
@@ -202,15 +205,27 @@ class LangueSelectionnee implements LangueSelectionneeInterface
     
     public function languageCountrySelected()
     {
-        if(!empty($this->post['langues_formulaires']) && !empty($this->post['pays_formulaires']))
+        if(!empty($this->post['languagesForm']) && !empty($this->post['countriesForm']))
         {
-            if(!empty($this->post['langues_formulaires']))
+            if(!empty($this->post['languagesForm']))
             {
-                $langue = $this->post['langues_formulaires'];
+                $langue = $this->post['languagesForm'];
             }
-            if(!empty($this->post['pays_formulaires']))
+            if(!empty($this->post['countriesForm']))
             {
-                $pays = $this->post['pays_formulaires'];
+                $pays = $this->post['countriesForm'];
+            }
+            $langageCountryAbbreviated = "$langue-$pays";
+        }
+        elseif(!empty($this->post['languagesTranslationForm']) && !empty($this->post['countriesTranslationForm']))
+        {
+            if(!empty($this->post['languagesTranslationForm']))
+            {
+                $langue = $this->post['languagesTranslationForm'];
+            }
+            if(!empty($this->post['countriesTranslationForm']))
+            {
+                $pays = $this->post['countriesTranslationForm'];
             }
             $langageCountryAbbreviated = "$langue-$pays";
         }

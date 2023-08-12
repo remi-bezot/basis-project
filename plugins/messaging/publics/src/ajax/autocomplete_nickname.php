@@ -1,9 +1,10 @@
 <?php
+include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 
-include '../../../../includes_generales.php';
-$db = PDO2::getInstance();
-
+use \Core\hybrid\src\model\classes\Filter ;
 $filter = new Filter;
+
+use \Plugins\messaging\publics\src\model\classes\Messaging ;
 $messaging = new Messaging;
 //si search pas vide
 if(!empty($filter->filterDatas($_POST['search'])))

@@ -8,6 +8,10 @@ use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
 use \Core\hybrid\src\model\classes\NumberingManagement ;
 use \Core\hybrid\src\model\interfaces\NumberingManagementInterface ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
+use \Core\publics\src\model\classes\FormatageTextes ;
+use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
+use \Core\hybrid\src\model\classes\GestionBbCode ;
 
 class Pages
 {
@@ -57,7 +61,7 @@ class Pages
         $this->titre_url=$titre_url;
     }
 
-    public function setLanguePaysAbrege($langageCountryAbbreviated)
+    public function setCountryLanguageAbbreviated($langageCountryAbbreviated)
     {
         $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }

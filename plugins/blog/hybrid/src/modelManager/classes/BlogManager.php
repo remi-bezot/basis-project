@@ -23,7 +23,7 @@ class BlogManager implements BlogManagerInterface
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
     
-    public function setLanguePaysAbrege($countryLanguageAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }

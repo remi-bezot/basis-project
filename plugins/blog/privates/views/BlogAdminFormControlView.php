@@ -1,16 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Plugins\blog\private\views ;
+namespace Plugins\blog\privates\views ;
 
-use \Plugins\blog\private\src\model\BlogAdminFormControlInterface ;
-use \Plugins\blog\private\src\model\BlogAdminFormControl ;
+use \Plugins\blog\privates\src\model\interfaces\BlogAdminFormControlInterface ;
+use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl ;
 
 class BlogAdminFormControlView
 {
     private $metaUrl;
     private $metaTitle;
     private $metaDescription;
+    private $pageTitle;
+    private $pageMessage;
+    private $indexationStatus;
+    private $publicationStatus;
         
     protected function blogAdminFormControl(BlogAdminFormControlInterface $blogAdminFormControl)
     {
@@ -39,6 +43,31 @@ class BlogAdminFormControlView
         $this->metaUrl=$metaUrl;
     }
     
+    public function setOldUrl($oldUrl)
+    {
+        $this->oldUrl=$oldUrl;
+    }
+    
+    public function setPageTitle($pageTitle)
+    {
+        $this->pageTitle=$pageTitle;
+    }
+    
+    public function setPageMessage($pageMessage)
+    {
+        $this->pageMessage=$pageMessage;
+    }
+    
+    public function setIndexationStatus($indexationStatus)
+    {
+        $this->indexationStatus=$indexationStatus;
+    }
+    
+    public function setPublicationStatus($publicationStatus)
+    {
+        $this->publicationStatus=$publicationStatus;
+    }
+    
     public function setGroup($group)
     {
         $this->group=$group;
@@ -52,44 +81,73 @@ class BlogAdminFormControlView
     
     private function nbErrors()
     {
-        return $this->blogAdminFormControlAffectation()->nbErrors($this->metaTitle,$this->metaDescription,$this->metaUrl);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $blogAdminFormControlAffectation->nbErrors();
     }
 
     private function errorsListing()
     {
-        return $this->blogAdminFormControlAffectation()->errorsListing($this->metaTitle,$this->metaDescription,$this->metaUrl);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $blogAdminFormControlAffectation->errorsListing();
     }
 
     private function checkHomePageErrors()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageErrors($this->group,$this->langageCountryId);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setGroup($this->group);
+        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $blogAdminFormControlAffectation->checkHomePageErrors();
     }
 
     private function checkHomePageErrorsDesactivate()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageErrorsDesactivate($this->group,$this->langageCountryId);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setGroup($this->group);
+        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $blogAdminFormControlAffectation->checkHomePageErrorsDesactivate();
     }
 
     private function errorsListingDelete()
     {
-        return $this->blogAdminFormControlAffectation()->ErrorsListingDelete($this->group,$this->langageCountryId);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setGroup($this->group);
+        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $blogAdminFormControlAffectation->ErrorsListingDelete();
     }
 
     private function checkHomePageShowDesactivate()
     {
-        return $this->blogAdminFormControlAffectation()->checkHomePageShowDesactivate($this->group,$this->langageCountryId);
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setGroup($this->group);
+        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $blogAdminFormControlAffectation->checkHomePageShowDesactivate();
     }
     
     private function errorsListingDesactivate()
     {
-        return $this->blogAdminFormControlAffectation()->errorsListingDesactivate();
+        return self::blogAdminFormControlAffectation()->errorsListingDesactivate();
     }
 
     //begin part add
     public function showErrors()
     {
         echo '<p>Il existe '.self::nbErrors().' erreurs';
-        
         foreach(self::errorsListing() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";

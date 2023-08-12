@@ -102,6 +102,7 @@ class PagesAdmin extends Pages
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_suppression" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_groupe" value="'.$pagesAdminDatas->donnees_structure_groupe.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_id" value="'.$pagesAdminDatas->donnees_structure_langue_pays.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$pagesAdminDatas->pays_langues_abrege.'" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
@@ -113,6 +114,7 @@ class PagesAdmin extends Pages
                 $partie2[$this->numberPages].= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_desactivation" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_groupe" value="'.$pagesAdminDatas->donnees_structure_groupe.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_id" value="'.$pagesAdminDatas->donnees_structure_langue_pays.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$pagesAdminDatas->pays_langues_abrege.'" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
@@ -209,8 +211,8 @@ class PagesAdmin extends Pages
                     $valeur['titre_page']=$datas->donnees_structure_titre_page;
                     $valeur['message']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
-                    $valeur['etat_indexation']=$datas->donnees_structure_etat_indexation;
-                    $valeur['etat_publication']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatus']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatus']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_home']=$datas->donnees_structure_home;
 
                     $tableau[$datas->pages_id]=1;
@@ -242,8 +244,8 @@ class PagesAdmin extends Pages
                     $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
                     $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStateDb']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
                     
                     $tableau[$datas->pages_id]=1;
@@ -266,8 +268,8 @@ class PagesAdmin extends Pages
                     $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
                     $valeur['messageDb']=$datas->donnees_structure_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStateDb']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
                     
                     $tableau[$datas->pages_id]=1;
@@ -280,8 +282,9 @@ class PagesAdmin extends Pages
             $valeur['metaDescription'] = $_POST['metaDescription'];
             $valeur['pageTitle'] = $_POST['pageTitle'];
             $valeur['message'] = $_POST['message'];
-            $valeur['indexationState'] = $_POST['indexationState'];
-            $valeur['publicationState'] = $_POST['publicationState'];
+            $valeur['indexationStatus'] = $_POST['indexationState'];
+            $valeur['publicationStatus'] = $_POST['publicationState'];
+            $valeur['sous_action'] = $_POST['sous_action'];
 
             //$valeur = $this->post;
 
@@ -318,49 +321,53 @@ class PagesAdmin extends Pages
                 <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
         <p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractères) : </label><br/>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexer :</p>
-        <p>';
+        <p>Indexation :';
 
         if($donneesStructureEtatIndexation == 1)
         {
-            $retour.='<input type="radio" id="yes" name="etat_indexation" value="1" checked>';
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }
+        elseif($donneesStructureEtatIndexation == 2)
+        {
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2" checked>
+            <label for="no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="etat_indexation" value="1">';
-        }
-        $retour.='<label for="yes">Oui</label>';
-        if($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="no" name="etat_indexation" value="2" checked>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="no" name="etat_indexation" value="2">';
-        }
-        $retour.='<label for="no">Non</label></p>';
-        
-        $retour.='<p>Visible :</p>
-        <p>';
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }        
+        $retour.='<p>Visible :';
 
         if($statePublication == 2)
         {
-            $retour.='<input type="radio" id="yes" name="etat_publication" value="2" checked>';
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
+        }
+        
+        elseif($statePublication == 3)
+        {
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
+            <label for="etat_publication_no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="etat_publication" value="2">';
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
         }
-        $retour.='<label for="yes">Oui</label>';
-        if($statePublication == 3)
-        {
-            $retour.='<input type="radio" id="no" name="etat_publication" value="3" checked>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="no" name="etat_publication" value="3">';
-        }
-        $retour.='<label for="no">Non</label></p>';
         
         $retour.='</fieldset>
         <fieldset>
@@ -392,8 +399,8 @@ class PagesAdmin extends Pages
             $descriptionMetaFormulaires = $val['meta_description'];
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['etat_indexation'];
-            $statePublication = $val['etat_publication'];
+            $donneesStructureEtatIndexation = $val['indexationStatus'];
+            $statePublication = $val['publicationStatus'];
             $donneesStructureHome = $val['donnees_structure_home'];
             if($this->donneesStructureId == '')
             {
@@ -405,7 +412,7 @@ class PagesAdmin extends Pages
             }
 
             $donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="'.$donneesStructureId.'" class="valeur_action"/>';
-            $id = '<input type="hidden" name="pages_id" value="'.$this->pagesId.'" class="valeur_action"/>';
+            $id = '<input type="hidden" name="pagesId" value="'.$this->pagesId.'" class="valeur_action"/>';
             
             return self::formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$statePublication,$donneesStructureHome);
         }
@@ -440,15 +447,15 @@ class PagesAdmin extends Pages
         <p><label for="metaDescription">Meta description * : </label><br/>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
         <p>Indexation :</p>
-        <p><input type="radio" id="yes" name="etat_indexation" value="1" checked>
+        <p><input type="radio" id="yes" name="indexationStatus" value="1" checked>
         <label for="yes">Oui</label>
-        <input type="radio" id="no" name="etat_indexation" value="2">
+        <input type="radio" id="no" name="indexationStatus" value="2">
         <label for="no">Non</label></p>
         <p>Visible :</p>
         <p>
-        <input type="radio" id="yes" name="etat_publication" value="2" checked>
+        <input type="radio" id="yes" name="publicationStatus" value="2" checked>
         <label for="yes">Oui</label>
-        <input type="radio" id="no" name="etat_publication" value="3">
+        <input type="radio" id="no" name="publicationStatus" value="3">
         <label for="no">Non</label></p>
         </fieldset>
         <fieldset>
@@ -475,8 +482,8 @@ class PagesAdmin extends Pages
             $descriptionMetaFormulaires = $val['meta_description'];
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['etat_indexation'];
-            $blogPublication = $val['etat_publication'];
+            $donneesStructureEtatIndexation = $val['indexationStatus'];
+            $blogPublication = $val['publicationStatus'];
 
             return self::formulairePagesAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
         }
@@ -493,7 +500,7 @@ class PagesAdmin extends Pages
         <input type="hidden" name="sous_action" value="gestion_pages_traduction3" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
         <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
-        <input type="hidden" name="blog_messages_id" value="'.$this->blogId.'" class="valeur_action"/>
+        <input type="hidden" name="pagesId" value="'.$this->pagesId.'" class="valeur_action"/>
         <input type="hidden" name="group" value="'.$this->group.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Traduire" />
         <input type="reset" value="Réinitialiser">';
@@ -554,46 +561,46 @@ class PagesAdmin extends Pages
         <p>Indexation :';
         if($donneesStructureEtatIndexation == 1)
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1" checked>
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2">
+            <input type="radio" id="no" name="indexationStatus" value="2">
             <label for="no">Non</label>';
         }
         elseif($donneesStructureEtatIndexation == 2)
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1">
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2" checked>
+            <input type="radio" id="no" name="indexationStatus" value="2" checked>
             <label for="no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1" checked>
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2">
+            <input type="radio" id="no" name="indexationStatus" value="2">
             <label for="no">Non</label>';
         }
         $retour.='<p>Visible : ';
 
         if($blogPublication == 2)
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2" checked>
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3">
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
             <label for="etat_publication_no">Non</label>';
         }
         elseif($blogPublication == 3)
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2">
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3" checked>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
             <label for="etat_publication_no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2" checked>
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3">
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
             <label for="etat_publication_no">Non</label>';
             
             
@@ -622,8 +629,8 @@ class PagesAdmin extends Pages
         $descriptionMetaFormulairesDb = $val['metaDescriptionDb'];
         $titrePageFormulairesDb = $val['pageTitleDb'];
         $messageFormulairesDb = $val['messageDb'];
-        $donneesStructureEtatIndexationDb = $val['indexationStateDb'];
-        $blogPublicationDb = $val['publicationStateDb'];
+        $donneesStructureEtatIndexationDb = $val['indexationStatusDb'];
+        $blogPublicationDb = $val['publicationStatusDb'];
 
         if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
         {
@@ -633,8 +640,8 @@ class PagesAdmin extends Pages
             $descriptionMetaFormulaires = $val['metaDescription'];
             $titrePageFormulaires = $val['pageTitle'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['IndexationState'];
-            $blogPublication = $val['publicationState'];
+            $donneesStructureEtatIndexation = $val['IndexationStatus'];
+            $blogPublication = $val['publicationStatus'];
             $retour = self::formulairePagesAdminTraductionOrigine($fichiersFormulairesDb,$urlFormulairesDb,$titreMetaFormulairesDb,$descriptionMetaFormulairesDb,$titrePageFormulairesDb,$messageFormulairesDb,$donneesStructureEtatIndexationDb,$blogPublicationDb);
             $retour .= self::formulairePagesAdminTraduction($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
             return $retour;

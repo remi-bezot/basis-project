@@ -1,20 +1,14 @@
 <?php
-
-include '../../../../includes_generales.php';
+include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
 
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
 
-$traduction_statique_blog = filetotab("../../../../traduction_statique_blog.txt");
-$tableau_configuration_blog = filetotab("../../../../tableau_configuration_blog.txt");
+$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/traduction_statique_blog.txt");
+$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';
-//print_r($_POST);
-/*
-$titre_url = $_POST['titre_url'];
-$explode_url = explode(',',$titre_url);
-$langue_pays_abrege=$_POST['langue_pays_abrege'];
-*/
+
 if(!empty($_POST['memory']))
 {
     $memory = $_POST['memory'];
@@ -25,6 +19,9 @@ else
 }
 
 //$authentificationView=new AuthentificationView;
+use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser ;
+use \Plugins\membersShip\hybrid\src\model\classes\User ;
+use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
 
 switch($action) //1er switch
 {

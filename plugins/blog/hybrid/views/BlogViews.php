@@ -2,9 +2,9 @@
 declare(strict_types=1);
 namespace Plugins\blog\hybrid\views ;
 
-use \Plugins\blog\hybrid\src\model\BlogInterface ;
-use \Plugins\blog\hybrid\src\model\Blog ;
-use \Plugins\multiLanguage\hybrid\src\model\CountryLanguageTrait ;
+use \Plugins\blog\hybrid\src\model\interfaces\BlogInterface ;
+use \Plugins\blog\hybrid\src\model\classes\Blog ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class BlogViews
 {
@@ -45,9 +45,9 @@ class BlogViews
         return $this->urlTitle;
     }
     
-    public function setLanguePaysAbrege($countryLanguageAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setBlog(BlogInterface $Blog)

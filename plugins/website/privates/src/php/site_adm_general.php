@@ -1,6 +1,12 @@
 <?php
-use \Plugins\website\private\src\model\PagesAdmin ;
-use \Plugins\multiLanguage\hybrid\src\model\LangueSelectionnee ;
+use \Plugins\website\privates\src\model\classes\PagesAdmin ;
+use \Plugins\website\privates\src\model\classes\PagesAdminFormControl ;
+use \Plugins\website\privates\views\PagesAdminFormControlView ;
+use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin ;
+use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
+use \Core\hybrid\src\model\classes\FormatagePost ;
+
+$formatagePost = new FormatagePost;
 
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
@@ -26,12 +32,16 @@ switch($action) //1er switch
 
     case"gestion_pages_p1":
 
+        $scriptjs =
+            [
+                ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+            ];
         echo'<p>Gestion des pages :</p>
         <p>Veuillez sélectionner la langue et le pays des pages à afficher</p>
         <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>';
-        include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/private/src/php/formulaire_langues.php';
+        include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues.php';
         echo'<input type="submit" name="pagesNext" value="Suivant" />
         </form></p>';
 
@@ -72,7 +82,7 @@ switch($action) //1er switch
             if(!empty($_POST['langue_pays_abrege']))
             {
                 $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-                $pages->setLanguePaysAbrege($langageCountryAbbreviated);
+                $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             }
 
             $pages->setPluginId($pluginId);
@@ -97,26 +107,30 @@ switch($action) //1er switch
         }
         else
         {
-            $pagesAdminFormControl=new PagesAdminFormControl;
-            $pagesAdminFormControl->setMetaTitle($_POST['metaTitle']);
-            $pagesAdminFormControl->setMetaDescription($_POST['metaDescription']);
-            $pagesAdminFormControl->setMetaUrl($_POST['url']);
-            $pagesAdminFormControl->setPagesId($_POST['pages_id']);
-            $pagesAdminFormControl->setOldUrl($_POST['ancienne_url']);
+            $pagesAdminFormControl=new PagesAdminFormControl;   
+            $pagesAdminFormControl->setMetaTitle($formatagePost->postEmpty($_POST['metaTitle']));
+            $pagesAdminFormControl->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
+            $pagesAdminFormControl->setMetaUrl($formatagePost->postEmpty($_POST['url']));
+            $pagesAdminFormControl->setPagesId($formatagePost->postEmpty($_POST['pagesId']));
+            $pagesAdminFormControl->setOldUrl($formatagePost->postEmpty($_POST['ancienne_url']));
+            $pagesAdminFormControl->setPageTitle($_POST['titre_page']);
+            $pagesAdminFormControl->setPageMessage($_POST['message']);
+            $pagesAdminFormControl->setIndexationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
+            $pagesAdminFormControl->setPublicationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
 
-            if($pagesAdminFormControl->errorsValidation()==true)
+            if($pagesAdminFormControl->noErrorsValidation()==true)
             {
                 $pagesManagerAdminUpdate=new PagesManagerAdmin;
                 $pagesManagerAdminUpdate->setDonneesStructureId($_POST['donnees_structure_id']);
-                $pagesManagerAdminUpdate->setPagesId($_POST['pages_id']);
+                $pagesManagerAdminUpdate->setPagesId($_POST['pagesId']);
                 $pagesManagerAdminUpdate->setFichiers($_POST['fichiers']);
                 $pagesManagerAdminUpdate->setUrl($_POST['url']);
                 $pagesManagerAdminUpdate->setMetaTitle($_POST['metaTitle']);
                 $pagesManagerAdminUpdate->setMetaDescription($_POST['metaDescription']);
-                $pagesManagerAdminUpdate->setTitrePage($_POST['titre_page']);
+                $pagesManagerAdminUpdate->setPageTitle($_POST['titre_page']);
                 $pagesManagerAdminUpdate->setMessage($_POST['message']);
-                $pagesManagerAdminUpdate->setEtatIndexation($_POST['etat_indexation']);
-                $pagesManagerAdminUpdate->setEtatPublication($_POST['etat_publication']);
+                $pagesManagerAdminUpdate->setIndexationStatus($_POST['indexationStatus']);
+                $pagesManagerAdminUpdate->setPublicationStatus($_POST['publicationStatus']);
 
                 if($_POST['url']==$_POST['ancienne_url'])
                 {
@@ -135,12 +149,22 @@ switch($action) //1er switch
                 <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
-                <input type="submit" name="gestion_pages" value="Modifier avec les mêmes informations" />
+                <input type="submit" name="gestion_pages" value="Retour aux pages" />
                 </form></p>';
             }
             else
             {
-                $pagesAdminFormControl->showErrors();
+                $pagesAdminFormControlViews = new PagesAdminFormControlView;
+                $pagesAdminFormControlViews->setMetaTitle($_POST['metaTitle']);
+                $pagesAdminFormControlViews->setMetaDescription($_POST['metaDescription']);
+                $pagesAdminFormControlViews->setMetaUrl($_POST['url']);
+                $pagesAdminFormControlViews->setPageTitle($_POST['titre_page']);
+                $pagesAdminFormControlViews->setPageMessage($_POST['message']);
+                $pagesAdminFormControlViews->setIndexationStatus($_POST['indexationStatus']);
+                $pagesAdminFormControlViews->setPublicationStatus($_POST['publicationStatus']);
+                //$blogAdminFormControlViews->setBlogMessagesId($_POST['blog_messages_id']);
+                $pagesAdminFormControlViews->setOldUrl($_POST['ancienne_url']);
+                $pagesAdminFormControlViews->showErrors();
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_pages_retour" class="valeur_action"/>
@@ -151,20 +175,17 @@ switch($action) //1er switch
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_id" value="'.$_POST['donnees_structure_id'].'" class="valeur_action"/>
-                <input type="hidden" name="blog_messages_id" value="'.$_POST['blog_messages_id'].'" class="valeur_action"/>
+                <input type="hidden" name="pagesId" value="'.$_POST['pagesId'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="ancienne_url" value="'.$_POST['ancienne_url'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_publication" value="'.$_POST['etat_publication'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_home" value="'.$_POST['donnees_structure_home'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_pages" value="Retour" />
                 </form>';
             }
-            
         }
-
     break;
 
     case"gestion_pages_creation":
@@ -174,7 +195,7 @@ switch($action) //1er switch
         if(empty($_POST['gestion_pages_transmission']))
         {
             $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-            $pages->setLanguePaysAbrege($langageCountryAbbreviated);
+            $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             $pages->setPluginId($pluginId);
             $pages->setAction($action);
 
@@ -201,6 +222,10 @@ switch($action) //1er switch
             $pagesAdminFormControl->setMetaTitle($_POST['metaTitle']);
             $pagesAdminFormControl->setMetaDescription($_POST['metaDescription']);
             $pagesAdminFormControl->setMetaUrl($_POST['url']);
+            $pagesAdminFormControl->setPageTitle($_POST['titre_page']);
+            $pagesAdminFormControl->setPageMessage($_POST['message']);
+            $pagesAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
+            $pagesAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
             if($pagesAdminFormControl->errorsValidation()===true)
             {
@@ -209,20 +234,19 @@ switch($action) //1er switch
                 $pagesManagerAdminAjout->setUrl($_POST['url']);
                 $pagesManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
                 $pagesManagerAdminAjout->setMetaDescription($_POST['metaDescription']);
-                $pagesManagerAdminAjout->setTitrePage($_POST['titre_page']);
+                $pagesManagerAdminAjout->setPageTitle($_POST['titre_page']);
                 $pagesManagerAdminAjout->setMessage($_POST['message']);
-                $pagesManagerAdminAjout->setEtatIndexation($_POST['etat_indexation']);
-                $pagesManagerAdminAjout->setEtatPublication($_POST['etat_indexation']);
-                $pagesManagerAdminAjout->setPaysLanguesAbrege($_POST['langue_pays_abrege']);          
-
+                $pagesManagerAdminAjout->setIndexationStatus($_POST['indexationStatus']);
+                $pagesManagerAdminAjout->setPublicationStatus($_POST['publicationStatus']);
+                $pagesManagerAdminAjout->setCountryLanguageAbbreviated($_POST['langue_pays_abrege']);          
                 $pagesManagerAdminAjout->pagesAjout();
-    
+
                 echo 'Ajout effectué avec succès
                 <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_p2" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
-                <input type="submit" name="gestion_blog" value="Ajout avec les mêmes informations" />
+                <input type="submit" name="gestion_blog" value="Retour aux pages" />
                 </form></p>';
             }
             else
@@ -231,6 +255,10 @@ switch($action) //1er switch
                 $pagesAdminFormControlView->setMetaTitle($_POST['metaTitle']);
                 $pagesAdminFormControlView->setMetaDescription($_POST['metaDescription']);
                 $pagesAdminFormControlView->setMetaUrl($_POST['url']);
+                $pagesAdminFormControlView->setPageTitle($_POST['titre_page']);
+                $pagesAdminFormControlView->setPageMessage($_POST['message']);
+                $pagesAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
+                $pagesAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
                 $pagesAdminFormControlView->showErrors();
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
@@ -242,8 +270,8 @@ switch($action) //1er switch
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_indexation" value="'.$_POST['etat_indexation'].'" class="valeur_action"/>
-                <input type="hidden" name="etat_publication" value="'.$_POST['etat_publication'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="submit" name="gestion_pages" value="Retour" />
                 </form>';
@@ -284,7 +312,13 @@ switch($action) //1er switch
             $pagesManagerAdmin=new PagesManagerAdmin;
             $pagesManagerAdmin->setUrl($_POST['url']);
             $pagesManagerAdmin->deletePages();
-            echo'Suppression réalisée avec succès';
+            echo'Suppression réalisée avec succès
+                <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
+                <input type="submit" name="gestion_pages" value="Retour aux pages" />
+                </form></p>';
         }
         else
         {
@@ -307,7 +341,13 @@ switch($action) //1er switch
             $pagesManagerAdmin=new PagesManagerAdmin;
             $pagesManagerAdmin->setUrl($_POST['donnees_structure_url']);
             $pagesManagerAdmin->desactivatePages();
-            echo'Désactivation réalisée avec succès';
+            echo'Désactivation réalisée avec succès
+            <p><form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                <input type="hidden" name="action" value="gestion_pages_p2" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
+                <input type="submit" name="gestion_pages" value="Retour aux pages" />
+                </form></p>';
         }
         else
         {
@@ -329,17 +369,22 @@ switch($action) //1er switch
             // formulaire pour traduire
             $pages=new PagesAdmin;
 
-            $langageCountryAbbreviated = ''.$_POST['languesTraduction'].'-'.$_POST['paysTraduction'].'';
-            $pages->setLanguePaysAbrege($langageCountryAbbreviated);
+            if(!empty($_POST['gestion_pages_retour']))
+            {
+                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $blog->setPost($_POST);
+            }
+            else
+            {
+                $langageCountryAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
+            }
+            $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
             $pages->setPluginId($pluginId);
             $pages->setAction($action);
             $pages->setSousAction($sousAction);
             $pages->setPagesId($pagesId);
-            $pages->setRacine($racine);
-            if(!empty($_POST['gestion_pages_retour']))
-            {
-                $pages->setPost($_POST);
-            }
+            $pages->setRacine($root);
+
             echo $pages->formulairePagesAdminAlimentationTraduction();
             echo'<script>
                 var textarea = document.getElementById(\'message\');
@@ -358,8 +403,12 @@ switch($action) //1er switch
             $pagesAdminFormControl->setMetaTitle($_POST['metaTitle']);
             $pagesAdminFormControl->setMetaDescription($_POST['metaDescription']);
             $pagesAdminFormControl->setMetaUrl($_POST['url']);
+            $pagesAdminFormControl->setPageTitle($_POST['pageTitle']);
+            $pagesAdminFormControl->setPageMessage($_POST['message']);
+            $pagesAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
+            $pagesAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($pagesAdminFormControl->errorsValidation()===true)
+            if($pagesAdminFormControl->noErrorsValidation()===true)
             {
                 $pagesManagerAdmin=new PagesManagerAdmin;
 
@@ -367,12 +416,11 @@ switch($action) //1er switch
                 $pagesManagerAdmin->setUrl($_POST['url']);
                 $pagesManagerAdmin->setMetaTitle($_POST['metaTitle']);
                 $pagesManagerAdmin->setMetaDescription($_POST['metaDescription']);
-                $pagesManagerAdmin->setTitrePage($_POST['pageTitle']);
+                $pagesManagerAdmin->setPageTitle($_POST['pageTitle']);
                 $pagesManagerAdmin->setMessage($_POST['message']);
-                $pagesManagerAdmin->setEtatIndexation($_POST['indexationState']);
-                $pagesManagerAdmin->setEtatPublication($_POST['publicationState']);
-                $pagesManagerAdmin->setPaysLanguesAbrege($_POST['langue_pays_abrege']);
-         
+                $pagesManagerAdmin->setIndexationStatus($_POST['indexationStatus']);
+                $pagesManagerAdmin->setPublicationStatus($_POST['publicationStatus']);
+                $pagesManagerAdmin->setCountryLanguageAbbreviated($_POST['langue_pays_abrege']);
                 $pagesManagerAdmin->traductionPages();
     
                 echo 'Traduction effectuée avec succès
@@ -391,6 +439,10 @@ switch($action) //1er switch
                 $pagesAdminFormControlView->setMetaTitle($_POST['metaTitle']);
                 $pagesAdminFormControlView->setMetaDescription($_POST['metaDescription']);
                 $pagesAdminFormControlView->setMetaUrl($_POST['url']);
+                $pagesAdminFormControlView->setPageTitle($_POST['pageTitle']);
+                $pagesAdminFormControlView->setPageMessage($_POST['message']);
+                $pagesAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
+                $pagesAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
                 $pagesAdminFormControlView->showErrors();
 
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
@@ -403,8 +455,8 @@ switch($action) //1er switch
                 <input type="hidden" name="metaDescription" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
                 <input type="hidden" name="pageTitle" value="'.$_POST['pageTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
-                <input type="hidden" name="indexationState" value="'.$_POST['indexationState'].'" class="valeur_action"/>
-                <input type="hidden" name="publicationState" value="'.$_POST['publicationState'].'" class="valeur_action"/>
+                <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
+                <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="langue_pays_abrege" value="'.$_POST['langue_pays_abrege'].'" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesId.'" class="valeur_action"/>
                 <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>
@@ -415,6 +467,9 @@ switch($action) //1er switch
         else
         {
             $group = $_POST['group'];
+            $scriptjs = [
+                        ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+                    ];
             //choix langue et pays de traduction
             echo'<p>Traduction :</p>
             <p>Veuillez sélectionner la langue et le pays des articles à traduire</p>
@@ -425,7 +480,7 @@ switch($action) //1er switch
             <input type="hidden" name="pagesId" value="'.$pagesId.'" class="valeur_action"/>
             <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
-            include'./plugins/multi_lingues/prive/php/formulaire_langues_traduction.php';
+            include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_pages" value="Suivant" />
             </form></p>';
         }

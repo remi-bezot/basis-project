@@ -16,21 +16,19 @@ else
     unset($_SESSION['action']);
 }
 
-include '../../../../includes_generales.php';
+include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
+
+use \Core\hybrid\src\model\classes\Arrays ;
+$arrays = new Arrays;
 
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
 
-$traduction_statique_blog = filetotab("../../../../traduction_statique_blog.txt");
-$tableau_configuration_blog = filetotab("../../../../tableau_configuration_blog.txt");
+$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/traduction_statique_blog.txt");
+$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';
-//print_r($_POST);
-/*
-$titre_url = $_POST['titre_url'];
-$explode_url = explode(',',$titre_url);
-$langue_pays_abrege=$_POST['langue_pays_abrege'];
-*/
+
 if(!empty($_POST['memory']))
 {
     $memory = $_POST['memory'];
@@ -41,6 +39,8 @@ else
 }
 
 //$authentificationView=new AuthentificationView;
+use \Plugins\messaging\publics\views\ViewMessaging ;
+use \Plugins\messaging\publics\views\ViewMessagingForm ;
 
 switch($action) //1er switch
 {

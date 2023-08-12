@@ -17,6 +17,7 @@
         {
             $scriptjs=null;
         }
+
         if(!empty($_POST['plugin_id']))
         {
             $plugin_id_post = $_POST['plugin_id'];
@@ -27,8 +28,8 @@
         }
         $etat = 1;
 
-        use \Core\privates\src\model\InclusionFichiersSystemePluginsAdmin ;
-	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
+        use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
+	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
         //private
         $inclusionfichierssystemeplugins->setPartieSite(2);
         //head
@@ -85,7 +86,7 @@
             unset($key);
         }
         
-        use \Core\privates\src\model\InclusionFichiersSystemePluginsCssAdmin ;
+        use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsCssAdmin ;
         $inclusionfichierssystemepluginscss = new InclusionFichiersSystemePluginsCssAdmin();
         //private
         $inclusionfichierssystemepluginscss->setPartieSite(2);

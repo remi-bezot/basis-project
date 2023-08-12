@@ -263,11 +263,11 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
                     $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
                     $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->donnees_structure_titre_page;
-                    $valeur['message']=$datas->donnees_structure_message;
+                    $valeur['titre_page']=$datas->blog_messages_page_title;
+                    $valeur['message']=$datas->blog_messages_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
-                    $valeur['etat_indexation']=$datas->donnees_structure_etat_indexation;
-                    $valeur['etat_publication']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatus']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatus']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_home']=$datas->donnees_structure_home;
 
                     $tableau[$datas->blog_messages_id]=1;
@@ -295,11 +295,11 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                     $valeur['urlDb']=$datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
-                    $valeur['messageDb']=$datas->donnees_structure_message;
+                    $valeur['pageTitleDb']=$datas->blog_messages_page_title;
+                    $valeur['messageDb']=$datas->blog_messages_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStateDb']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
                     
                     $tableau[$datas->blog_messages_id]=1;
@@ -318,25 +318,25 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                     $valeur['urlDb']=$datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
-                    $valeur['messageDb']=$datas->donnees_structure_message;
+                    $valeur['pageTitleDb']=$datas->blog_messages_page_title;
+                    $valeur['messageDb']=$datas->blog_messages_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStateDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStateDb']=$datas->donnees_structure_etat;
+                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
                     $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
 
                     $tableau[$datas->blog_messages_id]=1;
                 }
             }
-
             $valeur['files'] = $_POST['files'];
             $valeur['url'] = $_POST['url'];
             $valeur['metaTitle'] = $_POST['metaTitle'];
             $valeur['metaDescription'] = $_POST['metaDescription'];
             $valeur['pageTitle'] = $_POST['pageTitle'];
             $valeur['message'] = $_POST['message'];
-            $valeur['indexationState'] = $_POST['indexationState'];
-            $valeur['publicationState'] = $_POST['publicationState'];
+            $valeur['indexationStatus'] = $_POST['indexationStatus'];
+            $valeur['publicationStatus'] = $_POST['publicationStatus'];
+            $valeur['sous_action'] = $_POST['sous_action'];
 
         }
         return $valeur;
@@ -371,49 +371,53 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                 <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
         <p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractères) : </label><br/>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexer :</p>
-        <p>';
+        <p>Indexation :';
 
         if($donneesStructureEtatIndexation == 1)
         {
-            $retour.='<input type="radio" id="yes" name="etat_indexation" value="1" checked>';
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }
+        elseif($donneesStructureEtatIndexation == 2)
+        {
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2" checked>
+            <label for="no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="etat_indexation" value="1">';
-        }
-        $retour.='<label for="yes">Oui</label>';
-        if($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="no" name="etat_indexation" value="2" checked>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="no" name="etat_indexation" value="2">';
-        }
-        $retour.='<label for="no">Non</label></p>';
-        
-        $retour.='<p>Visible :</p>
-        <p>';
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }        
+        $retour.='<p>Visible :';
 
         if($blogPublication == 2)
         {
-            $retour.='<input type="radio" id="yes" name="etat_publication" value="2" checked>';
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
+        }
+        
+        elseif($blogPublication == 3)
+        {
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
+            <label for="etat_publication_no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="etat_publication" value="2">';
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
         }
-        $retour.='<label for="yes">Oui</label>';
-        if($blogPublication == 3)
-        {
-            $retour.='<input type="radio" id="no" name="etat_publication" value="3" checked>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="no" name="etat_publication" value="3">';
-        }
-        $retour.='<label for="no">Non</label></p>';
         
         $retour.='</fieldset>
         <fieldset>
@@ -444,8 +448,8 @@ class BlogAdmin extends Blog implements BlogAdminInterface
             $descriptionMetaFormulaires = $val['meta_description'];
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['etat_indexation'];
-            $blogPublication = $val['etat_publication'];
+            $donneesStructureEtatIndexation = $val['indexationStatus'];
+            $blogPublication = $val['publicationStatus'];
             $donneesStructureHome = $val['donnees_structure_home'];
             if($this->donneesStructureId == '')
             {
@@ -490,24 +494,24 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                 <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
         <p><label for="metaDescription">Meta description * : </label><br/>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :</p>
-        <p><input type="radio" id="yes" name="etat_indexation" value="1" checked>
+        <p>Indexation * :</p>
+        <p><input type="radio" id="yes" name="indexationStatus" value="1" checked>
         <label for="yes">Oui</label>
-        <input type="radio" id="no" name="etat_indexation" value="2">
+        <input type="radio" id="no" name="indexationStatus" value="2">
         <label for="no">Non</label></p>
-        <p>Visible :</p>
+        <p>Visible * :</p>
         <p>
-        <input type="radio" id="yes" name="etat_publication" value="2" checked>
+        <input type="radio" id="yes" name="publicationStatus" value="2" checked>
         <label for="yes">Oui</label>
-        <input type="radio" id="no" name="etat_publication" value="3">
+        <input type="radio" id="no" name="publicationStatus" value="3">
         <label for="no">Non</label></p>
         </fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
+        <p><label for="titre_page">Titre de la page * :</label><br/>
                 <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
                 </p>
-        <p><label for="message">Message de la page :</label><br/>
+        <p><label for="message">Message de la page * :</label><br/>
                 <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
         $retour .= self::formulaireBlogAdminSubmitAjout();
         $retour .= '</form>';
@@ -526,8 +530,8 @@ class BlogAdmin extends Blog implements BlogAdminInterface
             $descriptionMetaFormulaires = $val['meta_description'];
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['etat_indexation'];
-            $blogPublication = $val['etat_publication'];
+            $donneesStructureEtatIndexation = $val['indexationStatus'];
+            $blogPublication = $val['publicationStatus'];
 
             return self::formulaireBlogAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
         }
@@ -608,50 +612,48 @@ class BlogAdmin extends Blog implements BlogAdminInterface
         <p>Indexation :';
         if($donneesStructureEtatIndexation == 1)
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1" checked>
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2">
+            <input type="radio" id="no" name="indexationStatus" value="2">
             <label for="no">Non</label>';
         }
         elseif($donneesStructureEtatIndexation == 2)
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1">
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2" checked>
+            <input type="radio" id="no" name="indexationStatus" value="2" checked>
             <label for="no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="yes" name="indexationState" value="1" checked>
+            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
             <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationState" value="2">
+            <input type="radio" id="no" name="indexationStatus" value="2">
             <label for="no">Non</label>';
         }
         $retour.='<p>Visible : ';
 
         if($blogPublication == 2)
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2" checked>
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3">
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
             <label for="etat_publication_no">Non</label>';
         }
         
         elseif($blogPublication == 3)
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2">
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3" checked>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
             <label for="etat_publication_no">Non</label>';
         }
         else
         {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationState" value="2" checked>
+            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
             <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationState" value="3">
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
             <label for="etat_publication_no">Non</label>';
-            
-            
         }
         
         $retour.='</p></fieldset>
@@ -677,10 +679,10 @@ class BlogAdmin extends Blog implements BlogAdminInterface
         $descriptionMetaFormulairesDb = $val['metaDescriptionDb'];
         $titrePageFormulairesDb = $val['pageTitleDb'];
         $messageFormulairesDb = $val['messageDb'];
-        $donneesStructureEtatIndexationDb = $val['indexationStateDb'];
-        $blogPublicationDb = $val['publicationStateDb'];
+        $donneesStructureEtatIndexationDb = $val['indexationStatusDb'];
+        $blogPublicationDb = $val['publicationStatusDb'];
 
-        if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
+        if(!empty($val['sous_action']) && $val['sous_action'] == 'gestion_blog_traduction2')
         {
             $fichiersFormulaires = $val['files'];
             $urlFormulaires = $val['url'];
@@ -688,8 +690,8 @@ class BlogAdmin extends Blog implements BlogAdminInterface
             $descriptionMetaFormulaires = $val['metaDescription'];
             $titrePageFormulaires = $val['pageTitle'];
             $messageFormulaires = $val['message'];
-            $donneesStructureEtatIndexation = $val['IndexationState'];
-            $blogPublication = $val['publicationState'];
+            $donneesStructureEtatIndexation = $val['indexationStatus'];
+            $blogPublication = $val['publicationStatus'];
             $retour = self::formulaireBlogAdminTraductionOrigine($fichiersFormulairesDb,$urlFormulairesDb,$titreMetaFormulairesDb,$descriptionMetaFormulairesDb,$titrePageFormulairesDb,$messageFormulairesDb,$donneesStructureEtatIndexationDb,$blogPublicationDb);
             $retour .= self::formulaireBlogAdminTraduction($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
             return $retour;

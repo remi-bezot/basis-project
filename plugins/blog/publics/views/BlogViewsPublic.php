@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
-namespace Plugins\blog\public\views ;
+namespace Plugins\blog\publics\views ;
 
 use \Plugins\blog\hybrid\views\BlogViews ;
 
-use \Plugins\blog\public\src\model\BlogPublicInterface ;
-use \Plugins\blog\public\src\model\BlogPublic ;
+use \Plugins\blog\publics\src\model\interfaces\BlogPublicInterface ;
+use \Plugins\blog\publics\src\model\classes\BlogPublic ;
 
 class BlogViewsPublic extends BlogViews
 {

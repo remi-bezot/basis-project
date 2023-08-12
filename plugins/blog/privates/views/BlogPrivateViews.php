@@ -1,17 +1,18 @@
 <?php
 declare(strict_types=1);
-namespace Plugins\blog\private\views ;
+namespace Plugins\blog\privates\views ;
 
 use \Plugins\blog\hybrid\views\BlogViews ;
-use \Plugins\blog\private\src\model\BlogAdminInterface ;
-use \Plugins\blog\private\src\model\BlogAdmin ;
+use \Plugins\blog\privates\src\model\interfaces\BlogAdminInterface ;
+use \Plugins\blog\privates\src\model\classes\BlogAdmin ;
 
 class BlogPrivateViews extends BlogViews
 {
-    protected $_traduction_statique_blog;
-    protected $_category;
-    protected $_urlTitle;
+    protected $traduction_statique_blog;
+    protected $category;
+    protected $urlTitle;
     protected $countryLanguageAbbreviated;
+    protected $pluginId;
     
     public function setPluginId($pluginId)
     {
@@ -32,17 +33,18 @@ class BlogPrivateViews extends BlogViews
     public function afficherExtraitArticlesBlog()
     {
         $blog=self::blogAdmin();
-        $blog->setLanguePaysAbrege($this->countryLanguageAbbreviated);
+        $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
         $blog->setPageActuelle($this->currentPage);
+        $blog->setPluginId($this->pluginId);
         return $blog->afficherExtraitArticlesBlog();
     }
 
     public function afficherArticlesBlog()
     {
         $blog=$this->blogAdmin();
-        $blog->setTitreUrl($this->_urlTitle);
-        $blog->setCategorie($this->_category);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
+        $blog->setTitreUrl($this->urlTitle);
+        $blog->setCategorie($this->category);
+        $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
         $blog->setPageActuelle($this->currentPage);
         return $blog->afficherArticlesBlog();
     }
@@ -50,10 +52,10 @@ class BlogPrivateViews extends BlogViews
     public function afficherArticlesBlogCommentaires()
     {
         $blog=$this->blogAdmin();
-        $blog->setCategorie($this->_category);
-        $blog->setTraductionStatiqueBlog($this->_traduction_statique_blog);
-        $blog->setTitreUrl($this->_urlTitle);
-        $blog->setLanguePaysAbrege($this->countryLanguageAbbreviated);
+        $blog->setCategorie($this->category);
+        $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
+        $blog->setTitreUrl($this->urlTitle);
+        $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
         //$blog->setPageActuelle($this->currentPage);
         return $blog->afficherArticlesBlogCommentaires();
     }

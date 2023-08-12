@@ -1,4 +1,5 @@
 <?php
+/*
 if(!empty($pageTitle))
 {
     $formattedPageTitle = $textFormatting->traitementAjoutCode($pageTitle);
@@ -23,3 +24,8 @@ echo "<div id = 'corps_page'>
 
 unset($formattedPageTitle);
 unset($formattedMessagePage);
+*/
+use Plugins\website\publics\views\PagesViewsPublic ;
+$blogViews = new PagesViewsPublic;
+//$blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
+echo $affichage_blog_menu=$blogViews->showPages();

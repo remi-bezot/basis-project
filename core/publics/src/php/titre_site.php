@@ -1,6 +1,9 @@
 <?php
-if(!empty($tableau_config['titre_general'][$langageCountryAbbreviated]))
+use \Core\hybrid\src\model\classes\Arrays ;
+$arrays = new Arrays;
+$arrayConfiguration = $arrays->filetotab("pages_config.txt");
+if(!empty($arrayConfiguration['titre_general'][$langageCountryAbbreviated]))
 {
-    $tableauconfig_lptg = $tableau_config['titre_general'][$langageCountryAbbreviated];
+    $tableauconfig_lptg = $arrayConfiguration['titre_general'][$langageCountryAbbreviated];
     echo"<h1 class='titre_general'>$tableauconfig_lptg</h1></div>";
 }

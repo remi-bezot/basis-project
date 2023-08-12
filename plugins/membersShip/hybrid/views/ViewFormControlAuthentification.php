@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace Plugins\membersShip\hybrid\views ;
 
-use Plugins\membersShip\hybrid\src\model\AuthentificationInterface ;
-use Plugins\membersShip\hybrid\src\model\Authentification ;
+use \Plugins\membersShip\hybrid\src\model\AuthentificationInterface ;
+use \Plugins\membersShip\hybrid\src\model\Authentification ;
 
 class ViewFormControlAuthentification
 {

@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Core\hybrid\src\model\classes ;
 
 use \DateTimeImmutable ;
+use \Core\hybrid\src\model\interfaces\DateClassInterface ;
 
 class DateClass implements DateClassInterface
 {

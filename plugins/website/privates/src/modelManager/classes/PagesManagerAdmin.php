@@ -8,6 +8,18 @@ use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
 
 class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterface
 {
+    private $structuralDatasId;
+    private $pagesId;
+    private $files;
+    private $url;
+    private $metaTitle;
+    private $metaDescription;
+    private $pageTitle;
+    private $message;
+    private $indexationStatus;
+    private $oldUrl;
+    private $publicationStatus;
+
     private static $pagesManagerAdminPrepare;
     private static $pagesAdminManagerPrepare;
     private static $gestionPagesAdminManagerPrepare;
@@ -15,6 +27,61 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
     private static $pagesUpdateSimplePrepare;
 
     private int $canonical = 1;
+    
+    public function setDonneesStructureId($structuralDatasId)
+    {
+        $this->structuralDatasId=$structuralDatasId;
+    }
+    
+    public function setPagesId($pagesId)
+    {
+        $this->pagesId=$pagesId;
+    }
+    
+    public function setFichiers($files)
+    {
+        $this->files=$files;
+    }
+    
+    public function setUrl($url)
+    {
+        $this->url=$url;
+    }
+    
+    public function setMetaTitle($metaTitle)
+    {
+        $this->metaTitle=$metaTitle;
+    }
+    
+    public function setMetaDescription($metaDescription)
+    {
+        $this->metaDescription=$metaDescription;
+    }
+    
+    public function setPageTitle($pageTitle)
+    {
+        $this->pageTitle=$pageTitle;
+    }
+    
+    public function setMessage($message)
+    {
+        $this->message=$message;
+    }
+    
+    public function setIndexationStatus($indexationStatus)
+    {
+        $this->indexationStatus=$indexationStatus;
+    }
+
+    public function setOldUrl($oldUrl)
+    {
+        $this->oldUrl=$oldUrl;
+    }
+
+    public function setPublicationStatus($publicationStatus)
+    {
+        $this->publicationStatus=$publicationStatus;
+    }
 
     private function pagesManagerAdminPrepare()
     {
@@ -159,7 +226,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $checkHomePageManagerPrepare=self::checkHomePageManagerPrepare();
 
         $attributes = array(
-            'donnees_structure_id'=>$this->donneesStructureId
+            'donnees_structure_id'=>$this->structuralDatasId
             );
         $articlesBlogCommentairesManager = parent::getDbInstance()->execute($checkHomePageManagerPrepare,$attributes);
 
@@ -192,18 +259,18 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $pagesUpdateSimplePrepare = self::pagesUpdateSimplePrepare();
 
         $attributes = array(
-            'donnees_structure_fichier'=>$this->fichiers,
+            'donnees_structure_fichier'=>$this->files,
             'donnees_structure_url'=>$this->url,
-            'donnees_structure_id'=>$this->donneesStructureId,
+            'donnees_structure_id'=>$this->structuralDatasId,
             'pages_id'=>$this->pagesId,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->titrePage,
+            'donnees_structure_titre_page'=>$this->pageTitle,
             'donnees_structure_message'=>$this->message,
-            'donnees_structure_etat_indexation'=>$this->etatIndexation,
-            'etat'=>$this->etatPublication
+            'donnees_structure_etat_indexation'=>$this->indexationStatus,
+            'etat'=>$this->publicationStatus
             );
-        parent::getDbInstance()->execute($pagesUpdateSimplePrepare,$attributes);
+        //parent::getDbInstance()->execute($pagesUpdateSimplePrepare,$attributes);
     }
 
     public function pagesUpdateUrl()
@@ -223,17 +290,17 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         (SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old)');
 
         $attributes = array(
-            'donnees_structure_fichier'=>$this->fichiers,
+            'donnees_structure_fichier'=>$this->files,
             'donnees_structure_url'=>$this->url,
             'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->etatPublication,
+            'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
             'donnees_structure_titre_page'=>$this->pageTitle,
             'donnees_structure_message'=>$this->message,
             'donnees_structure_url_old'=>$this->oldUrl
             );
-        parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -248,7 +315,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::getDbInstance()->execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);
@@ -268,7 +335,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'etat'=>$state,
             'canonical'=>$canonicalState
             );
-        parent::getDbInstance()->execute($updateOldUrl,$attributes);
+        //parent::getDbInstance()->execute($updateOldUrl,$attributes);
 
         unset($attributes);
         unset($updateOldUrl);
@@ -289,17 +356,17 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
         
         $attributes = array(
-            'donnees_structure_fichier'=>$this->fichiers,
+            'donnees_structure_fichier'=>$this->files,
             'donnees_structure_url'=>$this->url,
             'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->etatPublication,
+            'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
             'donnees_structure_titre_page'=>$this->pageTitle,
             'donnees_structure_message'=>$this->message,
-            'pays_langues_abrege'=>$this->pays_langues_abrege
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -314,7 +381,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::getDbInstance()->execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);
@@ -329,7 +396,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        parent::getDbInstance()->execute($deletePages,$attributes);
+        //parent::getDbInstance()->execute($deletePages,$attributes);
 
         unset($attributes);
         unset($deletePages);
@@ -350,7 +417,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'etat_indexation'=>$etatIndexation,
             'canonical'=>$canonicalState
             );
-        parent::getDbInstance()->execute($updateDonneesStructure,$attributes);
+        //parent::getDbInstance()->execute($updateDonneesStructure,$attributes);
 
         unset($attributes);
         unset($updateDonneesStructure);
@@ -370,7 +437,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'statusIndexation'=>$statusIndexation,
             'etat'=>$desactivation
             );
-        parent::getDbInstance()->execute($desactivatePages,$attributes);
+        //parent::getDbInstance()->execute($desactivatePages,$attributes);
 
         unset($attributes);
         unset($desactivatePages);
@@ -392,19 +459,19 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
         
         $attributes = array(
-            'donnees_structure_fichier'=>$this->fichiers,
+            'donnees_structure_fichier'=>$this->files,
             'donnees_structure_url'=>$this->url,
             'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->etatPublication,
+            'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
             'donnees_structure_titre_page'=>$this->pageTitle,
             'donnees_structure_message'=>$this->message,
-            'donnees_structure_etat_indexation'=>$this->etatIndexation,
-            'pays_langues_abrege'=>$this->pays_langues_abrege,
-            'pages_id'=>$this->blogMessagesId
+            'donnees_structure_etat_indexation'=>$this->indexationStatus,
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'pages_id'=>$this->pagesId
             );
-        parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -418,9 +485,9 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         
         $attributes = array(
             'pages_url'=>$this->url,
-            'pays_langues_abrege'=>$this->pays_langues_abrege
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::getDbInstance()->execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);

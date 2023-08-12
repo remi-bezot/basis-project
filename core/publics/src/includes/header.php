@@ -27,6 +27,7 @@
                 unset($typeExtension);
                 unset($key);
             }
+
             unset($includeFilesSystemPlugins);
             $menuView->setMenuDisposition(3);
             echo $menuView->affichageMenu();

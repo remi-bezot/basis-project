@@ -18,23 +18,20 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
     {
         if(empty(self::$verificationUrlPrepare))
         {
-            self::$verificationUrlPrepare = self::getDbInstance()->prepare('SELECT donnees_structure_url
-            FROM blog_messages
-            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            WHERE donnees_structure_url = :donnees_structure_url AND blog_messages_id =:blog_messages_id
-            AND donnees_structure_home <> :home');
+            self::$verificationUrlPrepare = self::getDbInstance()->prepare('SELECT COUNT(*)
+            FROM donnees_structure
+            WHERE donnees_structure_url = :donnees_structure_url AND donnees_structure_home <> :home');
         }
         return self::$verificationUrlPrepare;
     }
 
-    public function verificationUrlExecute($var_titre_url,$blogMessagesId)
+    public function verificationUrlExecute($var_titre_url)
     {
         $home = 1;
         $verificationUrlPrepare=self::verificationUrlPrepare();
 
         $attributes = array(
             'donnees_structure_url'=>$var_titre_url,
-            'blog_messages_id'=>$blogMessagesId,
             'home'=>$home
             );
 
@@ -47,9 +44,8 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
     {
         if(empty(self::$verificationUrlCreatingPrepare))
         {
-            self::$verificationUrlCreatingPrepare = self::getDbInstance()->prepare('SELECT donnees_structure_url
-            FROM blog_messages
-            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            self::$verificationUrlCreatingPrepare = self::getDbInstance()->prepare('SELECT COUNT(*)
+            FROM donnees_structure
             WHERE donnees_structure_url = :donnees_structure_url');
         }
         return self::$verificationUrlCreatingPrepare;

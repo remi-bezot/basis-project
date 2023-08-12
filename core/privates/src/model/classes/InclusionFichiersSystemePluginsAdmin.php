@@ -121,7 +121,14 @@ class InclusionFichiersSystemePluginsAdmin
                     {
                         unset($tabOrder[$arrayIncludesForeach[0]]);
                     }
-                    $order = $plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][$arrayIncludesForeach[0]] + 1;
+                    if(!empty($plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][$arrayIncludesForeach[0]]))
+                    {
+                        $order = $plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][$arrayIncludesForeach[0]] + 1;
+                    }
+                    else
+                    {
+                        $order = 1;
+                    }
                     $tabOrder[$arrayIncludesForeach[0]] = $order;
                 }
                 else
@@ -150,17 +157,19 @@ class InclusionFichiersSystemePluginsAdmin
             
             //chemin
             $pluginsSpecificsFiles[0][$this->decoupage_structurel][$arrayIncludesForeach[0]][$order]=$arrayIncludesForeach[2];
+            
             //type extension
             $pluginsSpecificsFiles[1][$this->decoupage_structurel][$arrayIncludesForeach[0]][$order]=$arrayIncludesForeach[1];
+            
             //plugin
             $pluginsSpecificsFiles[2][$this->decoupage_structurel][$arrayIncludesForeach[0]][$order]=$arrayIncludesForeach[3];
+            
             //sous decoupage
             $pluginsSpecificsFiles[3][$this->decoupage_structurel][$arrayIncludesForeach[0]][$order]=$arrayIncludesForeach[0];
+            
             //ordre
             $pluginsSpecificsFiles[4][$this->decoupage_structurel][$arrayIncludesForeach[0]][$order]=$order;
-            
         }
-
         if(!empty($pluginsSpecificsFiles))
         {
             return $pluginsSpecificsFiles;

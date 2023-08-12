@@ -1,3 +1,13 @@
+<?php
+use \Core\publics\src\model\classes\MetaData ;
+
+        $metaData = new MetaData($currentUrl);
+        $metaData->setTitreUrl($urlTitle);
+        $metaData->setLanguePaysAbrege($langageCountryAbbreviated);
+        $metaData->setQueryParams($queryParams);
+        $metaData->setUrl($currentUrl);
+        [$count,$metaTitle,$description,$bots,$canonical,$includes,$redirect] = $metaData->MetaDataDisplay();
+        ?>
 <!DOCTYPE html>
 <html lang="<?php echo $langageCountryAbbreviated?>">
     <head>
@@ -29,6 +39,7 @@
             unset($typeExtension);
             unset($key);
         }
+
         unset($includeFilesSystemPlugins);
 
 		$includeFilesSystemPlugins = new InclusionFichiersSystemePlugins;
@@ -50,15 +61,8 @@
             unset($typeExtension);
             unset($key);
         }
+ 
         unset($includeFilesSystemPlugins);
-        use \Core\publics\src\model\classes\MetaData ;
-
-        $metaData = new MetaData($currentUrl);
-        $metaData->setTitreUrl($urlTitle);
-        $metaData->setLanguePaysAbrege($langageCountryAbbreviated);
-        $metaData->setQueryParams($queryParams);
-        $metaData->setUrl($currentUrl);
-        [$count,$metaTitle,$description,$pageTitle,$bots,$canonical,$includes,$messagePage] = $metaData->MetaDataDisplay();
 
         echo'<title>'.$metaTitle.'</title>
         <meta name="description" content="'.$description.'"/>';
@@ -99,6 +103,7 @@
             unset($typeExtension);
             unset($key);
         }
+ 
         unset($includeFilesSystemPlugins);
 
         if(!empty($canonical))

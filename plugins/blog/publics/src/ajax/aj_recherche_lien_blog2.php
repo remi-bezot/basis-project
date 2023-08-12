@@ -32,7 +32,7 @@ if($_POST['nb_titre'] == 1)
     $blogViews=new BlogViewsPublic;
     $blogViews->setPageActuelle($currentPage);
     $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
-    $blogViews->setLanguePaysAbrege($langageCountryAbbreviated);
+    $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
     $return=$blogViews->showHomeBlog();
 }
 else
@@ -42,7 +42,7 @@ else
         $blogViews=new BlogViewsPublic;
         $blogViews->setTitreUrl($urlTitle);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
-        $blogViews->setLanguePaysAbrege($langageCountryAbbreviated);
+        $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
         $return=$blogViews->afficherArticlesBlogCommentaires();
     }
     else
@@ -51,7 +51,7 @@ else
         $blogViews->setTitreUrl($urlTitle);
         $blogViews->setPageActuelle($currentPage);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
-        $blogViews->setLanguePaysAbrege($langageCountryAbbreviated);
+        $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
         $return=$blogViews->showBlogArticles();
     }
 }

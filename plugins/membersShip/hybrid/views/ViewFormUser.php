@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace plugins\membersShip\hybrid\views ;
+namespace Plugins\membersShip\hybrid\views ;
 
 class ViewFormUser
 {

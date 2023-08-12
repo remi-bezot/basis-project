@@ -17,14 +17,14 @@ else
 {
     unset($_SESSION['action']);
 }
-echo $_SESSION['action'];
-include '../../../../includes_generales.php';
+
+include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
 
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
 
-$traduction_statique_blog = filetotab("../../../../traduction_statique_blog.txt");
-$tableau_configuration_blog = filetotab("../../../../tableau_configuration_blog.txt");
+$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/traduction_statique_blog.txt");
+$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';
 
@@ -36,6 +36,12 @@ else
 {
     $memory = null;
 }
+
+use \Plugins\messaging\publics\views\ViewMessaging ;
+use \Plugins\messaging\publics\views\ViewMessagingForm ;
+use \Plugins\messaging\publics\src\model\classes\Messaging ;
+use \Plugins\messaging\publics\src\modelManager\classes\ManagerMessaging ;
+use \Plugins\membersShip\hybrid\views\ViewFormUser ;
 
 switch($action) //1er switch
 {

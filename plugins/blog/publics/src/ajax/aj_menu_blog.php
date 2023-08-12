@@ -1,7 +1,7 @@
 <?php
 header('content-type: text/html; charset=utf-8');
 
-include $_SERVER['DOCUMENT_ROOT'].'/core/public/src/php/includes_generales.php';
+include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 $db = PDO2::getInstance();
 
 $tableau = filetotab($_SERVER['DOCUMENT_ROOT']."/fichier.txt");

@@ -4,5 +4,5 @@
 </div>
 <script>
 var url_c = <?php echo json_encode($langageCountryAbbreviated); ?>;
-recherche_langue_pays("plugins/multiLanguage/private/src/ajax/aj_langues_principal.php","plugins/multiLanguage/private/src/ajax/aj_pays_principal.php",".langues","#langues",".pays","#pays","partition");
+recherche_langue_pays("plugins/multiLanguage/privates/src/ajax/aj_langues_principal.php","plugins/multiLanguage/privates/src/ajax/aj_pays_principal.php",".langues","#langues",".pays","#pays","partition");
 </script>

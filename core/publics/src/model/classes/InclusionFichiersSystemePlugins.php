@@ -235,7 +235,7 @@ class InclusionFichiersSystemePlugins
                     }
                 }
             }
-            
+
             unset($pluginsTotalElementsFiles);
             unset($value2);
             unset($key);

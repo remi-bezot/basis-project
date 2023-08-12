@@ -6,7 +6,7 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
             type: 'POST',
             url: url_langues,
             dataType: 'json',
-            data: 'url_c='+url_c+'&group='+group,
+            data: 'group='+group,
 	}).done(function (arg)
 	{
             $(langues_html).html(arg);
@@ -17,7 +17,7 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
                     type: 'POST',
                     url: url_pays,
                     dataType: 'json',
-                    data: 'url_c='+url_c+'&group='+group,
+                    data: 'group='+group,
 		}).done(function (arg)
                 {
                     $(pays_html).html(arg);
@@ -32,7 +32,7 @@ function recherche_langue_pays(url_langues,url_pays,langues_html,langues_change,
                         }
                         else
                         {
-                            //window.location.href = 'http://cmsv2/'+pays_langue+'/';
+                            window.location.href = 'http://cmsv2/'+pays_langue+'/';
                         }
 			});
                 });

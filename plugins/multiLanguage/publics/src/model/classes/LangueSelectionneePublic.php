@@ -10,6 +10,11 @@ use Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
 class LangueSelectionneePublic extends LangueSelectionnee implements LangueSelectionneePublicInterface
 {
     private $languageSelectedPublicManager;
+    
+    public function __construct()
+    {
+        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
+    }
 
     private function setLangueSelectionneePublicManager(LangueSelectionneePublicManagerInterface $languageSelectedManager)
     {
@@ -27,8 +32,8 @@ class LangueSelectionneePublic extends LangueSelectionnee implements LangueSelec
         $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
         
         $wordArray=[
-            [$this->postLanguageCountry,3],
-            [$this->postLanguageCountry,4],
+            [$this->countryLanguageAbbreviated,3],
+            [$this->countryLanguageAbbreviated,4],
         ];
         parent::constructArray($wordArray);
         $return = '<label for="langues">'.$this->arrays[0].' :</label>
@@ -52,8 +57,8 @@ class LangueSelectionneePublic extends LangueSelectionnee implements LangueSelec
     {
         $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
         $wordArray=[
-            [$this->postLanguageCountry,1],
-            [$this->postLanguageCountry,2],
+            [$this->countryLanguageAbbreviated,1],
+            [$this->countryLanguageAbbreviated,2],
         ];
         parent::constructArray($wordArray);
         $return = '<label for="pays">'.$this->arrays[0].' : </label>

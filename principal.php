@@ -48,7 +48,7 @@ $langageCountryId = $langageSelected->languageCountryId();
 use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
 $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
 
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 $arrays = new Arrays;
 $tableau = $arrays->filetotab("fichier.txt");
 $tableau_config = $arrays->filetotab("fichier1.txt");
@@ -81,7 +81,7 @@ else
 }
 // Fin de la tamporisation de sortie
 $contenu = ob_get_clean();
-include 'core/private/src/includes/haut_principal.php';
+include 'core/privates/src/includes/haut_principal.php';
 echo $contenu;
 ?>
 </body>

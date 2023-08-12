@@ -4,6 +4,10 @@ declare(strict_types=1);
 namespace Plugins\website\privates\src\model\classes ;
 
 use \Plugins\website\privates\src\model\interfaces\PagesAdminFormControlInterface ;
+use \Core\hybrid\src\model\interfaces\MetaDataMixteInterface ;
+use \Core\hybrid\src\model\classes\MetaDataMixte ;
+use \Core\hybrid\src\modelManager\interfaces\MetaDataManagerMixteInterface ;
+use \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte ;
 
 class PagesAdminFormControl implements PagesAdminFormControlInterface
 {
@@ -71,6 +75,26 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         $this->pagesId=$pagesId;
     }
     
+    public function setPageTitle($pageTitle)
+    {
+        $this->pageTitle=$pageTitle;
+    }
+    
+    public function setPageMessage($pageMessage)
+    {
+        $this->pageMessage=$pageMessage;
+    }
+    
+    public function setIndexationStatus($indexationStatus)
+    {
+        $this->indexationStatus=$indexationStatus;
+    }
+    
+    public function setPublicationStatus($publicationStatus)
+    {
+        $this->publicationStatus=$publicationStatus;
+    }
+    
     public function setTraductionUrl($traductionUrl)
     {
         $this->traductionUrl=$traductionUrl;
@@ -90,14 +114,16 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     
     private function urlNb()
     {
-        $nb = self::metaDataMixteAffectation()->urlNb($this->metaUrl,$this->pagesId);
-        return $nb;
+        $metaDataMixteAffectation = self::metaDataMixteAffectation();
+        $metaDataMixteAffectation->setMetaUrl($this->metaUrl);
+        return $metaDataMixteAffectation->urlNb();
     }
     
     private function urlNbCreating()
     {
-        $nb = self::metaDataMixteAffectation()->urlNbCreating($this->metaUrl);
-        return $nb;
+        $metaDataMixteAffectation = self::metaDataMixteAffectation();
+        $metaDataMixteAffectation->setMetaUrl($this->metaUrl);
+        return $metaDataMixteAffectation->urlNbCreating();
     }
     
     private function checkHomePage($group = null,$languesPaysId=null)
@@ -238,39 +264,42 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
             {
                 $metaUrl = null;
             }
-            if($this->oldUrl !== null)
+            if($this->oldUrl != $metaUrl)
             {
-                if(self::urlNb()>=1)
+                if($this->oldUrl !== null)
+                {
+                    if(self::urlNb()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if(($this->oldUrl != '' && $metaUrl == ''))
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    }
+                }
+                elseif($this->oldUrl===null)
+                {
+                    if(self::urlNbCreating()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if($this->oldUrl===null && $metaUrl == '')
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    }
+                }
+                elseif($this->traductionUrl == '' && $metaUrl != '')
                 {
                     $errorsUrl++;
-                    $showErrorUrl = 'L\'url existe déjà<br/>';
+                    $showErrorUrl = 'L\'url n\'est pas vide, vous devez la vider<br/>';
                 }
-                if(($this->oldUrl != '' && $metaUrl == ''))
-                {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                }
+                self::$errorsUrl=$errorsUrl;
+                self::$showErrorUrl=$showErrorUrl;
             }
-            elseif($this->oldUrl===null)
-            {
-                if(self::urlNbCreating()>=1)
-                {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url existe déjà<br/>';
-                }
-                if($this->oldUrl===null && $metaUrl == '')
-                {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                }
-            }
-            elseif($this->traductionUrl == '' && $metaUrl != '')
-            {
-                $errorsUrl++;
-                $showErrorUrl = 'L\'url n\'est pas vide, vous devez la vider<br/>';
-            }
-            self::$errorsUrl=$errorsUrl;
-            self::$showErrorUrl=$showErrorUrl;
         }
         return [self::$errorsUrl,self::$showErrorUrl];
     }
@@ -349,7 +378,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         }
     }
 
-    public function errorsValidation()
+    public function noErrorsValidation()
     {
         if(self::nbErrors()==0)
         {

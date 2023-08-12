@@ -1,119 +1,195 @@
 <?php
 declare(strict_types=1);
-
 namespace Plugins\website\hybrid\src\modelManager\classes ;
 
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface ;
+use \Core\publics\src\model\traits\UrlTitleManagementTrait ;
 
 class PagesManager implements PagesManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait,UrlTitleManagementTrait;
 
+    //public string $langue_pays_abrege;
     public int $menu_disposition;
+    private int $etatStructuralDatas = 2;
+    private int $etat = 1;
+    private int $mise_avant = 1;
+    protected $countryLanguageAbbreviated;
+    protected $urlTitle;
 
-    //debut variables setters getters
-    protected int $pluginId;
-    protected $files;
-    protected $url;
-    protected $donneesStructureId;
-    protected $metaTitle;
-    protected $metaDescription;
-    protected $message;
-    protected $etatIndexation;
-    protected $oldUrl;
-    protected $etatPublication;
-    protected $pays_langues_abrege;
-    //fin variables setters getters
-
-    private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
+    private static $extraitArticlesAccueilManagerPrepare;
+    private static $extraitArticlesBlogManagerPrepare;
+    private static $articlesBlogCommentairesManagerPrepare;
+    private static $articlesPagesManagerPrepare;
+    
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->gestion_url_titre=$gestion_url_titre;
-        return $this->gestion_url_titre;
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+    }
+    
+    public function setTitreUrl($urlTitle)
+    {
+        $this->urlTitle=$urlTitle;
     }
 
-    protected function getGestionUrlTitre()
+    private function extraitArticlesAccueilManagerPrepare()
     {
-        return self::setGestionUrlTitre(new GestionUrlTitre);
+        if(empty(self::$extraitArticlesAccueilManagerPrepare))
+        {
+            self::$extraitArticlesAccueilManagerPrepare = self::getDbInstance()->prepare('SELECT
+                donnees_structure_url,pages_title,pages_message,
+            pays_langues_abrege
+            FROM donnees_structure
+            LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
+            WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege');
+        }
+            return self::$extraitArticlesAccueilManagerPrepare;
     }
 
-    public function getTitreUrl()
+    public function extraitArticlesAccueilManager()
     {
-        return self::getGestionUrlTitre()->titreUrl();
+        $extraitArticlesAccueilManagerPrepare=self::extraitArticlesAccueilManagerPrepare();
+
+        $countryLanguageAbbreviated=self::languageCountryAbbreviated();
+
+        $attributes = array(
+            'donnees_structure_url'=>'',
+            'pays_langues_abrege'=>$countryLanguageAbbreviated
+            );
+        $affichageExtraitArticlesAccueilManager = self::getDbInstance()->execute($extraitArticlesAccueilManagerPrepare,$attributes);
+
+        return $affichageExtraitArticlesAccueilManager;
     }
 
-    //setters
-    public function setPluginId($pluginId)
+    private function extraitArticlesBlogManagerPrepare($categorie=null)
     {
-        $this->pluginId=$pluginId;
+        if(empty(self::$extraitArticlesBlogManagerPrepare))
+        {
+            if(!empty($categorie))
+            {
+                $requete ='AND blog_categories_messages_categ = :blog_categories_id';
+            }
+            else
+            {
+                $requete ='AND blog_categories_messages_categ <> :blog_categories_id';
+            }
+
+            self::$extraitArticlesBlogManagerPrepare = self::getDbInstance()->prepare('SELECT
+            donnees_structure_url,donnees_structure_titre_page,donnees_structure_message,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+            blog_categories_niveau, blog_categories_nom,
+            (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
+            WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
+            '.$requete.') AS nb_ct
+            FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
+            WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
+            '.$requete.'
+            ORDER BY blog_messages_creation DESC,blog_categories_id
+            ');
+        }
+            return self::$extraitArticlesBlogManagerPrepare;
     }
 
-    public function setDonneesStructureId($donneesStructureId)
+    public function extraitArticlesBlogManager($categorie=null)
     {
-        $this->donneesStructureId=$donneesStructureId;
+        if($categorie == null)
+        {
+            $categorie = 0;
+        }
+        $extraitArticlesBlogManagerPrepare=self::extraitArticlesBlogManagerPrepare();
+
+        $attributes = array(
+            'donnees_structure_etat'=>$this->etatStructuralDatas,
+            'blog_categories_etat'=>$this->etat,
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'blog_categories_id'=>$categorie
+            );
+
+        $extraitArticlesBlogManager = self::getDbInstance()->execute($extraitArticlesBlogManagerPrepare,$attributes);
+
+        return $extraitArticlesBlogManager;
     }
 
-    public function setPagesId($pagesId)
+    private function articlesBlogCommentairesManagerPrepare()
     {
-        $this->pagesId=$pagesId;
+        if(empty(self::$articlesBlogCommentairesManagerPrepare))
+        {
+            self::$articlesBlogCommentairesManagerPrepare = self::getDbInstance()->prepare('SELECT
+                donnees_structure_titre_page,donnees_structure_message,donnees_structure_titre_meta,donnees_structure_description_meta,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+            blog_messages_commentaires_commentaire,blog_messages_commentaires_date,blog_messages_commentaires_id,
+            blog_messages_commentaires_pseudo,            
+            blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
+            (SELECT COUNT(DISTINCT blog_messages_commentaires_id) FROM blog_messages_commentaires
+            LEFT JOIN blog_messages ON blog_messages_commentaires_blog_messages = blog_messages_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_messages_commentaires_langue_pays
+            WHERE blog_messages_commentaires_etat = :blog_messages_commentaires_etat
+            AND pays_langues_abrege = :pays_langues_abrege AND blog_messages_url = :blog_messages_url) AS nb_ct
+            FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
+            LEFT JOIN blog_messages_commentaires ON blog_messages_commentaires_blog_messages = blog_messages_id
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :pays_langues_abrege
+            ORDER BY blog_messages_commentaires_date DESC');
+        }
+            return self::$articlesBlogCommentairesManagerPrepare;
     }
 
-    public function setFichiers($files)
+    public function articlesBlogCommentairesManager()
     {
-        $this->files=$files;
+        $articlesBlogCommentairesManagerPrepare=self::articlesBlogCommentairesManagerPrepare();
+
+        $attributes = array(
+            'blog_messages_url'=>$this->urlTitle,
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'blog_messages_commentaires_etat'=>$this->etat
+            );
+        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
+
+        return $articlesBlogCommentairesManager;
     }
 
-    public function setUrl($url)
+    private function articlesPagesManagerPrepare()
     {
-        $this->url=$url;
+        if(empty(self::$articlesPagesManagerPrepare))
+        {
+            self::$articlesPagesManagerPrepare = self::getDbInstance()->prepare('SELECT
+                donnees_structure_url,pages_title,pages_message,
+            pays_langues_abrege
+            FROM donnees_structure
+            LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
+            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
+            WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege');
+        }
+        return self::$articlesPagesManagerPrepare;
     }
 
-    public function setMetaTitle($metaTitle)
+    public function articlesPagesManager()
     {
-        $this->metaTitle=$metaTitle;
-    }
+        $articlesPagesManagerPrepare=self::articlesPagesManagerPrepare();
 
-    public function setMetaDescription($metaDescription)
-    {
-        $this->metaDescription=$metaDescription;
-    }
+        $countryLanguageAbbreviated=self::languageCountryAbbreviated();
+        $urlTitle = self::titreUrl();
 
-    public function setTitrePage($titrePage)
-    {
-        $this->titrePage=$titrePage;
-    }
+        $attributes = array(
+            'donnees_structure_url'=>$urlTitle,
+            'pays_langues_abrege'=>$countryLanguageAbbreviated
+            );
+        $articlesPagesCommentairesManager = self::getDbInstance()->execute($articlesPagesManagerPrepare,$attributes);
 
-    public function setMessage($message)
-    {
-        $this->message=$message;
+        return $articlesPagesCommentairesManager;
     }
-
-    public function setEtatIndexation($etatIndexation)
-    {
-        $this->etatIndexation=$etatIndexation;
-    }
-
-    public function setOldUrl($oldUrl)
-    {
-        $this->oldUrl=$oldUrl;
-    }
-
-    public function setEtatPublication($etatPublication)
-    {
-        $this->etatPublication=$etatPublication;
-    }
-
-    public function setPaysLanguesAbrege($pays_langues_abrege)
-    {
-        $this->pays_langues_abrege=$pays_langues_abrege;
-    }
-    //fin setters
-
-    public function pagesCount($count)
-    {
-        $nb_total = self::getDbInstance()->rowCount($count);
-        return $nb_total;
-    }
-
 }

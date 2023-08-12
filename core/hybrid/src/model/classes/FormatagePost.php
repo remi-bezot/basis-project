@@ -14,7 +14,6 @@ class FormatagePost
         {
             $post = null;
         }
-        
         return $post;
     }
 }

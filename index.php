@@ -69,7 +69,7 @@ use \Core\hybrid\src\model\classes\Arrays ;
 $arrays = new Arrays;
 
 $array = $arrays->filetotab("fichier.txt");
-$arrayConfiguration = $arrays->filetotab("pages_config.txt");
+//$arrayConfiguration = $arrays->filetotab("pages_config.txt");
 
 if(!empty($_POST) OR !empty($_FILES))
 {

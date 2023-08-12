@@ -114,36 +114,6 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         return $pays_langues_id;
     }
 
-    private function langueSelectionneeFormulairesTraductionManagerPrepare()
-    {
-        if(empty(self::$langueTraductionManagerPrepare))
-        {
-            self::$langueTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
-                pays_langues_langue,langues_abrege,langues_nom
-                FROM pays_langues
-                LEFT JOIN langues ON pays_langues_langue = langues_id
-                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat AND
-                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
-                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
-        }
-        return self::$langueTraductionManagerPrepare;
-    }
-
-    public function langueSelectionneeFormulairesTraductionManager($group)
-    {
-        $langueTraductionManagerPrepare=self::langueSelectionneeFormulairesTraductionManagerPrepare();
-        $un = 1;
-        $attributes = array(
-            'langues_etat'=>$this->status,
-            'group'=>$group,
-            'home'=>$un
-            );
-
-        $langueManager = self::getDbInstance()->execute($langueTraductionManagerPrepare,$attributes);
-
-        return $langueManager;
-    }
-
     private function langueSelectionneeFormulairesManagerPrepare()
     {
         if(empty(self::$langueManagerPrepare))
@@ -195,6 +165,36 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
         $paysManager = self::getDbInstance()->execute($paysManagerPrepare,$attributes);
 
         return $paysManager;
+    }
+    
+        private function langueSelectionneeFormulairesTraductionManagerPrepare()
+    {
+        if(empty(self::$langueTraductionManagerPrepare))
+        {
+            self::$langueTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
+                pays_langues_langue,langues_abrege,langues_nom
+                FROM pays_langues
+                LEFT JOIN langues ON pays_langues_langue = langues_id
+                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat AND
+                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
+                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
+        }
+        return self::$langueTraductionManagerPrepare;
+    }
+
+    public function langueSelectionneeFormulairesTraductionManager($group)
+    {
+        $langueTraductionManagerPrepare=self::langueSelectionneeFormulairesTraductionManagerPrepare();
+        $un = 1;
+        $attributes = array(
+            'langues_etat'=>$this->status,
+            'group'=>$group,
+            'home'=>$un
+            );
+
+        $langueManager = self::getDbInstance()->execute($langueTraductionManagerPrepare,$attributes);
+
+        return $langueManager;
     }
     
     private function paysSelectionneeFormulairesTraductionManagerPrepare()

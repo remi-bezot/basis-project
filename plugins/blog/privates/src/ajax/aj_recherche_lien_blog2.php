@@ -1,7 +1,7 @@
 <?php
 header('content-type: text/html; charset=utf-8');
-use \Plugins\blog\private\views\BlogPrivateViews ;
-use \Core\hybrid\src\model\Arrays ;
+use \Plugins\blog\privates\views\BlogPrivateViews ;
+use \Core\hybrid\src\model\classes\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/privates/src/php/includes_generales_prive.php';
 
@@ -18,6 +18,7 @@ $category = 0;
 $urlTitle = $_POST['titre_url'];
 $countryLanguageAbbreviated=$_POST['langue_pays_abrege'];
 $currentLevel = 1;
+$currentPage = 1;
 
 if(!empty($_POST['page_courante_categorie']))
 {
@@ -35,7 +36,7 @@ if(!empty($_POST['page_courante']))
 if($_POST['nb_titre'] == 1)
 {
     $gestionBlog=new BlogPrivateViews;
-    $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
+    $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
     $gestionBlog->setCategorie($category);
     $gestionBlog->setPageActuelle($currentPage);
     $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
@@ -48,7 +49,7 @@ else
     {
         $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
-        $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
+        $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
         $gestionBlog->setPageActuelle($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
         $return .=$gestionBlog->afficherArticlesBlogCommentaires();
@@ -57,7 +58,7 @@ else
     {
         $gestionBlog=new BlogPrivateViews;
         $gestionBlog->setTitreUrl($urlTitle);
-        $gestionBlog->setLanguePaysAbrege($countryLanguageAbbreviated);
+        $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
         $gestionBlog->setCategorie($category);
         $gestionBlog->setPageActuelle($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);

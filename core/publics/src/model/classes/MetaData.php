@@ -66,8 +66,6 @@ class MetaData
     {
         $metaTitle = '';
         $description = '';
-        $pageTitle = '';
-        $messagePage = '';
         $includes = '';
         $robots = '';
         $canonical = '';
@@ -79,24 +77,39 @@ class MetaData
             {
                 $metaTitle = $meta_data_display_data->donnees_structure_titre_meta;
                 $description = $meta_data_display_data->donnees_structure_description_meta;
-                $pageTitle = $meta_data_display_data->donnees_structure_titre_page;
-                $messagePage = $meta_data_display_data->donnees_structure_message;
                 $includes = $meta_data_display_data->donnees_structure_fichier;
+                $url = $meta_data_display_data->donnees_structure_url;
 
-                if($meta_data_display_data->donnees_structure_etat == 2 OR (empty($this->_queryParams)))
+                if($meta_data_display_data->donnees_structure_etat_indexation == 2 OR (empty($this->_queryParams)))
                 {
                     $robots = '<meta name="robots" content="noindex" />';
                 }
-
                 if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->_url != $meta_data_display_data->canonical_nouveau_url))
                 {
                     $canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
                 }
+                if($meta_data_display_data->donnees_structure_etat == 2)
+                {
+                    $urlActivate = $url;
+                }
+                if(($this->_urlTitle == $url) && ($meta_data_display_data->donnees_structure_etat == 1 OR $meta_data_display_data->donnees_structure_etat == 3 OR $meta_data_display_data->donnees_structure_etat == 4))
+                {
+                    $currentUrl = $url;
+                }
             }
         }
-
+        if(!empty($currentUrl))
+        {
+            $redirect = header("Status: 301 Moved Permanently", false, 301);
+            $redirect .= header("Location: http://cmsv2/fr-FR/$urlActivate");
+//$ok .= exit();
+        }
+        else
+        {
+            $redirect = '';
+        }
         $count = '';
 
-        return [$count,$metaTitle,$description,$pageTitle,$robots,$canonical,$includes,$messagePage];
+        return [$count,$metaTitle,$description,$robots,$canonical,$includes,$redirect];
     }
 }

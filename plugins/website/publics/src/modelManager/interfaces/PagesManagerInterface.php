@@ -1,5 +1,5 @@
 <?php
-namespace Plugins\website\hybrid\src\modelManager\interfaces ;
+namespace Plugins\website\publics\src\modelManager\interfaces ;
 
 interface PagesManagerInterface
 {
