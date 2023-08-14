@@ -60,7 +60,7 @@ class BlogManager implements BlogManagerInterface
             'blog_messages_mise_avant'=>$this->mise_avant,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        $affichageExtraitArticlesAccueilManager = self::getDbInstance()->execute($extraitArticlesAccueilManagerPrepare,$attributes);
+        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
 
         return $affichageExtraitArticlesAccueilManager;
     }
@@ -117,7 +117,7 @@ class BlogManager implements BlogManagerInterface
             'blog_categories_id'=>$categorie
             );
 
-        $extraitArticlesBlogManager = self::getDbInstance()->execute($extraitArticlesBlogManagerPrepare,$attributes);
+        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare,$attributes);
 
         return $extraitArticlesBlogManager;
     }
@@ -158,7 +158,7 @@ class BlogManager implements BlogManagerInterface
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
             'blog_messages_commentaires_etat'=>$this->etat
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -189,14 +189,8 @@ class BlogManager implements BlogManagerInterface
             'blog_messages_url'=>$this->urlTitle,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
-    }
-
-    public function blogCount($blogCount)
-    {
-        $nb_total_mess = self::getDbInstance()->rowCount($blogCount);
-        return $nb_total_mess;
     }
 }

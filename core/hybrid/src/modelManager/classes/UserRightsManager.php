@@ -28,9 +28,9 @@ class UserRightsManager implements UserRightsManagerInterface
         $checkAdminPrepare = self::checkAdminPrepare();
 
         $attributes = array(
-            'members_id'=>$username,
+            'members_id'=>$username
             );
-        $emailManager = self::getDbInstance()->execute($checkAdminPrepare,$attributes);
+        $emailManager = self::execute($checkAdminPrepare,$attributes);
 
         return $emailManager;
     }
@@ -52,9 +52,9 @@ class UserRightsManager implements UserRightsManagerInterface
         $emailManagerPrepare=self::emailManagerPrepare();
 
         $attributes = array(
-            'members_email'=>$membersEmail,
+            'members_email'=>$membersEmail
             );
-        $emailManager = self::getDbInstance()->execute($emailManagerPrepare,$attributes);
+        $emailManager = self::execute($emailManagerPrepare,$attributes);
 
         return $emailManager;
     }
@@ -75,9 +75,9 @@ class UserRightsManager implements UserRightsManagerInterface
         $pseudoManagerPrepare=self::pseudoManagerPrepare();
 
         $attributes = array(
-            'members_username'=>$membersPseudo,
+            'members_username'=>$membersPseudo
             );
-        $pseudoManager = self::getDbInstance()->execute($pseudoManagerPrepare,$attributes);
+        $pseudoManager = self::execute($pseudoManagerPrepare,$attributes);
 
         return $pseudoManager;
     }
@@ -85,18 +85,20 @@ class UserRightsManager implements UserRightsManagerInterface
     public function newMember($lastName,$firstName,$email,$userName,$password,$key)
     {
         $passwordCrypt = password_hash($password, PASSWORD_DEFAULT);
-        $newMember = self::getDbInstance()->prepare('INSERT INTO
+        $newMemberPrepare = self::getDbInstance()->prepare('INSERT INTO
         members
         (members_username,members_pass,members_last_name,members_first_name,members_email,members_confirm_key)
         SELECT :members_username,:members_pass,:members_last_name,:members_first_name,:members_email,:members_confirm_key');
 	
-	$newMember->bindParam(':members_username',$userName,PDO::PARAM_STR);
-        $newMember->bindParam(':members_pass',$passwordCrypt,PDO::PARAM_STR);
-        $newMember->bindParam(':members_last_name',$lastName,PDO::PARAM_STR);
-        $newMember->bindParam(':members_first_name',$firstName,PDO::PARAM_STR);
-        $newMember->bindParam(':members_email',$email,PDO::PARAM_STR);
-        $newMember->bindParam(':members_confirm_key',$key,PDO::PARAM_STR);
-	$execute = $newMember->execute();
+        $attributes = array(
+            'members_username'=>$userName,
+            'members_pass'=>$passwordCrypt,
+            'members_last_name'=>$lastName,
+            'members_first_name'=>$firstName,
+            'members_email'=>$email,
+            'members_confirm_key'=>$key
+            );
+        $execute = self::execute($newMemberPrepare,$attributes);
 
         return $execute;
     }

@@ -31,7 +31,7 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         $statement=self::getDbConnexion()->prepare($sql);
         return $statement;
     }
-    
+    /*
     public function execute($statement,$attributes=null,$countSimple=null)
     {
        //$req = $statement;
@@ -59,11 +59,12 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
 
        return $datas;
     }
-    
-    public function executeUnic($statement,$attributes=null,$countSimple=null)
+*/
+    public function executeCount($statement,$attributes=null,$countSimple=null)
     {
-       if($attributes !== null)
+        if($attributes !== null)
        {
+           //if(!empty($attributes))
            $statement->execute($attributes);
        }
        else
@@ -74,16 +75,35 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
        {
            $statement->setFetchMode(\PDO::FETCH_OBJ);
 
-           $datas = $statement->fetch();
+           $datas = $statement->fetchAll();
        }
        else
        {
-           $datas=$statement->rowCount();
+           $statement->setFetchMode(\PDO::FETCH_OBJ);
+
+           $datas = $statement->fetch();
        }
+       
+       $count=$statement->rowCount();
 
-       return $datas;
+       return [$datas,$count];
     }
-
+    /*
+    public function execute($statement,$attributes,$countSimple=null)
+    {
+        [$datas,$count]=self::executeCount($statement,$attributes,$countSimple);
+        unset($count);
+        return $datas;
+    }
+    
+    public function rowCount($statement,$attributes,$countSimple=null)
+    {
+        [$datas,$count]=self::executeCount($statement,$attributes,$countSimple);
+        unset($datas);
+        return $count;
+    }
+     */
+/*
     public function rowCount($datas)
     {
         if(is_countable($datas))
@@ -96,4 +116,5 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         }
         return $count;
     }
+    */
 }

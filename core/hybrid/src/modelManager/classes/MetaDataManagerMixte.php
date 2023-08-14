@@ -35,7 +35,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
             'home'=>$home
             );
 
-        $nb_total = self::getDbInstance()->execute($verificationUrlPrepare,$attributes,'');
+        $nb_total = self::execute($verificationUrlPrepare,$attributes,'');
 
         return $nb_total;
     }
@@ -59,7 +59,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
             'donnees_structure_url'=>$var_titre_url
             );
 
-        $nb_total = self::getDbInstance()->execute($verificationUrlCreatingPrepare,$attributes,'');
+        $nb_total = self::execute($verificationUrlCreatingPrepare,$attributes,'');
         //$nb_total = self::getDbInstance()->rowCount($plugins_verif);
         return $nb_total;
     }
@@ -86,7 +86,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
             'donnees_structure_langue_pays'=>$langue_pays
             );
 
-        $nb_total = self::getDbInstance()->execute($checkHomePagePrepare,$attributes);
+        $nb_total = self::execute($checkHomePagePrepare,$attributes);
         return $nb_total;
     }
 }

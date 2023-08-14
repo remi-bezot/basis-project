@@ -51,7 +51,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             'blog_messages_mise_avant'=>$this->mise_avant,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        $affichageExtraitArticlesAccueilManager = self::getDbInstance()->execute($extraitArticlesAccueilManagerPrepare,$attributes);
+        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
 
         return $affichageExtraitArticlesAccueilManager;
     }
@@ -78,14 +78,14 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
+            WHERE donnees_structure_etat = :donnees_structure_etat AND pays_langues_abrege = :pays_langues_abrege
             '.$requete.') AS nb_ct
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
+            WHERE donnees_structure_etat = :donnees_structure_etat AND pays_langues_abrege = :pays_langues_abrege
             '.$requete.'
             ORDER BY blog_messages_creation DESC,blog_categories_id
             ');
@@ -108,7 +108,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             'blog_categories_id'=>$categorie
             );
 
-        $extraitArticlesBlogManager = self::getDbInstance()->execute($extraitArticlesBlogManagerPrepare,$attributes);
+        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare,$attributes);
 
         return $extraitArticlesBlogManager;
     }
@@ -150,7 +150,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             'blog_messages_commentaires_etat'=>$this->etat
             );
 
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -181,14 +181,8 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             'blog_messages_url'=>$this->urlTitle,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
-    }
-
-    public function blogCount($blogCount)
-    {
-        $nb_total_mess = self::getDbInstance()->rowCount($blogCount);
-        return $nb_total_mess;
     }
 }

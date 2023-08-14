@@ -94,7 +94,7 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
             'plugins_elements_etat'=>$this->etat,
             'plugins_etat'=>$this->etat
             );
-        $plugins_elements_totaux = self::getDbInstance()->execute($plugins_elements_totaux_prepare,$attributes);
+        $plugins_elements_totaux = self::execute($plugins_elements_totaux_prepare,$attributes);
        
         unset($decoupage_structurel);
         unset($partie_site);
@@ -164,7 +164,7 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
             $attributes['plugins_elements_plugin'] = $plugin_id;
         }
 
-        $plugins_elements=self::getDbInstance()->execute($plugins_elements_prepare_manager,$attributes);
+        $plugins_elements=self::execute($plugins_elements_prepare_manager,$attributes);
 
         unset($plugin_id);
 

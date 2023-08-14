@@ -22,37 +22,37 @@ class BlogViewsPublic extends BlogViews
 
     public function showHomePagesBlog()
     {
-        $blog=$this->blogPublic();
+        $blog=self::blogPublic();
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->showHomePagesBlog();
     }
 
     public function afficherExtraitArticlesBlog()
     {
-        $blog=$this->blogPublic();
+        $blog=self::blogPublic();
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
-        $blog->setPageActuelle($this->currentPage);
+        $blog->setCurrentPage($this->currentPage);
         return $blog->afficherExtraitArticlesBlog();
     }
 
     public function afficherArticlesBlog()
     {
-        $blog=$this->blogPublic();
-        $blog->setTitreUrl($this->urlTitle);
+        $blog=self::blogPublic();
+        $blog->setUrlTitle($this->urlTitle);
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
-        $blog->setPageActuelle($this->currentPage);
+        $blog->setCurrentPage($this->currentPage);
         return $blog->afficherArticlesBlog();
     }
     
     public function afficherArticlesBlogCommentaires()
     {
-        $blog=$this->blogPublic();
+        $blog=self::blogPublic();
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
-        $blog->setTitreUrl($this->urlTitle);
-        //$blog->setPageActuelle($this->currentPage);
+        $blog->setUrlTitle($this->urlTitle);
+        //$blog->setCurrentPage($this->currentPage);
         return $blog->afficherArticlesBlogCommentaires();
     }
 
@@ -80,7 +80,7 @@ class BlogViewsPublic extends BlogViews
     }
 
     public function showBlogArticlesComments()
-    {
+    {echo'oui';
         return self::afficherArticlesBlogCommentaires();
     }
     

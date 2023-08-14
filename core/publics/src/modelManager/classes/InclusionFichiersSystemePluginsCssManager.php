@@ -79,7 +79,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
             'plugins_etat'=>$this->status
             );
 
-        $cssTotalElementsPlugins=self::getDbInstance()->execute($cssTotalElementsPlugins_prepare,$attributes);
+        $cssTotalElementsPlugins=self::execute($cssTotalElementsPlugins_prepare,$attributes);
 
         return $cssTotalElementsPlugins;
     }
@@ -158,7 +158,7 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
 
         unset($nbTotalPlugins);
         unset($pluginId);
-        $pluginsElements=self::getDbInstance()->execute($pluginsElementsCssPrepareManager,$attributes);
+        $pluginsElements=self::execute($pluginsElementsCssPrepareManager,$attributes);
 
         return $pluginsElements;
     }

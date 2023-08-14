@@ -114,7 +114,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'donnees_structure_plugin_id'=> $pluginId,
             'pays_langues_abrege'=>$langue_pays_abrege
             );
-        $pagesAdminManager = parent::getDbInstance()->execute($pagesManagerAdminPrepare,$attributes);
+        $pagesAdminManager = parent::execute($pagesManagerAdminPrepare,$attributes);
 
         return $pagesAdminManager;
     }
@@ -144,7 +144,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pays_langues_abrege'=>$langue_pays_abrege
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($pagesAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($pagesAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -174,7 +174,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_id'=>$pagesId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($gestionPagesAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($gestionPagesAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -205,7 +205,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_id'=>$pagesId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($gestionTraductionPagesAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($gestionTraductionPagesAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -228,7 +228,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'donnees_structure_id'=>$this->structuralDatasId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($checkHomePageManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($checkHomePageManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -270,7 +270,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'etat'=>$this->publicationStatus
             );
-        //parent::getDbInstance()->execute($pagesUpdateSimplePrepare,$attributes);
+        //parent::execute($pagesUpdateSimplePrepare,$attributes);
     }
 
     public function pagesUpdateUrl()
@@ -300,7 +300,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'donnees_structure_message'=>$this->message,
             'donnees_structure_url_old'=>$this->oldUrl
             );
-        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -315,7 +315,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        //parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);
@@ -335,7 +335,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'etat'=>$state,
             'canonical'=>$canonicalState
             );
-        //parent::getDbInstance()->execute($updateOldUrl,$attributes);
+        //parent::execute($updateOldUrl,$attributes);
 
         unset($attributes);
         unset($updateOldUrl);
@@ -366,7 +366,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'donnees_structure_message'=>$this->message,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -381,7 +381,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        //parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);
@@ -396,7 +396,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $attributes = array(
             'pages_url'=>$this->url
             );
-        //parent::getDbInstance()->execute($deletePages,$attributes);
+        //parent::execute($deletePages,$attributes);
 
         unset($attributes);
         unset($deletePages);
@@ -417,7 +417,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'etat_indexation'=>$etatIndexation,
             'canonical'=>$canonicalState
             );
-        //parent::getDbInstance()->execute($updateDonneesStructure,$attributes);
+        //parent::execute($updateDonneesStructure,$attributes);
 
         unset($attributes);
         unset($updateDonneesStructure);
@@ -437,7 +437,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'statusIndexation'=>$statusIndexation,
             'etat'=>$desactivation
             );
-        //parent::getDbInstance()->execute($desactivatePages,$attributes);
+        //parent::execute($desactivatePages,$attributes);
 
         unset($attributes);
         unset($desactivatePages);
@@ -471,7 +471,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
             'pages_id'=>$this->pagesId
             );
-        //parent::getDbInstance()->execute($insertStructuralDatas,$attributes);
+        //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
         unset($insertStructuralDatas);
@@ -487,7 +487,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             'pages_url'=>$this->url,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
-        //parent::getDbInstance()->execute($insertPages,$attributes);
+        //parent::execute($insertPages,$attributes);
 
         unset($attributes);
         unset($insertPages);

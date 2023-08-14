@@ -30,12 +30,12 @@ class BlogViews
         $this->category=$category;
     }
     
-    public function setPageActuelle($currentPage)
+    public function setCurrentPage($currentPage)
     {
         $this->currentPage=$currentPage;
     }
     
-    public function setTitreUrl($urlTitle)
+    public function setUrlTitle($urlTitle)
     {
         $this->urlTitle=$urlTitle;
     }

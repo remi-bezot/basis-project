@@ -2,8 +2,8 @@
 declare(strict_types=1);
 namespace Core\publics\views ;
 
-use \Core\publics\src\modelManager\interfaces\MenuManagerInterface ;
-use \Core\publics\src\modelManager\classes\MenuManager ;
+use \Core\publics\src\model\interfaces\MenuInterface ;
+use \Core\publics\src\model\classes\Menu ;
 use \Core\hybrid\src\model\interfaces\UserRightsInterface ;
 use \Core\hybrid\src\model\classes\UserRights ;
 
@@ -38,20 +38,22 @@ class MenuView
         $this->pluginId=$pluginId;
     }
     
-    private function menuManager(MenuManagerInterface $menuManager)
+    private function menu(MenuInterface $menu)
     {
-        $this->menuManager=$menuManager;
-        return $this->menuManager;
+        $this->menu=$menu;
+        return $this->menu;
     }
 
-    private function menuManagerAffectation()
+    private function menuAllocation()
     {
-        return self::menuManager(new MenuManager);
+        return self::menu(new Menu);
     }
     
-    private function menuExecute()
+    private function menuDatas()
     {
-        return self::menuManagerAffectation()->menuExecute($this->countryLanguageAbbreviated,$this->menuDisposition);
+        $menuAllocation=self::menuAllocation();
+        $menuAllocation->setMenuDisposition($this->menuDisposition);
+        return $menuAllocation->menuDatas();
     }
     
     private function userRights(UserRightsInterface $userRights)
@@ -157,7 +159,8 @@ class MenuView
     
     public function affichageMenu($navDiv = "menuTest",$liClassSubMenu = "toggleSubMenu",$ulClassMenu = "subMenu",$liClassMenu = "toggleSubMenu5")
     {
-       $viewMenu = self::menuExecute();
+       $viewMenu = self::menuDatas();
+
        $i=0;
        $ii = 1;
        $menu = '';

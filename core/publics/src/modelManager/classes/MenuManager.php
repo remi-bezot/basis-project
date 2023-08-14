@@ -4,25 +4,19 @@ namespace Core\publics\src\modelManager\classes ;
 
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 use \Core\publics\src\modelManager\interfaces\MenuManagerInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\interfaces\LangueSelectionneeInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class MenuManager implements MenuManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
+    public $menuDisposition;
     private int $status = 1;
     private static $menuPrepare;
-
-    private function langageCountryInterface(LangueSelectionneeInterface $langageCountry)
+    
+    public function setMenuDisposition($menuDisposition)
     {
-        $this->langageCountry=$langageCountry;
-        //return $this->langueSelectionnee;
-    }
-
-    protected function langageCountry()
-    {
-        return self::langageCountryInterface(new LangueSelectionnee);
+	$this->menuDisposition=$menuDisposition;
     }
 
     private function menuPrepare()
@@ -41,16 +35,18 @@ class MenuManager implements MenuManagerInterface
         return self::$menuPrepare;
     }
 
-    public function menuExecute($langageCountryAbbreviated,$menuDisposition)
+    public function menuExecute()
     {
+        $languageCountryAbbreviated = self::languageCountryAbbreviated();
         $menuPrepare = self::menuPrepare();
 
         $attributes = array(
-            'pays_langues_abrege'=>$langageCountryAbbreviated,
-            'menu_disposition'=>$menuDisposition,
+            'pays_langues_abrege'=>$languageCountryAbbreviated,
+            'menu_disposition'=>$this->menuDisposition,
             'menu_etat'=>$this->status
             );
-        $menuExecute = self::getDbInstance()->execute($menuPrepare,$attributes);
+
+        $menuExecute = self::execute($menuPrepare,$attributes);
 
         return $menuExecute;
     }

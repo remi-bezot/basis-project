@@ -30,7 +30,7 @@ if(!empty($_POST['page_courante']))
 if($_POST['nb_titre'] == 1)
 {
     $blogViews=new BlogViewsPublic;
-    $blogViews->setPageActuelle($currentPage);
+    $blogViews->setCurrentPage($currentPage);
     $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
     $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
     $return=$blogViews->showHomeBlog();
@@ -40,19 +40,20 @@ else
     if($blogSetupBoard['commentaires_activation'] == 1)
     {
         $blogViews=new BlogViewsPublic;
-        $blogViews->setTitreUrl($urlTitle);
+        $blogViews->setUrlTitle($urlTitle);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
         $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
-        $return=$blogViews->afficherArticlesBlogCommentaires();
+        $return=$blogViews->showBlogArticlesComments();
     }
     else
     {
         $blogViews=new BlogViewsPublic;
-        $blogViews->setTitreUrl($urlTitle);
-        $blogViews->setPageActuelle($currentPage);
+        $blogViews->setUrlTitle($urlTitle);
+        $blogViews->setCurrentPage($currentPage);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
         $blogViews->setCountryLanguageAbbreviated($langageCountryAbbreviated);
         $return=$blogViews->showBlogArticles();
     }
 }
+
 echo json_encode($return);

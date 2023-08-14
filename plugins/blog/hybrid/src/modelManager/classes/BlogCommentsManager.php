@@ -84,7 +84,7 @@ class BlogManager implements BlogManagerInterface
             'blog_messages_mise_avant'=>$this->mise_avant,
             'pays_langues_abrege'=>$langue_pays_abrege
             );
-        $affichageExtraitArticlesAccueilManager = self::getDbInstance()->execute($extraitArticlesAccueilManagerPrepare,$attributes);
+        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
 
         return $affichageExtraitArticlesAccueilManager;
     }
@@ -135,7 +135,7 @@ class BlogManager implements BlogManagerInterface
             'pays_langues_abrege'=>$langue_pays_abrege,
             'blog_categories_id'=>$categorie
             );
-        $extraitArticlesBlogManager = self::getDbInstance()->execute($extraitArticlesBlogManagerPrepare,$attributes);
+        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare,$attributes);
 
         return $extraitArticlesBlogManager;
     }
@@ -176,7 +176,7 @@ class BlogManager implements BlogManagerInterface
             'pays_langues_abrege'=>$langue_pays_abrege,
             'blog_messages_commentaires_etat'=>$this->etat
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -238,7 +238,7 @@ class BlogManager implements BlogManagerInterface
             'blog_messages_url'=>$titre_url,
             'pays_langues_abrege'=>$langue_pays_abrege
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -251,7 +251,7 @@ class BlogManager implements BlogManagerInterface
             'pays_langues_abrege'=>$langue_pays_abrege,
             'blog_messages_commentaires_etat'=>$this->etat
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }

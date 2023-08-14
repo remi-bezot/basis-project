@@ -142,7 +142,7 @@ function formulaire_commentaires(langue_pays_abrege,titre_url)
 
 			$.ajax({
 				type: 'POST',
-				url: "plugins/blog/publics/ajax/src/formulaire_gestion_commentaires.php",
+				url: "plugins/blog/publics/src/ajax/formulaire_gestion_commentaires.php",
 				dataType: 'json', // JSON
 				data: 'langue_pays_abrege='+langue_pays_abrege+'&langue_pays_id='+langue_pays_id+'&titre_url='+titre_url+'&nb_titre='+nb_titre+'&'+datas,
 			}).done(function (arg)

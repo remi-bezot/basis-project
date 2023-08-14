@@ -53,7 +53,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
         $attributes = array(
             'email_folder_user_member'=>$id
             );
-        $foldersUsers = self::getDbInstance()->execute($foldersUsersPrepare,$attributes);
+        $foldersUsers = self::execute($foldersUsersPrepare,$attributes);
 
         return $foldersUsers;
     }
@@ -87,7 +87,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
             'email_user'=>$id,
             'email_folder'=>1
             );
-        $listingEmail = self::getDbInstance()->execute($listingEmailPrepare,$attributes);
+        $listingEmail = self::execute($listingEmailPrepare,$attributes);
 
         return $listingEmail;
     }
@@ -111,7 +111,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
             $attributes = array(
             'members_username'=>$explodeDatas
             );
-            $autocompleteNicknameCheck[] = self::getDbInstance()->executeUnic($autocompleteNicknameCheckPrepare,$attributes);
+            $autocompleteNicknameCheck[] = self::execute($autocompleteNicknameCheckPrepare,$attributes,1);
         }
         unset($newTab);
         return $autocompleteNicknameCheck;
@@ -134,7 +134,7 @@ class ManagerMessaging implements InterfaceManagerMessaging
             $attributes = array(
             'members_username'=>$pattern
             );
-            $autocompleteNickname = self::getDbInstance()->execute($autocompleteNicknamePrepare,$attributes);
+            $autocompleteNickname = self::execute($autocompleteNicknamePrepare,$attributes);
 
         return $autocompleteNickname;
     }
@@ -146,10 +146,14 @@ class ManagerMessaging implements InterfaceManagerMessaging
             $reciepientTab = explode($reciepient);
             foreach($reciepientTab as $user)
             {
-                $insertEmailReciepient->bindParam(':email_reciepient_user',$user,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_reciepient_email',$lastInsert,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_folder_default_recipe',$default,PDO::PARAM_STR);
-                //$insertEmailReciepient->execute();
+                $attributes =
+                array
+                (
+                    'email_reciepient_user'=>$user,
+                    'email_reciepient_email'=>$lastInsert,
+                    'email_folder_default_recipe'=>$default
+                );
+            $insertEmailReciepient = self::execute($insertEmailReciepient,$attributes);
             }
             unset($user);
         }
@@ -159,32 +163,40 @@ class ManagerMessaging implements InterfaceManagerMessaging
     {
         $default = 1;
 
-        $insertEmailContent = self::getDbInstance()->prepare('INSERT INTO
+        $insertEmailContentPrepare = self::getDbInstance()->prepare('INSERT INTO
         email_content
         (email_content_object,email_content_to,email_content_cc,email_content_bcc,
         email_content_message,email_content_date)
         SELECT :email_content_object,:email_content_to,:email_content_cc,:email_content_bcc,
         email_content_message,NOW()');
-		
-	$insertEmailContent->bindParam(':email_content_object',$object,PDO::PARAM_STR);
-        $insertEmailContent->bindParam(':email_content_to',$to,PDO::PARAM_STR);
-        $insertEmailContent->bindParam(':email_content_cc',$cc,PDO::PARAM_STR);
-        $insertEmailContent->bindParam(':email_content_bcc',$bcc,PDO::PARAM_STR);
-        $insertEmailContent->bindParam(':email_content_message',$message,PDO::PARAM_STR);
-	//$insertEmailContent->execute();
+        
+        $attributes =
+                array
+                (
+                    'email_content_object'=>$object,
+                    'email_content_to'=>$to,
+                    'email_content_cc'=>$cc,
+                    'email_content_bcc'=>$bcc,
+                    'email_content_message'=>$message
+                );
+            //self::execute($insertEmailContentPrepare,$attributes);
         
         $lastInsert = self::getDbInstance()->lastInsertId();
         
-        $insertEmailSender = self::getDbInstance()->prepare('INSERT INTO
+        $insertEmailSenderPrepare = self::getDbInstance()->prepare('INSERT INTO
         email_sender
         (email_sender_user,email_sender_email,email_sender_folder)
         SELECT :email_sender_user,:email_sender_email,
         (SELECT email_folder_default_id FROM email_folder_default WHERE email_folder_default_sender = :email_folder_default_sender)');
-		
-	$insertEmailSender->bindParam(':email_sender_user',$idSender,PDO::PARAM_STR);
-        $insertEmailSender->bindParam(':email_sender_email',$lastInsert,PDO::PARAM_STR);
-        $insertEmailSender->bindParam(':email_folder_default_sender',$default,PDO::PARAM_STR);
-	//$insertEmailSender->execute();
+        
+        $attributes =
+                array
+                (
+                    'email_sender_user'=>$idSender,
+                    'email_sender_email'=>$lastInsert,
+                    'email_folder_default_sender'=>$default
+                );
+            //self::execute($insertEmailSenderPrepare,$attributes);
         
         $insertEmailReciepient = self::getDbInstance()->prepare('INSERT INTO
         email_reciepient
@@ -205,10 +217,14 @@ class ManagerMessaging implements InterfaceManagerMessaging
             //$reciepientTab = explode($reciepient);
             foreach($array as $arrayDatas)
             {
-                $insertEmailReciepient->bindParam(':email_reciepient_user',$user,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_reciepient_email',$lastInsert,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_folder_default_recipe',$default,PDO::PARAM_STR);
-                //$insertEmailReciepient->execute();
+                $attributes =
+                array
+                (
+                    'email_reciepient_user'=>$user,
+                    'email_reciepient_email'=>$lastInsert,
+                    'email_folder_default_recipe'=>$default
+                );
+            //self::execute($insertEmailReciepient,$attributes);
             }
             unset($user);
         }
@@ -219,10 +235,12 @@ class ManagerMessaging implements InterfaceManagerMessaging
         $delete = self::getDbInstance()->prepare('DELETE FROM blog_messages
         WHERE blog_messages_url = :blog_messages_url
         ');
-	
-	$delete->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
-
-	//$delete->execute();
+	$attributes =
+                array
+                (
+                    'blog_messages_url'=>$this->url
+                );
+            //self::execute($delete,$attributes);
     }
 
     private function emptyTrashParams($reciepient,$lastInsert,$default,$insertEmailReciepient)
@@ -232,10 +250,15 @@ class ManagerMessaging implements InterfaceManagerMessaging
             $reciepientTab = explode($reciepient);
             foreach($reciepientTab as $user)
             {
-                $insertEmailReciepient->bindParam(':email_reciepient_user',$user,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_reciepient_email',$lastInsert,PDO::PARAM_STR);
-                $insertEmailReciepient->bindParam(':email_folder_default_recipe',$default,PDO::PARAM_STR);
-                //$insertEmailReciepient->execute();
+                $attributes =
+                array
+                (
+                    'email_reciepient_user'=>$user,
+                    'email_reciepient_email'=>$lastInsert,
+                    'email_folder_default_recipe'=>$default
+                    
+                );
+            //self::execute($insertEmailReciepient,$attributes);
             }
             unset($user);
         }
@@ -247,8 +270,12 @@ class ManagerMessaging implements InterfaceManagerMessaging
         WHERE blog_messages_url = :blog_messages_url
         ');
 
-	$delete->bindParam(':blog_messages_url',$this->url,PDO::PARAM_STR);
-
-	//$delete->execute();
+        $attributes =
+                array
+                (
+                    'blog_messages_url'=>$this->url
+                    
+                );
+            //self::execute($delete,$attributes);
     }
 }

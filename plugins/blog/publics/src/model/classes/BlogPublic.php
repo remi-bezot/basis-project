@@ -43,20 +43,15 @@ class BlogPublic extends Blog implements BlogPublicInterface
     private function setArticlesBlogCommentaires()
     {
         $blog=$this->getBlogManager();
-        $blog->setTitreUrl($this->urlTitle);
+        $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogCommentairesManager();
     }
 
     private function setArticlesBlog()
     {
         $blog=$this->getBlogManager();
-        $blog->setTitreUrl($this->urlTitle);
+        $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogManager();
-    }
-
-    private function blogCount($affichage_blog_menu_ctx)
-    {
-        return $this->getBlogManager()->blogCount($affichage_blog_menu_ctx);
     }
 
     public function showHomePagesBlog()
@@ -92,18 +87,20 @@ class BlogPublic extends Blog implements BlogPublicInterface
         //$countryLangageAbbreviated=self::langueAbrege();
         $affichage_blog_menu_ctx=self::setExtraitArticlesBlog();
 
-        parent::valueBegin();
-        parent::valueEnd();
+        $begin = parent::valueBegin();
+        $end = parent::valueEnd();
 
-        $nb_total_mess = self::blogCount($affichage_blog_menu_ctx);
+        //$nb_total_mess = self::blogCount($affichage_blog_menu_ctx);
 
         foreach($affichage_blog_menu_ctx as $affichage_blog_menu_d_2)
         {
+            $nb_total_mess=$affichage_blog_menu_d_2->nb_ct;
+
             if(empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id]))
             {
                 $this->numberPages++;
 
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
                 {
                     $return .= $partie1[$this->numberPages-1] .= $tableau_categories[$this->numberPages-1] .= $partie2[$this->numberPages-1];
 
@@ -145,10 +142,9 @@ class BlogPublic extends Blog implements BlogPublicInterface
                 $category .= ' '.$affichage_blog_menu_d_2->blog_categories_nom.'';
                 $tableau_categories[$this->numberPages] = $category;
             }
-
-            if($this->loop == $nb_total_mess && ($this->numberPages >= $this->begin && $this->numberPages <= $this->end))
+            if($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
             {
-                $this->returnDatas .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages]; 
+                $return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
 
             
@@ -170,12 +166,11 @@ class BlogPublic extends Blog implements BlogPublicInterface
         //$countryLangageAbbreviated=self::langueAbrege();
         $affichage_blog_menu=self::setArticlesBlogCommentaires();
 
-        $nb_total_mess = self::blogCount($affichage_blog_menu);
-
         $commentaires = '';
         
         foreach($affichage_blog_menu as $affichage_blog_menu_d)
         {
+            $nb_total_mess=$affichage_blog_menu_d->nb_ct;
             $creationDate = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
 
             if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
@@ -280,7 +275,6 @@ class BlogPublic extends Blog implements BlogPublicInterface
     {
         //$countryLangageAbbreviated=self::langueAbrege();
         $setArticlesBlog=self::setArticlesBlog();
-        $nb_total_mess = self::blogCount($setArticlesBlog);
 
         foreach($setArticlesBlog as $affichage_blog_menu_d)
         {

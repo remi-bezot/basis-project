@@ -38,7 +38,7 @@ class AuthentificationManager implements AuthentificationManagerInterface
             'members_username'=>$nickname,
             'members_confirm_key'=>$key
             );
-        $emailManager = self::getDbInstance()->execute($confirmEmailPrepare,$attributes);
+        $emailManager = self::execute($confirmEmailPrepare,$attributes);
 
         return $emailManager;
     }
@@ -49,19 +49,18 @@ class AuthentificationManager implements AuthentificationManagerInterface
         $stateAccount = 2;
         $stateEmail = 2;
 
-        $updateEmailAccount = self::getDbInstance()->prepare('UPDATE members
+        $updateEmailAccountPrepare = self::getDbInstance()->prepare('UPDATE members
 	SET members_confirm_key=:members_confirm_key,members_state_member=:members_state_member,
         members_state_email=:members_state_email
         WHERE members_username=:members_username');
-		
-        $updateEmailAccount->bindParam(':members_confirm_key',$empty,PDO::PARAM_STR);
-	$updateEmailAccount->bindParam(':members_state_member',$stateAccount,PDO::PARAM_STR);
-        $updateEmailAccount->bindParam(':members_state_email',$stateEmail,PDO::PARAM_INT);
-        $updateEmailAccount->bindParam(':members_username',$nickname,PDO::PARAM_STR);
-
-	$execute = $updateEmailAccount->execute();
-
-        return $execute;
+        
+        $attributes = array(
+            'members_confirm_key'=>$empty,
+            'members_state_member'=>$stateAccount,
+            'members_state_email'=>$stateEmail,
+            'members_username'=>$nickname
+            );
+        //return self::execute($updateEmailAccountPrepare,$attributes);
     }
     
     private function checkLoginPrepare()
@@ -82,21 +81,20 @@ class AuthentificationManager implements AuthentificationManagerInterface
         $attributes = array(
             'members_username'=>$nickname
             );
-        $checkLogin = self::getDbInstance()->execute($checkLoginPrepare,$attributes);
+        $checkLogin = self::execute($checkLoginPrepare,$attributes);
 
         return $checkLogin;
     }
     
     public function loginUpdate($nickname)
     {
-        $loginUpdate = self::getDbInstance()->prepare('UPDATE members
+        $loginUpdatePrepare = self::getDbInstance()->prepare('UPDATE members
 	SET members_last_connexion=NOW()
         WHERE members_username=:members_username');
-
-        $loginUpdate->bindParam(':members_username',$nickname,PDO::PARAM_STR);
-
-	$execute = $loginUpdate->execute();
-
-        return $execute;
+        
+        $attributes = array(
+            'members_username'=>$nickname
+            );
+        //return self::execute($loginUpdatePrepare,$attributes);
     }
 }

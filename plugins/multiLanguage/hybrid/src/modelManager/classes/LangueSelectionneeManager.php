@@ -66,7 +66,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'pays_langues_defaut'=>$this->valueCountryLanguageDefault
             );
 
-        $langue_region_defaut_d = self::getDbInstance()->execute($langue_region_defaut,$attributes,1);
+        $langue_region_defaut_d = self::execute($langue_region_defaut,$attributes,1);
 
         return $langue_region_defaut_d;
     }
@@ -93,7 +93,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'pays_langues_abrege'=>self::languageCountryPart()
             );
 
-        $select_langues_pays_do = self::getDbInstance()->execute($select_langues_pays,$attributes,1);
+        $select_langues_pays_do = self::execute($select_langues_pays,$attributes,1);
 
         return $select_langues_pays_do;
     }
@@ -136,7 +136,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'langues_etat'=>$this->status,
             );
 
-        $langueManager = self::getDbInstance()->execute($langueManagerPrepare,$attributes);
+        $langueManager = self::execute($langueManagerPrepare,$attributes);
 
         return $langueManager;
     }
@@ -162,7 +162,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'pays_etat'=>$this->status,
             );
 
-        $paysManager = self::getDbInstance()->execute($paysManagerPrepare,$attributes);
+        $paysManager = self::execute($paysManagerPrepare,$attributes);
 
         return $paysManager;
     }
@@ -192,7 +192,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'home'=>$un
             );
 
-        $langueManager = self::getDbInstance()->execute($langueTraductionManagerPrepare,$attributes);
+        $langueManager = self::execute($langueTraductionManagerPrepare,$attributes);
 
         return $langueManager;
     }
@@ -223,7 +223,7 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'home'=>$un
             );
 
-        $paysManager = self::getDbInstance()->execute($paysTraductionManagerPrepare,$attributes);
+        $paysManager = self::execute($paysTraductionManagerPrepare,$attributes);
 
         return $paysManager;
     }
@@ -248,8 +248,8 @@ class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
             'pays_langues_abrege'=>$debut_url,
             );
 
-        $pays_langue = self::getDbInstance()->execute($verification_langue_url,$attributes);
-        $nb_pays_langue = rowCount($pays_langue);
+        self::execute($verification_langue_url,$attributes);
+        $nb_pays_langue = self::rowCount($verification_langue_url,$attributes);
         return $nb_pays_langue;
     }
 }

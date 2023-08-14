@@ -1,7 +1,8 @@
 <?php
 header('content-type: text/html; charset=utf-8');
-use \Plugins\blog\publics\src\model\classes\Commentaires ;
+use \Plugins\blog\publics\views\CommentsView ;
 use \Core\hybrid\src\model\classes\Arrays ;
+
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 
@@ -21,15 +22,15 @@ if(!empty($_POST['page_courante']))
    $url = $currentPageExplode[1];
 }
 $url = $_POST['titre_url'];
-$langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+$languageCountryAbbreviated = $_POST['langue_pays_abrege'];
 
 if($blogSetupBoard['commentaires_activation'] == 1)
 {
-    $commentaires = new Commentaires;
-    $commentaires->setUrl($url);
-    $commentaires->setPaysLanguesAbrege($langageCountryAbbreviated);
+    $commentaires = new CommentsView;
+    $commentaires->setUrlTitle($url);
+    //$commentaires->setLanguageCountryAbbreviated($languageCountryAbbreviated);
     $commentaires->setTraductionStatiqueBlog($blogStaticTranslation);
-    $commentaires->setPageActuelle($currentPage);
-    $return=$commentaires->affichageCommentaires();
+    $commentaires->setCurrentPage($currentPage);
+    $return=$commentaires->showComments();
 }
 echo json_encode($return);

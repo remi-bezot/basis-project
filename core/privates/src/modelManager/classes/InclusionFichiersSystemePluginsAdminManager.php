@@ -46,7 +46,7 @@ class InclusionFichiersSystemePluginsAdminManager implements InclusionFichiersSy
             'plugins_elements_etat'=>$this->etat,
             'plugins_etat'=>$this->etat
             );
-        $plugins_elements_totaux = self::getDbInstance()->execute($plugins_elements_totaux_prepare,$attributes);
+        $plugins_elements_totaux = self::execute($plugins_elements_totaux_prepare,$attributes);
 
         return $plugins_elements_totaux;
     }
@@ -82,7 +82,7 @@ class InclusionFichiersSystemePluginsAdminManager implements InclusionFichiersSy
             'plugins_etat'=>$this->etat,
             'plugins_id'=>$pluginId
             );
-        $plugins_elements_totaux = self::getDbInstance()->execute($elementsPluginAdminPluginManagerPrepare,$attributes);
+        $plugins_elements_totaux = self::execute($elementsPluginAdminPluginManagerPrepare,$attributes);
 
         return $plugins_elements_totaux;
     }
@@ -116,7 +116,7 @@ class InclusionFichiersSystemePluginsAdminManager implements InclusionFichiersSy
             'plugins_etat'=>$this->etat,
             'plugins_type'=>$type
             );
-        $plugins_elements_totaux = self::getDbInstance()->execute($elementsTotauxAdminPrepare,$attributes);
+        $plugins_elements_totaux = self::execute($elementsTotauxAdminPrepare,$attributes);
 
         unset($decoupage_structurel);
         unset($partie_site);
@@ -152,7 +152,7 @@ class InclusionFichiersSystemePluginsAdminManager implements InclusionFichiersSy
         $attributes['plugins_etat'] = $this->etat;
         $attributes['plugins_elements_plugin'] = $plugin_id;
 
-        $plugins_elements=self::getDbInstance()->execute($elementsPluginAdapteAdminPrepare,$attributes);
+        $plugins_elements=self::execute($elementsPluginAdapteAdminPrepare,$attributes);
 
         return $plugins_elements;
     }

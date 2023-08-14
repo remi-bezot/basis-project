@@ -59,7 +59,7 @@ class PagesManager implements PagesManagerInterface
             'donnees_structure_url'=>'',
             'pays_langues_abrege'=>$countryLanguageAbbreviated
             );
-        $affichageExtraitArticlesAccueilManager = self::getDbInstance()->execute($extraitArticlesAccueilManagerPrepare,$attributes);
+        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
 
         return $affichageExtraitArticlesAccueilManager;
     }
@@ -116,7 +116,7 @@ class PagesManager implements PagesManagerInterface
             'blog_categories_id'=>$categorie
             );
 
-        $extraitArticlesBlogManager = self::getDbInstance()->execute($extraitArticlesBlogManagerPrepare,$attributes);
+        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare,$attributes);
 
         return $extraitArticlesBlogManager;
     }
@@ -157,7 +157,7 @@ class PagesManager implements PagesManagerInterface
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
             'blog_messages_commentaires_etat'=>$this->etat
             );
-        $articlesBlogCommentairesManager = self::getDbInstance()->execute($articlesBlogCommentairesManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -188,7 +188,7 @@ class PagesManager implements PagesManagerInterface
             'donnees_structure_url'=>$urlTitle,
             'pays_langues_abrege'=>$countryLanguageAbbreviated
             );
-        $articlesPagesCommentairesManager = self::getDbInstance()->execute($articlesPagesManagerPrepare,$attributes);
+        $articlesPagesCommentairesManager = self::execute($articlesPagesManagerPrepare,$attributes);
 
         return $articlesPagesCommentairesManager;
     }

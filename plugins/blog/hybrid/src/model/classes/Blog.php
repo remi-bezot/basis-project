@@ -24,6 +24,7 @@ class Blog implements BlogInterface
     use CountryLanguageTrait;
 
     protected static $GetGestionBbCode;
+
     protected $returnDatas = '';
     protected $begin;
     protected int $loop = 1;
@@ -60,7 +61,7 @@ class Blog implements BlogInterface
         $this->category=$category;
     }
 
-    public function setPageActuelle($currentPage)
+    public function setCurrentPage($currentPage)
     {
         $this->currentPage=$currentPage;
     }
@@ -70,7 +71,7 @@ class Blog implements BlogInterface
         $this->nextLink=$nextLink;
     }
 
-    public function setTitreUrl($urlTitle)
+    public function setUrlTitle($urlTitle)
     {
         $this->urlTitle=$urlTitle;
     }
@@ -100,11 +101,6 @@ class Blog implements BlogInterface
     private function getBlogManager()
     {
         return self::setBlogManager(new BlogManager);
-    }
-
-    private function blogCount($affichage_blog_menu_ctx)
-    {
-        return $this->getBlogManager()->blogCount($affichage_blog_menu_ctx);
     }
     
     private function setFilter(FilterInterface $FilterInterface)
@@ -159,60 +155,76 @@ class Blog implements BlogInterface
         return $this->getGestionBbCode()->code($texte);
     }
 
-    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
+    private function numberingManagement(NumberingManagementInterface $NumberingManagement)
     {
         $this->NumberingManagement=$NumberingManagement;
         return $this->NumberingManagement;
     }
 
-    private function getNumberingManagement()
+    private function numberingManagementAllocation()
     {
-        return self::setNumberingManagement(new NumberingManagement);
+        return self::numberingManagement(new NumberingManagement);
     }
     
     public function mini()
     {
-        return $this->getNumberingManagement()->mini($this->currentPage);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->mini();
     }
 
     public function maxi()
     {
-        return $this->getNumberingManagement()->maxi($this->currentPage);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->maxi();
     }
 
     public function previous()
     {
-        return $this->getNumberingManagement()->previous($this->currentPage);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->previous();
     }
 
     public function next()
     {
-        return $this->getNumberingManagement()->next($this->currentPage);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->next();
     }
 
     public function submitPrevious()
     {
-        return $this->getNumberingManagement()->submitPrevious();
+        return self::numberingManagementAllocation()->submitPrevious();
     }
     
     public function submitNext()
     {
-        return $this->getNumberingManagement()->submitNext();
+        return self::numberingManagementAllocation()->submitNext();
     }
     
     public function numberShowPages($nb)
     {
-        return $this->getNumberingManagement()->numberShowPages($nb,$this->numberShow);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setNumberShow($this->numberShow);
+        return $numberingManagementAllocation->numberShowPages($nb);
     }
 
     public function valueBegin()
     {
-        return $this->begin = $this->getNumberingManagement()->valueBegin($this->currentPage,$this->numberShow);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        $numberingManagementAllocation->setNumberShow($this->numberShow);
+        return $numberingManagementAllocation->valueBegin();
     }
 
     public function valueEnd()
     {
-        return $this->end = $this->getNumberingManagement()->valueEnd($this->currentPage,$this->numberShow);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        $numberingManagementAllocation->setNumberShow($this->numberShow);
+        return $numberingManagementAllocation->valueEnd();
     }
     
     private function setDateClass(DateClassInterface $DateClassInterface)

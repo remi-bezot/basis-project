@@ -60,7 +60,7 @@ class PluginsManager implements PluginsManagerInterface
             'plugins_defaut'=>$this->default
             );
 
-        $plugins_default = self::getDbInstance()->execute($plugins_defaut_prepare,$attributes);
+        $plugins_default = self::execute($plugins_defaut_prepare,$attributes);
 
         return $plugins_default;
     }
@@ -105,11 +105,11 @@ class PluginsManager implements PluginsManagerInterface
                 'plugins_traduction_url'=>$titre_explode_result,
                 'pays_langues_abrege'=>$langageCountryAbbreviated
                 );
-                $plugins_verif=self::getDbInstance()->execute($plugins_verif_prepare,$attributes);
+                $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
 
                 unset($titre_explode_result);
 
-                $nb_total_plugins = self::getDbInstance()->rowCount($plugins_verif);
+                $nb_total_plugins = self::rowCount($plugins_verif_prepare,$attributes);
 
                 if($nb_total_plugins >= 1)
                 {
@@ -134,9 +134,9 @@ class PluginsManager implements PluginsManagerInterface
                 'pays_langues_abrege'=>$langageCountryAbbreviated
                 );
 
-            $plugins_verif=self::getDbInstance()->execute($plugins_verif_prepare,$attributes);
+            $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
 
-            $nb_total_plugins = self::getDbInstance()->rowCount($plugins_verif);
+            $nb_total_plugins = self::rowCount($plugins_verif_prepare,$attributes);
         }
         unset($titre_explode);
         unset($langageCountryAbbreviated);

@@ -136,7 +136,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'blog_messages_url'=>$titleUrl,
             'countryLanguageAbbreviated'=>$this->countryLanguageAbbreviated
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($articlesBlogManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($articlesBlogManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -172,7 +172,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $attributes = array(
             'countryLanguageAbbreviated'=>$countryLanguageAbbreviated
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($articlesBlogAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($articlesBlogAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -203,7 +203,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $attributes = array(
             'blog_messages_id'=>$blogId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($gestionArticlesBlogAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($gestionArticlesBlogAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -234,7 +234,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $attributes = array(
             'blog_messages_id'=>$blogId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($gestionArticlesTraductionBlogAdminManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($gestionArticlesTraductionBlogAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -258,7 +258,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $attributes = array(
             'donnees_structure_id'=>$this->donneesStructureId
             );
-        $articlesBlogCommentairesManager = parent::getDbInstance()->execute($checkHomePageManagerPrepare,$attributes);
+        $articlesBlogCommentairesManager = parent::execute($checkHomePageManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -297,7 +297,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'etat'=>$this->publicationStatus
             );
-        //$blogUpdateSimple = parent::getDbInstance()->execute($blogUpdateSimplePrepare,$attributes);
+        //$blogUpdateSimple = parent::execute($blogUpdateSimplePrepare,$attributes);
     }
     
     private function blogUpdateUrlPrepare()
@@ -330,7 +330,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'donnees_structure_url_old'=>$this->oldUrl
             );
-        //$blogUpdateUrl = parent::getDbInstance()->execute($insertSructuralDatasPrepare,$attributes);
+        //$blogUpdateUrl = parent::execute($insertSructuralDatasPrepare,$attributes);
 
         unset($attributes);
         unset($insertSructuralDatasPrepare);
@@ -352,7 +352,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'blog_messages_url'=>$this->blog_messages_url_old,
             'blog_messages_url_old'=>$this->oldUrl
             );
-        //$insertBlogMessages = parent::getDbInstance()->execute($insertBlogMessagesPrepare,$attributes);
+        //$insertBlogMessages = parent::execute($insertBlogMessagesPrepare,$attributes);
 
         unset($attributes);
         unset($insertBlogMessagesPrepare);
@@ -373,7 +373,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'etat_indexation'=>$indexationState,
             'canonical'=>$canonicalState
             );
-        //$updateBlogMessages = parent::getDbInstance()->execute($updateBlogMessagesPrepare,$attributes);
+        //$updateBlogMessages = parent::execute($updateBlogMessagesPrepare,$attributes);
 
         unset($attributes);
         unset($updateBlogMessagesPrepare);
@@ -410,7 +410,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated
             );
 
-        //$addBlog = parent::getDbInstance()->execute($addBlogPrepare,$attributes);
+        //$addBlog = parent::execute($addBlogPrepare,$attributes);
 
         unset($attributes);
         unset($addBlogPrepare);
@@ -429,7 +429,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'blog_messages_url'=>$this->url,
             'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated
             );
-        //$insertBlogMessages = parent::getDbInstance()->execute($insertBlogMessagesPrepare,$attributes);
+        //$insertBlogMessages = parent::execute($insertBlogMessagesPrepare,$attributes);
 
         unset($attributes);
         unset($insertBlogMessagesPrepare);
@@ -444,7 +444,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         $attributes = array(
             'blog_messages_url'=>$this->url
             );
-        //$deleteArticle = parent::getDbInstance()->execute($deleteArticlePrepare,$attributes);
+        //$deleteArticle = parent::execute($deleteArticlePrepare,$attributes);
 
         //supprimé
         $status = 4;
@@ -463,7 +463,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'canonical'=>$canonicalState
             );
         
-        //$updateStructuralDatas = parent::getDbInstance()->execute($updateStructuralDatasPrepare,$attributes);
+        //$updateStructuralDatas = parent::execute($updateStructuralDatasPrepare,$attributes);
     }
 
     public function desactivateArticle()
@@ -481,7 +481,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'etat'=>$desactivation
             );
         
-        //$allDesactivate = parent::getDbInstance()->execute($allDesactivatePrepare,$attributes);
+        //$allDesactivate = parent::execute($allDesactivatePrepare,$attributes);
     }
 
     public function traductionArticle()
@@ -512,7 +512,7 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'blog_messages_id'=>$this->blogMessagesId
             );
         
-        //$insertStructuralDatas = parent::getDbInstance()->execute($insertStructuralDatasPrepare,$attributes);
+        //$insertStructuralDatas = parent::execute($insertStructuralDatasPrepare,$attributes);
 
         $insertArticlesPrepare = parent::getDbInstance()->prepare('INSERT INTO
         blog_messages
@@ -526,6 +526,6 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
             'countryLangageAbbreviated'=>$this->url
             );
         
-        //$insertArticles = parent::getDbInstance()->execute($insertArticlesPrepare,$attributes);
+        //$insertArticles = parent::execute($insertArticlesPrepare,$attributes);
     }
 }

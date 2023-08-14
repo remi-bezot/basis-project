@@ -65,7 +65,7 @@ class InclusionFichiersSystemePluginsCssAdminManager implements InclusionFichier
             'plugins_type'=>$this->etat
             );
 
-        $plugins_elements_totaux_css=self::getDbInstance()->execute($plugins_elements_totaux_css_prepare,$attributes);
+        $plugins_elements_totaux_css=self::execute($plugins_elements_totaux_css_prepare,$attributes);
 
         return $plugins_elements_totaux_css;
     }
@@ -107,7 +107,7 @@ class InclusionFichiersSystemePluginsCssAdminManager implements InclusionFichier
             'plugins_id'=>$plugins_id
             );
 
-        $plugins_elements=self::getDbInstance()->execute($plugins_elements_css_prepare_manager,$attributes);
+        $plugins_elements=self::execute($plugins_elements_css_prepare_manager,$attributes);
 
         return $plugins_elements;
     }

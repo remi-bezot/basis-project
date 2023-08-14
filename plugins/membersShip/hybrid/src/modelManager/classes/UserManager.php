@@ -84,9 +84,9 @@ class UserManager implements UserManagerInterface
         $checkUsernamePasswordPrepare = self::checkPasswordPrepare();
 
         $attributes = array(
-            'members_username'=>$username,
+            'members_username'=>$username
             );
-        $emailManager = self::getDbInstance()->execute($checkUsernamePasswordPrepare,$attributes);
+        $emailManager = self::execute($checkUsernamePasswordPrepare,$attributes);
 
         return $emailManager;
     }
@@ -108,9 +108,9 @@ class UserManager implements UserManagerInterface
         $emailManagerPrepare=self::emailManagerPrepare();
 
         $attributes = array(
-            'members_email'=>$membersEmail,
+            'members_email'=>$membersEmail
             );
-        $emailManager = self::getDbInstance()->execute($emailManagerPrepare,$attributes);
+        $emailManager = self::execute($emailManagerPrepare,$attributes);
 
         return $emailManager;
     }
@@ -131,9 +131,9 @@ class UserManager implements UserManagerInterface
         $pseudoManagerPrepare=self::pseudoManagerPrepare();
 
         $attributes = array(
-            'members_username'=>$membersPseudo,
+            'members_username'=>$membersPseudo
             );
-        $pseudoManager = self::getDbInstance()->execute($pseudoManagerPrepare,$attributes);
+        $pseudoManager = self::execute($pseudoManagerPrepare,$attributes);
 
         return $pseudoManager;
     }
@@ -142,20 +142,20 @@ class UserManager implements UserManagerInterface
     {
         
         $passwordCrypt = password_hash($this->password, PASSWORD_DEFAULT);
-        $newMember = self::getDbInstance()->prepare('INSERT INTO
+        $newMemberPrepare = self::getDbInstance()->prepare('INSERT INTO
         members
         (members_username,members_pass,members_last_name,members_first_name,members_email,members_confirm_key)
         SELECT :members_username,:members_pass,:members_last_name,:members_first_name,:members_email,:members_confirm_key');
 	
-	$newMember->bindParam(':members_username',$this->nickname,PDO::PARAM_STR);
-        $newMember->bindParam(':members_pass',$passwordCrypt,PDO::PARAM_STR);
-        $newMember->bindParam(':members_last_name',$this->lastName,PDO::PARAM_STR);
-        $newMember->bindParam(':members_first_name',$this->firstName,PDO::PARAM_STR);
-        $newMember->bindParam(':members_email',$this->email,PDO::PARAM_STR);
-        $newMember->bindParam(':members_confirm_key',$this->key,PDO::PARAM_STR);
-	$execute = $newMember->execute();
-
-        return $execute;
+        $attributes = array(
+            'members_username'=>$this->nickname,
+            'members_pass'=>$passwordCrypt,
+            'members_last_name'=>$this->lastName,
+            'members_first_name'=>$this->firstName,
+            'members_email'=>$this->email,
+            'members_confirm_key'=>$this->key
+            );
+        //return self::execute($newMemberPrepare,$attributes);
     }
     
     private function valuesLoginPrepare()
@@ -174,10 +174,8 @@ class UserManager implements UserManagerInterface
         $valuesLoginPrepare=self::valuesLoginPrepare();
 
         $attributes = array(
-            'members_username'=>$membersPseudo,
+            'members_username'=>$membersPseudo
             );
-        $valuesLogin = self::getDbInstance()->execute($valuesLoginPrepare,$attributes);
-
-        return $valuesLogin;
+        return self::execute($valuesLoginPrepare,$attributes);
     }
 }

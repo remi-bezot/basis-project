@@ -49,7 +49,7 @@ class MetaDataManager implements MetaDataManagerInterface
             'donnees_structure_url'=>$this->urlTitle,
             'pays_langues_abrege'=>$this->countryLangageAbbreviated
             );
-        $metaDataDisplay = self::getDbInstance()->execute($metaDataPrepare,$attributes);
+        $metaDataDisplay = self::execute($metaDataPrepare,$attributes);
 
         return $metaDataDisplay;
     }
