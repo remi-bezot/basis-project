@@ -14,14 +14,12 @@ use \Core\hybrid\src\model\classes\GestionBbCode ;
 use \Core\hybrid\src\model\interfaces\ArraysInterface ;
 use \Core\hybrid\src\model\classes\Arrays ;
 use \Plugins\blog\publics\src\model\interfaces\CommentsInterface ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class Comments implements CommentsInterface
 {
-    private int $boucle = 1;
-    private $precedent_lien = '';
-    private $suivant_lien = '';
-    private int $nb_afficher_commentaires = 2;
-    private $retour_encode='';
+    use CountryLanguageTrait;
+
     private string $username = '';
     private string $comment = '';
     private string $paysLanguesAbrege;
@@ -33,8 +31,9 @@ class Comments implements CommentsInterface
     private string $urlTitle;
     private $currentPage;
     private $numberShow = 2;
+    private int $nb_afficher_commentaires = 2;
 
-    private static $GetGestionBbCode;
+    private static $gestionBbCodeAllocation;
 
     public function __construct()
     {
@@ -89,54 +88,61 @@ class Comments implements CommentsInterface
     {
         $this->action=$action;
     }
-
-    public function commentsManager(CommentsManagerInterface $commentsManager)
+    
+    public function setCategorie($category)
     {
-        $this->commentsManager=$commentsManager;
-        return $this->commentsManager;
+        $this->category=$category;
+    }
+    
+    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
+    {
+        $this->NumberingManagement=$NumberingManagement;
+        return $this->NumberingManagement;
     }
 
-    public function commentsManagerAllocation()
+    private function numberingManagementAllocation()
     {
-        return self::commentsManager(new CommentsManager);
+        return self::setNumberingManagement(new NumberingManagement);
     }
 
-    private function showCommentsManager()
+    public function valueBegin()
     {
-        $commentsManagerAllocation=self::commentsManagerAllocation();
-        $commentsManagerAllocation->setUrlTitle($this->urlTitle);
-        $commentsManagerAllocation->setCurrentPage($this->currentPage);
-        return $commentsManagerAllocation->showCommentsManager();
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        $numberingManagementAllocation->setNumberShow($this->numberShow);
+        return $numberingManagementAllocation->valueBegin();
     }
 
-    private function setInsertCommentsManager()
+    public function valueEnd()
     {
-        return self::commentsManagerAllocation()->insertCommentsManager($this->username,$this->comment,$this->adress1,$this->adress2,$this->adress3,$this->paysLanguesAbrege,$this->titreUrl);
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        $numberingManagementAllocation->setNumberShow($this->numberShow);
+        return $numberingManagementAllocation->valueEnd();
     }
 
-    public function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
+    public function previous()
     {
-        $this->GestionBbCode=$GestionBbCode;
-        return $this->GestionBbCode;
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->previous();
     }
 
-    public function getGestionBbCode()
+    public function next()
     {
-        if(empty(self::$GetGestionBbCode))
-        {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
-        }
-        return self::$GetGestionBbCode;
+        $numberingManagementAllocation=self::numberingManagementAllocation();
+        $numberingManagementAllocation->setCurrentPage($this->currentPage);
+        return $numberingManagementAllocation->next();
     }
-
-    public function bbcode($texte)
+    
+    public function submitPrevious()
     {
-        return $this->getGestionBbCode()->code($texte);
+        return $this->numberingManagementAllocation()->submitPrevious();
     }
-
-    public function code_apercu($texte)
+    
+    public function submitNext()
     {
-        return $this->getGestionBbCode()->code_apercu($texte);
+        return $this->numberingManagementAllocation()->submitNext();
     }
     
     private function setDateClass(DateClassInterface $DateClassInterface)
@@ -155,58 +161,29 @@ class Comments implements CommentsInterface
         return self::getDateClass()->showDate($date);
     }
     
-    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
+    public function gestionBbCode(GestionBbCodeInterface $gestionBbCode)
     {
-        $this->NumberingManagement=$NumberingManagement;
-        return $this->NumberingManagement;
+        $this->gestionBbCode=$gestionBbCode;
+        return $this->gestionBbCode;
     }
 
-    private function numberingManagementAllocation()
+    public function gestionBbCodeAllocation()
     {
-        return self::setNumberingManagement(new NumberingManagement);
-    }
-    
-    public function mini()
-    {
-        return $this->numberingManagementAllocation()->mini($this->currentPage);
-    }
-
-    public function maxi()
-    {
-        return $this->numberingManagementAllocation()->maxi($this->currentPage);
-    }
-    
-    public function valueBegin()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueBegin();
-    }
-    
-    public function valueEnd()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueEnd();
+        if(empty(self::$gestionBbCodeAllocation))
+        {
+            self::$gestionBbCodeAllocation=self::gestionBbCode(new GestionBbCode);
+        }
+        return self::$gestionBbCodeAllocation;
     }
 
-    public function submitPrevious()
+    public function bbcode($texte)
     {
-        return $this->numberingManagementAllocation()->submitPrevious();
+        return $this->gestionBbCodeAllocation()->code($texte);
     }
-    
-    public function submitNext()
+
+    public function code_apercu($texte)
     {
-        return $this->numberingManagementAllocation()->submitNext();
-    }
-    
-    public function numberShowPages($nb)
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->numberShowPages($nb);
+        return $this->gestionBbCodeAllocation()->code_apercu($texte);
     }
     
     private function arraysInterface(ArraysInterface $arrays)
@@ -229,34 +206,96 @@ class Comments implements CommentsInterface
     {
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
-    
+
+    public function commentsManager(CommentsManagerInterface $commentsManager)
+    {
+        $this->commentsManager=$commentsManager;
+        return $this->commentsManager;
+    }
+
+    public function commentsManagerAllocation()
+    {
+        return self::commentsManager(new CommentsManager);
+    }
+
+    private function showCommentsManager()
+    {
+        $commentsManagerAllocation=self::commentsManagerAllocation();
+        $commentsManagerAllocation->setUrlTitle($this->urlTitle);
+        $commentsManagerAllocation->setCurrentPage($this->currentPage);
+        return $commentsManagerAllocation->showCommentsManager();
+    }
+
+    private function setInsertCommentsManager()
+    {
+        //return self::commentsManagerAllocation()->insertCommentsManager($this->username,$this->comment,$this->adress1,$this->adress2,$this->adress3,$this->paysLanguesAbrege,$this->titreUrl);
+    }
+
     public function showComments()
     {
-        return self::showCommentsManager();
-    }
-    
-    public function nbErrors($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
-    {
-        $nbError[]=self::metaTitleErrors($metaTitle);
-        $nbError[]=self::metaDescriptionErrors($metaDescription);
-        $nbError[]=self::metaUrlErrors($metaUrl);
-        $nbError[]=self::pageTitleErrors($pageTitle);
-        $nbError[]=self::pageMessageErrors($pageMessage);
-        $nbError[]=self::indexationStatusErrors($indexationStatus);
-        $nbError[]=self::publicationStatusErrors($publicationStatus);
-        $nbErrors = array_sum($nbError);
-        return $nbErrors;
-    }
-    
-    public function errorsListing($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
-    {
-        $errors[]=self::metaTitleShowErrors($metaTitle);
-        $errors[]=self::metaDescriptionShowErrors($metaDescription);
-        $errors[]= self::metaUrlShowErrors($metaUrl);
-        $errors[]= self::pageTitleShowErrors($pageTitle);
-        $errors[]= self::pageMessageShowErrors($pageMessage);
-        $errors[]= self::indexationStatusShowErrors($indexationStatus);
-        $errors[]= self::publicationStatusShowErrors($publicationStatus);
-        return $errors;
+        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $affichageCommentaire = self::showCommentsManager();
+        $return = "";
+        if(is_array($affichageCommentaire))
+        {
+            $valeur_precedent = self::previous();
+            $valeur_suivant = self::next();
+            //$loop=self::valueBegin();
+            //$end=self::valueEnd();
+            $return2 = '';
+            $precedent_lien="";
+            $suivant_lien="";
+
+            foreach($affichageCommentaire as $affichage_blog_menu_d)
+            {
+                $nb_total_mess=$affichage_blog_menu_d->nb_ct;
+                $date_creation_com = self::showDate($affichage_blog_menu_d->blog_messages_commentaires_date);
+
+                $return .= '<section class = "blog_section_commentaire">'.self::bbcode($this->traductionStatiqueBlog[$languageCountryAbbreviated][18]).' : '.$date_creation_com.'<br/>';
+
+                $affichage_message = self::code_apercu($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
+
+                $return .='<h2 class="blog_h2">'.$affichage_blog_menu_d->blog_messages_commentaires_pseudo.'</a></h2>
+                <p>'.$affichage_message.'</p></section>';
+$nb_pages_afficher = ceil($affichage_blog_menu_d->nb_ct/$this->nb_afficher_commentaires);
+            }
+        }
+        else
+        {
+            $return = "Aucun commentaire à afficher";
+        }
+        for($i=1;$i<=$nb_pages_afficher;$i++)
+                    {
+                        if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
+                        {
+                            $precedent_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_precedent.','.$this->urlTitle.'">
+                            '.self::submitPrevious().'
+                            </form>';
+                        }
+                        if($i != $this->currentPage)
+                        {
+                            $return2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$i.','.$this->urlTitle.'">
+                            <input type="submit" value="'.$i.' ">
+                            </form>';
+                        }
+                        else
+                        {
+                            $return2 .= ''.$i.' ';
+                        }
+                        if($this->currentPage != $nb_pages_afficher && ($this->currentPage != ($i+1)))
+                        {
+                            $suivant_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_suivant.','.$this->urlTitle.'">
+                            '.self::submitNext().'
+                            </form>';
+                        }
+                        if($i == $nb_pages_afficher)
+                        {
+                            $return .= '<div id = "numeros_de_page">'.$precedent_lien.''.$return2.''.$suivant_lien.'</div>';
+                        }
+                    }
+        return $return;
     }
 }

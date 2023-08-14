@@ -80,7 +80,7 @@ class BlogViewsPublic extends BlogViews
     }
 
     public function showBlogArticlesComments()
-    {echo'oui';
+    {
         return self::afficherArticlesBlogCommentaires();
     }
     

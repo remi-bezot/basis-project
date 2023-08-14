@@ -28,7 +28,7 @@ class BlogManager implements BlogManagerInterface
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
     
-    public function setTitreUrl($urlTitle)
+    public function setUrlTitle($urlTitle)
     {
         $this->urlTitle=$urlTitle;
     }
