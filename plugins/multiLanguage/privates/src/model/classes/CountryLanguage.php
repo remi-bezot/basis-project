@@ -2,29 +2,23 @@
 declare(strict_types=1);
 namespace Plugins\multiLanguage\privates\src\model\classes ;
 
-use Plugins\multiLanguage\privates\src\modelManager\interfaces\LangueSelectionneeAdminManagerInterface ;
-use Plugins\multiLanguage\privates\src\modelManager\classes\LangueSelectionneeAdminManager ;
-use Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
-
-class LangueSelectionneeAdmin extends LangueSelectionnee
+class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage
 {
-    private $languageSelectedAdminManager;
-
-    private function setLangueSelectionneeAdminManager(LangueSelectionneeAdminManagerInterface $languageSelectedManager)
+    private function countryLanguageManager(Plugins\multiLanguage\privates\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {
-        $this->languageSelectedAdminManager=$languageSelectedAdminManager;
-        return $this->languageSelectedAdminManager;
+        $this->countryLanguageManager=$countryLanguageManager;
+        return $this->countryLanguageManager;
     }
 
-    private function getLangueSelectionneeAdminManager()
+    protected function countryLanguageManagerAllocation()
     {
-        return self::setLangueSelectionneeAdminManager(new LangueSelectionneeAdminManager);
+        return self::countryLanguageManager(new \Plugins\multiLanguage\privates\src\modelManager\classes\CountryLanguageManager);
     }
 
     public function languageSelectedFormAdmin()
     {
         $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,3],
             [$langageCountryAbbreviated,4],
@@ -51,7 +45,7 @@ class LangueSelectionneeAdmin extends LangueSelectionnee
     public function countriesSelectedFormAdmin()
     {
         $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,1],
             [$langageCountryAbbreviated,2],
@@ -77,7 +71,7 @@ class LangueSelectionneeAdmin extends LangueSelectionnee
     public function languagesTranslationInterface()
     {
         $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,2],
             [$langageCountryAbbreviated,4],
@@ -103,7 +97,7 @@ class LangueSelectionneeAdmin extends LangueSelectionnee
     public function countriesTranslationInterface()
     {
         $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,7],
             [$langageCountryAbbreviated,8],
@@ -130,7 +124,7 @@ class LangueSelectionneeAdmin extends LangueSelectionnee
     public function languageTranslationForm()
     {
         $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesTraductionManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,2],
             [$langageCountryAbbreviated,4],
@@ -156,7 +150,7 @@ class LangueSelectionneeAdmin extends LangueSelectionnee
     public function CountriesTranslationForm()
     {
         $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
-        $langageCountryAbbreviated = parent::languageCountryAbbreviated();
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $wordArray=[
             [$langageCountryAbbreviated,7],
             [$langageCountryAbbreviated,8],

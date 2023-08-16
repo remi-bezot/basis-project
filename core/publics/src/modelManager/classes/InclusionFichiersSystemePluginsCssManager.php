@@ -138,12 +138,12 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
     {
         $pluginsElementsCssPrepareManager = self::elementsPluginsCssPrepareManager($sitePart,$structuralCutting,$typeExtension);
         [$nbTotalPlugins,$pluginId] = self::verificationPluginsManager();
-        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
 
         $attributes['plugins_elements_css_site'] = $sitePart;
         $attributes['plugins_elements_css_decoupage_structurel'] = $structuralCutting;
         $attributes['plugins_elements_css_types_extension'] = $typeExtension;
-        $attributes['pays_langues_abrege'] = $this->countryLanguageAbbreviated;
+        $attributes['pays_langues_abrege'] = $countryLanguageAbbreviated;
         $attributes['plugins_elements_css_etat'] = $this->status;
         $attributes['plugins_etat'] = $this->status;
 

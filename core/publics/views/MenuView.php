@@ -11,7 +11,6 @@ class MenuView
 {
     //public string $langue_pays_abrege;
     private $menuDisposition;
-    private $countryLanguageAbbreviated;
     private $loggedUser;
 
     public function __construct()
@@ -21,11 +20,6 @@ class MenuView
     public function setMenuDisposition($menuDisposition)
     {
 	$this->menuDisposition=$menuDisposition;
-    }
-    
-    public function setLanguePaysAbrege($countryLanguageAbbreviated)
-    {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
     
     public function setLoggedUser($loggedUser)

@@ -233,7 +233,7 @@ class Comments implements CommentsInterface
 
     public function showComments()
     {
-        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichageCommentaire = self::showCommentsManager();
         $return = "";
         if(is_array($affichageCommentaire))
@@ -251,13 +251,13 @@ class Comments implements CommentsInterface
                 $nb_total_mess=$affichage_blog_menu_d->nb_ct;
                 $date_creation_com = self::showDate($affichage_blog_menu_d->blog_messages_commentaires_date);
 
-                $return .= '<section class = "blog_section_commentaire">'.self::bbcode($this->traductionStatiqueBlog[$languageCountryAbbreviated][18]).' : '.$date_creation_com.'<br/>';
+                $return .= '<section class = "blog_section_commentaire">'.self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.$date_creation_com.'<br/>';
 
                 $affichage_message = self::code_apercu($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
 
                 $return .='<h2 class="blog_h2">'.$affichage_blog_menu_d->blog_messages_commentaires_pseudo.'</a></h2>
                 <p>'.$affichage_message.'</p></section>';
-$nb_pages_afficher = ceil($affichage_blog_menu_d->nb_ct/$this->nb_afficher_commentaires);
+                $nb_pages_afficher = ceil($affichage_blog_menu_d->nb_ct/$this->nb_afficher_commentaires);
             }
         }
         else
@@ -265,37 +265,37 @@ $nb_pages_afficher = ceil($affichage_blog_menu_d->nb_ct/$this->nb_afficher_comme
             $return = "Aucun commentaire à afficher";
         }
         for($i=1;$i<=$nb_pages_afficher;$i++)
-                    {
-                        if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
-                        {
-                            $precedent_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_precedent.','.$this->urlTitle.'">
-                            '.self::submitPrevious().'
-                            </form>';
-                        }
-                        if($i != $this->currentPage)
-                        {
-                            $return2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$i.','.$this->urlTitle.'">
-                            <input type="submit" value="'.$i.' ">
-                            </form>';
-                        }
-                        else
-                        {
-                            $return2 .= ''.$i.' ';
-                        }
-                        if($this->currentPage != $nb_pages_afficher && ($this->currentPage != ($i+1)))
-                        {
-                            $suivant_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_suivant.','.$this->urlTitle.'">
-                            '.self::submitNext().'
-                            </form>';
-                        }
-                        if($i == $nb_pages_afficher)
-                        {
-                            $return .= '<div id = "numeros_de_page">'.$precedent_lien.''.$return2.''.$suivant_lien.'</div>';
-                        }
-                    }
+        {
+            if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
+            {
+                $precedent_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_precedent.','.$this->urlTitle.'">
+                '.self::submitPrevious().'
+                </form>';
+            }
+            if($i != $this->currentPage)
+            {
+                $return2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$i.','.$this->urlTitle.'">
+                <input type="submit" value="'.$i.' ">
+                </form>';
+            }
+            else
+            {
+                $return2 .= ''.$i.' ';
+            }
+            if($this->currentPage != $nb_pages_afficher && ($this->currentPage != ($i+1)))
+            {
+                $suivant_lien = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
+                <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$valeur_suivant.','.$this->urlTitle.'">
+                '.self::submitNext().'
+                </form>';
+            }
+            if($i == $nb_pages_afficher)
+            {
+                $return .= '<div id = "numeros_de_page">'.$precedent_lien.''.$return2.''.$suivant_lien.'</div>';
+            }
+        }
         return $return;
     }
 }

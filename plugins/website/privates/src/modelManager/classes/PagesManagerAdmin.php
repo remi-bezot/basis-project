@@ -88,14 +88,13 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         if(empty(self::$pagesManagerAdminPrepare))
         {
             self::$pagesManagerAdminPrepare = parent::getDbInstance()->prepare("SELECT
-            pages_id,
-            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
-            donnees_structure_message,donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,
-            donnees_structure_groupe,
+            pages_id,pages_title,pages_message,
+            donnees_structure_titre_meta,donnees_structure_description_meta,
+            donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,donnees_structure_groupe,
             pays_langues_abrege,(SELECT DISTINCT COUNT(donnees_structure_id) FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
-            WHERE donnees_structure_plugin_id = :donnees_structure_plugin_id AND pays_langues_abrege = :pays_langues_abrege) AS ct
+            WHERE donnees_structure_plugin_id = :donnees_structure_plugin_id AND pays_langues_abrege = :pays_langues_abrege) AS nb_count
             FROM donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
@@ -123,10 +122,9 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
     {
         if(empty(self::$pagesAdminManagerPrepare))
         {
-            self::$pagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT pages_id,
-                donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
-                donnees_structure_message,donnees_structure_groupe,donnees_structure_langue_pays,
-                donnees_structure_url,donnees_structure_etat,
+            self::$pagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT pages_id,pages_title,pages_message,
+                donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_groupe,
+                donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,
             pays_langues_abrege
             FROM pages
             LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
@@ -153,10 +151,11 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
     {
         if(empty(self::$gestionPagesAdminManagerPrepare))
         {
-            self::$gestionPagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT pages_id,pages_url,
-            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,
-            donnees_structure_message,donnees_structure_fichier,donnees_structure_url,donnees_structure_id,donnees_structure_etat,
-            donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
+            self::$gestionPagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT
+                pages_id,pages_url,pages_title,pages_message,
+            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
+            donnees_structure_url,donnees_structure_id,donnees_structure_etat,donnees_structure_etat_indexation,
+            donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM pages
             LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
@@ -231,12 +230,6 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $articlesBlogCommentairesManager = parent::execute($checkHomePageManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
-    }
-
-    public function pagesCount($count)
-    {
-        $nb_total = parent::getDbInstance()->rowCount($count);
-        return $nb_total;
     }
     
     private function pagesUpdateSimplePrepare()

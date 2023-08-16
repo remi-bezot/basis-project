@@ -10,9 +10,7 @@ $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/al
 $postUrl = $_POST['url_c'];
 $group = $_POST['group'];
 
-use \Plugins\multiLanguage\privates\src\model\classes\LangueSelectionneeAdmin ;
-
-$LangueSelectionnee=new LangueSelectionneeAdmin;
+$LangueSelectionnee=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
 $LangueSelectionnee->setTableau($array);
 $LangueSelectionnee->setPostUrl($postUrl);
 $LangueSelectionnee->setGroup($group);

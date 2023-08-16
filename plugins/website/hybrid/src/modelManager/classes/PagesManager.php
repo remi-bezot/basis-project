@@ -53,7 +53,7 @@ class PagesManager implements PagesManagerInterface
     {
         $extraitArticlesAccueilManagerPrepare=self::extraitArticlesAccueilManagerPrepare();
 
-        $countryLanguageAbbreviated=self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
 
         $attributes = array(
             'donnees_structure_url'=>'',
@@ -150,11 +150,12 @@ class PagesManager implements PagesManagerInterface
 
     public function articlesBlogCommentairesManager()
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $articlesBlogCommentairesManagerPrepare=self::articlesBlogCommentairesManagerPrepare();
 
         $attributes = array(
             'blog_messages_url'=>$this->urlTitle,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'pays_langues_abrege'=>$countryLanguageAbbreviated,
             'blog_messages_commentaires_etat'=>$this->etat
             );
         $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
@@ -181,7 +182,7 @@ class PagesManager implements PagesManagerInterface
     {
         $articlesPagesManagerPrepare=self::articlesPagesManagerPrepare();
 
-        $countryLanguageAbbreviated=self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $urlTitle = self::titreUrl();
 
         $attributes = array(

@@ -9,12 +9,10 @@ use \Plugins\website\publics\src\model\interfaces\PagesInterface ;
 
 class PagesPublic extends Pages implements PagesInterface
 {
-    protected $countryLanguageAbbreviated;
-
     public function __construct()
     {
-        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
     }
+ 
     private function pagesPublicManagerInterface(PagesManagerInterface $pagesPublicManager)
     {
         $this->pagesPublicManager=$pagesPublicManager;
@@ -55,7 +53,6 @@ class PagesPublic extends Pages implements PagesInterface
     public function showHomePagesBlog()
     {
         $affichage_blog_menu=self::setExtraitArticlesAccueil();
-        //$countryLangageAbbreviated=self::langueAbrege();
 
         $return = '';
 
@@ -71,9 +68,7 @@ class PagesPublic extends Pages implements PagesInterface
     
     public function pages()
     {
-        parent::valueBegin();
         $affichage_blog_menu=self::articlesPagesManager();
-        //$countryLangageAbbreviated=self::langueAbrege();
 
         $return = '';
 

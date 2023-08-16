@@ -37,11 +37,11 @@ class MenuManager implements MenuManagerInterface
 
     public function menuExecute()
     {
-        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
         $menuPrepare = self::menuPrepare();
 
         $attributes = array(
-            'pays_langues_abrege'=>$languageCountryAbbreviated,
+            'pays_langues_abrege'=>$countryLanguageAbbreviated,
             'menu_disposition'=>$this->menuDisposition,
             'menu_etat'=>$this->status
             );

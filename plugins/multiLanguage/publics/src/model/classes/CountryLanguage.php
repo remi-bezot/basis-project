@@ -2,38 +2,34 @@
 declare(strict_types=1);
 namespace Plugins\multiLanguage\publics\src\model\classes ;
 
-use Plugins\multiLanguage\publics\src\modelManager\interfaces\LangueSelectionneePublicManagerInterface ;
+use LangueSelectionneePublicManagerInterface ;
 use Plugins\multiLanguage\publics\src\modelManager\classes\LangueSelectionneePublicManager ;
-use Plugins\multiLanguage\publics\src\model\interfaces\LangueSelectionneePublicInterface ;
-use Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
 
-class LangueSelectionneePublic extends LangueSelectionnee implements LangueSelectionneePublicInterface
-{
-    private $languageSelectedPublicManager;
-    
+class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage implements \Plugins\multiLanguage\publics\src\model\interfaces\CountryLanguageInterface
+{    
     public function __construct()
     {
-        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
     }
 
-    private function setLangueSelectionneePublicManager(LangueSelectionneePublicManagerInterface $languageSelectedManager)
+    private function countryLanguageManager(\Plugins\multiLanguage\publics\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {
-        $this->languageSelectedPublicManager=$languageSelectedPublicManager;
-        return $this->languageSelectedPublicManager;
+        $this->countryLanguageManager=$countryLanguageManager;
+        return $this->countryLanguageManager;
     }
 
-    private function getLangueSelectionneePublicManager()
+    private function countryLanguageManagerAllocation()
     {
         return self::setLangueSelectionneePublicManager(new LangueSelectionneePublicManager);
     }
 
     public function langueSelectionneeTraductionPublic()
     {
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
         
         $wordArray=[
-            [$this->countryLanguageAbbreviated,3],
-            [$this->countryLanguageAbbreviated,4],
+            [$langageCountryAbbreviated,3],
+            [$langageCountryAbbreviated,4],
         ];
         parent::constructArray($wordArray);
         $return = '<label for="langues">'.$this->arrays[0].' :</label>
@@ -55,10 +51,11 @@ class LangueSelectionneePublic extends LangueSelectionnee implements LangueSelec
 
     public function paysSelectionneeTraductionPublic()
     {
+        $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
         $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
         $wordArray=[
-            [$this->countryLanguageAbbreviated,1],
-            [$this->countryLanguageAbbreviated,2],
+            [$langageCountryAbbreviated,1],
+            [$langageCountryAbbreviated,2],
         ];
         parent::constructArray($wordArray);
         $return = '<label for="pays">'.$this->arrays[0].' : </label>

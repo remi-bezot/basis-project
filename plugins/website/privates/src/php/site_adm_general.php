@@ -48,10 +48,10 @@ switch($action) //1er switch
     break;
 
     case"gestion_pages_p2":
-
-        $langageCountrySelected = new LangueSelectionnee;
+        
+        $langageCountrySelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
         $langageCountrySelected->setPost($_POST);
-        $langageCountryAbbreviated = $langageCountrySelected->languageCountrySelected();
+        $langageCountryAbbreviated = $langageSelected->countryLanguageAbbreviated();
 
         echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>

@@ -5,17 +5,16 @@ namespace Plugins\website\hybrid\src\model\classes ;
 
 use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface ;
 use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
-use \Core\hybrid\src\model\classes\NumberingManagement ;
-use \Core\hybrid\src\model\interfaces\NumberingManagementInterface ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
 use \Core\publics\src\model\classes\FormatageTextes ;
 use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
 use \Core\hybrid\src\model\classes\GestionBbCode ;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class Pages
 {
-    use CountryLanguageTrait;
+    use CountryLanguageTrait,NumberingManagementTrait;
 
     private static $GetGestionBbCode;
 
@@ -56,7 +55,7 @@ class Pages
     }
     //debut setters
 
-    public function setTitreUrl($titre_url)
+    public function setUrlTitle($titre_url)
     {
         $this->titre_url=$titre_url;
     }
@@ -111,6 +110,31 @@ class Pages
     {
         return $this->langue_pays_abrege;
     }
+    
+    public function setBegin($debut)
+    {
+        $this->debut=$debut;
+    }
+
+    public function getBegin()
+    {
+        return $this->debut;
+    }
+
+    public function setEnd($end)
+    {
+        $this->end=$end;
+    }
+
+    public function setCategorie($categorie)
+    {
+        $this->categorie=$categorie;
+    }
+
+    public function setCurrentPage($currentPage)
+    {
+        $this->currentPage=$currentPage;
+    }
 
     public function setPagesManager(PagesManagerInterface $pagesManager)
     {
@@ -146,11 +170,6 @@ class Pages
     public function setGestionArticlesTraductionBlogAdmin()
     {
         return $this->getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
-    }
-
-    public function pagesCount($datas)
-    {
-        return $this->getPagesManager()->pagesCount($datas);
     }
 
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
@@ -194,91 +213,10 @@ class Pages
         $langueAbrege=self::languageCountryAbbreviated();
         return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->racine);
     }
-    
-    public function setBegin($debut)
-    {
-        $this->debut=$debut;
-    }
-
-    public function getBegin()
-    {
-        return $this->debut;
-    }
-
-    public function setEnd($end)
-    {
-        $this->end=$end;
-    }
-
-    public function setCategorie($categorie)
-    {
-        $this->categorie=$categorie;
-    }
-
-    public function setPageActuelle($currentPage)
-    {
-        $this->currentPage=$currentPage;
-    }
 
     public function setTraductionStatiquePages($traductionStatique)
     {
-        $traductionStatique = $this->traduction_statique_pages[$this->langageCountryAbbreviated];
+        //$traductionStatique = $this->traduction_statique_pages[$this->langageCountryAbbreviated];
         $this->traductionStatique = $traductionStatique;
-    }
-    
-    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
-    {
-        $this->NumberingManagement=$NumberingManagement;
-        return $this->NumberingManagement;
-    }
-
-    private function getNumberingManagement()
-    {
-        return self::setNumberingManagement(new NumberingManagement);
-    }
-    
-    public function mini()
-    {
-        return $this->getNumberingManagement()->mini($this->currentPage);
-    }
-
-    public function maxi()
-    {
-        return $this->getNumberingManagement()->maxi($this->currentPage);
-    }
-
-    public function previous()
-    {
-        return $this->getNumberingManagement()->previous($this->currentPage);
-    }
-
-    public function next()
-    {
-        return $this->getNumberingManagement()->next($this->currentPage);
-    }
-
-    public function submitPrevious()
-    {
-        return $this->getNumberingManagement()->submitPrevious();
-    }
-    
-    public function submitNext()
-    {
-        return $this->getNumberingManagement()->submitNext();
-    }
-    
-    public function numberShowPages($nb)
-    {
-        return $this->getNumberingManagement()->numberShowPages($nb,$this->numberShow);
-    }
-
-    public function valueBegin()
-    {
-        return $this->begin = $this->getNumberingManagement()->valueBegin($this->currentPage,$this->numberShow);
-    }
-
-    public function valueEnd()
-    {
-        return $this->end = $this->getNumberingManagement()->valueEnd($this->currentPage,$this->numberShow);
     }
 }

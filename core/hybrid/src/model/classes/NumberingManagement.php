@@ -14,12 +14,12 @@ class NumberingManagement implements NumberingManagementInterface
     {
         $this->currentPage=$currentPage;
     }
-    
+    /*
     public function setNumberShow($numberShow)
     {
         $this->numberShow=$numberShow;
     }
-
+*/
     public function mini($currentPage)
     {
         $mini = $currentPage-2;
@@ -30,9 +30,9 @@ class NumberingManagement implements NumberingManagementInterface
         $maxi = $currentPage+2;
         return $this->maxi=$maxi;
     }
-    public function previous()
+    public function previous($currentPage)
     {
-        return $this->currentPage-1;
+        return $currentPage-1;
     }
     public function next()
     {
@@ -54,38 +54,38 @@ class NumberingManagement implements NumberingManagementInterface
         return ceil($nb/$this->numberShow);
     }
     
-    public function valueBeginEnd()
+    public function valueBeginEnd($numberShow,$currentPage)
     {
-        $previous = self::previous();
-        if($this->numberShow == 1)
+        $previous = self::previous($currentPage);
+        if($numberShow == 1)
         {
-            $begin = $this->currentPage;
-            $end = $this->currentPage;
+            $begin = $currentPage;
+            $end = $currentPage;
         }
 
-        if($this->numberShow > 1 && $this->currentPage == 1)
+        if($numberShow > 1 && $currentPage == 1)
         {
             $begin = 1;
-            $end = $begin*$this->numberShow;
+            $end = $begin*$numberShow;
         }
-        elseif($this->numberShow > 1 && $this->currentPage != 1)
+        elseif($numberShow > 1 && $currentPage != 1)
         {
-            $begin = ($previous * $this->numberShow)+1;
-            $end = ($previous * $this->numberShow)+$this->numberShow;
+            $begin = ($previous * $numberShow)+1;
+            $end = ($previous * $numberShow)+$numberShow;
         }
         return [$begin,$end];
     }
     
-    public function valueBegin()
+    public function valueBegin($numberShow,$currentPage)
     {
-        [$begin,$end]=self::valueBeginEnd();
+        [$begin,$end]=self::valueBeginEnd($numberShow,$currentPage);
         unset($end);
         return $begin;
     }
 
-    public function valueEnd()
+    public function valueEnd($numberShow,$currentPage)
     {
-        [$begin,$end]=self::valueBeginEnd();
+        [$begin,$end]=self::valueBeginEnd($numberShow,$currentPage);
         unset($begin);
         return $end;
     }

@@ -45,9 +45,9 @@ class BlogViews
         return $this->urlTitle;
     }
     
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
     {
-        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
+        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
 
     public function setBlog(BlogInterface $Blog)

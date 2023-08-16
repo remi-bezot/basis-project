@@ -37,8 +37,7 @@ class Blog implements BlogInterface
     protected $previousLink='';
     protected $returnPages='';
     protected $titleUrl;
-    protected $countryLanguageAbbreviated;
-    protected $setCountryLanguageAbbreviated;
+    protected $langageCountryAbbreviated;
     protected $NumberingManagement;
     protected int $numberEntries = 0;
     protected int $numberEntries2 = 1;
@@ -82,9 +81,9 @@ class Blog implements BlogInterface
         return $this->titleUrl;
     }
 
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
     {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
 
     public function getLanguePaysAbrege()

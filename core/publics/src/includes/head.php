@@ -3,7 +3,6 @@ use \Core\publics\src\model\classes\MetaData ;
 
         $metaData = new MetaData($currentUrl);
         $metaData->setTitreUrl($urlTitle);
-        $metaData->setLanguePaysAbrege($langageCountryAbbreviated);
         $metaData->setQueryParams($queryParams);
         $metaData->setUrl($currentUrl);
         [$count,$metaTitle,$description,$bots,$canonical,$includes,$redirect] = $metaData->MetaDataDisplay();

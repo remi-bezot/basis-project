@@ -3,36 +3,33 @@ declare(strict_types=1);
 
 namespace Plugins\multiLanguage\hybrid\src\model\traits ;
 
-use \Plugins\multiLanguage\hybrid\src\model\interfaces\LangueSelectionneeInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
-
 trait CountryLanguageTrait
 {
     private $countryLangageAbbreviated;
 
-    private function setLangueSelectionnee(LangueSelectionneeInterface $langageSelected)
+    private function countryLanguage(\Plugins\multiLanguage\hybrid\src\model\interfaces\CountryLanguageInterface $countryLanguage)
     {
-        $this->langageSelected=$langageSelected;
-        return $this->langageSelected;
+        $this->countryLanguage=$countryLanguage;
+        return $this->countryLanguage;
     }
 
-    private function getLangueSelectionnee()
+    private function countryLanguageAllocation()
     {
-        return self::setLangueSelectionnee(new LangueSelectionnee);
+        return self::countryLanguage(new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage);
     }
 
-    public function languageCountryId()
+    public function countryLanguageId()
     {
-        return self::getLangueSelectionnee()->languageCountryId();
+        return self::countryLanguageAllocation()->countryLanguageId();
     }
     
-    public function languageCountryAbbreviated()
+    public function countryLanguageAbbreviated()
     {
-        return self::getLangueSelectionnee()->languageCountryAbbreviated();
+        return self::countryLanguageAllocation()->countryLanguageAbbreviated();
     }
     
-    public function languageCountryCount()
+    public function countryLanguageCount()
     {
-        return self::getLangueSelectionnee()->languageCountryCount();
+        return self::countryLanguageAllocation()->countryLanguageCount();
     }
 }

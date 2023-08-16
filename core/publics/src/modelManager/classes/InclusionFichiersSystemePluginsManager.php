@@ -150,12 +150,12 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
         $plugins_elements_prepare_manager = self::elementsPluginAdaptePrepare($decoupage_structurel,$types_extension);
         $plugin_id=self::getPluginsId();
         $nb_total_plugins=self::getPluginsNb();
-        $langue_pays_abrege=self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
 
         $attributes['plugins_elements_site'] = $partie_site;
         $attributes['plugins_elements_decoupage_structurel'] = $decoupage_structurel;
         $attributes['plugins_elements_types_extension'] = $types_extension;
-        $attributes['pays_langues_abrege'] = $langue_pays_abrege;
+        $attributes['pays_langues_abrege'] = $countryLanguageAbbreviated;
         $attributes['plugins_elements_etat'] = $this->etat;
         $attributes['plugins_etat'] = $this->etat;
 

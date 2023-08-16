@@ -16,10 +16,6 @@ class MetaData
     {
     }
     //setter modifications et controle
-    public function setLanguePaysAbrege($countryLangageAbbreviated)
-    {
-        $this->_countryLangageAbbreviated=$countryLangageAbbreviated;
-    }
     
     public function setTitreUrl($urlTitle)
     {
@@ -35,14 +31,7 @@ class MetaData
     {
         $this->_url=$url;
     }
-    
-    /*
-    get return pour utilisation externe
-    public function getLanguePaysAbrege()
-    {
-        return $this->countryLangageAbbreviated;
-    }
-    */
+
     private function setMetaDataManager(MetaDataManagerInterface $meta_data_manager)
     {
         $this->meta_data_manager=$meta_data_manager;
@@ -57,7 +46,6 @@ class MetaData
     private function MetaDataDisplayExecute()
     {
         $meta=$this->getMetaDataManager();
-        $meta->setLanguePaysAbrege($this->_countryLangageAbbreviated);
         $meta->setTitreUrl($this->_urlTitle);
         return $meta->MetaDataDisplayExecute();
     }

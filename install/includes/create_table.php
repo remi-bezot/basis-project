@@ -67,9 +67,9 @@
     $createLanguage = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'language`
     (
     `language_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `language_nom` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `language_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `language_abbreviated` varchar(5) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-    `language_etat` int NOT NULL,
+    `language_status` int NOT NULL,
     PRIMARY KEY (`language_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');

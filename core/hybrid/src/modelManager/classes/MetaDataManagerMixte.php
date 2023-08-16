@@ -5,10 +5,11 @@ namespace Core\hybrid\src\modelManager\classes ;
 
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 use \Core\hybrid\src\modelManager\interfaces\MetaDataManagerMixteInterface ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class MetaDataManagerMixte implements MetaDataManagerMixteInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     private static $verificationUrlPrepare;
     private static $verificationUrlCreatingPrepare;
@@ -77,13 +78,14 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
         return self::$checkHomePagePrepare;
     }
 
-    public function checkHomePageExecute($groupe,$langue_pays)
+    public function checkHomePageExecute($groupe)
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $checkHomePagePrepare=self::checkHomePagePrepare();
 
         $attributes = array(
             'donnees_structure_groupe'=>$groupe,
-            'donnees_structure_langue_pays'=>$langue_pays
+            'donnees_structure_langue_pays'=>$countryLanguageAbbreviated
             );
 
         $nb_total = self::execute($checkHomePagePrepare,$attributes);

@@ -90,7 +90,7 @@ class PluginsManager implements PluginsManagerInterface
 
     public function verificationPluginsManager()
     {
-        $langageCountryAbbreviated=self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $plugins_verif_prepare = self::verificationPluginsPrepare();
         $titre_explode=self::getExplodeTitre();
 
@@ -103,7 +103,7 @@ class PluginsManager implements PluginsManagerInterface
                 $attributes = array(
                 'plugins_etat'=>$this->status,
                 'plugins_traduction_url'=>$titre_explode_result,
-                'pays_langues_abrege'=>$langageCountryAbbreviated
+                'pays_langues_abrege'=>$countryLanguageAbbreviated
                 );
                 $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
 
@@ -131,7 +131,7 @@ class PluginsManager implements PluginsManagerInterface
             $attributes = array(
                 'plugins_etat'=>$this->status,
                 'plugins_traduction_url'=>$titre_explode,
-                'pays_langues_abrege'=>$langageCountryAbbreviated
+                'pays_langues_abrege'=>$countryLanguageAbbreviated
                 );
 
             $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
@@ -139,7 +139,7 @@ class PluginsManager implements PluginsManagerInterface
             $nb_total_plugins = self::rowCount($plugins_verif_prepare,$attributes);
         }
         unset($titre_explode);
-        unset($langageCountryAbbreviated);
+        unset($countryLanguageAbbreviated);
         if($ii != 1)
         {
             if($nb_total_plugins != 0)

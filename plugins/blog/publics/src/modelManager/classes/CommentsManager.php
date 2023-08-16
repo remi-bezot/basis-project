@@ -97,14 +97,14 @@ class CommentsManager implements CommentsManagerInterface
 
     public function showCommentsManager()
     {
-        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichageCommentairesManagerPrepare=self::affichageCommentairesManagePrepare();
 
         $attributes = array(
             'blog_messages_url'=>$this->urlTitle,
             'blog_messages_commentaires_etat'=>$this->status,
             'donnees_structure_etat'=>$this->statusStructuralDatas,
-            'pays_langues_abrege'=>$languageCountryAbbreviated
+            'pays_langues_abrege'=>$countryLanguageAbbreviated
             );
         $affichageCommentairesManager = self::execute($affichageCommentairesManagerPrepare,$attributes);
 
@@ -127,7 +127,7 @@ class CommentsManager implements CommentsManagerInterface
 
     public function insertCommentsManager()
     {
-        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $insertCommentsManagerPrepare=self::insertCommentsManagerPrepare();
 //$this->urlTitle = 'mod';
         $attributes =
@@ -135,7 +135,7 @@ class CommentsManager implements CommentsManagerInterface
             (
                 'blog_messages_commentaires_pseudo'=>$this->username,
                 'blog_messages_commentaires_commentaire'=>$this->message,
-                'pays_langues_abrege'=>$languageCountryAbbreviated,
+                'pays_langues_abrege'=>$countryLanguageAbbreviated,
                 'blog_messages_url'=>$this->urlTitle
             );
             self::execute($insertCommentsManagerPrepare,$attributes);

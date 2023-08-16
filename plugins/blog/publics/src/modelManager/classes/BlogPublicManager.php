@@ -12,7 +12,6 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
     private int $etatStructuralDatas = 2;
     private int $etat = 1;
     private int $mise_avant = 1;
-    protected $countryLanguageAbbreviated;
 
     private static $extraitArticlesAccueilManagerPrepare;
     private static $extraitArticlesBlogManagerPrepare;
@@ -21,7 +20,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
     
     public function __construct()
     {
-        $this->countryLanguageAbbreviated=self::languageCountryAbbreviated();
+        
     }
 
     private function extraitArticlesAccueilManagerPrepare()
@@ -45,11 +44,12 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
 
     public function extraitArticlesAccueilManager()
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare=self::extraitArticlesAccueilManagerPrepare();
 
         $attributes = array(
             'blog_messages_mise_avant'=>$this->mise_avant,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
+            'pays_langues_abrege'=>$countryLanguageAbbreviated
             );
         $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
 
@@ -95,6 +95,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
 
     public function extraitArticlesBlogManager($categorie=null)
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         if($categorie == null)
         {
             $categorie = 0;
@@ -104,7 +105,7 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
         $attributes = array(
             'donnees_structure_etat'=>$this->etatStructuralDatas,
             'blog_categories_etat'=>$this->etat,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'pays_langues_abrege'=>$countryLanguageAbbreviated,
             'blog_categories_id'=>$categorie
             );
 
@@ -142,11 +143,12 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
 
     public function articlesBlogCommentairesManager()
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $articlesBlogCommentairesManagerPrepare=self::articlesBlogCommentairesManagerPrepare();
 
         $attributes = array(
             'blog_messages_url'=>$this->urlTitle,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'pays_langues_abrege'=>$countryLanguageAbbreviated,
             'blog_messages_commentaires_etat'=>$this->etat
             );
 
@@ -175,11 +177,12 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
 
     public function articlesBlogManager()
     {
+        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $articlesBlogManagerPrepare=self::articlesBlogManagerPrepare();
 
         $attributes = array(
             'blog_messages_url'=>$this->urlTitle,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
+            'pays_langues_abrege'=>$countryLanguageAbbreviated
             );
         $articlesBlogCommentairesManager = self::execute($articlesBlogManagerPrepare,$attributes);
 

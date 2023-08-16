@@ -5,16 +5,13 @@ namespace Plugins\multiLanguage\hybrid\src\model\classes ;
 use \Core\hybrid\src\model\interfaces\GestionUrlLanguesInterface ;
 use \Core\hybrid\src\model\classes\GestionUrlLangues ;
 
-use Plugins\multiLanguage\hybrid\src\modelManager\interfaces\LangueSelectionneeManagerInterface ;
-use Plugins\multiLanguage\hybrid\src\modelManager\classes\LangueSelectionneeManager ;
-use Plugins\multiLanguage\hybrid\src\model\interfaces\LangueSelectionneeInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+//use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
-class LangueSelectionnee implements LangueSelectionneeInterface
+class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfaces\CountryLanguageInterface
 {
-    use CountryLanguageTrait;
+    //use CountryLanguageTrait;
 
-    private $languageSelectedManager;
+    //private $countryLanguageManager;
     private $countryLanguageAbbreviated;
 
     private static $countryLanguageIdDatas;
@@ -55,7 +52,7 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         $this->group=$group;
     }
     
-    public function setLanguePaysAbrege($countryLanguageAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
@@ -76,58 +73,58 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         return self::gestionUrlCountryLanguage()->languageCountryPart();
     }
 
-    private function setLangueSelectionneeManager(LangueSelectionneeManagerInterface $languageSelectedManager)
+    private function countryLanguageManager(\Plugins\multiLanguage\hybrid\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {
-        $this->languageSelectedManager=$languageSelectedManager;
-        return $this->languageSelectedManager;
+        $this->countryLanguageManager=$countryLanguageManager;
+        return $this->countryLanguageManager;
     }
 
-    protected function getLangueSelectionneeManager()
+    protected function countryLanguageManagerAllocation()
     {
-        return self::setLangueSelectionneeManager(new LangueSelectionneeManager);
+        return self::countryLanguageManager(new \Plugins\multiLanguage\hybrid\src\modelManager\classes\CountryLanguageManager);
     }
 
     public function setPaysLanguesAbrege()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneePaysLanguesAbregeManager();
+        return self::countryLanguageManagerAllocation()->langueSelectionneePaysLanguesAbregeManager();
     }
 
     public function setPaysLanguesId()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneePaysLanguesIdManager();
+        return self::countryLanguageManagerAllocation()->langueSelectionneePaysLanguesIdManager();
     }
     
     public function langueSelectionneeDefautResultat()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneeDefautResultat();
+        return self::countryLanguageManagerAllocation()->langueSelectionneeDefautResultat();
     }
 
     public function setlangueSelectionneeFormulairesManager()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneeFormulairesManager();
+        return self::countryLanguageManagerAllocation()->langueSelectionneeFormulairesManager();
     }
 
     public function setpaysSelectionneeFormulairesManager()
     {
-        return self::getLangueSelectionneeManager()->paysSelectionneeFormulairesManager();
+        return self::countryLanguageManagerAllocation()->paysSelectionneeFormulairesManager();
     }
 
     protected function setpaysSelectionneeFormulairesTraductionManager()
     {
-        return self::getLangueSelectionneeManager()->paysSelectionneeFormulairesTraductionManager($this->group);
+        return self::countryLanguageManagerAllocation()->paysSelectionneeFormulairesTraductionManager($this->group);
     }
     
     protected function setlangueSelectionneeFormulairesTraductionManager()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneeFormulairesTraductionManager($this->group);
+        return self::countryLanguageManagerAllocation()->langueSelectionneeFormulairesTraductionManager($this->group);
     }
     
     protected function langueSelectionneeValeurAttribuee()
     {
-        return self::getLangueSelectionneeManager()->langueSelectionneeValeurAttribueeManager();
+        return self::countryLanguageManagerAllocation()->langueSelectionneeValeurAttribueeManager();
     }
 
-    private function languageCountry()
+    private function countryLanguage()
     {
         if((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$langageCountryCountDatas)))
         {
@@ -162,28 +159,28 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         return[self::$countryLanguageIdDatas,self::$langageCountryAbbreviatedDatas,self::$langageCountryCountDatas];
     }
     
-    public function languageCountryId()
+    public function countryLanguageId()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::languageCountry();
+        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
         unset($langageCountryAbbreviatedDatas);
         unset($langageCountryCountDatas);
-        return $this->countryLanguageId = $countryLanguageIdDatas;
+        return $countryLanguageIdDatas;
     }
 
-    public function languageCountryAbbreviated()
+    public function countryLanguageAbbreviated()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::languageCountry();
+        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
         unset($countryLanguageIdDatas);
         unset($langageCountryCountDatas);
-        return $this->langageCountryAbbreviated = $langageCountryAbbreviatedDatas;
+        return $langageCountryAbbreviatedDatas;
     }
     
-    public function languageCountryCount()
+    public function countryLanguageCount()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::languageCountry();
+        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
         unset($countryLanguageIdDatas);
         unset($langageCountryAbbreviatedDatas);
-        return $this->langageCountryCount = $langageCountryCountDatas;
+        return $langageCountryCountDatas;
     }
 
     protected function constructArray($wordArray)
@@ -203,7 +200,7 @@ class LangueSelectionnee implements LangueSelectionneeInterface
         //return $array;
     }
     
-    public function languageCountrySelected()
+    public function CountryLanguageSelected()
     {
         if(!empty($this->post['languagesForm']) && !empty($this->post['countriesForm']))
         {
@@ -215,7 +212,7 @@ class LangueSelectionnee implements LangueSelectionneeInterface
             {
                 $pays = $this->post['countriesForm'];
             }
-            $langageCountryAbbreviated = "$langue-$pays";
+            $countryLanguageAbbreviated = "$langue-$pays";
         }
         elseif(!empty($this->post['languagesTranslationForm']) && !empty($this->post['countriesTranslationForm']))
         {
@@ -227,12 +224,12 @@ class LangueSelectionnee implements LangueSelectionneeInterface
             {
                 $pays = $this->post['countriesTranslationForm'];
             }
-            $langageCountryAbbreviated = "$langue-$pays";
+            $countryLanguageAbbreviated = "$langue-$pays";
         }
         else
         {
-            $langageCountryAbbreviated = $this->post['langue_pays_abrege'];
+            $countryLanguageAbbreviated = $this->post['langue_pays_abrege'];
         }
-        return $langageCountryAbbreviated;
+        return $countryLanguageAbbreviated;
     }
 }

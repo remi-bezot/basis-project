@@ -15,7 +15,6 @@ class PagesAdmin extends Pages
     private $precedent_lien='';
     private $retour2='';
     private $page_courante_categorie='';
-    private $blogId;
     private $donneesStructureId;
     private $group;
 
@@ -45,11 +44,6 @@ class PagesAdmin extends Pages
         return $this->getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
     }
 
-    public function pagesCount($datas)
-    {
-        return $this->getPagesManager()->pagesCount($datas);
-    }
-
     public function setTraductionStatiquePages($traduction_statique_pages)
     {
         $this->traduction_statique_pages=$traduction_statique_pages;
@@ -65,25 +59,23 @@ class PagesAdmin extends Pages
     {
         $pagesAdmin=self::setPagesAdmin();
 
-        parent::valueBegin();
-        parent::valueEnd();
+        $begin = self::valueBegin($this->numberShow,$this->currentPage);
+        $end = self::valueEnd($this->numberShow,$this->currentPage);
 
         self::traductionStatiquePagesLangue();
 
         $this->retour_d .='<div id = "corps_page"><article>';
 
-        $nb_total_mess = self::pagesCount($pagesAdmin);
-
         foreach($pagesAdmin as $pagesAdminDatas)
         {
+            $nb_total_mess = $pagesAdminDatas->nb_count;
             if(empty($tableau_mess_id[$pagesAdminDatas->pages_id]))
             {
                 $this->numberPages++;
 
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
                 {
                     $nb_moins1 = $this->numberPages-1;
-                    //echo 'pas vide '.$partie1[$nb_moins1].' * et '.$nb_moins1.' supérieur ou égal '.$this->begin.' * et inférieur ou égal '.$this->end.' --'.$pagesAdminDatas->donnees_structure_titre_page.' <br/>';
                     $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$nb_moins1];
                     unset($partie1[$nb_moins1]);
                     unset($partie2[$nb_moins1]);
@@ -91,7 +83,7 @@ class PagesAdmin extends Pages
 
                 $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
                 
-                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->donnees_structure_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->pages_title.'</h2>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
@@ -136,12 +128,12 @@ class PagesAdmin extends Pages
                 $tableau_mess_id[$pagesAdminDatas->pages_id] = $pagesAdminDatas->pages_id;
             }
 
-            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->debut && $this->numberPages <= $this->end))
+            if($this->boucle == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
             {
                 $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
 
-            if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
+            if($this->numberPages >= $end+1 OR $nb_total_mess == $this->boucle)
             {
                 $numberPagesShow = ceil($nb_total_mess/$this->numberShow);
 
@@ -208,8 +200,8 @@ class PagesAdmin extends Pages
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
                     $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
                     $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->donnees_structure_titre_page;
-                    $valeur['message']=$datas->donnees_structure_message;
+                    $valeur['titre_page']=$datas->pages_title;
+                    $valeur['message']=$datas->pages_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
                     $valeur['indexationStatus']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStatus']=$datas->donnees_structure_etat;
@@ -241,8 +233,8 @@ class PagesAdmin extends Pages
                     //$valeur['oldUrl'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
-                    $valeur['messageDb']=$datas->donnees_structure_message;
+                    $valeur['pageTitleDb']=$datas->pages_title;
+                    $valeur['messageDb']=$datas->pages_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
@@ -265,8 +257,8 @@ class PagesAdmin extends Pages
                     //$valeur['oldUrlDb'] = $datas->donnees_structure_url;
                     $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
                     $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->donnees_structure_titre_page;
-                    $valeur['messageDb']=$datas->donnees_structure_message;
+                    $valeur['pageTitleDb']=$datas->pages_title;
+                    $valeur['messageDb']=$datas->pages_message;
                     $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
                     $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
                     $valeur['publicationStatusDb']=$datas->donnees_structure_etat;

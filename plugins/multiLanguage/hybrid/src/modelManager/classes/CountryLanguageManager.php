@@ -7,9 +7,7 @@ use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 use \Core\hybrid\src\model\interfaces\GestionUrlLanguesInterface ;
 use \Core\hybrid\src\model\classes\GestionUrlLangues ;
 
-use \Plugins\multiLanguage\hybrid\src\modelManager\interfaces\LangueSelectionneeManagerInterface ;
-
-class LangueSelectionneeManager implements LangueSelectionneeManagerInterface
+class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelManager\interfaces\CountryLanguageManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 

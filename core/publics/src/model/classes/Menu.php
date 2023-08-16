@@ -8,7 +8,6 @@ use \Core\publics\src\model\interfaces\MenuInterface ;
 
 class Menu implements MenuInterface
 {
-    //public string $langue_pays_abrege;
     public $menuDisposition;
 
     public function __construct()

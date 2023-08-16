@@ -21,7 +21,7 @@ if(!empty($_POST['page_courante']))
     use \Plugins\website\privates\src\model\classes\PagesAdmin ;
     $gestionPages=new PagesAdmin;
     $gestionPages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
-    $gestionPages->setPageActuelle($currentPage);
+    $gestionPages->setCurrentPage($currentPage);
     $gestionPages->setTraductionStatiquePages($pageStaticTranslation);
     $gestionPages->setPluginId($pluginId);
     $return =$gestionPages->afficherExtraitPagesAdmin();

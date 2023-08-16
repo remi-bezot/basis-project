@@ -40,10 +40,9 @@ $rootTitle=$GestionUrlTitre->explodeTitreRacine($urlTitle);
 use \Core\hybrid\src\model\classes\GestionBbCode ;
 $gestionbbcode = new GestionBbCode;
 
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
-$langageSelected = new LangueSelectionnee;
-$langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
-$langageCountryId = $langageSelected->languageCountryId();
+$langageSelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
+$langageCountryAbbreviated = $langageSelected->countryLanguageAbbreviated();
+$langageCountryId = $langageSelected->countryLanguageId();
 
 use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
 $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;

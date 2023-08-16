@@ -44,10 +44,9 @@ $textFormatting = new FormatageTextes;
 use \Core\hybrid\src\model\classes\GestionBbCode ;
 $bbcodeManagement = new GestionBbCode;
 
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
-$langageSelected = new LangueSelectionnee();
-$langageCountryAbbreviated = $langageSelected->languageCountryAbbreviated();
-$langageCountryId = $langageSelected->languageCountryId();
+$langageSelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
+$langageCountryAbbreviated = $langageSelected->countryLanguageAbbreviated();
+$langageCountryId = $langageSelected->countryLanguageId();
 
 use \Core\hybrid\src\model\classes\UserRights ;
 $userRights = new UserRights;
@@ -55,7 +54,6 @@ $userRights->setLoggedUser($loggedUser);
 
 use \Core\publics\views\MenuView ;
 $menuView = new MenuView;
-$menuView->setLanguePaysAbrege($langageCountryAbbreviated);
 $menuView->setLoggedUser($loggedUser);
 
 use \Core\publics\src\model\classes\InclusionFichiersSystemePlugins ;
