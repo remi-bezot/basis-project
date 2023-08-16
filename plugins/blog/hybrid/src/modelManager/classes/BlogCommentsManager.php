@@ -3,13 +3,12 @@ declare(strict_types=1);
 namespace Plugins\blog\hybrid\src\modelManager\classes ;
 
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Plugins\multiLanguage\hybrid\src\model\interfaces\LangueSelectionneeInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 use \Plugins\blog\hybrid\src\modelManager\interfaces\BlogManagerInterface ;
 
 class BlogManager implements BlogManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     //public string $langue_pays_abrege;
     public int $menu_disposition;
@@ -21,24 +20,6 @@ class BlogManager implements BlogManagerInterface
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
     private static $articlesBlogAdminManagerPrepare;
-
-    public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
-    {
-        $this->langueSelectionnee=$langueSelectionnee;
-
-        return $this->langueSelectionnee;
-    }
-
-    public function getLangueSelectionnee()
-    {
-        
-        return self::setLangueSelectionnee(new LangueSelectionnee);
-    }
-
-    public function langueAbrege()
-    {
-        return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
-    }
 
     private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
     {
@@ -77,7 +58,7 @@ class BlogManager implements BlogManagerInterface
 
     public function extraitArticlesAccueilManager()
     {
-        $langue_pays_abrege = self::langueAbrege();
+        $langue_pays_abrege = self::CountryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare=self::extraitArticlesAccueilManagerPrepare();
 
         $attributes = array(
@@ -229,7 +210,7 @@ class BlogManager implements BlogManagerInterface
 
     public function articlesBlogManager()
     {
-        $langue_pays_abrege = self::langueAbrege();
+        $langue_pays_abrege = self::CountryLanguageAbbreviated();
         $titre_url = self::getTitreUrl();
 
         $articlesBlogManagerPrepare=self::articlesBlogManagerPrepare();
@@ -254,11 +235,5 @@ class BlogManager implements BlogManagerInterface
         $articlesBlogCommentairesManager = self::execute($articlesBlogAdminManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
-    }
-
-    public function blogCount($blogCount)
-    {
-        $nb_total_mess = self::getDbInstance()->rowCount($blogCount);
-        return $nb_total_mess;
     }
 }

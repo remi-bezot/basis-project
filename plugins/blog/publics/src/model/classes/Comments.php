@@ -7,18 +7,17 @@ use \Plugins\blog\publics\src\modelManager\interfaces\CommentsManagerInterface ;
 use \Plugins\blog\publics\src\modelManager\classes\CommentsManager ;
 use \Core\hybrid\src\model\interfaces\DateClassInterface ;
 use \Core\hybrid\src\model\classes\DateClass ;
-use \Core\hybrid\src\model\classes\NumberingManagement ;
-use \Core\hybrid\src\model\interfaces\NumberingManagementInterface ;
 use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
 use \Core\hybrid\src\model\classes\GestionBbCode ;
 use \Core\hybrid\src\model\interfaces\ArraysInterface ;
 use \Core\hybrid\src\model\classes\Arrays ;
 use \Plugins\blog\publics\src\model\interfaces\CommentsInterface ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class Comments implements CommentsInterface
 {
-    use CountryLanguageTrait;
+    use CountryLanguageTrait,NumberingManagementTrait;
 
     private string $username = '';
     private string $comment = '';
@@ -93,58 +92,7 @@ class Comments implements CommentsInterface
     {
         $this->category=$category;
     }
-    
-    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
-    {
-        $this->NumberingManagement=$NumberingManagement;
-        return $this->NumberingManagement;
-    }
 
-    private function numberingManagementAllocation()
-    {
-        return self::setNumberingManagement(new NumberingManagement);
-    }
-
-    public function valueBegin()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueBegin();
-    }
-
-    public function valueEnd()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueEnd();
-    }
-
-    public function previous()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->previous();
-    }
-
-    public function next()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->next();
-    }
-    
-    public function submitPrevious()
-    {
-        return $this->numberingManagementAllocation()->submitPrevious();
-    }
-    
-    public function submitNext()
-    {
-        return $this->numberingManagementAllocation()->submitNext();
-    }
-    
     private function setDateClass(DateClassInterface $DateClassInterface)
     {
         $this->DateClassInterface=$DateClassInterface;
@@ -222,6 +170,7 @@ class Comments implements CommentsInterface
     {
         $commentsManagerAllocation=self::commentsManagerAllocation();
         $commentsManagerAllocation->setUrlTitle($this->urlTitle);
+        $commentsManagerAllocation->setNumberShow($this->numberShow);
         $commentsManagerAllocation->setCurrentPage($this->currentPage);
         return $commentsManagerAllocation->showCommentsManager();
     }
@@ -238,8 +187,8 @@ class Comments implements CommentsInterface
         $return = "";
         if(is_array($affichageCommentaire))
         {
-            $valeur_precedent = self::previous();
-            $valeur_suivant = self::next();
+            $valeur_precedent = self::previous($this->currentPage);
+            $valeur_suivant = self::next($this->currentPage);
             //$loop=self::valueBegin();
             //$end=self::valueEnd();
             $return2 = '';

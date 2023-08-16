@@ -5,24 +5,74 @@ namespace Core\hybrid\src\model\traits ;
 
 trait NumberingManagementTrait
 {
-    private function numberingManagement(\Core\hybrid\src\model\interfaces\NumberingManagementInterface $numberingManagement)
+    public function mini($currentPage)
     {
-        $this->numberingManagement=$numberingManagement;
-        return $this->numberingManagement;
+        $mini = $currentPage-2;
+        return $mini;
+    }
+    public function maxi($currentPage)
+    { 
+        $maxi = $currentPage+2;
+        return $maxi;
     }
 
-    private function numberingManagementAllocation()
+    public function valueBeginEnd($numberShow,$currentPage)
     {
-        return self::numberingManagement(new \Core\hybrid\src\model\classes\NumberingManagement);
-    }
+        $previous = self::previous($currentPage);
+        if($numberShow == 1)
+        {
+            $begin = $currentPage;
+            $end = $currentPage;
+        }
 
-    public function valueBegin($numberShow,$currentPage)
-    {
-        return self::numberingManagementAllocation()->valueBegin($numberShow,$currentPage);
+        if($numberShow > 1 && $currentPage == 1)
+        {
+            $begin = 1;
+            $end = $begin*$numberShow;
+        }
+        elseif($numberShow > 1 && $currentPage != 1)
+        {
+            $begin = ($previous * $numberShow)+1;
+            $end = ($previous * $numberShow)+$numberShow;
+        }
+        return [$begin,$end];
     }
     
+    public function valueBegin($numberShow,$currentPage)
+    {
+        [$begin,$end]=self::valueBeginEnd($numberShow,$currentPage);
+        unset($end);
+        return $begin;
+    }
+
     public function valueEnd($numberShow,$currentPage)
     {
-        return self::numberingManagementAllocation()->valueEnd($numberShow,$currentPage);
+        [$begin,$end]=self::valueBeginEnd($numberShow,$currentPage);
+        unset($begin);
+        return $end;
+    }
+    
+    public function previous($currentPage)
+    {
+        return $currentPage-1;
+    }
+    public function next($currentPage)
+    {
+        return $currentPage+1;
+    }
+    
+    public function submitPrevious()
+    {
+        return '<input type="submit" value="'.ucfirst('Précédent').'">';
+    }
+    
+    public function submitNext()
+    {
+        return '<input type="submit" value="'.ucfirst('Suivant').'">';
+    }
+    
+    public function numberShowPages($nb)
+    {
+        return ceil($nb/$this->numberShow);
     }
 }

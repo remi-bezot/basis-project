@@ -6,12 +6,11 @@ namespace Plugins\blog\publics\src\modelManager\classes ;
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 use \Plugins\blog\publics\src\modelManager\interfaces\CommentsManagerInterface ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-use \Core\hybrid\src\model\classes\NumberingManagement ;
-use \Core\hybrid\src\model\interfaces\NumberingManagementInterface ;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class CommentsManager implements CommentsManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
+    use DataBaseRequestsPDOTrait,CountryLanguageTrait,NumberingManagementTrait;
 
     private int $status = 1;
     private int $statusStructuralDatas = 2;
@@ -47,28 +46,14 @@ class CommentsManager implements CommentsManagerInterface
         $this->currentPage=$currentPage;
     }
     
-    private function setNumberingManagement(NumberingManagementInterface $NumberingManagement)
+    public function setNumberShow($numberShow)
     {
-        $this->NumberingManagement=$NumberingManagement;
-        return $this->NumberingManagement;
-    }
-
-    private function numberingManagementAllocation()
-    {
-        return self::setNumberingManagement(new NumberingManagement);
-    }
-    
-    public function valueBegin()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueBegin();
+        $this->numberShow=$numberShow;
     }
 
     private function affichageCommentairesManagePrepare()
     {
-        $begin = self::valueBegin();
+        $begin = self::valueBegin($this->numberShow,$this->currentPage);
         if(empty(self::$affichageCommentairesManagePrepare))
         {
             self::$affichageCommentairesManagePrepare = self::getDbInstance()->prepare('SELECT blog_messages_commentaires_pseudo,blog_messages_commentaires_date,

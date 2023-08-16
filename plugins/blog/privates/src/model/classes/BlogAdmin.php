@@ -126,11 +126,6 @@ class BlogAdmin extends Blog implements BlogAdminInterface
         return $this->getBlogManager()->gestionArticlesTraductionBlogAdminManager($this->blogId);
     }
 
-    public function blogCount($affichage_blog_menu_ctx)
-    {
-        return $this->getBlogManager()->blogCount($affichage_blog_menu_ctx);
-    }
-
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
     {
         $this->FormatageTextes=$FormatageTextes;
@@ -159,22 +154,21 @@ class BlogAdmin extends Blog implements BlogAdminInterface
 
     public function afficherExtraitArticlesBlog()
     {
-        parent::valueBegin();
-        parent::valueEnd();
+        $begin = self::valueBegin($this->numberShow,$this->currentPage);
+        $end = self::valueEnd($this->numberShow,$this->currentPage);
 
         $affichage_blog_menu_ctx=self::setArticlesBlogAdmin();
 
         $this->retour_d .='<div id = "corps_page_blog"><article>';
 
-        $nb_total_mess = self::blogCount($affichage_blog_menu_ctx);
-
         foreach($affichage_blog_menu_ctx as $affichage_blog_menu_d_2)
         {
+            $nb_total_mess = $affichage_blog_menu_d_2->nb_ct;
             if(empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id]))
             {
                 $this->numberPages++;
 
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $this->begin && $this->numberPages-1 <= $this->end))
+                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
                 {
                     $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$this->numberPages-1];
 
@@ -184,7 +178,7 @@ class BlogAdmin extends Blog implements BlogAdminInterface
 
                 $partie1[$this->numberPages] = '<section class = "blog_section"><br/>';
                 
-                $partie2[$this->numberPages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->donnees_structure_titre_page.'</h2>
+                $partie2[$this->numberPages] ='<h2 class="blog_h2">'.$affichage_blog_menu_d_2->blog_messages_page_title.'</h2>
                 <form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$affichage_blog_menu_d_2->blog_messages_id.'" class="valeur_action"/>
@@ -228,11 +222,11 @@ class BlogAdmin extends Blog implements BlogAdminInterface
                 }
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
-            if($this->boucle == $nb_total_mess && ($this->numberPages >= $this->begin && $this->numberPages <= $this->end))
+            if($this->boucle == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
             {
                 $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
-            if($this->numberPages >= $this->end+1 OR $nb_total_mess == $this->boucle)
+            if($this->numberPages >= $end+1 OR $nb_total_mess == $this->boucle)
             {
             break;
             }

@@ -11,17 +11,16 @@ use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
 use \Core\publics\src\model\classes\FormatageTextes ;
 use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
 use \Core\hybrid\src\model\classes\GestionBbCode ;
-use \Core\hybrid\src\model\classes\NumberingManagement ;
-use \Core\hybrid\src\model\interfaces\NumberingManagementInterface ;
 use \Core\hybrid\src\model\interfaces\DateClassInterface ;
 use \Core\hybrid\src\model\classes\DateClass ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 use \Core\hybrid\src\model\interfaces\ArraysInterface ;
 use \Core\hybrid\src\model\classes\Arrays ;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class Blog implements BlogInterface
 {
-    use CountryLanguageTrait;
+    use CountryLanguageTrait,NumberingManagementTrait;
 
     protected static $GetGestionBbCode;
 
@@ -153,78 +152,6 @@ class Blog implements BlogInterface
     {
         return $this->getGestionBbCode()->code($texte);
     }
-
-    private function numberingManagement(NumberingManagementInterface $NumberingManagement)
-    {
-        $this->NumberingManagement=$NumberingManagement;
-        return $this->NumberingManagement;
-    }
-
-    private function numberingManagementAllocation()
-    {
-        return self::numberingManagement(new NumberingManagement);
-    }
-    
-    public function mini()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->mini();
-    }
-
-    public function maxi()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->maxi();
-    }
-
-    public function previous()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->previous();
-    }
-
-    public function next()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        return $numberingManagementAllocation->next();
-    }
-
-    public function submitPrevious()
-    {
-        return self::numberingManagementAllocation()->submitPrevious();
-    }
-    
-    public function submitNext()
-    {
-        return self::numberingManagementAllocation()->submitNext();
-    }
-    
-    public function numberShowPages($nb)
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->numberShowPages($nb);
-    }
-
-    public function valueBegin()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueBegin();
-    }
-
-    public function valueEnd()
-    {
-        $numberingManagementAllocation=self::numberingManagementAllocation();
-        $numberingManagementAllocation->setCurrentPage($this->currentPage);
-        $numberingManagementAllocation->setNumberShow($this->numberShow);
-        return $numberingManagementAllocation->valueEnd();
-    }
     
     private function setDateClass(DateClassInterface $DateClassInterface)
     {
@@ -267,8 +194,8 @@ class Blog implements BlogInterface
     {
         $return = '';
 
-        $valeur_precedent = self::previous();
-        $valeur_next = self::next();
+        $valeur_precedent = self::previous($this->currentPage);
+        $valeur_next = self::next($this->currentPage);
         for($i=1;$i<=$numberPages_afficher;$i++)
         {
             if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))

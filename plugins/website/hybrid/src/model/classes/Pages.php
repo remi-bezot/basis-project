@@ -208,9 +208,9 @@ class Pages
         return $this->getGestionBbCode()->code($texte);
     }
 
-    private function bbcode_include($formulaire,$champsReception)
+    protected function bbcode_include($formulaire,$champsReception)
     {
-        $langueAbrege=self::languageCountryAbbreviated();
+        $langueAbrege=self::CountryLanguageAbbreviated();
         return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->racine);
     }
 

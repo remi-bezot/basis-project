@@ -54,7 +54,7 @@ class BlogPublic extends Blog implements BlogPublicInterface
 
     public function showHomePagesBlog()
     {
-        parent::valueBegin();
+        //$begin = self::valueBegin($this->numberShow,$this->currentPage);
         $affichage_blog_menu=self::setExtraitArticlesAccueil();
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
 
@@ -68,13 +68,13 @@ class BlogPublic extends Blog implements BlogPublicInterface
                 $updateDate = self::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
                 $this->updateDate_ok = ''.self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.$updateDate.'<br/>';
             }
-            $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->donnees_structure_message);
+            $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->blog_messages_message);
 
             $return .='<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$creationDate.'<br/>
             '.$this->updateDate_ok.'
             '.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])).' :';
             $return .= ' <div class="blog_categorie">'.ucfirst($affichage_blog_menu_d->blog_categories_nom).'</div>
-            <h2 class = "blog_h2">'.parent::bbcode('<a href="'.$affichage_blog_menu_d->pays_langues_abrege.'/'.$affichage_blog_menu_d->donnees_structure_url.'">'.$affichage_blog_menu_d->donnees_structure_titre_page.'</a>').'</h2><div class="texte">'.self::bbcode($message_page_formate).'</div></section>';
+            <h2 class = "blog_h2">'.parent::bbcode('<a href="'.$affichage_blog_menu_d->pays_langues_abrege.'/'.$affichage_blog_menu_d->donnees_structure_url.'">'.$affichage_blog_menu_d->blog_messages_page_title.'</a>').'</h2><div class="texte">'.self::bbcode($message_page_formate).'</div></section>';
         }
         return $return;
     }
@@ -85,8 +85,8 @@ class BlogPublic extends Blog implements BlogPublicInterface
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichage_blog_menu_ctx=self::setExtraitArticlesBlog();
 
-        $begin = parent::valueBegin();
-        $end = parent::valueEnd();
+        $begin = self::valueBegin($this->numberShow,$this->currentPage);
+        $end = self::valueEnd($this->numberShow,$this->currentPage);
 
         //$nb_total_mess = self::blogCount($affichage_blog_menu_ctx);
 
@@ -116,15 +116,15 @@ class BlogPublic extends Blog implements BlogPublicInterface
                 $partie1[$this->numberPages] = '<section class = "blog_section">'.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.self::showDate($affichage_blog_menu_d_2->blog_messages_creation).'<br/>
                 '.$this->updateDate_ok.'';
 
-                if(!empty($affichage_blog_menu_d_2->donnees_structure_message))
+                if(!empty($affichage_blog_menu_d_2->blog_messages_message))
                 {
-                    $affichage_message = parent::bbcode($affichage_blog_menu_d_2->donnees_structure_message);
+                    $affichage_message = parent::bbcode($affichage_blog_menu_d_2->blog_messages_message);
                 }
                 else
                 {
                     $affichage_message='';
                 }
-                $partie2[$this->numberPages] ='<h2 class="blog_h2"><a href="'.$countryLanguageAbbreviated.'/'.$affichage_blog_menu_d_2->donnees_structure_url.'/">'.$affichage_blog_menu_d_2->donnees_structure_titre_page.'</a></h2>
+                $partie2[$this->numberPages] ='<h2 class="blog_h2"><a href="'.$countryLanguageAbbreviated.'/'.$affichage_blog_menu_d_2->donnees_structure_url.'/">'.$affichage_blog_menu_d_2->blog_messages_page_title.'</a></h2>
                 <p>'.self::mb_substr($affichage_message,0,300,'UTF-8').'</p></section>';
 
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
@@ -158,10 +158,10 @@ class BlogPublic extends Blog implements BlogPublicInterface
     public function afficherArticlesBlogCommentaires()
     {
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        parent::valueBegin();
-        parent::valueEnd();
-        $previous = parent::previous();
-        $next = parent::next();
+        $begin = self::valueBegin($this->numberShow,$this->currentPage);
+        $end = self::valueEnd($this->numberShow,$this->currentPage);
+        $previous = self::previous($this->currentPage);
+        $next = self::next($this->currentPage);
         //$countryLangageAbbreviated=self::langueAbrege();
         $affichage_blog_menu=self::setArticlesBlogCommentaires();
 
@@ -182,9 +182,9 @@ class BlogPublic extends Blog implements BlogPublicInterface
                 $updateDateOk = '';
             }
 
-            $metaDatasTitle = $affichage_blog_menu_d->donnees_structure_titre_page;
+            $metaDatasTitle = $affichage_blog_menu_d->blog_messages_page_title;
             
-            $metaDatasMessage = $affichage_blog_menu_d->donnees_structure_message;
+            $metaDatasMessage = $affichage_blog_menu_d->blog_messages_message;
             if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))
             {
                 $this->returnDatas .= '<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$creationDate.'<br/>
@@ -289,8 +289,8 @@ class BlogPublic extends Blog implements BlogPublicInterface
                 $updateDateOk = '';
             }
 
-            $titre_page = $affichage_blog_menu_d->donnees_structure_titre_page;
-            $message_page = $affichage_blog_menu_d->donnees_structure_message;
+            $titre_page = $affichage_blog_menu_d->blog_messages_page_title;
+            $message_page = $affichage_blog_menu_d->blog_messages_message;
             if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))
             {
                 $this->returnDatas .= '<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$date_creation.'<br/>

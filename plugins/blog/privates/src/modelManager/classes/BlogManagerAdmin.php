@@ -146,11 +146,10 @@ class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
         if(empty(self::$articlesBlogAdminManagerPrepare))
         {
             self::$articlesBlogAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT
-                blog_messages_creation,blog_messages_id, blog_messages_mise_jour,
+                blog_messages_creation,blog_messages_id, blog_messages_mise_jour,blog_messages_page_title,
                 pays_langues_abrege,
             donnees_structure_groupe,donnees_structure_langue_pays,donnees_structure_url,
             donnees_structure_etat,donnees_structure_titre_meta,donnees_structure_description_meta,
-            donnees_structure_titre_page,donnees_structure_message,
             (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_messages
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays

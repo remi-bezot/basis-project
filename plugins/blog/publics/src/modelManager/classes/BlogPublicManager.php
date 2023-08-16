@@ -28,8 +28,9 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
         if(empty(self::$extraitArticlesAccueilManagerPrepare))
         {
             self::$extraitArticlesAccueilManagerPrepare = parent::getDbInstance()->prepare('SELECT
-                donnees_structure_url,donnees_structure_titre_page,donnees_structure_message,
-            blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+                donnees_structure_url,
+                blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
+                blog_messages_mise_jour,
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
             pays_langues_abrege
             FROM blog_categories_messages
@@ -70,8 +71,8 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
             }
 
             self::$extraitArticlesBlogManagerPrepare = parent::getDbInstance()->prepare('SELECT
-            donnees_structure_url,donnees_structure_titre_page,donnees_structure_message,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+            donnees_structure_url,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
             blog_categories_niveau, blog_categories_nom,
             (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
@@ -119,8 +120,9 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
         if(empty(self::$articlesBlogCommentairesManagerPrepare))
         {
             self::$articlesBlogCommentairesManagerPrepare = parent::getDbInstance()->prepare('SELECT
-                donnees_structure_titre_page,donnees_structure_message,donnees_structure_titre_meta,donnees_structure_description_meta,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+                donnees_structure_titre_meta,donnees_structure_description_meta,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,
+                blog_messages_message,
             blog_messages_commentaires_commentaire,blog_messages_commentaires_date,blog_messages_commentaires_id,
             blog_messages_commentaires_pseudo,            
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
@@ -162,8 +164,8 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
         if(empty(self::$articlesBlogManagerPrepare))
         {
             self::$articlesBlogManagerPrepare = parent::getDbInstance()->prepare('SELECT
-                donnees_structure_titre_page,donnees_structure_message,donnees_structure_description_meta,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
+                donnees_structure_description_meta,
+                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id

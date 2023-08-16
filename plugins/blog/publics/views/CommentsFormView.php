@@ -33,7 +33,7 @@ class CommentsFormView
 
     public function showFormComments()
     {
-        $languageCountryAbbreviated = self::languageCountryAbbreviated();
+        $languageCountryAbbreviated = self::CountryLanguageAbbreviated();
 
         $return = '<form id = "formulaire" class="formulaire_commentaires" method="post" action="" name="formulaire_ajout_commentaire">
         <fieldset><legend>Formulaire</legend>
