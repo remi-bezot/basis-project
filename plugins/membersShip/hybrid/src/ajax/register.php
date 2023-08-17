@@ -4,7 +4,7 @@ use \Plugins\membersShip\hybrid\src\modelManager\UserManager ;
 use \Plugins\membersShip\hybrid\views\ViewUser ;
 use \Plugins\membersShip\hybrid\views\ViewFormUser ;
 use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 $arrays = new Arrays;
@@ -15,7 +15,7 @@ $adress1 =(isset($_POST['adresse1']))? htmlspecialchars($_POST['adresse1']):'';
 $adress2 =(isset($_POST['adresse2']))? htmlspecialchars($_POST['adresse2']):'';
 $adress3 =(isset($_POST['adresse3']))? htmlspecialchars($_POST['adresse3']):'';
 
-$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';

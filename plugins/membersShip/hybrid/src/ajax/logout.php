@@ -1,7 +1,7 @@
 <?php
 use \Plugins\membersShip\hybrid\src\model\User ;
 use \Plugins\membersShip\views\ViewUser ;
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
 
@@ -10,7 +10,7 @@ $arrays = new Arrays;
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
 
-$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';

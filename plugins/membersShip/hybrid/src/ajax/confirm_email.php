@@ -1,5 +1,5 @@
 <?php
-use \Core\hybrid\src\model\Arrays ;
+use \Core\hybrid\src\model\classes\Arrays ;
 use \Plugins\membersShip\hybrid\src\model\Authentification ;
 use \Plugins\membersShip\hybrid\views\AuthentificationView ;
 
@@ -10,7 +10,7 @@ $arrays = new Arrays;
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
 
-$traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt");
+$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
 
 $return = '';
