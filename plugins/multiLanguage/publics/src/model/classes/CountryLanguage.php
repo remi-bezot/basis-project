@@ -19,7 +19,7 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     private function countryLanguageManagerAllocation()
     {
-        return self::setLangueSelectionneePublicManager(new LangueSelectionneePublicManager);
+        return self::countryLanguageManager(new LangueSelectionneePublicManager);
     }
 
     public function langueSelectionneeTraductionPublic()
