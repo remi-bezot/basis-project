@@ -1,5 +1,5 @@
 <?php
-use \Plugins\membersShip\hybrid\src\model\User ;
+use \Plugins\membersShip\hybrid\src\model\classes\User ;
 use \Plugins\membersShip\views\ViewUser ;
 use \Core\hybrid\src\model\classes\Arrays ;
 

@@ -1,6 +1,6 @@
 <?php
-use \Plugins\membersShip\hybrid\src\model\ValidatorUser ;
-use \Plugins\membersShip\hybrid\src\modelManager\UserManager ;
+use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser ;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
 use \Plugins\membersShip\hybrid\views\ViewUser ;
 use \Plugins\membersShip\hybrid\views\ViewFormUser ;
 use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
@@ -29,10 +29,9 @@ $langue_pays_abrege=$_POST['langue_pays_abrege'];
 switch($action) //1er switch
 {
     case "inscription_transmission":
-       
-        
+
         $validatorUser = new ValidatorUser;
-        
+
         $validatorUser->setEmail($_POST['email']);
         $validatorUser->setFirstName($_POST['firstName']);
         $validatorUser->setLastName($_POST['lastName']);
@@ -42,8 +41,7 @@ switch($action) //1er switch
         $validatorUser->setAdress1($adress1);
         $validatorUser->setAdress2($adress2);
         $validatorUser->setAdress3($adress3);
-        
-    
+
         if($validatorUser->nbErrors() == 0)
         {
             $key = self::emailCreateKey();
@@ -89,15 +87,15 @@ switch($action) //1er switch
             $viewValidatorUser = new ViewValidatorUser;
             $viewValidatorUser->setPost($_POST);
             
-            //$viewValidatorUser->setEmail($_POST['email']);
-            //$viewValidatorUser->setFirstName($_POST['firstName']);
-            //$viewValidatorUser->setLastName($_POST['lastName']);
-            //$viewValidatorUser->setPassword($_POST['password']);
-            //$viewValidatorUser->setPasswordConfirm($_POST['passwordConfirm']);
-            //$viewValidatorUser->setNickname($_POST['nickname']);
-            //$viewValidatorUser->setAdress1($adress1);
-            //$viewValidatorUser->setAdress2($adress2);
-            //$viewValidatorUser->setAdress3($adress3);
+            $viewValidatorUser->setEmail($_POST['email']);
+            $viewValidatorUser->setFirstName($_POST['firstName']);
+            $viewValidatorUser->setLastName($_POST['lastName']);
+            $viewValidatorUser->setPassword($_POST['password']);
+            $viewValidatorUser->setPasswordConfirm($_POST['passwordConfirm']);
+            $viewValidatorUser->setNickname($_POST['nickname']);
+            $viewValidatorUser->setAdress1($adress1);
+            $viewValidatorUser->setAdress2($adress2);
+            $viewValidatorUser->setAdress3($adress3);
             
             $return = $viewValidatorUser->showErrorsRegister();
         

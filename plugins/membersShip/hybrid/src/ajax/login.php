@@ -25,9 +25,9 @@ $expires_or_options = time() + 365*24*3600;
 );
 */
 //header('content-type: text/html; charset=utf-8');
-use \Plugins\membersShip\hybrid\src\model\ValidatorUser ;
+use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser ;
 use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
-use \Plugins\membersShip\hybrid\src\model\User ;
+use \Plugins\membersShip\hybrid\src\model\classes\User ;
 use \Plugins\membersShip\hybrid\views\ViewUser ;
 use \Plugins\membersShip\hybrid\views\ViewFormUser ;
 use \Core\hybrid\src\model\classes\Arrays ;

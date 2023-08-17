@@ -1,6 +1,6 @@
 <?php
 use \Core\hybrid\src\model\classes\Arrays ;
-use \Plugins\membersShip\hybrid\src\model\Authentification ;
+use \Plugins\membersShip\hybrid\src\model\classes\Authentification ;
 use \Plugins\membersShip\hybrid\views\AuthentificationView ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';

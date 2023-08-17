@@ -6,6 +6,7 @@ use Plugins\membersShip\hybrid\src\modelManager\interfaces\UserManagerInterface 
 use Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
 use Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface ;
 use Plugins\membersShip\hybrid\src\modelManager\classes\AuthentificationManager ;
+use Plugins\membersShip\hybrid\src\model\interfaces\ValidatorUserInterface ;
 
 class ValidatorUser implements ValidatorUserInterface
 {
@@ -253,13 +254,12 @@ class ValidatorUser implements ValidatorUserInterface
         {
             $firstName = null;
         }
-
         if(empty($firstName))
 	{
             $errorsFirstName++;
             $showErrorsFirstName = 'Prénom Vide<br/>';
 	}
-        
+
         self::$errorsFirstName=$errorsFirstName;
         self::$showErrorsFirstName=$showErrorsFirstName;
         }

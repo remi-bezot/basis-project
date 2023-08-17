@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace Plugins\membersShip\hybrid\views ;
 
-use \Plugins\membersShip\hybrid\src\modelManager\UserManagerInterface ;
-use \Plugins\membersShip\hybrid\src\modelManager\UserManager ;
-use \Plugins\membersShip\hybrid\src\model\ValidatorUserInterface ;
-use \Plugins\membersShip\hybrid\src\model\ValidatorUser ;
-use \Plugins\membersShip\hybrid\src\modelManager\AuthentificationManagerInterface ;
-use \Plugins\membersShip\hybrid\src\modelManager\AuthentificationManager ;
+use \Plugins\membersShip\hybrid\src\modelManager\interfaces\UserManagerInterface ;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
+use \Plugins\membersShip\hybrid\src\model\interfaces\ValidatorUserInterface ;
+use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser ;
+use \Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface ;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\AuthentificationManager ;
 
 class ViewValidatorUser
 {
