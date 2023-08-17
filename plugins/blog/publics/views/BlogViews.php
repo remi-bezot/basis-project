@@ -2,34 +2,29 @@
 declare(strict_types=1);
 namespace Plugins\blog\publics\views ;
 
-use \Plugins\blog\hybrid\views\BlogViews ;
-
-use \Plugins\blog\publics\src\model\interfaces\BlogPublicInterface ;
-use \Plugins\blog\publics\src\model\classes\BlogPublic ;
-
-class BlogViewsPublic extends BlogViews
+class BlogViews extends \Plugins\blog\hybrid\views\BlogViews
 {
-    public function blogPublicInterface(BlogPublicInterface $blogPublic)
+    public function blog(\Plugins\blog\publics\src\model\interfaces\BlogInterface $blogPublic)
     {
         $this->blogPublic=$blogPublic;
         return $this->blogPublic;
     }
 
-    public function blogPublic()
+    public function blogAllocation()
     {
-        return self::blogPublicInterface(new BlogPublic);
+        return self::blog(new \Plugins\blog\publics\src\model\classes\Blog);
     }
 
     public function showHomePagesBlog()
     {
-        $blog=self::blogPublic();
+        $blog=self::blogAllocation();
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->showHomePagesBlog();
     }
 
     public function afficherExtraitArticlesBlog()
     {
-        $blog=self::blogPublic();
+        $blog=self::blogAllocation();
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         $blog->setCurrentPage($this->currentPage);
@@ -38,7 +33,7 @@ class BlogViewsPublic extends BlogViews
 
     public function afficherArticlesBlog()
     {
-        $blog=self::blogPublic();
+        $blog=self::blogAllocation();
         $blog->setUrlTitle($this->urlTitle);
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
@@ -48,7 +43,7 @@ class BlogViewsPublic extends BlogViews
     
     public function afficherArticlesBlogCommentaires()
     {
-        $blog=self::blogPublic();
+        $blog=self::blogAllocation();
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         $blog->setUrlTitle($this->urlTitle);

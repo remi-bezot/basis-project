@@ -2,11 +2,11 @@
 $action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
 $subAction =(isset($_POST['sous_action']))?htmlspecialchars($_POST['sous_action']):'';
 
-use \Plugins\blog\privates\src\model\classes\BlogAdmin ;
+use \Plugins\blog\privates\src\model\classes\Blog ;
 use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl ;
 use \Plugins\blog\privates\views\BlogAdminFormControlView ;
-use \Plugins\blog\privates\src\modelManager\classes\BlogManagerAdmin ;
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
+use \Plugins\blog\privates\src\modelManager\classes\BlogManager ;
+use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage ;
 use \Core\hybrid\src\model\classes\FormatagePost ;
 
 $formatagePost = new FormatagePost;
@@ -54,9 +54,9 @@ $scriptjs = [
                         ["7","3","plugins/blog/privates/src/js/js_blog.php","2"]
                     ];
 
-        $langageCountrySelected = new LangueSelectionnee;
+        $langageCountrySelected = new CountryLanguage;
         $langageCountrySelected->setPost($_POST);
-        $langageCountryAbbreviated = $langageCountrySelected->languageCountrySelected();
+        $langageCountryAbbreviated = $langageCountrySelected->CountryLanguageSelected();
 
         echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
@@ -70,7 +70,7 @@ $scriptjs = [
 
     case"gestion_blog_modification":
 
-        $blog=new BlogAdmin;
+        $blog=new Blog;
 
         if(empty($_POST['gestion_blog_transmission']))
         {
@@ -195,7 +195,7 @@ $scriptjs = [
 
     case"gestion_blog_creation":
 
-        $blog=new BlogAdmin;
+        $blog=new Blog;
 
         if(empty($_POST['gestion_blog_transmission']))
         {
@@ -313,7 +313,7 @@ $scriptjs = [
 
         if($blogAdminFormControl->verificationDeleteTrue()===true)
         {
-            $blogManagerAdmin=new BlogManagerAdmin;
+            $blogManagerAdmin=new BlogManager;
             $blogManagerAdmin->setUrl($_POST['url']);
             $blogManagerAdmin->deleteArticle();
             echo'Suppression réalisée avec succès
@@ -342,7 +342,7 @@ $scriptjs = [
 
         if($blogAdminFormControl->verificationDesactivateTrue()===true)
         {
-            $blogManagerAdmin=new BlogManagerAdmin;
+            $blogManagerAdmin=new BlogManager;
             $blogManagerAdmin->setUrl($_POST['donnees_structure_url']);
             $blogManagerAdmin->desactivateArticle();
             echo'Désactivation réalisée avec succès
@@ -371,7 +371,7 @@ $scriptjs = [
         {
             //affichage données version origine
             // formulaire pour traduire
-            $blog=new BlogAdmin;
+            $blog=new Blog;
 
             if(!empty($_POST['gestion_blog_retour']))
             {
@@ -413,7 +413,7 @@ $scriptjs = [
 
             if($blogAdminFormControl->noErrorsValidation()===true)
             {
-                $blogManagerAdmin=new BlogManagerAdmin;
+                $blogManagerAdmin=new BlogManager;
 
                 $blogManagerAdmin->setFichiers($_POST['files']);
                 $blogManagerAdmin->setUrl($_POST['url']);

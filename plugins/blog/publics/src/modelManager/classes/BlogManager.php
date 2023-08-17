@@ -2,12 +2,8 @@
 declare(strict_types=1);
 namespace Plugins\blog\publics\src\modelManager\classes ;
 
-use \Plugins\blog\hybrid\src\modelManager\classes\BlogManager ;
-use \Plugins\blog\publics\src\modelManager\interfaces\BlogPublicManagerInterface ;
-
-class BlogPublicManager extends BlogManager implements BlogPublicManagerInterface
+class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogManager implements \Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface
 {
-    //public string $langue_pays_abrege;
     public int $menu_disposition;
     private int $etatStructuralDatas = 2;
     private int $etat = 1;
@@ -17,11 +13,6 @@ class BlogPublicManager extends BlogManager implements BlogPublicManagerInterfac
     private static $extraitArticlesBlogManagerPrepare;
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
-    
-    public function __construct()
-    {
-        
-    }
 
     private function extraitArticlesAccueilManagerPrepare()
     {

@@ -3,11 +3,9 @@ declare(strict_types=1);
 
 namespace Plugins\blog\privates\src\modelManager\classes ;
 
-use \Plugins\blog\hybrid\src\modelManager\classes\BlogManager ;
-use \Plugins\blog\privates\src\modelManager\interfaces\BlogManagerAdminInterface ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
-class BlogManagerAdmin extends BlogManager implements BlogManagerAdminInterface
+class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogManager implements \Plugins\blog\privates\src\modelManager\interfaces\BlogManagerInterface
 {
     use CountryLanguageTrait;
 

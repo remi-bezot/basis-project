@@ -185,7 +185,9 @@ class Comments implements CommentsInterface
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichageCommentaire = self::showCommentsManager();
         $return = "";
-        if(is_array($affichageCommentaire))
+        $nb_pages_afficher=0;
+
+        if(is_array($affichageCommentaire) && !empty($affichageCommentaire))
         {
             $valeur_precedent = self::previous($this->currentPage);
             $valeur_suivant = self::next($this->currentPage);

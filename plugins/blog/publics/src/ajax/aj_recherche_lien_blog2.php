@@ -1,6 +1,6 @@
 <?php
 header('content-type: text/html; charset=utf-8');
-use \Plugins\blog\publics\views\BlogViewsPublic ;
+use \Plugins\blog\publics\views\BlogViews ;
 use \Core\hybrid\src\model\classes\Arrays ;
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
@@ -11,12 +11,10 @@ $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configu
 $return = '';
 $category = 0;
 $urlTitle = $_POST['titre_url'];
-$langageCountryAbbreviated=$_POST['langue_pays_abrege'];
 $currentPage = 1;
 
 if(!empty($_POST['page_courante_categorie']))
 {
-    //$return .= $_POST['page_courante_categorie'];
     $extraction=explode(',',$_POST['page_courante_categorie']);
     $category = $extraction[0];
 }
@@ -29,7 +27,7 @@ if(!empty($_POST['page_courante']))
 
 if($_POST['nb_titre'] == 1)
 {
-    $blogViews=new BlogViewsPublic;
+    $blogViews=new BlogViews;
     $blogViews->setCurrentPage($currentPage);
     $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
     $return=$blogViews->showHomeBlog();
@@ -38,14 +36,14 @@ else
 {
     if($blogSetupBoard['commentaires_activation'] == 1)
     {
-        $blogViews=new BlogViewsPublic;
+        $blogViews=new BlogViews;
         $blogViews->setUrlTitle($urlTitle);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);
         $return=$blogViews->showBlogArticlesComments();
     }
     else
     {
-        $blogViews=new BlogViewsPublic;
+        $blogViews=new BlogViews;
         $blogViews->setUrlTitle($urlTitle);
         $blogViews->setCurrentPage($currentPage);
         $blogViews->setTraductionStatiqueBlog($blogStaticTranslation);

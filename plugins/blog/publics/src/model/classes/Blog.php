@@ -2,59 +2,47 @@
 declare(strict_types=1);
 namespace Plugins\blog\publics\src\model\classes ;
 
-use \Plugins\blog\hybrid\src\model\classes\Blog ;
-
-use \Plugins\blog\publics\src\modelManager\interfaces\BlogPublicManagerInterface ;
-use \Plugins\blog\publics\src\modelManager\classes\BlogPublicManager ;
-use \Plugins\blog\publics\src\model\interfaces\BlogPublicInterface ;
-
-class BlogPublic extends Blog implements BlogPublicInterface
+class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\publics\src\model\interfaces\BlogInterface
 {
-
-    public function __construct()
-    {
-    }
-    private function setBlogManager(BlogPublicManagerInterface $BlogManager)
+    private function blogManager(\Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
         $this->BlogManager=$BlogManager;
         return $this->BlogManager;
     }
 
-    private function getBlogManager()
+    private function blogManagerAllocation()
     {
-        return self::setBlogManager(new BlogPublicManager);
+        return self::blogManager(new \Plugins\blog\publics\src\modelManager\classes\BlogManager);
     }
 
     private function setExtraitArticlesAccueil()
     {
-        $blog=$this->getBlogManager();
+        $blog=self::blogManagerAllocation();
         return $blog->extraitArticlesAccueilManager();
     }
 
     private function setExtraitArticlesBlog()
     {
-        $blog=$this->getBlogManager();
-        //$blog->setCategorie($this->category);
+        $blog=self::blogManagerAllocation();
         return $blog->extraitArticlesBlogManager();
     }
 
     private function setArticlesBlogCommentaires()
     {
-        $blog=$this->getBlogManager();
+        $blog=self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogCommentairesManager();
     }
 
     private function setArticlesBlog()
     {
-        $blog=$this->getBlogManager();
+        $blog=self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogManager();
     }
 
     public function showHomePagesBlog()
     {
-        //$begin = self::valueBegin($this->numberShow,$this->currentPage);
         $affichage_blog_menu=self::setExtraitArticlesAccueil();
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
 

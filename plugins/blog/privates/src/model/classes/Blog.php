@@ -3,12 +3,7 @@ declare(strict_types=1);
 
 namespace Plugins\blog\privates\src\model\classes ;
 
-use \Plugins\blog\privates\src\modelManager\interfaces\BlogManagerAdminInterface ;
-use \Plugins\blog\privates\src\modelManager\classes\BlogManagerAdmin ;
-use \Plugins\blog\hybrid\src\model\classes\Blog ;
-use \Plugins\blog\privates\src\model\interfaces\BlogAdminInterface ;
-
-class BlogAdmin extends Blog implements BlogAdminInterface
+class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\privates\src\model\interfaces\BlogInterface
 {
     private static $GetLangueSelectionnee;
 
@@ -21,6 +16,7 @@ class BlogAdmin extends Blog implements BlogAdminInterface
     private $donneesStructureId;
     private $group;
     private $pluginId;
+    private $countryLanguageAbbreviated;
 
     public function setPrecedent($precedent)
     {
@@ -73,57 +69,62 @@ class BlogAdmin extends Blog implements BlogAdminInterface
     {
         $this->group=$group;
     }
+    
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    {
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+    }
     //fin setters
 
     public function getLanguePaysAbrege()
     {
-        return $this->langageCountryAbbreviated;
+        return $this->countryLanguageAbbreviated;
     }
 
-    public function setBlogManager(BlogManagerAdminInterface $BlogManager)
+    public function blog(\Plugins\blog\privates\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
         $this->BlogManager=$BlogManager;
         return $this->BlogManager;
     }
 
-    public function getBlogManager()
+    public function blogAllocation()
     {
-        return self::setBlogManager(new BlogManagerAdmin);
+        return self::blog(new \Plugins\blog\privates\src\modelManager\classes\BlogManager);
     }
 
     public function setExtraitArticlesAccueil()
     {
-        return $this->getBlogManager()->extraitArticlesAccueilManager();
+        return self::blogAllocation()->extraitArticlesAccueilManager();
     }
 
     public function setExtraitArticlesBlog()
     {
-        return $this->getBlogManager()->extraitArticlesBlogManager($this->categorie,$this->langageCountryAbbreviated);
+        return self::blogAllocation()->extraitArticlesBlogManager($this->categorie,$this->countryLanguageAbbreviated);
     }
 
     public function setArticlesBlogCommentaires()
     {
-        return $this->getBlogManager()->parent::articlesBlogCommentairesManager($this->urlTitle,$this->langageCountryAbbreviated);
+        return self::blogAllocation()->parent::articlesBlogCommentairesManager($this->urlTitle,$this->countryLanguageAbbreviated);
     }
 
     public function setArticlesBlog()
     {
-        return $this->getBlogManager()->articlesBlogManager();
+        return self::blogAllocation()->articlesBlogManager();
     }
 
     public function setArticlesBlogAdmin()
     {
-        return $this->getBlogManager()->articlesBlogAdminManager($this->countryLanguageAbbreviated);
+        return self::blogAllocation()->articlesBlogAdminManager($this->countryLanguageAbbreviated);
     }
 
     public function setGestionArticlesBlogAdmin()
     {
-        return $this->getBlogManager()->gestionArticlesBlogAdminManager($this->blogId);
+        return self::blogAllocation()->gestionArticlesBlogAdminManager($this->blogId);
     }
     
     public function setGestionArticlesTraductionBlogAdmin()
     {
-        return $this->getBlogManager()->gestionArticlesTraductionBlogAdminManager($this->blogId);
+        return self::blogAllocation()->gestionArticlesTraductionBlogAdminManager($this->blogId);
     }
 
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)

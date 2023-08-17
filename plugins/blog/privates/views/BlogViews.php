@@ -2,11 +2,7 @@
 declare(strict_types=1);
 namespace Plugins\blog\privates\views ;
 
-use \Plugins\blog\hybrid\views\BlogViews ;
-use \Plugins\blog\privates\src\model\interfaces\BlogAdminInterface ;
-use \Plugins\blog\privates\src\model\classes\BlogAdmin ;
-
-class BlogPrivateViews extends BlogViews
+class BlogViews extends \Plugins\blog\hybrid\views\BlogViews
 {
     protected $traduction_statique_blog;
     protected $category;
@@ -18,8 +14,13 @@ class BlogPrivateViews extends BlogViews
     {
         $this->pluginId=$pluginId;
     }
+    
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    {
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+    }
 
-    public function blogAdminInterface(BlogAdminInterface $Blog)
+    public function blogAdminInterface(\Plugins\blog\privates\src\model\interfaces\BlogInterface $Blog)
     {
         $this->Blog=$Blog;
         return $this->Blog;
@@ -27,14 +28,14 @@ class BlogPrivateViews extends BlogViews
 
     public function blogAdmin()
     {
-        return self::blogAdminInterface(new BlogAdmin);
+        return self::blogAdminInterface(new \Plugins\blog\privates\src\model\classes\Blog);
     }
 
     public function afficherExtraitArticlesBlog()
     {
         $blog=self::blogAdmin();
         $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
-        $blog->setPageActuelle($this->currentPage);
+        $blog->setCurrentPage($this->currentPage);
         $blog->setPluginId($this->pluginId);
         return $blog->afficherExtraitArticlesBlog();
     }
@@ -45,7 +46,7 @@ class BlogPrivateViews extends BlogViews
         $blog->setTitreUrl($this->urlTitle);
         $blog->setCategorie($this->category);
         $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
-        $blog->setPageActuelle($this->currentPage);
+        $blog->setCurrentPage($this->currentPage);
         return $blog->afficherArticlesBlog();
     }
     
