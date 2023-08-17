@@ -110,7 +110,7 @@ switch($action) //1er switch
     default:
         
         $viewFormUser=new ViewFormUser;
-        $viewFormUser->setLanguePaysAbrege($langue_pays_abrege);
+        $viewFormUser->setCounryLanguageAbbreviated($langue_pays_abrege);
         $return = $viewFormUser->loginForm();
         
     break;
