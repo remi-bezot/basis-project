@@ -5,7 +5,7 @@ champ="message";
 formulaire="formulaire_bbcode";
  
 	//ma_palette=window.open("fonctions/palette.php","Palette_de_couleur","height=380,width=400,status=0, scrollbars=0,,menubar=0");
-	ma_palette=window.open('plugins/structure_base/mixte/php/fenetre_lien_interne.php?langue_pays='+langue_pays+'&racine='+racine,"lien_interne","height=380,width=400,status=0, scrollbars=0,,menubar=0");
+	ma_palette=window.open('core/hybrid/src/php/fenetre_lien_interne.php?langue_pays='+langue_pays+'&racine='+racine,"lien_interne","height=380,width=400,status=0, scrollbars=0,,menubar=0");
 	// on ouvre la palette
 
 }

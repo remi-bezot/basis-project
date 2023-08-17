@@ -1,9 +1,9 @@
 <?php
 $arrayPluginsElements =
                     [
-                        ["","plugins/structure_base/public/php/logo.php",4,1,2,3,3,1,1,0],
-                        ["","plugins/structure_base/public/php/titre_site.php",4,1,2,3,3,1,2,0],
-                        ["","plugins/structure_base/mixte/js/formulaires.js",4,15,6,2,2,1,1,1]
+                        ["","core/publics/src/php/logo.php",4,1,2,3,3,1,1,0],
+                        ["","core/publics/src/php/titre_site.php",4,1,2,3,3,1,2,0],
+                        ["","core/hybrid/src/js/formulaires.js",4,15,6,2,2,1,1,1]
                     ];
 
     $queryPluginsElements = 'INSERT INTO

@@ -99,7 +99,7 @@ switch($action) //1er switch
                 var textarea = document.getElementById(\'message\');
                 sceditor.create(textarea, {
                 format: \'bbcode\',
-                style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
                 locale: \'fr-FR\',
                     toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 });
@@ -210,7 +210,7 @@ switch($action) //1er switch
                 var textarea = document.getElementById(\'message\');
                 sceditor.create(textarea, {
                     format: \'bbcode\',
-                    style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                    style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
                     locale: \'fr-FR\',
                     toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 });
@@ -390,7 +390,7 @@ switch($action) //1er switch
                 var textarea = document.getElementById(\'message\');
                 sceditor.create(textarea, {
                     format: \'bbcode\',
-                    style: \'plugins/sceditor_v3.1.1/mixte/development/themes/default.css\',
+                    style: \'plugins/sceditor_v3.1.1/hybrid/development/themes/default.css\',
                     locale: \'fr-FR\',
                     toolbarExclude: \'emoticon,time,date,table,print,indent,outdent\'
                 });

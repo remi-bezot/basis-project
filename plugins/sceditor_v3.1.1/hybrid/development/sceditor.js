@@ -1404,7 +1404,7 @@
 		 *
 		 * @type {string}
 		 */
-		emoticonsRoot: 'plugins/sceditor_v3.1.1/mixte/',
+		emoticonsRoot: 'plugins/sceditor_v3.1.1/hybrid/',
 		emoticons: {
 			dropdown: {
 				':)': 'emoticons/smile.png',

@@ -11,7 +11,7 @@
         <meta name="description" content="Partie administration"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 	<script src="jquery_dernier2.js"></script>
-	<script src="plugins/structure_base/mixte/js/bbcode.js"></script>
+	<script src="core/hybrid/src/js/bbcode.js"></script>
 <?php
 include_once '../../../../jquery_ui_ligne.php';
 ?>
