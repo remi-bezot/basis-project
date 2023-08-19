@@ -5,6 +5,9 @@ namespace Plugins\blog\publics\src\model\classes ;
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\publics\src\model\interfaces\BlogInterface
 {
     private $BlogManager;
+    
+    private $updateDate_ok;
+    private $numberPages = 2;
 
     private function blogManager(\Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
@@ -47,8 +50,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     {
         $affichage_blog_menu=self::setExtraitArticlesAccueil();
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-
-        $return = '';
 
         foreach($affichage_blog_menu as $affichage_blog_menu_d)
         {

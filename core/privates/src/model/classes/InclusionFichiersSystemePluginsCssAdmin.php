@@ -17,6 +17,7 @@ class InclusionFichiersSystemePluginsCssAdmin
     private int $types_extension;
     private $countryLangageAbbreviated;
     private $plugins;
+    private $plugins_id;
 
     public function __construct()
     {

@@ -13,10 +13,13 @@ class BlogAdminFormControlView
     private $metaUrl;
     private $metaTitle;
     private $metaDescription;
+    private $oldUrl;
     private $pageTitle;
     private $pageMessage;
     private $indexationStatus;
     private $publicationStatus;
+    private $group;
+    private $langageCountryId;
         
     protected function blogAdminFormControl(BlogAdminFormControlInterface $blogAdminFormControl)
     {

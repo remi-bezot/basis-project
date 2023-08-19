@@ -25,11 +25,12 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,3],
             [$langageCountryAbbreviated,4],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="languagesForm">'.$this->arrays[0].' :</label>
+        $arrays = parent::constructArray($wordArray);
+
+        $return = '<label for="languagesForm">'.$arrays[0].' :</label>
 
         <select id="languagesForm" name="languagesForm">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($langueSelectionneeFormulairesManager as $datas)
         {
@@ -52,10 +53,10 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,1],
             [$langageCountryAbbreviated,2],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="countriesForm">'.$this->arrays[0].' : </label>
+        $arrays = parent::constructArray($wordArray);
+        $return = '<label for="countriesForm">'.$arrays[0].' : </label>
         <select id="countriesForm" name = "countriesForm">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {
@@ -78,10 +79,10 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,2],
             [$langageCountryAbbreviated,4],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="languagesTranslationInterface">'.$this->arrays[0].' :</label>
+        $arrays = parent::constructArray($wordArray);
+        $return = '<label for="languagesTranslationInterface">'.$arrays[0].' :</label>
         <select name = "languagesTranslationInterface" id="languagesTranslationInterface">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($langueSelectionneeFormulairesManager as $datas)
         {
@@ -104,11 +105,11 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,7],
             [$langageCountryAbbreviated,8],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="countriesTranslationInterface">'.$this->arrays[0].' : </label>
+        $arrays = parent::constructArray($wordArray);
+        $return = '<label for="countriesTranslationInterface">'.$arrays[0].' : </label>
 
         <select name = "countriesTranslationInterface" id="countriesTranslationInterface">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {
@@ -131,10 +132,10 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,2],
             [$langageCountryAbbreviated,4],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="languagesTranslationForm">'.$this->arrays[0].' :</label>
+        $arrays = parent::constructArray($wordArray);
+        $return = '<label for="languagesTranslationForm">'.$arrays[0].' :</label>
         <select name = "languagesTranslationForm" id="languagesTranslationForm">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($langueSelectionneeFormulairesManager as $datas)
         {
@@ -157,11 +158,11 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
             [$langageCountryAbbreviated,7],
             [$langageCountryAbbreviated,8],
         ];
-        parent::constructArray($wordArray);
-        $return = '<label for="countriesTranslationForm">'.$this->arrays[0].' : </label>
+        $arrays = parent::constructArray($wordArray);
+        $return = '<label for="countriesTranslationForm">'.$arrays[0].' : </label>
 
         <select name = "countriesTranslationForm" id="countriesTranslationForm">
-        <option value="">--'.$this->arrays[1].'--</option>';
+        <option value="">--'.$arrays[1].'--</option>';
 
         foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
         {

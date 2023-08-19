@@ -13,27 +13,14 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
     private $retour_d = '';
     private int $boucle = 1;
-    private $urlTitle;
-    private int $precedent;
-    private int $suivant;
+
     private $blogId;
     private $donneesStructureId;
     private $group;
     private $pluginId;
     private $countryLanguageAbbreviated;
 
-    public function setPrecedent($precedent)
-    {
-        $this->precedent=$precedent;
-    }
-
-    public function setSuivant($suivant)
-    {
-        $this->suivant=$suivant;
-    }
-
     //debut setters
-
     public function setBlogId($blogId)
     {
         $this->blogId=$blogId;
@@ -137,7 +124,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         return $this->FormatageTextes;
     }
 
-    public function setLangueSelectionnee(LangueSelectionneeInterface $langueSelectionnee)
+    public function setLangueSelectionnee(\Plugins\multiLanguage\privates\src\model\interfaces\CountryLanguageInterface $langueSelectionnee)
     {
         $this->langueSelectionnee=$langueSelectionnee;
         return $this->langueSelectionnee;
@@ -147,7 +134,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     {
         if(empty(self::$GetLangueSelectionnee))
         {
-            self::$GetLangueSelectionnee=$this->setLangueSelectionnee(new LangueSelectionnee);
+            self::$GetLangueSelectionnee=$this->setLangueSelectionnee(new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage);
         }
         return self::$GetLangueSelectionnee;
     }

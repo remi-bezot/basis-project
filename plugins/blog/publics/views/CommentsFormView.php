@@ -11,6 +11,8 @@ class CommentsFormView
     use CountryLanguageTrait;
     
     private $arrays;
+
+    private $traductionStatiqueBlog;
     
     private function arraysInterface(ArraysInterface $arrays)
     {

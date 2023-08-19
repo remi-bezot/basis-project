@@ -26,10 +26,8 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
     protected $group;
     private $countryLanguageAbbreviated;
 
-    public function __construct()
-    {
-    }
-    
+    private $arrays;
+
     public function setTableau($array)
     {
         if(!is_array($array))
@@ -199,7 +197,7 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
             }
         }
         $this->arrays=$array;
-        //return $array;
+        return $this->arrays;
     }
     
     public function CountryLanguageSelected()

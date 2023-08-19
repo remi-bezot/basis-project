@@ -31,31 +31,23 @@ class Blog implements BlogInterface
 
     protected static $GetGestionBbCode;
 
-    protected $returnDatas = '';
-    protected $begin;
-    protected int $loop = 1;
-    protected $updateDate_ok='';
     protected $numberShow = 2;
     protected $currentLevel = 1;
     protected $numberPages;
-    protected $end;
     protected $nextLink='';
     protected $previousLink='';
-    protected $returnPages='';
-    protected $titleUrl;
+
     protected $langageCountryAbbreviated;
     protected $NumberingManagement;
-    protected int $numberEntries = 0;
-    protected int $numberEntries2 = 1;
-    protected int $numberEntries3 = 1;
-    protected int $numberEntriesok = 1;
-    protected $mini;
-    protected $maxi;
-    protected $currentPage;
+
+    protected $return="";
     protected $return2='';
     protected $categoryOk='';
     protected $currentPageCategory='';
+
     protected $traductionStatiqueBlog;
+    protected $currentPage;
+    protected $urlTitle;
 
     public function __construct()
     {
@@ -69,11 +61,6 @@ class Blog implements BlogInterface
     public function setCurrentPage($currentPage)
     {
         $this->currentPage=$currentPage;
-    }
-
-    public function setSuivantLien($nextLink)
-    {
-        $this->nextLink=$nextLink;
     }
 
     public function setUrlTitle($urlTitle)
@@ -199,20 +186,17 @@ class Blog implements BlogInterface
     
     protected function numberPages($numberPages_afficher)
     {
-        $return = '';
-
-        $valeur_precedent = self::previous($this->currentPage);
-        $valeur_next = self::next($this->currentPage);
+        $previous = self::previous($this->currentPage);
+        $next = self::next($this->currentPage);
         for($i=1;$i<=$numberPages_afficher;$i++)
         {
             if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
             {
                 $this->previousLink = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_precedent.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
+                <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$previous.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
                 '.self::submitPrevious().'
                 </form>';
             }
-
             if($i != $this->currentPage)
             {
                 $this->return2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
@@ -224,19 +208,18 @@ class Blog implements BlogInterface
             {
                 $this->return2 .= ''.$i.' ';
             }
-
             if($this->currentPage != $numberPages_afficher && ($this->currentPage != ($i+1)))
             {
                 $this->nextLink = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_next.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
+                <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$next.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
                 '.self::submitNext().'
                 </form>';
             }
             if($i == $numberPages_afficher)
             {
-                $return .= '<div id = "numeros_de_page">'.$this->previousLink.''.$this->return2.''.$this->nextLink.'</div>';
+                $this->return .= '<div id = "numeros_de_page">'.$this->previousLink.''.$this->return2.''.$this->nextLink.'</div>';
             }
         }
-        return $return;
+        return $this->return;
     }
 }

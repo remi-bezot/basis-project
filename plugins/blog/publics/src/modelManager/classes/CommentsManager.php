@@ -15,9 +15,11 @@ class CommentsManager implements CommentsManagerInterface
     private int $status = 1;
     private int $statusStructuralDatas = 2;
     private $numberShow = 2;
+
     private $username;
     private $message;
     private $urlTitle;
+    private $currentPage;
 
     private static $affichageCommentairesManagePrepare;
     private static $insertCommentsManagerPrepare;
