@@ -13,6 +13,10 @@ class ViewUser
 {
     use CountryLanguageTrait;
 
+    private $userManager;
+    private $authentification;
+    private $authentificationManager;
+    
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -26,7 +30,7 @@ class ViewUser
 
     //debut setters
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($langue_pays_abrege)
     {
         $this->langue_pays_abrege=$langue_pays_abrege;
     }

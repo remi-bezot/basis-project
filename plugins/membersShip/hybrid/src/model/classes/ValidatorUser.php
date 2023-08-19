@@ -2,14 +2,17 @@
 declare(strict_types=1);
 namespace Plugins\membersShip\hybrid\src\model\classes ;
 
-use Plugins\membersShip\hybrid\src\modelManager\interfaces\UserManagerInterface ;
-use Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
-use Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface ;
-use Plugins\membersShip\hybrid\src\modelManager\classes\AuthentificationManager ;
-use Plugins\membersShip\hybrid\src\model\interfaces\ValidatorUserInterface ;
+use \Plugins\membersShip\hybrid\src\modelManager\interfaces\UserManagerInterface ;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
+use \Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface ;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\AuthentificationManager ;
+use \Plugins\membersShip\hybrid\src\model\interfaces\ValidatorUserInterface ;
 
 class ValidatorUser implements ValidatorUserInterface
 {
+    private $userManager;
+    private $authentificationManager;
+
     private $firstName;
     private $lastName;
     private $email;
@@ -85,7 +88,7 @@ class ValidatorUser implements ValidatorUserInterface
         $this->key=$key;
     }
 
-    public function setCountryLangage($countryLangage)
+    public function setCountryLanguageAbbreviated($countryLangage)
     {
         $this->countryLangage=$countryLangage;
     }

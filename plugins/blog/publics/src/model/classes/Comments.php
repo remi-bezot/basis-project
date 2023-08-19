@@ -19,6 +19,11 @@ class Comments implements CommentsInterface
 {
     use CountryLanguageTrait,NumberingManagementTrait;
 
+    private $DateClassInterface;
+    private $gestionBbCode;
+    private $arrays;
+    private $commentsManager;
+
     private string $username = '';
     private string $comment = '';
     private string $paysLanguesAbrege;

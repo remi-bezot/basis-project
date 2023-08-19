@@ -8,6 +8,8 @@ use \Core\hybrid\src\model\interfaces\PluginsInterface ;
 
 class Plugins implements PluginsInterface
 {
+    private $pluginsManager;
+
     protected function setPluginsManager(PluginsManagerInterface $pluginsManager)
     {
         $this->pluginsManager=$pluginsManager;

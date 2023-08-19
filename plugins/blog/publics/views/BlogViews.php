@@ -4,6 +4,8 @@ namespace Plugins\blog\publics\views ;
 
 class BlogViews extends \Plugins\blog\hybrid\views\BlogViews
 {
+    private $blogPublic;
+
     public function blog(\Plugins\blog\publics\src\model\interfaces\BlogInterface $blogPublic)
     {
         $this->blogPublic=$blogPublic;

@@ -8,10 +8,6 @@ class GestionUrl
 
     protected static $queryParams;
 
-    public function __construct()
-    {
-    }
-
     protected function urlEnCoursUri()
     {
         return $_SERVER["REQUEST_URI"];

@@ -15,6 +15,9 @@ class InclusionFichiersSystemePluginsManager extends PluginsManager implements I
 {
     use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
+    private $gestion_url_titre;
+    private $plugins;
+
     private int $etat = 1;
     private int $types_sous_extension = 0;
     private int $plugin = 0;

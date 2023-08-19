@@ -9,6 +9,8 @@ use \Plugins\website\publics\src\model\classes\PagesPublic ;
 
 class PagesViewsPublic extends PagesViews
 {
+    private $pagesPublic;
+
     public function PagesPublicInterface(PagesInterface $pagesPublic)
     {
         $this->pagesPublic=$pagesPublic;

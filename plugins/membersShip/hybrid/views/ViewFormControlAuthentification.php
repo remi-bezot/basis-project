@@ -8,6 +8,8 @@ use \Plugins\membersShip\hybrid\src\model\Authentification ;
 
 class ViewFormControlAuthentification
 {
+    private $authentification;
+
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -21,7 +23,7 @@ class ViewFormControlAuthentification
 
     //debut setters
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($langue_pays_abrege)
     {
         $this->langue_pays_abrege=$langue_pays_abrege;
     }

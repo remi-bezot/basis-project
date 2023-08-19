@@ -4,6 +4,8 @@ namespace Plugins\blog\publics\src\model\classes ;
 
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\publics\src\model\interfaces\BlogInterface
 {
+    private $BlogManager;
+
     private function blogManager(\Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
         $this->BlogManager=$BlogManager;

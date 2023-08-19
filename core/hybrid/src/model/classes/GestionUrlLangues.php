@@ -10,6 +10,8 @@ use \Core\hybrid\src\model\classes\Arrays ;
 
 class GestionUrlLangues extends GestionUrl implements GestionUrlLanguesInterface
 {
+    private $arraysFiles;
+
     private string $langageCountry = '';
     
     private function arraysInterface(ArraysInterface $arraysFiles)

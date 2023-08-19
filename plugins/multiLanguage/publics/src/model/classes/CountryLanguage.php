@@ -6,10 +6,8 @@ use LangueSelectionneePublicManagerInterface ;
 use Plugins\multiLanguage\publics\src\modelManager\classes\LangueSelectionneePublicManager ;
 
 class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage implements \Plugins\multiLanguage\publics\src\model\interfaces\CountryLanguageInterface
-{    
-    public function __construct()
-    {
-    }
+{
+    private $countryLanguageManager;
 
     private function countryLanguageManager(\Plugins\multiLanguage\publics\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {

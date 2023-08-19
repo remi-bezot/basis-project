@@ -7,10 +7,11 @@ use \Core\publics\src\modelManager\classes\MetaDataManager ;
 
 class MetaData
 {
-    private string $_urlTitle;
-    private $_queryParams;
-    private $_url;
-    private $_countryLangageAbbreviated;
+    private $meta_data_manager;
+
+    private string $urlTitle;
+    private $queryParams;
+    private $url;
 
     public function __construct()
     {
@@ -19,17 +20,17 @@ class MetaData
     
     public function setTitreUrl($urlTitle)
     {
-        $this->_urlTitle=$urlTitle;
+        $this->urlTitle=$urlTitle;
     }
     
     public function setQueryParams($queryParams)
     {
-        $this->_queryParams=$queryParams;
+        $this->queryParams=$queryParams;
     }
     
     public function setUrl($url)
     {
-        $this->_url=$url;
+        $this->url=$url;
     }
 
     private function setMetaDataManager(MetaDataManagerInterface $meta_data_manager)
@@ -46,7 +47,7 @@ class MetaData
     private function MetaDataDisplayExecute()
     {
         $meta=$this->getMetaDataManager();
-        $meta->setTitreUrl($this->_urlTitle);
+        $meta->setTitreUrl($this->urlTitle);
         return $meta->MetaDataDisplayExecute();
     }
 
@@ -68,11 +69,11 @@ class MetaData
                 $includes = $meta_data_display_data->donnees_structure_fichier;
                 $url = $meta_data_display_data->donnees_structure_url;
 
-                if($meta_data_display_data->donnees_structure_etat_indexation == 2 OR (empty($this->_queryParams)))
+                if($meta_data_display_data->donnees_structure_etat_indexation == 2 OR (empty($this->queryParams)))
                 {
                     $robots = '<meta name="robots" content="noindex" />';
                 }
-                if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->_url != $meta_data_display_data->canonical_nouveau_url))
+                if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->url != $meta_data_display_data->canonical_nouveau_url))
                 {
                     $canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
                 }
@@ -80,7 +81,7 @@ class MetaData
                 {
                     $urlActivate = $url;
                 }
-                if(($this->_urlTitle == $url) && ($meta_data_display_data->donnees_structure_etat == 1 OR $meta_data_display_data->donnees_structure_etat == 3 OR $meta_data_display_data->donnees_structure_etat == 4))
+                if(($this->urlTitle == $url) && ($meta_data_display_data->donnees_structure_etat == 1 OR $meta_data_display_data->donnees_structure_etat == 3 OR $meta_data_display_data->donnees_structure_etat == 4))
                 {
                     $currentUrl = $url;
                 }

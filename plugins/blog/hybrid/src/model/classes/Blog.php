@@ -22,6 +22,13 @@ class Blog implements BlogInterface
 {
     use CountryLanguageTrait,NumberingManagementTrait;
 
+    private $BlogManager;
+    private $FilterInterface;
+    private $textFormatting;
+    private $GestionBbCode;
+    private $DateClassInterface;
+    private $arrays;
+
     protected static $GetGestionBbCode;
 
     protected $returnDatas = '';

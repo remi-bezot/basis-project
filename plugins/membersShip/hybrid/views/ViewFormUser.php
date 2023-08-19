@@ -22,7 +22,7 @@ class ViewFormUser
 
     //debut setters
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($langue_pays_abrege)
     {
         $this->langue_pays_abrege=$langue_pays_abrege;
     }

@@ -8,6 +8,8 @@ class UserManager implements UserManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 
+    private $validatorUser;
+
     private $firstName;
     private $lastName;
     private $email;

@@ -9,6 +9,8 @@ use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 class BlogViews
 {
     use CountryLanguageTrait;
+    
+    private $Blog;
 
     protected $traductionStatiqueBlog;
     protected $category;
@@ -45,9 +47,9 @@ class BlogViews
         return $this->urlTitle;
     }
     
-    public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
+    public function setLanguageCountryAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
 
     public function setBlog(BlogInterface $Blog)

@@ -8,6 +8,8 @@ use \Plugins\website\publics\src\modelManager\interfaces\PagesManagerInterface ;
 
 class PagesPublicManager extends PagesManager implements PagesManagerInterface
 {
+    private $gestion_url_titre;
+
     private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
     {
         $this->gestion_url_titre=$gestion_url_titre;

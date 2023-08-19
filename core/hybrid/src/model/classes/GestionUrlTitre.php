@@ -9,10 +9,6 @@ class GestionUrlTitre extends GestionUrl implements GestionUrlTitreInterface
 {
     private int $i=1;
 
-    public function __construct()
-    {
-        //$this->decompositionUrlServerConcatenation();
-    }
     private function partieTitre()
     {
         $queryParams = parent::decompositionUrlServerConcatenation();

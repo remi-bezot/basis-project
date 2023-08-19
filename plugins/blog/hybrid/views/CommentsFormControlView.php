@@ -8,6 +8,8 @@ namespace Plugins\blog\hybrid\views ;
 
 class CommentsFormControlView
 {        
+    private $commentsFormControl;
+
     private function commentsFormControl(\Plugins\blog\hybrid\src\model\interfaces\CommentsFormControlInterface $commentsFormControl)
     {
         $this->commentsFormControl=$commentsFormControl;

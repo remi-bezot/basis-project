@@ -12,6 +12,8 @@ class PluginsManager implements PluginsManagerInterface
 {
     use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
+    private $gestion_url_titre;
+
     private int $status = 1;
     private int $default = 1;
     public int $affichage_multiple = 0;

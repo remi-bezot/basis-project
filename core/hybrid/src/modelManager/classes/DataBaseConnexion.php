@@ -7,6 +7,7 @@ use PDO ;
 
 class DataBaseConnexion implements DataBaseConnexionInterface
 {
+    private $pdo;
 
     public function __construct()
     {

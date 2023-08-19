@@ -8,6 +8,8 @@ use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl ;
 
 class BlogAdminFormControlView
 {
+    private $blogAdminFormControl;
+
     private $metaUrl;
     private $metaTitle;
     private $metaDescription;

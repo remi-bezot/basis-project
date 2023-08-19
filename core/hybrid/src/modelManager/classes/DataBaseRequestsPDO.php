@@ -9,6 +9,8 @@ use \PDO ;
 
 class DataBaseRequestsPDO implements DataBaseRequestsInterface
 {
+    private $dbConnexion;
+
     private function setDbConnexion(DataBaseConnexionInterface $dbConnexion)
     {
         return $this->dbConnexion=$dbConnexion;

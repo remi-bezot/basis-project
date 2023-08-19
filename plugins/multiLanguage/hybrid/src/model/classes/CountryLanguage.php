@@ -12,7 +12,9 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
     //use CountryLanguageTrait;
 
     //private $countryLanguageManager;
-    private $countryLanguageAbbreviated;
+    
+    private $gestionUrlLangues;
+    private $countryLanguageManager;
 
     private static $countryLanguageIdDatas;
     private static $langageCountryAbbreviatedDatas;
@@ -21,8 +23,8 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
     protected $array;
     protected $postLanguageCountry;
     protected $post;
-    protected $arrays;
     protected $group;
+    private $countryLanguageAbbreviated;
 
     public function __construct()
     {

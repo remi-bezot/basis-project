@@ -10,10 +10,13 @@ use \Core\hybrid\src\model\classes\Plugins ;
 
 class InclusionFichiersSystemePluginsCssAdmin
 {
+    private $inclusion_fichiers_systeme_plugins;
+
     private int $partie_site;
     private int $decoupage_structurel;
     private int $types_extension;
     private $countryLangageAbbreviated;
+    private $plugins;
 
     public function __construct()
     {
@@ -24,18 +27,7 @@ class InclusionFichiersSystemePluginsCssAdmin
         $this->plugins=$plugins;
         return $this->plugins;
     }
-
-    public function setInclusionFichiersSystemePlugins(InclusionFichiersSystemPluginsAdminCssManagerInterface $inclusion_fichiers_systeme_plugins)
-    {
-        $this->inclusion_fichiers_systeme_plugins=$inclusion_fichiers_systeme_plugins;
-        return $this->inclusion_fichiers_systeme_plugins;
-    }
-
-    public function getInclusionFichiersSystemePlugins()
-    {
-        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsCssAdminManager);
-    }
-
+    
     public function setPartieSite($partie_site)
     {
         $this->partie_site=$partie_site;
@@ -59,6 +51,17 @@ class InclusionFichiersSystemePluginsCssAdmin
     public function setLanguePaysAbrege($countryLangageAbbreviated)
     {
         $this->countryLangageAbbreviated=$countryLangageAbbreviated;
+    }
+
+    public function setInclusionFichiersSystemePlugins(InclusionFichiersSystemPluginsAdminCssManagerInterface $inclusion_fichiers_systeme_plugins)
+    {
+        $this->inclusion_fichiers_systeme_plugins=$inclusion_fichiers_systeme_plugins;
+        return $this->inclusion_fichiers_systeme_plugins;
+    }
+
+    public function getInclusionFichiersSystemePlugins()
+    {
+        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsCssAdminManager);
     }
 
     private function setElementsTotauxCss()

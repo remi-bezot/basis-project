@@ -8,6 +8,8 @@ use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogManager implements \Plugins\blog\privates\src\modelManager\interfaces\BlogManagerInterface
 {
     use CountryLanguageTrait;
+    
+    private $titleUrlManagement;
 
     public int $menu_disposition;
 

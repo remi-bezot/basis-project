@@ -4,6 +4,8 @@ namespace Plugins\multiLanguage\privates\src\model\classes ;
 
 class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage
 {
+    private $countryLanguageManager;
+
     private function countryLanguageManager(Plugins\multiLanguage\privates\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {
         $this->countryLanguageManager=$countryLanguageManager;

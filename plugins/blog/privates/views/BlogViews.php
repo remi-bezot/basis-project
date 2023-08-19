@@ -4,6 +4,8 @@ namespace Plugins\blog\privates\views ;
 
 class BlogViews extends \Plugins\blog\hybrid\views\BlogViews
 {
+    private $Blog;
+
     protected $traduction_statique_blog;
     protected $category;
     protected $urlTitle;

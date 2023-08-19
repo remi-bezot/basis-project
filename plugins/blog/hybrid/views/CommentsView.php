@@ -5,13 +5,13 @@ namespace Plugins\blog\hybrid\views ;
 use \Plugins\blog\hybrid\src\model\interfaces\BlogInterface ;
 use \Plugins\blog\hybrid\src\model\classes\Blog ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-use \Core\hybrid\src\model\interfaces\ArraysInterface ;
-use \Core\hybrid\src\model\classes\Arrays ;
 
 class CommentsView
 {
     use CountryLanguageTrait;
 
+    private $Blog;
+    
     protected $traductionStatiqueBlog;
     protected $category;
     protected $currentPage;

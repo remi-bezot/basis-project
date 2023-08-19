@@ -10,8 +10,13 @@ use \Plugins\membersShip\hybrid\src\model\classes\UserDatas ;
 
 class UserRights implements UserRightsInterface
 {
+    private $userRightsManager;
+    private $userDatas;
+
     private static $isUser;
     private static $isAdmin;
+    
+    private $loggedUser;
 
     public function __construct()
     {

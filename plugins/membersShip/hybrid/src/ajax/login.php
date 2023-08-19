@@ -75,7 +75,7 @@ switch($action) //1er switch
             $user->login();
             $viewUser = new ViewUser;
             $viewUser->setNickname($_POST['nickname']);
-            $viewUser->setLanguePaysAbrege($langue_pays_abrege);
+            $viewUser->setCountryLanguageAbbreviated($langue_pays_abrege);
             $return = $viewUser->loginTrue();
             //header("Location: $langue_pays_abrege/espace-membres");
         }
@@ -110,7 +110,7 @@ switch($action) //1er switch
     default:
         
         $viewFormUser=new ViewFormUser;
-        $viewFormUser->setCounryLanguageAbbreviated($langue_pays_abrege);
+        $viewFormUser->setCountryLanguageAbbreviated($langue_pays_abrege);
         $return = $viewFormUser->loginForm();
         
     break;

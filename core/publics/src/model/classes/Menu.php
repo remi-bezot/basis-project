@@ -8,7 +8,9 @@ use \Core\publics\src\model\interfaces\MenuInterface ;
 
 class Menu implements MenuInterface
 {
-    public $menuDisposition;
+    private $menuManager;
+
+    private $menuDisposition;
 
     public function __construct()
     {

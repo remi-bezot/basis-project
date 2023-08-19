@@ -9,8 +9,11 @@ use \Plugins\blog\publics\src\model\classes\Comments ;
 
 class CommentsView extends \Plugins\blog\hybrid\views\CommentsView
 {
+    private $comments;
+
     private string $urlTitle;
     private int $nb_afficher_commentaires = 2;
+    private $languageCountryAbbreviated;
 
     public function setUrlTitle($urlTitle)
     {

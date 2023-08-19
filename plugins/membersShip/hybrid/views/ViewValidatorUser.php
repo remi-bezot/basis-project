@@ -12,6 +12,10 @@ use \Plugins\membersShip\hybrid\src\modelManager\classes\AuthentificationManager
 
 class ViewValidatorUser
 {
+    private $userManager;
+    private $validatorUser;
+    private $authentificationManager;
+
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -36,7 +40,7 @@ class ViewValidatorUser
         $this->post=$post;
     }
 
-    public function setLanguePaysAbrege($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($langue_pays_abrege)
     {
         $this->langue_pays_abrege=$langue_pays_abrege;
     }

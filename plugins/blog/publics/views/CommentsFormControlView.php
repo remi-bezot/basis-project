@@ -8,6 +8,8 @@ namespace Plugins\blog\publics\views ;
 
 class CommentsFormControlView extends \Plugins\blog\hybrid\views\CommentsFormControlView
 {
+    private $commentsFormControl;
+
     private $username;
     private $message;
     private $adress1;

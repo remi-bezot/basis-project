@@ -9,9 +9,13 @@ use \Core\hybrid\src\model\classes\UserRights ;
 
 class MenuView
 {
+    private $menu;
+    private $userRights;
+
     //public string $langue_pays_abrege;
     private $menuDisposition;
     private $loggedUser;
+    private $pluginId;
 
     public function __construct()
     {

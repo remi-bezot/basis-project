@@ -10,6 +10,8 @@ class CommentsFormView
 {
     use CountryLanguageTrait;
     
+    private $arrays;
+    
     private function arraysInterface(ArraysInterface $arrays)
     {
         $this->arrays=$arrays;

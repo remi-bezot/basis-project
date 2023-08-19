@@ -8,10 +8,6 @@ class SiteMap
     private static $affichage_sitemap_langue;
     private int $un = 1;
 
-    public function __construct()
-    {
-    }
-
     private function requeteAffichageSiteMapPreparee()
     {
         $db = PDO2::getInstance();

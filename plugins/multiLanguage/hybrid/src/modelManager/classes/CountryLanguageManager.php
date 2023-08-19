@@ -11,6 +11,8 @@ class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelM
 {
     use DataBaseRequestsPDOTrait;
 
+    private $gestionUrlLangues;
+
     private int $valueCountryLanguageDefault = 1;
     private int $status = 1;
 

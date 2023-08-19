@@ -5,6 +5,10 @@ namespace Plugins\blog\privates\src\model\classes ;
 
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\privates\src\model\interfaces\BlogInterface
 {
+    private $BlogManager;
+    private $FormatageTextes;
+    private $langueSelectionnee;
+
     private static $GetLangueSelectionnee;
 
     private $retour_d = '';

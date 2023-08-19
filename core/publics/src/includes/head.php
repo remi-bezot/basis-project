@@ -83,7 +83,7 @@ use \Core\publics\src\model\classes\MetaData ;
 
         if($urlTitle == '')
         {
-            $includeFilesSystemPlugins->affichage_multiple = 1;
+            $includeFilesSystemPlugins->setMultipleShow(1);
         }
 
         [$finalValue,$typeExtension] = $includeFilesSystemPlugins->elementsPlugin();

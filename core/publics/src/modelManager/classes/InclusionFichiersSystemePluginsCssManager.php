@@ -13,6 +13,8 @@ class InclusionFichiersSystemePluginsCssManager extends PluginsManager implement
 {
     use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
+    private $titleUrlManagement;
+
     private int $status = 1;
     private int $plugin = 0;
     public int $sitePart;

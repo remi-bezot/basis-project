@@ -9,10 +9,8 @@ use \Plugins\website\publics\src\model\interfaces\PagesInterface ;
 
 class PagesPublic extends Pages implements PagesInterface
 {
-    public function __construct()
-    {
-    }
- 
+    private $pagesPublicManager;
+
     private function pagesPublicManagerInterface(PagesManagerInterface $pagesPublicManager)
     {
         $this->pagesPublicManager=$pagesPublicManager;

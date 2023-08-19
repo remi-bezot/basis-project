@@ -9,10 +9,10 @@ use \Core\hybrid\src\model\interfaces\MetaDataMixteInterface;
 
 class MetaDataMixte implements MetaDataMixteInterface
 {
-    public function __construct()
-    {
-    }
+    private $metaDataManagerMixte;
     
+    protected $metaUrl;
+
     public function setMetaUrl($metaUrl)
     {
         $this->metaUrl=$metaUrl;

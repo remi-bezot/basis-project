@@ -9,6 +9,9 @@ use \Core\hybrid\src\model\classes\Plugins ;
 
 class InclusionFichiersSystemePluginsCss
 {
+    private $plugins;
+    private $inclusion_fichiers_systeme_plugins;
+
     private int $sitePart;
     private int $structuralCutting;
     private int $typesExtension;

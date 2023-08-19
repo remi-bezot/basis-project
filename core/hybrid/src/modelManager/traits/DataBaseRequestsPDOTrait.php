@@ -7,6 +7,8 @@ use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO ;
 
 trait DataBaseRequestsPDOTrait
 {
+    private $dbInstance;
+
     private static $datas;
     private static $count;
     private static $attributesStatic;

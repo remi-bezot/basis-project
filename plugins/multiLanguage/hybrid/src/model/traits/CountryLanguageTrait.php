@@ -5,6 +5,8 @@ namespace Plugins\multiLanguage\hybrid\src\model\traits ;
 
 trait CountryLanguageTrait
 {
+    private $countryLanguage;
+
     private $countryLangageAbbreviated;
 
     private function countryLanguage(\Plugins\multiLanguage\hybrid\src\model\interfaces\CountryLanguageInterface $countryLanguage)

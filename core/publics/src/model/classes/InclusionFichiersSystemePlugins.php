@@ -9,9 +9,14 @@ use \Core\hybrid\src\model\classes\Plugins ;
 
 class InclusionFichiersSystemePlugins
 {
+    private $inclusion_fichiers_systeme_plugins;
+    private $plugins;
+
     private int $sitePart;
     private int $structuralCutting;
     private int $typesExtension;
+    private $url;
+    private $affichage_multiple;
 
     public function __construct()
     {
@@ -22,19 +27,7 @@ class InclusionFichiersSystemePlugins
     {
 	$this->url=$url;
     }
-    //fin getters
-
-    public function setInclusionFichiersSystemePlugins(InclusionFichiersSystemePluginsManagerInterface $inclusion_fichiers_systeme_plugins)
-    {
-        $this->inclusion_fichiers_systeme_plugins=$inclusion_fichiers_systeme_plugins;
-        return $this->inclusion_fichiers_systeme_plugins;
-    }
-
-    public function getInclusionFichiersSystemePlugins()
-    {
-        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsManager);
-    }
-
+    
     public function setPartieSite($sitePart)
     {
         $this->sitePart=$sitePart;
@@ -48,6 +41,23 @@ class InclusionFichiersSystemePlugins
     public function setTypesExtension($typesExtension)
     {
         $this->typesExtension=$typesExtension;
+    }
+    
+    public function setMultipleShow($affichage_multiple)
+    {
+        $this->affichage_multiple=$affichage_multiple;
+    }
+    //fin getters
+
+    public function setInclusionFichiersSystemePlugins(InclusionFichiersSystemePluginsManagerInterface $inclusion_fichiers_systeme_plugins)
+    {
+        $this->inclusion_fichiers_systeme_plugins=$inclusion_fichiers_systeme_plugins;
+        return $this->inclusion_fichiers_systeme_plugins;
+    }
+
+    public function getInclusionFichiersSystemePlugins()
+    {
+        return self::setInclusionFichiersSystemePlugins(new InclusionFichiersSystemePluginsManager);
     }
 
     public function pluginsInterface(PluginsInterface $plugins)

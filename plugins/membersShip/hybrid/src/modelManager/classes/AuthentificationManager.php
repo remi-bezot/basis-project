@@ -4,7 +4,7 @@ namespace Plugins\membersShip\hybrid\src\modelManager\classes ;
 
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
 
-class AuthentificationManager implements AuthentificationManagerInterface
+class AuthentificationManager implements \Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 

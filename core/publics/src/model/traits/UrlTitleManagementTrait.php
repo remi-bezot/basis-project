@@ -8,6 +8,8 @@ use \Core\hybrid\src\model\classes\GestionUrlTitre ;
 
 trait UrlTitleManagementTrait
 {
+    private $urlTitleManagement;
+
     private function gestionUrlTitreInterface(GestionUrlTitreInterface $urlTitleManagement)
     {
         $this->urlTitleManagement=$urlTitleManagement;

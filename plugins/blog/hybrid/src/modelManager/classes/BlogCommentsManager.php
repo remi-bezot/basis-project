@@ -10,6 +10,8 @@ class BlogManager implements BlogManagerInterface
 {
     use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
+    private $gestion_url_titre;
+
     //public string $langue_pays_abrege;
     public int $menu_disposition;
     private int $etat = 1;

@@ -11,6 +11,12 @@ use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 class CommentsManagerView
 {
     use CountryLanguageTrait;
+    
+    private $commentsManager;
+    
+    private $username;
+    private $message;
+    private $urlTitle;
 
     public function setUsername($username)
     {

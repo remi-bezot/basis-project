@@ -7,5 +7,4 @@ use \Plugins\blog\hybrid\src\model\interfaces\CommentsFormControlInterface ;
 
 class CommentsFormControl implements CommentsFormControlInterface
 {
-    
 }

@@ -8,6 +8,8 @@ use Core\privates\src\modelManager\classes\InclusionFichiersSystemePluginsAdminM
 
 class InclusionFichiersSystemePluginsAdmin
 {
+    private $inclusionFichiersSystemPluginsAdminManager;
+
     private int $partie_site;
     private int $decoupage_structurel;
     private int $types_extension;

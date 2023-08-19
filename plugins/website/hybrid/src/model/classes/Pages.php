@@ -16,10 +16,14 @@ class Pages
 {
     use CountryLanguageTrait,NumberingManagementTrait;
 
+    private $pagesManager;
+    private $FormatageTextes;
+    private $GestionBbCode;
+
     private static $GetGestionBbCode;
 
     protected $numberPages;
-    private $suivant_lien='';
+    protected $suivant_lien='';
     protected $titre_url;
     protected $langageCountryAbbreviated;
     protected int $precedent;
@@ -34,7 +38,7 @@ class Pages
     {
     }
 
-    public function setSuivantLien()
+    public function setSuivantLien($suivant_lien)
     {
         $this->suivant_lien=$suivant_lien;
     }

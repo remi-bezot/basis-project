@@ -11,6 +11,9 @@ use \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte ;
 
 class BlogAdminFormControl implements BlogAdminFormControlInterface
 {
+    private $metaDataMixte;
+    private $metaDataManagerMixte;
+
     private $metaUrl;
     private $oldUrl;
     private $blogMessagesId;
