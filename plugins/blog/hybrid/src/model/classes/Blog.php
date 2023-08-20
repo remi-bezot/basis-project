@@ -33,7 +33,6 @@ class Blog implements BlogInterface
 
     protected $numberShow = 2;
     protected $currentLevel = 1;
-    protected $numberPages;
     protected $nextLink='';
     protected $previousLink='';
 
@@ -48,6 +47,7 @@ class Blog implements BlogInterface
     protected $traductionStatiqueBlog;
     protected $currentPage;
     protected $urlTitle;
+    protected $category;
 
     public function __construct()
     {
@@ -184,11 +184,13 @@ class Blog implements BlogInterface
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
     
-    protected function numberPages($numberPages_afficher)
+    protected function numberPages($numberPagesShow)
     {
         $previous = self::previous($this->currentPage);
         $next = self::next($this->currentPage);
-        for($i=1;$i<=$numberPages_afficher;$i++)
+        $return='';
+        $return2='';
+        for($i=1;$i<=$numberPagesShow;$i++)
         {
             if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
             {
@@ -199,27 +201,27 @@ class Blog implements BlogInterface
             }
             if($i != $this->currentPage)
             {
-                $this->return2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
+                $return2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
                 <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$i.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
                 <input type="submit" value="'.$i.'">
                 </form>';
             }
             else
             {
-                $this->return2 .= ''.$i.' ';
+                $return2 .= ''.$i.' ';
             }
-            if($this->currentPage != $numberPages_afficher && ($this->currentPage != ($i+1)))
+            if($this->currentPage != $numberPagesShow && ($this->currentPage != ($i+1)))
             {
                 $this->nextLink = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
                 <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$next.','.$this->currentLevel.''.$this->categoryOk.''.$this->currentPageCategory.'">
                 '.self::submitNext().'
                 </form>';
             }
-            if($i == $numberPages_afficher)
+            if($i == $numberPagesShow)
             {
-                $this->return .= '<div id = "numeros_de_page">'.$this->previousLink.''.$this->return2.''.$this->nextLink.'</div>';
+                $return .= '<div id = "numeros_de_page">'.$this->previousLink.''.$return2.''.$this->nextLink.'</div>';
             }
         }
-        return $this->return;
+        return $return;
     }
 }

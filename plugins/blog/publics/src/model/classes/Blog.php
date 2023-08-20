@@ -7,7 +7,14 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     private $BlogManager;
     
     private $updateDate_ok;
-    private $numberPages = 2;
+    private $numberPages = 0;
+    private $returnDatas="";
+    private int $numberEntries = 0;
+    private int $numberEntries2 = 1;
+    private int $numberEntries3 = 1;
+    private int $numberEntriesok = 1;
+    private int $loop = 1;
+    private $returnPages="";
 
     private function blogManager(\Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
@@ -72,14 +79,11 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
     public function afficherExtraitArticlesBlog()
     {
-        $return ='';
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichage_blog_menu_ctx=self::setExtraitArticlesBlog();
 
         $begin = self::valueBegin($this->numberShow,$this->currentPage);
         $end = self::valueEnd($this->numberShow,$this->currentPage);
-
-        //$nb_total_mess = self::blogCount($affichage_blog_menu_ctx);
 
         foreach($affichage_blog_menu_ctx as $affichage_blog_menu_d_2)
         {
@@ -91,7 +95,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
                 if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
                 {
-                    $return .= $partie1[$this->numberPages-1] .= $tableau_categories[$this->numberPages-1] .= $partie2[$this->numberPages-1];
+                    $this->return .= $partie1[$this->numberPages-1] .= $tableau_categories[$this->numberPages-1] .= $partie2[$this->numberPages-1];
 
                     unset($partie1[$this->numberPages-1]);
                     unset($tableau_categories[$this->numberPages-1]);
@@ -120,7 +124,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
-
             if(empty($tableau_categories[$this->numberPages]))
             {
                 $category .= $affichage_blog_menu_d_2->blog_categories_nom;
@@ -133,17 +136,15 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             }
             if($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
             {
-                $return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages]; 
+                $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages]; 
             }
-
-            
             $this->loop++;
         }
 
             $numberPages_afficher=self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
-            $return .= parent::numberPages($numberPages_afficher);
+            $this->return .= parent::numberPages($numberPages_afficher);
 
-        return $return;
+        return $this->return;
     }
 
     public function afficherArticlesBlogCommentaires()
@@ -153,6 +154,8 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         $end = self::valueEnd($this->numberShow,$this->currentPage);
         $previous = self::previous($this->currentPage);
         $next = self::next($this->currentPage);
+        $mini = self::mini($this->currentPage);
+        $maxi = self::maxi($this->currentPage);
         //$countryLangageAbbreviated=self::langueAbrege();
         $affichage_blog_menu=self::setArticlesBlogCommentaires();
 
@@ -187,7 +190,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             }
             if((empty($tabli[$affichage_blog_menu_d->blog_messages_commentaires_id]) OR ($nb_total_mess == 1)) && $affichage_blog_menu_d->nb_ct > 1)
             {
-                if($this->numberEntries2 >= $this->begin && $this->numberEntries2 <= $this->end)
+                if($this->numberEntries2 >= $begin && $this->numberEntries2 <= $end)
                 {
                     //$date_creation_com = new Datetime($affichage_blog_menu_d->blog_messages_commentaires_date);
 
@@ -214,7 +217,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
                         '.parent::submitNext().'
                         </form>';
                     }
-                    if(($this->numberEntries >= $this->mini && $this->numberEntries <= $this->maxi) OR ($this->loop == $nb_total_mess) OR ($this->numberEntries == 1))
+                    if(($this->numberEntries >= $mini && $this->numberEntries <= $maxi) OR ($this->loop == $nb_total_mess) OR ($this->numberEntries == 1))
                     {
                         if($this->currentPage != $this->numberEntries3)
                         {
@@ -255,8 +258,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             }
             $this->loop++;
         }
-
-        $this->returnDatas .= '';
 
         return $this->returnDatas;
     }
