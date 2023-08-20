@@ -13,12 +13,17 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
     private $retour_d = '';
     private int $boucle = 1;
+    private int $numberPages = 0;
 
     private $blogId;
     private $donneesStructureId;
-    private $group;
     private $pluginId;
+    private $action;
+    private $sousAction;
+    private $post;
+    private $group;
     private $countryLanguageAbbreviated;
+    private $root;
 
     //debut setters
     public function setBlogId($blogId)
@@ -50,11 +55,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     {
         $this->post=$post;
     }
-
-    public function setRacine($root)
-    {
-        $this->root=$root;
-    }
     
     public function setGroup($group)
     {
@@ -64,6 +64,11 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+    }
+    
+    public function setRacine($root)
+    {
+        $this->root=$root;
     }
     //fin setters
 

@@ -15,7 +15,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
 
     //debut variables setters getters
     private $files;
-    private $url;
+    private $metaUrl;
     private $structureDataId;
     private $blogMessagesId;
     private $metaTitle;
@@ -25,6 +25,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
     private $indexationStatus;
     private $oldUrl;
     private $publicationStatus;
+    private $countryLanguageAbbreviated;
     //fin variables setters getters
 
     private static $articlesBlogManagerPrepare;
@@ -66,9 +67,9 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         $this->files=$files;
     }
 
-    public function setUrl($url)
+    public function setMetaUrl($metaUrl)
     {
-        $this->url=$url;
+        $this->metaUrl=$metaUrl;
     }
 
     public function setMetaTitle($metaTitle)
@@ -104,6 +105,11 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
     public function setPublicationStatus($publicationStatus)
     {
         $this->publicationStatus=$publicationStatus;
+    }
+    
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    {
+        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
     //fin setters
 
@@ -286,7 +292,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_id'=>$this->structureDataId,
             'blog_messages_id'=>$this->blogMessagesId,
             'donnees_structure_titre_meta'=>$this->metaTitle,
@@ -316,10 +322,10 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         :blog_messages_message,:donnees_structure_etat_indexation,
         (SELECT donnees_structure_groupe FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old),
         (SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old)');
-        
+
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
@@ -348,7 +354,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         (SELECT donnees_structure_langue_pays FROM blog_messages WHERE blog_messages_url = :blog_messages_url_old)');
 
         $attributes = array(
-            'blog_messages_url'=>$this->blog_messages_url_old,
+            'blog_messages_url'=>$this->metaUrl,
             'blog_messages_url_old'=>$this->oldUrl
             );
         //$insertBlogMessages = parent::execute($insertBlogMessagesPrepare,$attributes);
@@ -398,7 +404,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
 
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
@@ -425,7 +431,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :countryLangageAbbreviated)');
 
         $attributes = array(
-            'blog_messages_url'=>$this->url,
+            'blog_messages_url'=>$this->metaUrl,
             'countryLangageAbbreviated'=>$this->countryLanguageAbbreviated
             );
         //$insertBlogMessages = parent::execute($insertBlogMessagesPrepare,$attributes);
@@ -441,7 +447,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         WHERE blog_messages_url = :blog_messages_url');
 
         $attributes = array(
-            'blog_messages_url'=>$this->url
+            'blog_messages_url'=>$this->metaUrl
             );
         //$deleteArticle = parent::execute($deleteArticlePrepare,$attributes);
 
@@ -456,7 +462,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         WHERE donnees_structure_url=:donnees_structure_url');
         
         $attributes = array(
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'etat'=>$status,
             'etat_indexation'=>$indexationStatus,
             'canonical'=>$canonicalState
@@ -475,8 +481,8 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         WHERE blog_messages_url=:blog_messages_url AND donnees_structure_url=:donnees_structure_url');
         
         $attributes = array(
-            'blog_messages_url'=>$this->url,
-            'donnees_structure_url'=>$this->url,
+            'blog_messages_url'=>$this->metaUrl,
+            'donnees_structure_url'=>$this->metaUrl,
             'etat'=>$desactivation
             );
         
@@ -499,7 +505,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
@@ -522,7 +528,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         (SELECT pays_langues_id FROM pays_langues WHERE countryLangageAbbreviated = :countryLangageAbbreviated)');
         
         $attributes = array(
-            'countryLangageAbbreviated'=>$this->url
+            'countryLangageAbbreviated'=>$this->metaUrl
             );
         
         //$insertArticles = parent::execute($insertArticlesPrepare,$attributes);

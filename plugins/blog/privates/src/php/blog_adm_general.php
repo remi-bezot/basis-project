@@ -117,19 +117,22 @@ $scriptjs = [
             $blogAdminFormControl->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
             $blogAdminFormControl->setMetaUrl($formatagePost->postEmpty($_POST['url']));
             $blogAdminFormControl->setBlogMessagesId($formatagePost->postEmpty($_POST['blog_messages_id']));
-            $blogAdminFormControl->setOldUrl($formatagePost->postEmpty($_POST['ancienne_url']));
+            if($_POST['url']!=$_POST['ancienne_url'])
+            {
+                $blogAdminFormControl->setOldUrl($formatagePost->postEmpty($_POST['ancienne_url']));
+            }
             $blogAdminFormControl->setPageTitle($_POST['titre_page']);
             $blogAdminFormControl->setPageMessage($_POST['message']);
             $blogAdminFormControl->setIndexationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
             $blogAdminFormControl->setPublicationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
 
-            if($blogAdminFormControl->noErrorsValidation()==true)
+            if($blogAdminFormControl->noErrorsValidationUpdate()==true)
             {
-                $blogManagerAdminUpdate=new BlogManagerAdmin;
+                $blogManagerAdminUpdate=new BlogManager;
                 $blogManagerAdminUpdate->setDonneesStructureId($formatagePost->postEmpty($_POST['donnees_structure_id']));
                 $blogManagerAdminUpdate->setBlogMessagesId($formatagePost->postEmpty($_POST['blog_messages_id']));
                 $blogManagerAdminUpdate->setFichiers($formatagePost->postEmpty($_POST['fichiers']));
-                $blogManagerAdminUpdate->setUrl($formatagePost->postEmpty($_POST['url']));
+                $blogManagerAdminUpdate->setMetaUrl($formatagePost->postEmpty($_POST['url']));
                 $blogManagerAdminUpdate->setMetaTitle($formatagePost->postEmpty($_POST['metaTitle']));
                 $blogManagerAdminUpdate->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
                 $blogManagerAdminUpdate->setPageTitle($formatagePost->postEmpty($_POST['titre_page']));
@@ -169,7 +172,7 @@ $scriptjs = [
                 $blogAdminFormControlViews->setPublicationStatus($_POST['publicationStatus']);
                 //$blogAdminFormControlViews->setBlogMessagesId($_POST['blog_messages_id']);
                 $blogAdminFormControlViews->setOldUrl($_POST['ancienne_url']);
-                $blogAdminFormControlViews->showErrors();
+                $blogAdminFormControlViews->showErrorsUpdate();
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
@@ -232,11 +235,11 @@ $scriptjs = [
             $blogAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
             $blogAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($blogAdminFormControl->noErrorsValidation()===true)
+            if($blogAdminFormControl->noErrorsValidationAdd()===true)
             {
                 $blogManagerAdminAjout=new BlogManagerAdmin;
                 $blogManagerAdminAjout->setFichiers($_POST['fichiers']);
-                $blogManagerAdminAjout->setUrl($_POST['url']);
+                $blogManagerAdminAjout->setMetaUrl($_POST['url']);
                 $blogManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdminAjout->setMetaDescription($_POST['metaDescription']);
                 $blogManagerAdminAjout->setPageTitle($_POST['titre_page']);
@@ -264,7 +267,7 @@ $scriptjs = [
                 $blogAdminFormControlView->setPageMessage($_POST['message']);
                 $blogAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $blogAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $blogAdminFormControlView->showErrors();
+                $blogAdminFormControlView->showErrorsAdd();
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
@@ -314,7 +317,7 @@ $scriptjs = [
         if($blogAdminFormControl->verificationDeleteTrue()===true)
         {
             $blogManagerAdmin=new BlogManager;
-            $blogManagerAdmin->setUrl($_POST['url']);
+            $blogManagerAdmin->setMetaUrl($_POST['url']);
             $blogManagerAdmin->deleteArticle();
             echo'Suppression réalisée avec succès
             <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
@@ -343,7 +346,7 @@ $scriptjs = [
         if($blogAdminFormControl->verificationDesactivateTrue()===true)
         {
             $blogManagerAdmin=new BlogManager;
-            $blogManagerAdmin->setUrl($_POST['donnees_structure_url']);
+            $blogManagerAdmin->setMetaUrl($_POST['donnees_structure_url']);
             $blogManagerAdmin->desactivateArticle();
             echo'Désactivation réalisée avec succès
             <p><form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
@@ -416,7 +419,7 @@ $scriptjs = [
                 $blogManagerAdmin=new BlogManager;
 
                 $blogManagerAdmin->setFichiers($_POST['files']);
-                $blogManagerAdmin->setUrl($_POST['url']);
+                $blogManagerAdmin->setMetaUrl($_POST['url']);
                 $blogManagerAdmin->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdmin->setMetaDescription($_POST['metaDescription']);
                 $blogManagerAdmin->setPageTitle($_POST['pageTitle']);

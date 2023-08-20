@@ -84,7 +84,7 @@ class BlogAdminFormControlView
     }
     //end setters
     
-    private function nbErrors()
+    private function nbErrorsAdd()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
         $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -95,10 +95,10 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->nbErrors();
+        return $blogAdminFormControlAffectation->nbErrorsAdd();
     }
 
-    private function errorsListing()
+    private function errorsListingAdd()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
         $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -109,7 +109,35 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->errorsListing();
+        return $blogAdminFormControlAffectation->errorsListingAdd();
+    }
+    
+    private function nbErrorsUpdate()
+    {
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $blogAdminFormControlAffectation->nbErrorsUpdate();
+    }
+
+    private function errorsListingUpdate()
+    {
+        $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
+        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $blogAdminFormControlAffectation->errorsListingUpdate();
     }
 
     private function checkHomePageErrors()
@@ -150,15 +178,24 @@ class BlogAdminFormControlView
     }
 
     //begin part add
-    public function showErrors()
+    public function showErrorsAdd()
     {
-        echo '<p>Il existe '.self::nbErrors().' erreurs';
-        foreach(self::errorsListing() as $errorsEcho)
+        echo '<p>Il existe '.self::nbErrorsAdd().' erreurs';
+        foreach(self::errorsListingAdd() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";
         }
     }
     //end part add
+    
+    public function showErrorsUpdate()
+    {
+        echo '<p>Il existe '.self::nbErrorsUpdate().' erreurs';
+        foreach(self::errorsListingUpdate() as $errorsEcho)
+        {
+            echo "<p>$errorsEcho</p>";
+        }
+    }
 
     //begin part delete
     public function showErrorsDelete()

@@ -14,14 +14,18 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     private $metaDataMixte;
     private $metaDataManagerMixte;
 
+    private $metaTitle;
+    private $metaDescription;
     private $metaUrl;
     private $oldUrl;
-    private $blogMessagesId;
-    private $traductionUrl;
     private $pageTitle;
     private $pageMessage;
     private $indexationStatus;
     private $publicationStatus;
+    private $blogMessagesId;
+    private $traductionUrl;
+    private $group;
+    private $languesPaysId;
 
     private static $nbErrors;
     private static $showError;
@@ -41,29 +45,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     private static $showErrorIndexationStatus;
     private static $errorsPublicationStatus;
     private static $showErrorPublicationStatus;
-        
-    protected function metaDataMixte(MetaDataMixteInterface $metaDataMixte)
-    {
-        $this->metaDataMixte=$metaDataMixte;
-        return $this->metaDataMixte;
-    }
 
-    protected function metaDataMixteAffectation()
-    {
-       return self::metaDataMixte(new MetaDataMixte);
-    }
-    
-    protected function metaDataManagerMixte(MetaDataManagerMixteInterface $metaDataManagerMixte)
-    {
-        $this->metaDataManagerMixte=$metaDataManagerMixte;
-        return $this->metaDataManagerMixte;
-    }
-
-    protected function metaDataMixteManagerAffectation()
-    {
-       return self::metaDataManagerMixte(new MetaDataManagerMixte);
-    }
-    
     //debut setters
 
     public function setMetaTitle($metaTitle)
@@ -127,6 +109,23 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     }
     //fin setters
     
+    protected function metaDataMixte(MetaDataMixteInterface $metaDataMixte)
+    {
+        $this->metaDataMixte=$metaDataMixte;
+        return $this->metaDataMixte;
+    }
+
+    protected function metaDataMixteAffectation()
+    {
+       return self::metaDataMixte(new MetaDataMixte);
+    }
+    private function urlNbAdd()
+    {
+        $metaDataMixteAffectation = self::metaDataMixteAffectation();
+        $metaDataMixteAffectation->setMetaUrl($this->metaUrl);
+        return $metaDataMixteAffectation->urlNbAdd();
+    }
+    
     private function urlNb()
     {
         $metaDataMixteAffectation = self::metaDataMixteAffectation();
@@ -134,13 +133,17 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return $metaDataMixteAffectation->urlNb();
     }
     
-    private function urlNbCreating()
+    protected function metaDataManagerMixte(MetaDataManagerMixteInterface $metaDataManagerMixte)
     {
-        $metaDataMixteAffectation = self::metaDataMixteAffectation();
-        $metaDataMixteAffectation->setMetaUrl($this->metaUrl);
-        return $metaDataMixteAffectation->urlNbCreating();
+        $this->metaDataManagerMixte=$metaDataManagerMixte;
+        return $this->metaDataManagerMixte;
     }
-    
+
+    protected function metaDataMixteManagerAffectation()
+    {
+       return self::metaDataManagerMixte(new MetaDataManagerMixte);
+    }
+
     private function checkHomePage($group = null,$languesPaysId=null)
     {
         if(!empty($this->group))
@@ -264,6 +267,23 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return $showError;
     }
     
+    private function valueMetaUrl($metaUrl)
+    {
+        if(!empty($this->metaUrl))
+        {
+            $metaUrl = $this->metaUrl;
+        }
+        elseif(!empty($metaUrl))
+        {
+            $metaUrl = $metaUrl;
+        }
+        else
+        {
+            $metaUrl = null;
+        }
+        return $metaUrl;
+    }
+    
     private function checkMetaUrl($metaUrl)
     {
         if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
@@ -324,6 +344,103 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return [self::$errorsUrl,self::$showErrorUrl];
     }
     
+    private function checkMetaUrlAdd($metaUrl)
+    {
+        if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
+        {
+            $errorsUrl=0;
+            $showErrorUrl='';
+
+            $metaUrl = self::valueMetaUrl($metaUrl);
+
+                    if(self::urlNbAdd()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if($metaUrl == '')
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl .= 'L\'url est vide, vous devez la remplir<br/>';
+                    }
+                
+                self::$errorsUrl=$errorsUrl;
+                self::$showErrorUrl=$showErrorUrl;
+            
+        }
+        return [self::$errorsUrl,self::$showErrorUrl];
+    }
+
+    private function metaUrlErrorsAdd($metaUrl)
+    {
+        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        unset($showError);
+        return $errors;
+    }
+
+    private function metaUrlShowErrorsAdd($metaUrl)
+    {
+        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        unset($errors);
+        return $showError;
+    }
+
+    private function checkMetaUrlUpdate($metaUrl)
+    {
+        if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
+        {
+            $errorsUrl=0;
+            $showErrorUrl='';
+
+            $metaUrl = self::valueMetaUrl($metaUrl);
+            if($this->oldUrl !== null)
+                {
+                    if(self::urlNb()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if(($this->oldUrl != '' && $metaUrl == ''))
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    }
+                }
+                /*
+                elseif($this->oldUrl===null)
+                {
+                    if(self::urlNbCreating()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if($this->oldUrl===null && $metaUrl == '')
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    }
+                }
+                */
+            self::$errorsUrl=$errorsUrl;
+            self::$showErrorUrl=$showErrorUrl;
+        }
+        return [self::$errorsUrl,self::$showErrorUrl];
+    }
+    
+    private function metaUrlErrorsUpdate($metaUrl)
+    {
+        [$errors,$showError]=self::checkMetaUrlUpdate($metaUrl);
+        unset($showError);
+        return $errors;
+    }
+
+    private function metaUrlShowErrorsUpdate($metaUrl)
+    {
+        [$errors,$showError]=self::checkMetaUrlUpdate($metaUrl);
+        unset($errors);
+        return $showError;
+    }
+
     private function checkPageTitle($pageTitle)
     {
         if(empty(self::$errorsPageTitle) && empty(self::$showErrorPageTitle))
@@ -447,21 +564,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         }
         return [self::$errorsPublicationStatus,self::$showErrorPublicationStatus];
     }
-    
-    private function metaUrlErrors($metaUrl)
-    {
-        [$errors,$showError]=self::checkMetaUrl($metaUrl);
-        unset($showError);
-        return $errors;
-    }
-    
-    private function metaUrlShowErrors($metaUrl)
-    {
-        [$errors,$showError]=self::checkMetaUrl($metaUrl);
-        unset($errors);
-        return $showError;
-    }
-    
+
     private function pageTitleErrors($pageTitle)
     {
         [$errors,$showError]=self::checkPageTitle($pageTitle);
@@ -522,13 +625,25 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     {
         $nbError[]=self::metaTitleErrors($metaTitle);
         $nbError[]=self::metaDescriptionErrors($metaDescription);
-        $nbError[]=self::metaUrlErrors($metaUrl);
+        //$nbError[]=self::metaUrlErrors($metaUrl);
         $nbError[]=self::pageTitleErrors($pageTitle);
         $nbError[]=self::pageMessageErrors($pageMessage);
         $nbError[]=self::indexationStatusErrors($indexationStatus);
         $nbError[]=self::publicationStatusErrors($publicationStatus);
-        $nbErrors = array_sum($nbError);
-        return $nbErrors;
+        //$nbErrors = array_sum($nbError);
+        return $nbError;
+    }
+    
+    public function errorsListing($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $errors[]=self::metaTitleShowErrors($metaTitle);
+        $errors[]=self::metaDescriptionShowErrors($metaDescription);
+        //$errors[]= self::metaUrlShowErrors($metaUrl);
+        $errors[]= self::pageTitleShowErrors($pageTitle);
+        $errors[]= self::pageMessageShowErrors($pageMessage);
+        $errors[]= self::indexationStatusShowErrors($indexationStatus);
+        $errors[]= self::publicationStatusShowErrors($publicationStatus);
+        return $errors;
     }
 
     private function checkHomePageNbShow($group=null,$languesPaysId=null)
@@ -581,9 +696,20 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         }
     }
     
-    public function noErrorsValidation()
+    public function noErrorsValidationAdd()
     {
-        if(self::nbErrors()==0)
+        if(self::nbErrorsAdd()==0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    public function noErrorsValidationUpdate()
+    {
+        if(self::nbErrorsUpdate()==0)
         {
             return true;
         }
@@ -593,15 +719,51 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         }
     }
     
-    public function errorsListing($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    
+    //add
+    //desactivate
+    //delete
+    //translate
+    public function nbErrorsAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
-        $errors[]=self::metaTitleShowErrors($metaTitle);
-        $errors[]=self::metaDescriptionShowErrors($metaDescription);
-        $errors[]= self::metaUrlShowErrors($metaUrl);
-        $errors[]= self::pageTitleShowErrors($pageTitle);
-        $errors[]= self::pageMessageShowErrors($pageMessage);
-        $errors[]= self::indexationStatusShowErrors($indexationStatus);
-        $errors[]= self::publicationStatusShowErrors($publicationStatus);
+        $nbError=self::nbErrors();
+        $nbError[]=self::metaUrlErrorsAdd($metaUrl);
+        $nbErrors = array_sum($nbError);
+        return $nbErrors;
+    }
+
+    public function errorsListingAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $errors=self::errorsListing();
+        $errors[]=self::metaUrlShowErrorsAdd($metaUrl);
+        return $errors;
+    }
+    
+    public function nbErrorsUpdate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $nbError=self::nbErrors();
+        $nbError[]=self::metaUrlErrorsUpdate($metaUrl);
+        $nbErrors = array_sum($nbError);
+        return $nbErrors;
+    }
+
+    public function errorsListingUpdate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $errors=self::errorsListing();
+        $errors[]=self::metaUrlShowErrorsUpdate($metaUrl);
+        return $errors;
+    }
+    
+    public function nbErrorsTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $nbError=self::nbErrors();
+        $nbErrors = array_sum($nbError);
+        return $nbErrors;
+    }
+
+    public function errorsListingTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    {
+        $errors=self::errorsListing();
         return $errors;
     }
     

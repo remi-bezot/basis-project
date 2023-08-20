@@ -29,9 +29,9 @@ class MetaDataMixte implements MetaDataMixteInterface
        return self::metaDataManagerMixte(new MetaDataManagerMixte);
     }
     
-    public function urlNb()
+    public function urlNbAdd()
     {
-        $nb_total = self::metaDataManagerMixteAffectation()->verificationUrlExecute($this->metaUrl);
+        $nb_total = self::metaDataManagerMixteAffectation()->checkUrlAdd($this->metaUrl);
         foreach($nb_total as $datas)
         {
             return $datas;
@@ -39,9 +39,9 @@ class MetaDataMixte implements MetaDataMixteInterface
         //return $nb_total;
     }
     
-    public function urlNbCreating()
+    public function urlNb()
     {
-        $nb_total = self::metaDataManagerMixteAffectation()->verificationUrlCreatingExecute($this->metaUrl);
+        $nb_total = self::metaDataManagerMixteAffectation()->checkUrlExecute($this->metaUrl);
 
         foreach($nb_total as $datas)
         {

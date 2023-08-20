@@ -15,7 +15,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
     private static $verificationUrlCreatingPrepare;
     private static $checkHomePagePrepare;
 
-    private function verificationUrlPrepare()
+    private function checkUrlAddPrepare()
     {
         if(empty(self::$verificationUrlPrepare))
         {
@@ -26,10 +26,10 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
         return self::$verificationUrlPrepare;
     }
 
-    public function verificationUrlExecute($var_titre_url)
+    public function checkUrlAddExecute($var_titre_url)
     {
         $home = 1;
-        $verificationUrlPrepare=self::verificationUrlPrepare();
+        $verificationUrlPrepare=self::checkUrlAddPrepare();
 
         $attributes = array(
             'donnees_structure_url'=>$var_titre_url,
@@ -41,7 +41,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
         return $nb_total;
     }
     
-    private function verificationUrlCreatingPrepare()
+    private function checkUrlPrepare()
     {
         if(empty(self::$verificationUrlCreatingPrepare))
         {
@@ -52,9 +52,9 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
         return self::$verificationUrlCreatingPrepare;
     }
 
-    public function verificationUrlCreatingExecute($var_titre_url)
+    public function checkUrlExecute($var_titre_url)
     {
-        $verificationUrlCreatingPrepare=self::verificationUrlCreatingPrepare();
+        $verificationUrlCreatingPrepare=self::checkUrlPrepare();
 
         $attributes = array(
             'donnees_structure_url'=>$var_titre_url
