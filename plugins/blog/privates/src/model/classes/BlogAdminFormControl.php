@@ -8,9 +8,12 @@ use \Core\hybrid\src\model\interfaces\MetaDataMixteInterface ;
 use \Core\hybrid\src\model\classes\MetaDataMixte ;
 use \Core\hybrid\src\modelManager\interfaces\MetaDataManagerMixteInterface ;
 use \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte ;
+use \Core\hybrid\src\model\traits\ValuesTrait ;
 
 class BlogAdminFormControl implements BlogAdminFormControlInterface
 {
+    use ValuesTrait;
+
     private $metaDataMixte;
     private $metaDataManagerMixte;
 
@@ -144,57 +147,58 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
        return self::metaDataManagerMixte(new MetaDataManagerMixte);
     }
 
+    private function valueGroup($group)
+    {
+        $values=[
+            ["group",$group]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
+    }
+    
+    private function valueLanguesPaysId($languesPaysId)
+    {
+        $values=[
+            ["languesPaysId",$languesPaysId]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
+    }
+
     private function checkHomePage($group = null,$languesPaysId=null)
     {
-        if(!empty($this->group))
-        {
-            $group = $this->group;
-        }
-        elseif(!empty($group))
-        {
-            $group = $group;
-        }
-        else
-        {
-            $group = null;
-        }
-
-        if(!empty($this->languesPaysId))
-        {
-            $languesPaysId = $this->languesPaysId;
-        }
-        elseif(!empty($languesPaysId))
-        {
-            $languesPaysId = $languesPaysId;
-        }
-        else
-        {
-            $languesPaysId = null;
-        }
+        $group = self::valueGroup($group);
+        $languesPaysId = self::valueLanguesPaysId($languesPaysId);
 
         $datas = self::metaDataMixteManagerAffectation()->checkHomePageExecute($group,$languesPaysId);
 
         return $datas;
     }
     
-    private function checkMetaTitle($metaTitle)
+    private function valueMetaTitle($metaTitle)
+    {
+        $values=[
+            ["metaTitle",$metaTitle]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
+    }
+    
+    private function checkMetaTitle($metaTitle=null)
     {
         if(empty(self::$errorsTitle) && empty(self::$showErrorTitle))
         {
         $showErrorTitle='';
         $errorsTitle=0;
         
-        if(!empty($this->metaTitle))
+        $values=self::valueMetaTitle($metaTitle);
+        
+        foreach($values as $key=>$value)
         {
-            $metaTitle = $this->metaTitle;
-        }
-        elseif(!empty($metaTitle))
-        {
-            $metaTitle = $metaTitle;
-        }
-        else
-        {
-            $metaTitle = null;
+            $$key=$value;
         }
         
         if(empty($metaTitle))
@@ -222,6 +226,16 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return $showError;
     }
     
+    private function valueMetaDescription($metaDescription)
+    {
+        $values=[
+            ["metaDescription",$metaDescription]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
+    }
+    
     private function checkMetaDescription($metaDescription)
     {
         if(empty(self::$errorsDescription) && empty(self::$showErrorDescription))
@@ -229,17 +243,11 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         $showErrorDescription='';
         $errorsDescription=0;
         
-        if(!empty($this->metaDescription))
+        $values = self::valueMetaDescription($metaDescription);
+
+        foreach($values as $key=>$value)
         {
-            $metaDescription = $this->metaDescription;
-        }
-        elseif(!empty($metaDescription))
-        {
-            $metaDescription = $metaDescription;
-        }
-        else
-        {
-            $metaDescription = null;
+            $$key=$value;
         }
         
         if(empty($metaDescription))
@@ -266,84 +274,17 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         unset($errors);
         return $showError;
     }
-    
-    private function valueMetaUrl($metaUrl)
-    {
-        if(!empty($this->metaUrl))
-        {
-            $metaUrl = $this->metaUrl;
-        }
-        elseif(!empty($metaUrl))
-        {
-            $metaUrl = $metaUrl;
-        }
-        else
-        {
-            $metaUrl = null;
-        }
-        return $metaUrl;
-    }
-    
-    private function checkMetaUrl($metaUrl)
-    {
-        if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
-        {
-            $errorsUrl=0;
-            $showErrorUrl='';
 
-            if(!empty($this->metaUrl))
-            {
-                $metaUrl = $this->metaUrl;
-            }
-            elseif(!empty($metaUrl))
-            {
-                $metaUrl = $metaUrl;
-            }
-            else
-            {
-                $metaUrl = null;
-            }
+    private function valueMetaUrl($metaUrl=null)
+    {
+        $values=[
+            ["metaUrl",$metaUrl]
+        ];
+        $array=self::automateValues($values);
 
-            if($this->oldUrl != $metaUrl)
-            {
-                if($this->oldUrl !== null)
-                {
-                    if(self::urlNb()>=1)
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
-                    }
-                    if(($this->oldUrl != '' && $metaUrl == ''))
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                    }
-                }
-                elseif($this->oldUrl===null)
-                {
-                    if(self::urlNbCreating()>=1)
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
-                    }
-                    if($this->oldUrl===null && $metaUrl == '')
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                    }
-                }
-                elseif($this->traductionUrl == '' && $metaUrl != '')
-                {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url n\'est pas vide, vous devez la vider<br/>';
-                }
-                self::$errorsUrl=$errorsUrl;
-                self::$showErrorUrl=$showErrorUrl;
-            }
-        }
-        return [self::$errorsUrl,self::$showErrorUrl];
+        return $array;
     }
-    
+
     private function checkMetaUrlAdd($metaUrl)
     {
         if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
@@ -351,18 +292,22 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
             $errorsUrl=0;
             $showErrorUrl='';
 
-            $metaUrl = self::valueMetaUrl($metaUrl);
+            $values = self::valueMetaUrl($metaUrl);
 
-                    if(self::urlNbAdd()>=1)
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
-                    }
-                    if($metaUrl == '')
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl .= 'L\'url est vide, vous devez la remplir<br/>';
-                    }
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
+            if(self::urlNbAdd()>=1)
+            {
+                $errorsUrl++;
+                $showErrorUrl = 'L\'url existe déjà<br/>';
+            }
+            if($metaUrl == '')
+            {
+                $errorsUrl++;
+                $showErrorUrl .= 'L\'url est vide, vous devez la remplir<br/>';
+            }
                 
                 self::$errorsUrl=$errorsUrl;
                 self::$showErrorUrl=$showErrorUrl;
@@ -392,35 +337,25 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
             $errorsUrl=0;
             $showErrorUrl='';
 
-            $metaUrl = self::valueMetaUrl($metaUrl);
+            $values = self::valueMetaUrl($metaUrl);
+
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
             if($this->oldUrl !== null)
+            {
+                if(self::urlNb()>=1)
                 {
-                    if(self::urlNb()>=1)
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
-                    }
-                    if(($this->oldUrl != '' && $metaUrl == ''))
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                    }
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url existe déjà<br/>';
                 }
-                /*
-                elseif($this->oldUrl===null)
+                if(($this->oldUrl != '' && $metaUrl == ''))
                 {
-                    if(self::urlNbCreating()>=1)
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
-                    }
-                    if($this->oldUrl===null && $metaUrl == '')
-                    {
-                        $errorsUrl++;
-                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
-                    }
+                    $errorsUrl++;
+                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
                 }
-                */
+            }
             self::$errorsUrl=$errorsUrl;
             self::$showErrorUrl=$showErrorUrl;
         }
@@ -440,127 +375,143 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         unset($errors);
         return $showError;
     }
+    
+    private function valuePageTitle($pageTitle=null)
+    {
+        $values=[
+            ["pageTitle",$pageTitle]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
+    }
 
     private function checkPageTitle($pageTitle)
     {
         if(empty(self::$errorsPageTitle) && empty(self::$showErrorPageTitle))
         {
-        $showErrorPageTitle='';
-        $errorsPageTitle=0;
+            $showErrorPageTitle='';
+            $errorsPageTitle=0;
         
-        if(!empty($this->pageTitle))
-        {
-            $pageTitle = $this->pageTitle;
-        }
-        elseif(!empty($pageTitle))
-        {
-            $pageTitle = $pageTitle;
-        }
-        else
-        {
-            $pageTitle = null;
-        }
-        
-        if(empty($pageTitle))
-	{
-            $errorsPageTitle++;
-            $showErrorPageTitle = 'Titre de la page Vide<br/>';
-	}
-        self::$errorsPageTitle=$errorsPageTitle;
-        self::$showErrorPageTitle=$showErrorPageTitle;
+            $values = self::valuePageTitle($pageTitle);
+
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
+
+            if(empty($pageTitle))
+            {
+                $errorsPageTitle++;
+                $showErrorPageTitle = 'Titre de la page Vide<br/>';
+            }
+            self::$errorsPageTitle=$errorsPageTitle;
+            self::$showErrorPageTitle=$showErrorPageTitle;
         }
         return [self::$errorsPageTitle,self::$showErrorPageTitle];
+    }
+
+    private function valuePageMessage($pageMessage=null)
+    {
+        $values=[
+            ["pageMessage",$pageMessage]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
     }
     
     private function checkPageMessage($pageMessage)
     {
         if(empty(self::$errorsPageMessage) && empty(self::$showErrorPageMessage))
         {
-        $showErrorPageMessage='';
-        $errorsPageMessage=0;
+            $showErrorPageMessage='';
+            $errorsPageMessage=0;
         
-        if(!empty($this->pageMessage))
-        {
-            $pageMessage = $this->pageMessage;
-        }
-        elseif(!empty($pageMessage))
-        {
-            $pageMessage = $pageMessage;
-        }
-        else
-        {
-            $pageMessage = null;
-        }
+            $values = self::valuePageMessage($pageMessage);
 
-        if(empty($pageMessage))
-	{
-            $errorsPageMessage++;
-            $showErrorPageMessage = 'Texte de la page Vide<br/>';
-	}
-        self::$errorsPageMessage=$errorsPageMessage;
-        self::$showErrorPageMessage=$showErrorPageMessage;
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
+
+            if(empty($pageMessage))
+            {
+                $errorsPageMessage++;
+                $showErrorPageMessage = 'Texte de la page Vide<br/>';
+            }
+            self::$errorsPageMessage=$errorsPageMessage;
+            self::$showErrorPageMessage=$showErrorPageMessage;
         }
         return [self::$errorsPageMessage,self::$showErrorPageMessage];
+    }
+    
+    private function valueIndexationStatus($indexationStatus=null)
+    {
+        $values=[
+            ["indexationStatus",$indexationStatus]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
     }
     
     private function checkIndexationStatus($indexationStatus)
     {
         if(empty(self::$errorsIndexationStatus) && empty(self::$showErrorIndexationStatus))
         {
-        $showErrorIndexationStatus='';
-        $errorsIndexationStatus=0;
+            $showErrorIndexationStatus='';
+            $errorsIndexationStatus=0;
         
-        if(!empty($this->indexationStatus))
-        {
-            $indexationStatus = $this->indexationStatus;
-        }
-        elseif(!empty($indexationStatus))
-        {
-            $indexationStatus = $indexationStatus;
-        }
-        else
-        {
-            $indexationStatus = null;
-        }
+            $values = self::valueIndexationStatus($indexationStatus);
+
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
         
-        if(empty($indexationStatus))
-	{
-            $errorsIndexationStatus++;
-            $showErrorIndexationStatus = 'Aucun choix pour l\'indexation<br/>';
-	}
-        self::$errorsIndexationStatus=$errorsIndexationStatus;
-        self::$showErrorIndexationStatus=$showErrorIndexationStatus;
+            if(empty($indexationStatus))
+            {
+                $errorsIndexationStatus++;
+                $showErrorIndexationStatus = 'Aucun choix pour l\'indexation<br/>';
+            }
+            self::$errorsIndexationStatus=$errorsIndexationStatus;
+            self::$showErrorIndexationStatus=$showErrorIndexationStatus;
         }
         return [self::$errorsIndexationStatus,self::$showErrorIndexationStatus];
+    }
+    
+    private function valuePublicationStatus($publicationStatus=null)
+    {
+        $values=[
+            ["publicationStatus",$publicationStatus]
+        ];
+        $array=self::automateValues($values);
+
+        return $array;
     }
     
     private function checkPublicationStatus($publicationStatus)
     {
         if(empty(self::$errorsPublicationStatus) && empty(self::$showErrorPublicationStatus))
         {
-        $showErrorPublicationStatus='';
-        $errorsPublicationStatus=0;
+            $showErrorPublicationStatus='';
+            $errorsPublicationStatus=0;
         
-        if(!empty($this->publicationStatus))
-        {
-            $publicationStatus = $this->publicationStatus;
-        }
-        elseif(!empty($publicationStatus))
-        {
-            $publicationStatus = $publicationStatus;
-        }
-        else
-        {
-            $publicationStatus = null;
-        }
+            $values = self::valuePublicationStatus($publicationStatus);
+
+            foreach($values as $key=>$value)
+            {
+                $$key=$value;
+            }
         
-        if(empty($publicationStatus))
-	{
-            $errorsPublicationStatus++;
-            $showErrorPublicationStatus = 'Aucun choix pour la publication<br/>';
-	}
-        self::$errorsPublicationStatus=$errorsPublicationStatus;
-        self::$showErrorPublicationStatus=$showErrorPublicationStatus;
+            if(empty($publicationStatus))
+            {
+                $errorsPublicationStatus++;
+                $showErrorPublicationStatus = 'Aucun choix pour la publication<br/>';
+            }
+            self::$errorsPublicationStatus=$errorsPublicationStatus;
+            self::$showErrorPublicationStatus=$showErrorPublicationStatus;
         }
         return [self::$errorsPublicationStatus,self::$showErrorPublicationStatus];
     }
