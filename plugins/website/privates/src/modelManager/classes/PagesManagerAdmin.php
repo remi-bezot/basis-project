@@ -3,15 +3,12 @@ declare(strict_types=1);
 
 namespace Plugins\website\privates\src\modelManager\classes ;
 
-use \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface ;
-use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
-
-class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterface
+class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes\PagesManager implements \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface
 {
     private $structuralDatasId;
     private $pagesId;
     private $files;
-    private $url;
+    private $metaUrl;
     private $metaTitle;
     private $metaDescription;
     private $pageTitle;
@@ -43,9 +40,9 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $this->files=$files;
     }
     
-    public function setUrl($url)
+    public function setMetaUrl($metaUrl)
     {
-        $this->url=$url;
+        $this->metaUrl=$metaUrl;
     }
     
     public function setMetaTitle($metaTitle)
@@ -183,10 +180,10 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         if(empty(self::$gestionTraductionPagesAdminManagerPrepare))
         {
             self::$gestionTraductionPagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT
-            pages_id,pages_url,
-            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_titre_page,donnees_structure_message,
-            donnees_structure_fichier,donnees_structure_url,donnees_structure_id,donnees_structure_etat,
-            donnees_structure_etat_indexation,donnees_structure_id,donnees_structure_home,
+            pages_id,pages_url,pages_title,pages_message,
+            donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
+            donnees_structure_url,donnees_structure_id,donnees_structure_etat,donnees_structure_etat_indexation,
+            donnees_structure_id,donnees_structure_home,
             pays_langues_abrege
             FROM pages
             LEFT JOIN donnees_structure ON donnees_structure_id = pages_donnees_structure
@@ -239,7 +236,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
             $pagesUpdateSimplePrepare = parent::getDbInstance()->prepare('UPDATE pages,donnees_structure
             SET donnees_structure_fichier=:donnees_structure_fichier,donnees_structure_url=:donnees_structure_url,
             donnees_structure_titre_meta=:donnees_structure_titre_meta,donnees_structure_description_meta=:donnees_structure_description_meta,
-            donnees_structure_titre_page=:donnees_structure_titre_page,donnees_structure_message=:donnees_structure_message,
+            pages_title=:pages_title,pages_message=:pages_message,
             donnees_structure_etat_indexation=:donnees_structure_etat_indexation,pages_etat=:etat,donnees_structure_etat=:etat
             WHERE pages_id=:pages_id AND donnees_structure_id = :donnees_structure_id');
         }
@@ -253,13 +250,13 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
 
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_id'=>$this->structuralDatasId,
             'pages_id'=>$this->pagesId,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
+            'pages_title'=>$this->pageTitle,
+            'pages_message'=>$this->message,
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'etat'=>$this->publicationStatus
             );
@@ -271,11 +268,11 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $insertStructuralDatas = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
         (donnees_structure_fichier,donnees_structure_url,donnees_structure_titre_meta,donnees_structure_description_meta,
-        donnees_structure_titre_page,donnees_structure_message,donnees_structure_etat_indexation,donnees_structure_canonical,
+        donnees_structure_etat_indexation,donnees_structure_canonical,
         donnees_structure_etat,
         donnees_structure_groupe,donnees_structure_langue,donnees_structure_pays,donnees_structure_langue_pays)
         SELECT :donnees_structure_fichier,:donnees_structure_url,:donnees_structure_titre_meta,:donnees_structure_description_meta,
-        :donnees_structure_titre_page,:donnees_structure_message,:donnees_structure_etat_indexation,:donnees_structure_canonical,
+        :donnees_structure_etat_indexation,:donnees_structure_canonical,
         :donnees_structure_etat,
         (SELECT donnees_structure_groupe FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old),
         (SELECT donnees_structure_langue FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old),
@@ -284,13 +281,11 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
 
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
             'donnees_structure_url_old'=>$this->oldUrl
             );
         //parent::execute($insertStructuralDatas,$attributes);
@@ -300,13 +295,16 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
 
         $insertPages = parent::getDbInstance()->prepare('INSERT INTO
         pages
-        (pages_url,pages_donnees_structure)
+        (pages_url,pages_donnees_structure,pages_titre,pages_message)
         SELECT :pages_url,
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
+        :pages_titre,:pages_message
         ');
         
         $attributes = array(
-            'pages_url'=>$this->url
+            'pages_url'=>$this->metaUrl,
+            'pages_title'=>$this->pageTitle,
+            'pages_message'=>$this->message
             );
         //parent::execute($insertPages,$attributes);
 
@@ -339,7 +337,6 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $insertStructuralDatas = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
         (donnees_structure_fichier,donnees_structure_url,donnees_structure_titre_meta,donnees_structure_description_meta,
-        donnees_structure_titre_page,donnees_structure_message,
         donnees_structure_etat_indexation,donnees_structure_canonical,donnees_structure_etat,donnees_structure_groupe,
         donnees_structure_langue_pays)
         SELECT :donnees_structure_fichier,:donnees_structure_url,:donnees_structure_titre_meta,:donnees_structure_description_meta,
@@ -350,13 +347,11 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated
             );
         //parent::execute($insertStructuralDatas,$attributes);
@@ -366,13 +361,16 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
 
         $insertPages = parent::getDbInstance()->prepare('INSERT INTO
         pages
-        (pages_url,pages_donnees_structure)
+        (pages_url,pages_donnees_structure,pages_titre,pages_message)
         SELECT :pages_url,
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
+        :pages_titre,:pages_message
         ');
         
         $attributes = array(
-            'pages_url'=>$this->url
+            'pages_url'=>$this->metaUrl,
+            'pages_title'=>$this->pageTitle,
+            'pages_message'=>$this->message
             );
         //parent::execute($insertPages,$attributes);
 
@@ -387,7 +385,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         ');
         
         $attributes = array(
-            'pages_url'=>$this->url
+            'pages_url'=>$this->metaUrl
             );
         //parent::execute($deletePages,$attributes);
 
@@ -405,7 +403,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         WHERE donnees_structure_url=:donnees_structure_url');
         
         $attributes = array(
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'etat'=>$etat,
             'etat_indexation'=>$etatIndexation,
             'canonical'=>$canonicalState
@@ -426,7 +424,7 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         WHERE pages_url=:pages_url');
         
         $attributes = array(
-            'pages_url'=>$this->url,
+            'pages_url'=>$this->metaUrl,
             'statusIndexation'=>$statusIndexation,
             'etat'=>$desactivation
             );
@@ -441,11 +439,9 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         $insertStructuralDatas = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
         (donnees_structure_fichier,donnees_structure_url,donnees_structure_titre_meta,donnees_structure_description_meta,
-        donnees_structure_titre_page,donnees_structure_message,
         donnees_structure_etat_indexation,donnees_structure_canonical,donnees_structure_etat,donnees_structure_groupe,
         donnees_structure_langue_pays)
         SELECT :donnees_structure_fichier,:donnees_structure_url,:donnees_structure_titre_meta,:donnees_structure_description_meta,
-        :donnees_structure_titre_page,:donnees_structure_message,
         :donnees_structure_etat_indexation,:donnees_structure_canonical,:donnees_structure_etat,
         (SELECT donnees_structure_groupe FROM donnees_structure LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
         WHERE pages_id = :pages_id),
@@ -453,13 +449,11 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
         
         $attributes = array(
             'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->url,
+            'donnees_structure_url'=>$this->metaUrl,
             'donnees_structure_canonical'=>$this->canonical,
             'donnees_structure_etat'=>$this->publicationStatus,
             'donnees_structure_titre_meta'=>$this->metaTitle,
             'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_titre_page'=>$this->pageTitle,
-            'donnees_structure_message'=>$this->message,
             'donnees_structure_etat_indexation'=>$this->indexationStatus,
             'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
             'pages_id'=>$this->pagesId
@@ -471,14 +465,17 @@ class PagesManagerAdmin extends PagesManager implements PagesManagerAdminInterfa
 
         $insertPages = parent::getDbInstance()->prepare('INSERT INTO
         pages
-        (pages_url,pages_donnees_structure,pages_langue_pays)
+        (pages_url,pages_donnees_structure,pages_langue_pays,pages_titre,pages_message)
         SELECT :pages_url,
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
-        (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
+        (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege),
+        :pages_titre,:pages_message');
         
         $attributes = array(
-            'pages_url'=>$this->url,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
+            'pages_url'=>$this->metaUrl,
+            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
+            'pages_title'=>$this->pageTitle,
+            'pages_message'=>$this->message
             );
         //parent::execute($insertPages,$attributes);
 

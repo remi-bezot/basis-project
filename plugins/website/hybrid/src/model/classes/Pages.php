@@ -24,6 +24,7 @@ class Pages
 
     protected $numberPages;
     protected $suivant_lien='';
+    protected $precedent_lien='';
     protected $titre_url;
     protected $langageCountryAbbreviated;
     protected int $precedent;
@@ -33,11 +34,21 @@ class Pages
     protected $currentPage;
     protected $numberShow = 2;
     protected $traductionStatique;
+    protected $pagesId;
+    protected $pluginId;
+    protected $action;
+    protected $sousAction;
+    protected $post;
+    protected $racine;
+    protected $debut;
+    protected $end;
+    protected $categorie;
 
     public function __construct()
     {
     }
-
+    
+    //debut setters
     public function setSuivantLien($suivant_lien)
     {
         $this->suivant_lien=$suivant_lien;
@@ -48,16 +59,10 @@ class Pages
         $this->precedent=$precedent;
     }
 
-    public function getTitreUrl()
-    {
-        return $this->titre_url;
-    }
-
     public function setSuivant($suivant)
     {
         $this->suivant=$suivant;
     }
-    //debut setters
 
     public function setUrlTitle($titre_url)
     {
@@ -108,21 +113,10 @@ class Pages
     {
         $this->group=$group;
     }
-    //fin setters
-
-    public function getLanguePaysAbrege()
-    {
-        return $this->langue_pays_abrege;
-    }
     
     public function setBegin($debut)
     {
         $this->debut=$debut;
-    }
-
-    public function getBegin()
-    {
-        return $this->debut;
     }
 
     public function setEnd($end)
@@ -134,6 +128,7 @@ class Pages
     {
         $this->categorie=$categorie;
     }
+    //fin setters
 
     public function setCurrentPage($currentPage)
     {

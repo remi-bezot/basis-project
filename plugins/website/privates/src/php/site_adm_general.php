@@ -3,7 +3,6 @@ use \Plugins\website\privates\src\model\classes\PagesAdmin ;
 use \Plugins\website\privates\src\model\classes\PagesAdminFormControl ;
 use \Plugins\website\privates\views\PagesAdminFormControlView ;
 use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin ;
-use \Plugins\multiLanguage\hybrid\src\model\classes\LangueSelectionnee ;
 use \Core\hybrid\src\model\classes\FormatagePost ;
 
 $formatagePost = new FormatagePost;
@@ -164,7 +163,7 @@ switch($action) //1er switch
                 $pagesAdminFormControlViews->setPublicationStatus($_POST['publicationStatus']);
                 //$blogAdminFormControlViews->setBlogMessagesId($_POST['blog_messages_id']);
                 $pagesAdminFormControlViews->setOldUrl($_POST['ancienne_url']);
-                $pagesAdminFormControlViews->showErrors();
+                $pagesAdminFormControlViews->showErrorsUpdate();
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_pages_retour" class="valeur_action"/>
@@ -259,7 +258,7 @@ switch($action) //1er switch
                 $pagesAdminFormControlView->setPageMessage($_POST['message']);
                 $pagesAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $pagesAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $pagesAdminFormControlView->showErrors();
+                $pagesAdminFormControlView->showErrorsAdd();
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>

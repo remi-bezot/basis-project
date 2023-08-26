@@ -8,25 +8,19 @@ use \Plugins\website\privates\src\model\classes\PagesAdminFormControl ;
 
 class PagesAdminFormControlView
 {
-    private $metaUrl;
+    private $pagesAdminFormControl;
+
     private $metaTitle;
     private $metaDescription;
+    private $metaUrl;
+    private $oldUrl;
     private $pageTitle;
     private $pageMessage;
     private $indexationStatus;
     private $publicationStatus;
-        
-    protected function pagesAdminFormControl(PagesAdminFormControlInterface $pagesAdminFormControl)
-    {
-        $this->pagesAdminFormControl=$pagesAdminFormControl;
-        return $this->pagesAdminFormControl;
-    }
+    private $group;
+    private $langageCountryId;
 
-    protected function pagesAdminFormControlAffectation()
-    {
-       return self::pagesAdminFormControl(new PagesAdminFormControl);
-    }
-    
     //begin setters
     public function setMetaTitle($metaTitle)
     {
@@ -79,64 +73,103 @@ class PagesAdminFormControlView
     }
     //end setters
     
-    private function nbErrors()
+    protected function pagesAdminFormControl(PagesAdminFormControlInterface $pagesAdminFormControl)
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
-        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
-        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
-        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
-        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
-        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
-        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
-        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->nbErrors();
+        $this->pagesAdminFormControl=$pagesAdminFormControl;
+        return $this->pagesAdminFormControl;
     }
 
-    private function errorsListing()
+    protected function pagesAdminFormControlAffectation()
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
-        $blogAdminFormControlAffectation->setMetaDescription($this->metaDescription);
-        $blogAdminFormControlAffectation->setMetaUrl($this->metaUrl);
-        $blogAdminFormControlAffectation->setOldUrl($this->oldUrl);
-        $blogAdminFormControlAffectation->setPageTitle($this->pageTitle);
-        $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
-        $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
-        $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->errorsListing();
+       return self::pagesAdminFormControl(new PagesAdminFormControl);
+    }
+    
+    private function nbErrorsAdd()
+    {
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $pagesAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $pagesAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $pagesAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $pagesAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $pagesAdminFormControlAffectation->nbErrors();
+    }
+
+    private function errorsListingAdd()
+    {
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $pagesAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $pagesAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $pagesAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $pagesAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $pagesAdminFormControlAffectation->errorsListing();
+    }
+    
+    private function nbErrorsUpdate()
+    {
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $pagesAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $pagesAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $pagesAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $pagesAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $pagesAdminFormControlAffectation->nbErrorsUpdate();
+    }
+
+    private function errorsListingUpdate()
+    {
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
+        $pagesAdminFormControlAffectation->setMetaDescription($this->metaDescription);
+        $pagesAdminFormControlAffectation->setMetaUrl($this->metaUrl);
+        $pagesAdminFormControlAffectation->setOldUrl($this->oldUrl);
+        $pagesAdminFormControlAffectation->setPageTitle($this->pageTitle);
+        $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
+        $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
+        $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
+        return $pagesAdminFormControlAffectation->errorsListingUpdate();
     }
 
     private function checkHomePageErrors()
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setGroup($this->group);
-        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
-        return $blogAdminFormControlAffectation->checkHomePageErrors();
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setGroup($this->group);
+        $pagesAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $pagesAdminFormControlAffectation->checkHomePageErrors();
     }
 
     private function checkHomePageErrorsDesactivate()
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setGroup($this->group);
-        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
-        return $blogAdminFormControlAffectation->checkHomePageErrorsDesactivate();
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setGroup($this->group);
+        $pagesAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $pagesAdminFormControlAffectation->checkHomePageErrorsDesactivate();
     }
 
     private function errorsListingDelete()
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setGroup($this->group);
-        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
-        return $blogAdminFormControlAffectation->ErrorsListingDelete();
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setGroup($this->group);
+        $pagesAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $pagesAdminFormControlAffectation->ErrorsListingDelete();
     }
 
     private function checkHomePageShowDesactivate()
     {
-        $blogAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
-        $blogAdminFormControlAffectation->setGroup($this->group);
-        $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
-        return $blogAdminFormControlAffectation->checkHomePageShowDesactivate();
+        $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
+        $pagesAdminFormControlAffectation->setGroup($this->group);
+        $pagesAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
+        return $pagesAdminFormControlAffectation->checkHomePageShowDesactivate();
     }
     
     private function errorsListingDesactivate()
@@ -145,27 +178,24 @@ class PagesAdminFormControlView
     }
 
     //begin part add
-    public function showErrors()
+    public function showErrorsAdd()
     {
-        echo '<p>Il existe '.self::nbErrors().' erreurs';
-        foreach(self::errorsListing() as $errorsEcho)
+        echo '<p>Il existe '.self::nbErrorsAdd().' erreurs';
+        foreach(self::errorsListingAdd() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";
         }
     }
     //end part add
-
-    //begin part delete
-    public function showErrorsDelete()
-    {        
-        echo '<p>Il existe '.self::checkHomePageErrors().' erreurs';
-        
-        foreach(self::errorsListingDelete() as $errorsEcho)
+    
+    public function showErrorsUpdate()
+    {
+        echo '<p>Il existe '.self::nbErrorsUpdate().' erreurs';
+        foreach(self::errorsListingUpdate() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";
         }
     }
-    //end part delete
 
     //begin part desactivation
     public function showErrorsDesactivate()

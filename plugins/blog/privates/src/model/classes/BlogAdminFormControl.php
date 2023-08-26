@@ -122,6 +122,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     {
        return self::metaDataMixte(new MetaDataMixte);
     }
+
     private function urlNbAdd()
     {
         $metaDataMixteAffectation = self::metaDataMixteAffectation();
@@ -345,15 +346,18 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
             }
             if($this->oldUrl !== null)
             {
-                if(self::urlNb()>=1)
+                if($this->oldUrl != $metaUrl)
                 {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url existe déjà<br/>';
-                }
-                if(($this->oldUrl != '' && $metaUrl == ''))
-                {
-                    $errorsUrl++;
-                    $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    if(self::urlNb()>=1)
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                    }
+                    if(($this->oldUrl != '' && $metaUrl == ''))
+                    {
+                        $errorsUrl++;
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                    }
                 }
             }
             self::$errorsUrl=$errorsUrl;
@@ -410,6 +414,20 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         }
         return [self::$errorsPageTitle,self::$showErrorPageTitle];
     }
+    
+    private function pageTitleErrors($pageTitle)
+    {
+        [$errors,$showError]=self::checkPageTitle($pageTitle);
+        unset($showError);
+        return $errors;
+    }
+    
+    private function pageTitleShowErrors($pageTitle)
+    {
+        [$errors,$showError]=self::checkPageTitle($pageTitle);
+        unset($errors);
+        return $showError;
+    }
 
     private function valuePageMessage($pageMessage=null)
     {
@@ -444,6 +462,20 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
             self::$showErrorPageMessage=$showErrorPageMessage;
         }
         return [self::$errorsPageMessage,self::$showErrorPageMessage];
+    }
+    
+    private function pageMessageErrors($pageMessage)
+    {
+        [$errors,$showError]=self::checkPageMessage($pageMessage);
+        unset($showError);
+        return $errors;
+    }
+    
+    private function pageMessageShowErrors($pageMessage)
+    {
+        [$errors,$showError]=self::checkPageMessage($pageMessage);
+        unset($errors);
+        return $showError;
     }
     
     private function valueIndexationStatus($indexationStatus=null)
@@ -481,6 +513,20 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return [self::$errorsIndexationStatus,self::$showErrorIndexationStatus];
     }
     
+    private function indexationStatusErrors($indexationStatus)
+    {
+        [$errors,$showError]=self::checkIndexationStatus($indexationStatus);
+        unset($showError);
+        return $errors;
+    }
+    
+    private function indexationStatusShowErrors($indexationStatus)
+    {
+        [$errors,$showError]=self::checkIndexationStatus($indexationStatus);
+        unset($errors);
+        return $showError;
+    }
+    
     private function valuePublicationStatus($publicationStatus=null)
     {
         $values=[
@@ -514,48 +560,6 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
             self::$showErrorPublicationStatus=$showErrorPublicationStatus;
         }
         return [self::$errorsPublicationStatus,self::$showErrorPublicationStatus];
-    }
-
-    private function pageTitleErrors($pageTitle)
-    {
-        [$errors,$showError]=self::checkPageTitle($pageTitle);
-        unset($showError);
-        return $errors;
-    }
-    
-    private function pageTitleShowErrors($pageTitle)
-    {
-        [$errors,$showError]=self::checkPageTitle($pageTitle);
-        unset($errors);
-        return $showError;
-    }
-    
-    private function pageMessageErrors($pageMessage)
-    {
-        [$errors,$showError]=self::checkPageMessage($pageMessage);
-        unset($showError);
-        return $errors;
-    }
-    
-    private function pageMessageShowErrors($pageMessage)
-    {
-        [$errors,$showError]=self::checkPageMessage($pageMessage);
-        unset($errors);
-        return $showError;
-    }
-    
-    private function indexationStatusErrors($indexationStatus)
-    {
-        [$errors,$showError]=self::checkIndexationStatus($indexationStatus);
-        unset($showError);
-        return $errors;
-    }
-    
-    private function indexationStatusShowErrors($indexationStatus)
-    {
-        [$errors,$showError]=self::checkIndexationStatus($indexationStatus);
-        unset($errors);
-        return $showError;
     }
     
     private function publicationStatusErrors($publicationStatus)

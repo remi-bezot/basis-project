@@ -26,7 +26,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
         return self::$verificationUrlPrepare;
     }
 
-    public function checkUrlAddExecute($var_titre_url)
+    public function checkUrlAdd($var_titre_url)
     {
         $home = 1;
         $verificationUrlPrepare=self::checkUrlAddPrepare();
@@ -61,6 +61,7 @@ class MetaDataManagerMixte implements MetaDataManagerMixteInterface
             );
 
         $nb_total = self::execute($verificationUrlCreatingPrepare,$attributes,'');
+
         //$nb_total = self::getDbInstance()->rowCount($plugins_verif);
         return $nb_total;
     }

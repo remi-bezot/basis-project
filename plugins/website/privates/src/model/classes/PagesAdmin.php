@@ -9,14 +9,15 @@ use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin ;
 
 class PagesAdmin extends Pages
 {
+    private $pagesManager;
+
     private $retour_d = '';
     private int $boucle = 1;
-    private $suivant_lien='';
-    private $precedent_lien='';
     private $retour2='';
     private $page_courante_categorie='';
     private $donneesStructureId;
     private $group;
+    private $traduction_statique_pages;
 
     public function setPagesManagerPrivate(PagesManagerAdminInterface $pagesManager)
     {
