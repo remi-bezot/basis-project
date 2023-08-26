@@ -5,14 +5,14 @@ namespace Core\privates\src\model\traits ;
 
 trait FormManagementContent
 {
-    private function formMetaDatasFiles($fichiersFormulaires)
+    protected function formMetaDatasFiles($fichiersFormulaires)
     {
         $return ='<p><label for="fichiers">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br/>
                   <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>';
         return $return;
     }
     
-    private function formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome=null)
+    protected function formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome=null)
     {
         $readonly='';
         if($donneesStructureHome==1)
@@ -24,21 +24,21 @@ trait FormManagementContent
         return $return;
     }
     
-    private function formMetaDatasMetaTitle($titreMetaFormulaires)
+    protected function formMetaDatasMetaTitle($titreMetaFormulaires)
     {
         $return ='<p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères, maximum 80 caractères) : </label><br/>
                 <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>';
         return $return;
     }
     
-    private function formMetaDatasMetaDescription($descriptionMetaFormulaires)
+    protected function formMetaDatasMetaDescription($descriptionMetaFormulaires)
     {
         $return ='<p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractèresn maximum 300 caractères) : </label><br/>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>';
         return $return;
     }
     
-    private function formMetaDatasIndexationStatus($donneesStructureEtatIndexation)
+    protected function formMetaDatasIndexationStatus($donneesStructureEtatIndexation)
     {
         $return ='<p>Indexation * :';
 
@@ -67,7 +67,7 @@ trait FormManagementContent
         return $return;
     }
     
-    private function formMetaDatasPublicationStatus($publicationStatus)
+    protected function formMetaDatasPublicationStatus($publicationStatus)
     {
         $return ='<p>Visible * :';
 
