@@ -203,7 +203,7 @@ switch($action) //1er switch
                 $pages->setSousAction($sousAction);
                 $pages->setPost($_POST);
             }
-            $pages->setRacine($racine);
+            $pages->setRacine($root);
             echo $pages->formulairePagesAdminAlimentationAjout();
             echo'<script>
                 var textarea = document.getElementById(\'message\');
@@ -226,7 +226,7 @@ switch($action) //1er switch
             $pagesAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
             $pagesAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($pagesAdminFormControl->errorsValidation()===true)
+            if($pagesAdminFormControl->noErrorsValidation()===true)
             {
                 $pagesManagerAdminAjout=new PagesManagerAdmin;
                 $pagesManagerAdminAjout->setFichiers($_POST['fichiers']);

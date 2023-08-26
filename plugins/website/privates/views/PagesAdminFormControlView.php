@@ -95,7 +95,7 @@ class PagesAdminFormControlView
         $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $pagesAdminFormControlAffectation->nbErrors();
+        return $pagesAdminFormControlAffectation->nbErrorsAdd();
     }
 
     private function errorsListingAdd()
@@ -109,7 +109,7 @@ class PagesAdminFormControlView
         $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $pagesAdminFormControlAffectation->errorsListing();
+        return $pagesAdminFormControlAffectation->errorsListingAdd();
     }
     
     private function nbErrorsUpdate()

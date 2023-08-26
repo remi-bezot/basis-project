@@ -284,6 +284,112 @@ class PagesAdmin extends Pages
         }
         return $valeur;
     }
+    
+    private function formMetaDatasFiles($fichiersFormulaires)
+    {
+        $return ='<p><label for="fichiers">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br/>
+                  <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>';
+        return $return;
+    }
+    
+    private function formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome=null)
+    {
+        $readonly='';
+        if($donneesStructureHome==1)
+        {
+            $readonly='readonly';
+        }
+        $return='<p><label for="url">Url (Maximum 250 caractères) * (sauf accueil) : </label><br/>
+                    <textarea id="url" name="url" rows="4" cols="50" maxlength="250" '.$readonly.'>'.$urlFormulaires.'</textarea></p>';
+        return $return;
+    }
+    
+    private function formMetaDatasMetaTitle($titreMetaFormulaires)
+    {
+        $return ='<p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères, maximum 80 caractères) : </label><br/>
+                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>';
+        return $return;
+    }
+    
+    private function formMetaDatasMetaDescription($descriptionMetaFormulaires)
+    {
+        $return ='<p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractèresn maximum 300 caractères) : </label><br/>
+                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>';
+        return $return;
+    }
+    
+    private function formMetaDatasIndexationStatus($donneesStructureEtatIndexation)
+    {
+        $return ='<p>Indexation * :';
+
+        if($donneesStructureEtatIndexation == 1)
+        {
+            $return.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }
+        elseif($donneesStructureEtatIndexation == 2)
+        {
+            $return.='<input type="radio" id="yes" name="indexationStatus" value="1">
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2" checked>
+            <label for="no">Non</label>';
+        }
+        else
+        {
+            $return.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
+            <label for="yes">Oui</label>
+            <input type="radio" id="no" name="indexationStatus" value="2">
+            <label for="no">Non</label>';
+        }
+        $return.='</p>';
+        return $return;
+    }
+    
+    private function formMetaDatasPublicationStatus($publicationStatus)
+    {
+        $return ='<p>Visible * :';
+
+        if($publicationStatus == 2)
+        {
+            $return.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
+        }
+        elseif($publicationStatus == 3)
+        {
+            $return.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
+            <label for="etat_publication_no">Non</label>';
+        }
+        else
+        {
+            $return.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
+            <label for="etat_publication_yes">Oui</label>
+            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
+            <label for="etat_publication_no">Non</label>';
+        }
+        $return.='</p>';
+        return $return;
+    }
+    
+    private function formBodyPageTitle($titrePageFormulaires)
+    {
+        $return='<p><label for="titre_page">Titre de la page (Maximum 100 caractères) * :</label><br/>
+                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
+                </p>';
+        return $return;
+    }
+    
+    private function formBodyMessage($messageFormulaires)
+    {
+        $return='<p><label for="message">Message de la page * :</label><br/>
+                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p>';
+        return $return;
+    }
 
     private function formulairePagesAdminSubmitModification($donneesStructureId=null,$ancienneUrl=null,$donneesStructureHome=null)
     {        
@@ -297,79 +403,23 @@ class PagesAdmin extends Pages
         return $retour;
     }
 
-    public function formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$statePublication,$donneesStructureHome)
+    public function formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$publicationStatus,$donneesStructureHome)
     {
-        $readonly='';
-        if($donneesStructureHome==1)
-        {
-            $readonly='readonly';
-        }
+        
         $retour = '<form name="formulaire_gestion" method="post" action="" class="formulaire_gestion" id="formulaire_gestion">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250" '.$readonly.'>'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères) : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractères) : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :';
-
-        if($donneesStructureEtatIndexation == 1)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        elseif($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2" checked>
-            <label for="no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }        
-        $retour.='<p>Visible :';
-
-        if($statePublication == 2)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
-        elseif($statePublication == 3)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
-            <label for="etat_publication_no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
+           '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
         $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
-                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'
+        </fieldset>';
         $retour .= ''.$donneesStructureId.'';
         $retour .= ''.$id.'';
         $retour .= self::formulairePagesAdminSubmitModification($donneesStructureId,$ancienneUrl,$donneesStructureHome);
@@ -393,7 +443,7 @@ class PagesAdmin extends Pages
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
             $donneesStructureEtatIndexation = $val['indexationStatus'];
-            $statePublication = $val['publicationStatus'];
+            $publicationStatus = $val['publicationStatus'];
             $donneesStructureHome = $val['donnees_structure_home'];
             if($this->donneesStructureId == '')
             {
@@ -407,7 +457,7 @@ class PagesAdmin extends Pages
             $donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="'.$donneesStructureId.'" class="valeur_action"/>';
             $id = '<input type="hidden" name="pagesId" value="'.$this->pagesId.'" class="valeur_action"/>';
             
-            return self::formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$statePublication,$donneesStructureHome);
+            return self::formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$publicationStatus,$donneesStructureHome);
         }
         else
         {
@@ -427,37 +477,22 @@ class PagesAdmin extends Pages
         return $retour;
     }
     
-    public function formulairePagesAdminAjout($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$blogPublication=null)
+    public function formulairePagesAdminAjout($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250">'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :</p>
-        <p><input type="radio" id="yes" name="indexationStatus" value="1" checked>
-        <label for="yes">Oui</label>
-        <input type="radio" id="no" name="indexationStatus" value="2">
-        <label for="no">Non</label></p>
-        <p>Visible :</p>
-        <p>
-        <input type="radio" id="yes" name="publicationStatus" value="2" checked>
-        <label for="yes">Oui</label>
-        <input type="radio" id="no" name="publicationStatus" value="3">
-        <label for="no">Non</label></p>
-        </fieldset>
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
+        $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
-                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'
+        </fieldset>';
         $retour .= self::formulairePagesAdminSubmitAjout();
         $retour .= '</form>';
         return $retour;
@@ -476,9 +511,9 @@ class PagesAdmin extends Pages
             $titrePageFormulaires = $val['titre_page'];
             $messageFormulaires = $val['message'];
             $donneesStructureEtatIndexation = $val['indexationStatus'];
-            $blogPublication = $val['publicationStatus'];
+            $publicationStatus = $val['publicationStatus'];
 
-            return self::formulairePagesAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
+            return self::formulairePagesAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$publicationStatus);
         }
         else
         {
@@ -539,74 +574,21 @@ class PagesAdmin extends Pages
         return $retour;
     }
     
-    public function formulairePagesAdminTraduction($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$blogPublication=null)
+    public function formulairePagesAdminTraduction($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="files" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250">'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :';
-        if($donneesStructureEtatIndexation == 1)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        elseif($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2" checked>
-            <label for="no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        $retour.='<p>Visible : ';
-
-        if($blogPublication == 2)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        elseif($blogPublication == 3)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
-            <label for="etat_publication_no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-            
-            
-        }
-
-        $retour.='</p></fieldset>
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
+        $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
-                <textarea id="titre_page" name="pageTitle" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'</fieldset>';
         $retour .= self::formulairePagesAdminSubmitTraduction();
         $retour .= '</form>';
         return $retour;
