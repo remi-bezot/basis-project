@@ -84,7 +84,7 @@ class PagesAdminFormControlView
        return self::pagesAdminFormControl(new PagesAdminFormControl);
     }
     
-    private function nbErrorsAdd()
+    private function nbErrorsNew()
     {
         $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
         $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -95,10 +95,10 @@ class PagesAdminFormControlView
         $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $pagesAdminFormControlAffectation->nbErrorsAdd();
+        return $pagesAdminFormControlAffectation->nbErrorsNew();
     }
 
-    private function errorsListingAdd()
+    private function errorsListingNew()
     {
         $pagesAdminFormControlAffectation = self::pagesAdminFormControlAffectation();
         $pagesAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -109,7 +109,7 @@ class PagesAdminFormControlView
         $pagesAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $pagesAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $pagesAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $pagesAdminFormControlAffectation->errorsListingAdd();
+        return $pagesAdminFormControlAffectation->errorsListingNew();
     }
     
     private function nbErrorsUpdate()
@@ -178,10 +178,10 @@ class PagesAdminFormControlView
     }
 
     //begin part add
-    public function showErrorsAdd()
+    public function showErrorsNew()
     {
-        echo '<p>Il existe '.self::nbErrorsAdd().' erreurs';
-        foreach(self::errorsListingAdd() as $errorsEcho)
+        echo '<p>Il existe '.self::nbErrorsNew().' erreurs';
+        foreach(self::errorsListingNew() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";
         }

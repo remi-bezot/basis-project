@@ -5,6 +5,8 @@ namespace Plugins\blog\privates\src\model\classes ;
 
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\privates\src\model\interfaces\BlogInterface
 {
+    use \Core\privates\src\model\traits\FormManagementContent;
+
     private $BlogManager;
     private $FormatageTextes;
     private $langueSelectionnee;
@@ -148,6 +150,21 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
     {
         return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
     }
+    
+    private function formBodyPageTitle($titrePageFormulaires)
+    {
+        $return='<p><label for="pageTitle">Titre de l\'article (Maximum 100 caractères) * :</label><br/>
+                <textarea id="titre_page" name="pageTitle" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
+                </p>';
+        return $return;
+    }
+    
+    private function formBodyMessage($messageFormulaires)
+    {
+        $return='<p><label for="message">Texte de l\'article * :</label><br/>
+                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p>';
+        return $return;
+    }
 
     public function afficherExtraitArticlesBlog()
     {
@@ -249,12 +266,12 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             {
                 if(empty($tableau[$datas->blog_messages_id]))
                 {
-                    $valeur['fichiers']=$datas->donnees_structure_fichier;
+                    $valeur['files']=$datas->donnees_structure_fichier;
                     $valeur['url']=$datas->donnees_structure_url;
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
                     $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
                     $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->blog_messages_page_title;
+                    $valeur['pageTitle']=$datas->blog_messages_page_title;
                     $valeur['message']=$datas->blog_messages_message;
                     $valeur['donnees_structure_id']=$datas->donnees_structure_id;
                     $valeur['indexationStatus']=$datas->donnees_structure_etat_indexation;
@@ -345,79 +362,21 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         return $retour;
     }
 
-    public function formulaireBlogAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$BlogMessageId,$donneesStructureEtatIndexation,$ancienneUrl,$blogPublication,$donneesStructureHome)
+    public function formulaireBlogAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$BlogMessageId,$donneesStructureEtatIndexation,$ancienneUrl,$publicationStatus,$donneesStructureHome)
     {
-        $readonly='';
-        if($donneesStructureHome==1)
-        {
-            $readonly='readonly';
-        }
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250" '.$readonly.'>'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères) : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractères) : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :';
-
-        if($donneesStructureEtatIndexation == 1)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        elseif($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2" checked>
-            <label for="no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }        
-        $retour.='<p>Visible :';
-
-        if($blogPublication == 2)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
-        elseif($blogPublication == 3)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
-            <label for="etat_publication_no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
         $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
-                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'</fieldset>';
         $retour .= ''.$donneesStructureId.'';
         $retour .= ''.$BlogMessageId.'';
         $retour .= self::formulaireBlogAdminSubmitModification($donneesStructureId,$ancienneUrl,$donneesStructureHome);
@@ -431,13 +390,13 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         {
             $val=self::gestionArticlesBlogAdmin();
             
-            $fichiersFormulaires = $val['fichiers'];
+            $fichiersFormulaires = $val['files'];
             $urlFormulaires = $val['url'];
             $ancienneUrl = $val['ancienne_url'];
 
             $titreMetaFormulaires = $val['titre_meta'];
             $descriptionMetaFormulaires = $val['meta_description'];
-            $titrePageFormulaires = $val['titre_page'];
+            $titrePageFormulaires = $val['pageTitle'];
             $messageFormulaires = $val['message'];
             $donneesStructureEtatIndexation = $val['indexationStatus'];
             $blogPublication = $val['publicationStatus'];
@@ -473,37 +432,21 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         return $retour;
     }
     
-    public function formulaireBlogAdminAjout($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$blogPublication=null)
+    public function formulaireBlogAdminAjout($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250">'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation * :</p>
-        <p><input type="radio" id="yes" name="indexationStatus" value="1" checked>
-        <label for="yes">Oui</label>
-        <input type="radio" id="no" name="indexationStatus" value="2">
-        <label for="no">Non</label></p>
-        <p>Visible * :</p>
-        <p>
-        <input type="radio" id="yes" name="publicationStatus" value="2" checked>
-        <label for="yes">Oui</label>
-        <input type="radio" id="no" name="publicationStatus" value="3">
-        <label for="no">Non</label></p>
-        </fieldset>
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
+        $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page * :</label><br/>
-                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page * :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'</fieldset>';
         $retour .= self::formulaireBlogAdminSubmitAjout();
         $retour .= '</form>';
         return $retour;
@@ -515,11 +458,11 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         {
             $val=self::gestionArticlesBlogAdmin();
             
-            $fichiersFormulaires = $val['fichiers'];
+            $fichiersFormulaires = $val['files'];
             $urlFormulaires = $val['url'];
             $titreMetaFormulaires = $val['titre_meta'];
             $descriptionMetaFormulaires = $val['meta_description'];
-            $titrePageFormulaires = $val['titre_page'];
+            $titrePageFormulaires = $val['pageTitle'];
             $messageFormulaires = $val['message'];
             $donneesStructureEtatIndexation = $val['indexationStatus'];
             $blogPublication = $val['publicationStatus'];
@@ -588,73 +531,21 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         return $retour;
     }
     
-    public function formulaireBlogAdminTraduction($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$blogPublication=null)
+    public function formulaireBlogAdminTraduction($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        <p><label for="fichiers">Fichier spécifique à inclure : </label><br/>
-                <textarea id="fichiers" name="files" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>
-        <p><label for="url">Url : </label><br/>
-                <textarea id="url" name="url" rows="4" cols="50" maxlength="250">'.$urlFormulaires.'</textarea></p>
-        <p><label for="metaTitle">Méta titre * : </label><br/>
-                <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>'.$titreMetaFormulaires.'</textarea></p>
-        <p><label for="metaDescription">Meta description * : </label><br/>
-                <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>'.$descriptionMetaFormulaires.'</textarea></p>
-        <p>Indexation :';
-        if($donneesStructureEtatIndexation == 1)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        elseif($donneesStructureEtatIndexation == 2)
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1">
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2" checked>
-            <label for="no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="yes" name="indexationStatus" value="1" checked>
-            <label for="yes">Oui</label>
-            <input type="radio" id="no" name="indexationStatus" value="2">
-            <label for="no">Non</label>';
-        }
-        $retour.='<p>Visible : ';
-
-        if($blogPublication == 2)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
-        elseif($blogPublication == 3)
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2">
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3" checked>
-            <label for="etat_publication_no">Non</label>';
-        }
-        else
-        {
-            $retour.='<input type="radio" id="etat_publication_yes" name="publicationStatus" value="2" checked>
-            <label for="etat_publication_yes">Oui</label>
-            <input type="radio" id="etat_publication_no" name="publicationStatus" value="3">
-            <label for="etat_publication_no">Non</label>';
-        }
-        
-        $retour.='</p></fieldset>
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasMetaUrl($urlFormulaires).'
+        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
+        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
+        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
+        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
+        $retour.='</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><label for="titre_page">Titre de la page :</label><br/>
-                <textarea id="titre_page" name="pageTitle" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
-                </p>
-        <p><label for="message">Message de la page :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p></fieldset>';
+        '.self::formBodyPageTitle($titrePageFormulaires).'
+        '.self::formBodyMessage($messageFormulaires).'</fieldset>';
         $retour .= self::formulaireBlogAdminSubmitTraduction();
         $retour .= '</form>';
         return $retour;

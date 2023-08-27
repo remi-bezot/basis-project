@@ -319,7 +319,7 @@ class PagesAdmin extends Pages
         
         $retour = '<form name="formulaire_gestion" method="post" action="" class="formulaire_gestion" id="formulaire_gestion">';
         $retour .= '<fieldset><legend>Meta données</legend>
-           '.self::formMetaDatasFiles($fichiersFormulaires).'
+        '.self::formMetaDatasFiles($fichiersFormulaires).'
         '.self::formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome).'
         '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
         '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'

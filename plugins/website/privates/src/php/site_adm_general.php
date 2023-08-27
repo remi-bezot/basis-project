@@ -258,7 +258,7 @@ switch($action) //1er switch
                 $pagesAdminFormControlView->setPageMessage($_POST['message']);
                 $pagesAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $pagesAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $pagesAdminFormControlView->showErrorsAdd();
+                $pagesAdminFormControlView->showErrorsNew();
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
@@ -442,7 +442,7 @@ switch($action) //1er switch
                 $pagesAdminFormControlView->setPageMessage($_POST['message']);
                 $pagesAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $pagesAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $pagesAdminFormControlView->showErrors();
+                $pagesAdminFormControlView->showErrorsNew();
 
                 echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>

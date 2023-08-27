@@ -16,6 +16,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
 
     private $metaDataMixte;
     private $metaDataManagerMixte;
+    private $filter;
 
     private $metaTitle;
     private $metaDescription;
@@ -147,6 +148,22 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     {
        return self::metaDataManagerMixte(new MetaDataManagerMixte);
     }
+    
+    protected function filter(\Core\hybrid\src\model\interfaces\FilterInterface $filter)
+    {
+        $this->filter=$filter;
+        return $this->filter;
+    }
+
+    protected function filterAffectation()
+    {
+       return self::filter(new \Core\hybrid\src\model\classes\Filter);
+    }
+
+    protected function filterArrayMerge($newArray)
+    {
+        return self::filterAffectation()->filterArrayMerge($newArray);
+    }
 
     private function valueGroup($group)
     {
@@ -170,9 +187,14 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
 
     private function checkHomePage($group = null,$languesPaysId=null)
     {
-        $group = self::valueGroup($group);
-        $languesPaysId = self::valueLanguesPaysId($languesPaysId);
+        $new[] = self::valueGroup($group);
+        $new[] = self::valueLanguesPaysId($languesPaysId);
+        $newTab = self::filterArrayMerge($new);
 
+        foreach($newTab as $key=>$value)
+        {
+            $$key=$value;
+        }
         $datas = self::metaDataMixteManagerAffectation()->checkHomePageExecute($group,$languesPaysId);
 
         return $datas;
@@ -286,7 +308,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return $array;
     }
 
-    private function checkMetaUrlAdd($metaUrl)
+    private function checkMetaUrlNew($metaUrl)
     {
         if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
         {
@@ -317,16 +339,16 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         return [self::$errorsUrl,self::$showErrorUrl];
     }
 
-    private function metaUrlErrorsAdd($metaUrl)
+    private function metaUrlErrorsNew($metaUrl)
     {
-        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        [$errors,$showError]=self::checkMetaUrlNew($metaUrl);
         unset($showError);
         return $errors;
     }
 
-    private function metaUrlShowErrorsAdd($metaUrl)
+    private function metaUrlShowErrorsNew($metaUrl)
     {
-        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        [$errors,$showError]=self::checkMetaUrlNew($metaUrl);
         unset($errors);
         return $showError;
     }
@@ -651,9 +673,9 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
         }
     }
     
-    public function noErrorsValidationAdd()
+    public function noErrorsValidationNew()
     {
-        if(self::nbErrorsAdd()==0)
+        if(self::nbErrorsNew()==0)
         {
             return true;
         }
@@ -679,18 +701,18 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     //desactivate
     //delete
     //translate
-    public function nbErrorsAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    public function nbErrorsNew($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $nbError=self::nbErrors();
-        $nbError[]=self::metaUrlErrorsAdd($metaUrl);
+        $nbError[]=self::metaUrlErrorsNew($metaUrl);
         $nbErrors = array_sum($nbError);
         return $nbErrors;
     }
 
-    public function errorsListingAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    public function errorsListingNew($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $errors=self::errorsListing();
-        $errors[]=self::metaUrlShowErrorsAdd($metaUrl);
+        $errors[]=self::metaUrlShowErrorsNew($metaUrl);
         return $errors;
     }
     
@@ -712,6 +734,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     public function nbErrorsTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $nbError=self::nbErrors();
+        $nbError[]=self::metaUrlErrorsNew($metaUrl);
         $nbErrors = array_sum($nbError);
         return $nbErrors;
     }
@@ -719,6 +742,7 @@ class BlogAdminFormControl implements BlogAdminFormControlInterface
     public function errorsListingTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $errors=self::errorsListing();
+        $errors[]=self::metaUrlShowErrorsNew($metaUrl);
         return $errors;
     }
     

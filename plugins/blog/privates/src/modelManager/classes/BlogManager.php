@@ -460,7 +460,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
         donnees_structure_canonical=:canonical
         WHERE donnees_structure_url=:donnees_structure_url');
-        
+
         $attributes = array(
             'donnees_structure_url'=>$this->metaUrl,
             'etat'=>$status,

@@ -131,11 +131,11 @@ $scriptjs = [
                 $blogManagerAdminUpdate=new BlogManager;
                 $blogManagerAdminUpdate->setDonneesStructureId($formatagePost->postEmpty($_POST['donnees_structure_id']));
                 $blogManagerAdminUpdate->setBlogMessagesId($formatagePost->postEmpty($_POST['blog_messages_id']));
-                $blogManagerAdminUpdate->setFichiers($formatagePost->postEmpty($_POST['fichiers']));
+                $blogManagerAdminUpdate->setFichiers($formatagePost->postEmpty($_POST['files']));
                 $blogManagerAdminUpdate->setMetaUrl($formatagePost->postEmpty($_POST['url']));
                 $blogManagerAdminUpdate->setMetaTitle($formatagePost->postEmpty($_POST['metaTitle']));
                 $blogManagerAdminUpdate->setMetaDescription($formatagePost->postEmpty($_POST['metaDescription']));
-                $blogManagerAdminUpdate->setPageTitle($formatagePost->postEmpty($_POST['titre_page']));
+                $blogManagerAdminUpdate->setPageTitle($formatagePost->postEmpty($_POST['pageTitle']));
                 $blogManagerAdminUpdate->setMessage($formatagePost->postEmpty($_POST['message']));
                 $blogManagerAdminUpdate->setIndexationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
                 $blogManagerAdminUpdate->setPublicationStatus($formatagePost->postEmpty($_POST['publicationStatus']));
@@ -166,7 +166,7 @@ $scriptjs = [
                 $blogAdminFormControlViews->setMetaTitle($_POST['metaTitle']);
                 $blogAdminFormControlViews->setMetaDescription($_POST['metaDescription']);
                 $blogAdminFormControlViews->setMetaUrl($_POST['url']);
-                $blogAdminFormControlViews->setPageTitle($_POST['titre_page']);
+                $blogAdminFormControlViews->setPageTitle($_POST['pageTitle']);
                 $blogAdminFormControlViews->setPageMessage($_POST['message']);
                 $blogAdminFormControlViews->setIndexationStatus($_POST['indexationStatus']);
                 $blogAdminFormControlViews->setPublicationStatus($_POST['publicationStatus']);
@@ -177,11 +177,11 @@ $scriptjs = [
                 <input type="hidden" name="action" value="gestion_blog_modification" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
-                <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
+                <input type="hidden" name="files" value="'.$_POST['files'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
-                <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
+                <input type="hidden" name="pageTitle" value="'.$_POST['pageTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
                 <input type="hidden" name="donnees_structure_id" value="'.$_POST['donnees_structure_id'].'" class="valeur_action"/>
                 <input type="hidden" name="blog_messages_id" value="'.$_POST['blog_messages_id'].'" class="valeur_action"/>
@@ -230,19 +230,19 @@ $scriptjs = [
             $blogAdminFormControl->setMetaTitle($_POST['metaTitle']);
             $blogAdminFormControl->setMetaDescription($_POST['metaDescription']);
             $blogAdminFormControl->setMetaUrl($_POST['url']);
-            $blogAdminFormControl->setPageTitle($_POST['titre_page']);
+            $blogAdminFormControl->setPageTitle($_POST['pageTitle']);
             $blogAdminFormControl->setPageMessage($_POST['message']);
             $blogAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
             $blogAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($blogAdminFormControl->noErrorsValidationAdd()===true)
+            if($blogAdminFormControl->noErrorsValidationNew()===true)
             {
                 $blogManagerAdminAjout=new BlogManagerAdmin;
-                $blogManagerAdminAjout->setFichiers($_POST['fichiers']);
+                $blogManagerAdminAjout->setFichiers($_POST['files']);
                 $blogManagerAdminAjout->setMetaUrl($_POST['url']);
                 $blogManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdminAjout->setMetaDescription($_POST['metaDescription']);
-                $blogManagerAdminAjout->setPageTitle($_POST['titre_page']);
+                $blogManagerAdminAjout->setPageTitle($_POST['pageTitle']);
                 $blogManagerAdminAjout->setMessage($_POST['message']);
                 $blogManagerAdminAjout->setIndexationStatus($_POST['indexationStatus']);
                 $blogManagerAdminAjout->setPublicationStatus($_POST['publicationStatus']);
@@ -263,20 +263,20 @@ $scriptjs = [
                 $blogAdminFormControlView->setMetaTitle($_POST['metaTitle']);
                 $blogAdminFormControlView->setMetaDescription($_POST['metaDescription']);
                 $blogAdminFormControlView->setMetaUrl($_POST['url']);
-                $blogAdminFormControlView->setPageTitle($_POST['titre_page']);
+                $blogAdminFormControlView->setPageTitle($_POST['pageTitle']);
                 $blogAdminFormControlView->setPageMessage($_POST['message']);
                 $blogAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $blogAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $blogAdminFormControlView->showErrorsAdd();
+                $blogAdminFormControlView->showErrorsNew();
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
                 <input type="hidden" name="sous_action" value="gestion_blog_retour" class="valeur_action"/>
                 <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
-                <input type="hidden" name="fichiers" value="'.$_POST['fichiers'].'" class="valeur_action"/>
+                <input type="hidden" name="files" value="'.$_POST['files'].'" class="valeur_action"/>
                 <input type="hidden" name="url" value="'.$_POST['url'].'" class="valeur_action"/>
                 <input type="hidden" name="titre_meta" value="'.$_POST['metaTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="meta_description" value="'.$_POST['metaDescription'].'" class="valeur_action"/>
-                <input type="hidden" name="titre_page" value="'.$_POST['titre_page'].'" class="valeur_action"/>
+                <input type="hidden" name="pageTitle" value="'.$_POST['pageTitle'].'" class="valeur_action"/>
                 <input type="hidden" name="message" value="'.$_POST['message'].'" class="valeur_action"/>
                 <input type="hidden" name="indexationStatus" value="'.$_POST['indexationStatus'].'" class="valeur_action"/>
                 <input type="hidden" name="publicationStatus" value="'.$_POST['publicationStatus'].'" class="valeur_action"/>
@@ -414,7 +414,7 @@ $scriptjs = [
             $blogAdminFormControl->setIndexationStatus($_POST['indexationStatus']);
             $blogAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
-            if($blogAdminFormControl->noErrorsValidation()===true)
+            if($blogAdminFormControl->noErrorsValidationNew()===true)
             {
                 $blogManagerAdmin=new BlogManager;
 
@@ -449,7 +449,7 @@ $scriptjs = [
                 $blogAdminFormControlView->setPageMessage($_POST['message']);
                 $blogAdminFormControlView->setIndexationStatus($_POST['indexationStatus']);
                 $blogAdminFormControlView->setPublicationStatus($_POST['publicationStatus']);
-                $blogAdminFormControlView->showErrors();
+                $blogAdminFormControlView->showErrorsNew();
 
                 echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
                 <input type="hidden" name="action" value="gestion_blog_traduction" class="valeur_action"/>

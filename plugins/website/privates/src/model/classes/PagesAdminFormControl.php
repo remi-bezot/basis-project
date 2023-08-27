@@ -287,7 +287,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return $array;
     }
 
-    private function checkMetaUrlAdd($metaUrl)
+    private function checkMetaUrlNew($metaUrl)
     {
         if(empty(self::$errorsUrl) && empty(self::$showErrorUrl))
         {
@@ -318,16 +318,16 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return [self::$errorsUrl,self::$showErrorUrl];
     }
 
-    private function metaUrlErrorsAdd($metaUrl)
+    private function metaUrlErrorsNew($metaUrl)
     {
-        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        [$errors,$showError]=self::checkMetaUrlNew($metaUrl);
         unset($showError);
         return $errors;
     }
 
-    private function metaUrlShowErrorsAdd($metaUrl)
+    private function metaUrlShowErrorsNew($metaUrl)
     {
-        [$errors,$showError]=self::checkMetaUrlAdd($metaUrl);
+        [$errors,$showError]=self::checkMetaUrlNew($metaUrl);
         unset($errors);
         return $showError;
     }
@@ -639,32 +639,8 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         unset($errors);
         return $showError;
     }
-
-    public function verificationDeleteTrue()
-    {
-        if(self::checkHomePageErrors()==0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
-    public function noErrorsValidation()
-    {
-        if(self::nbErrors()==0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
     
-    public function nbErrorsAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    public function nbErrorsNew($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $nbError=self::nbErrors();
         $nbError[]=self::metaUrlErrorsAdd($metaUrl);
@@ -672,7 +648,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return $nbErrors;
     }
 
-    public function errorsListingAdd($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
+    public function errorsListingNew($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $errors=self::errorsListing();
         $errors[]=self::metaUrlShowErrorsAdd($metaUrl);
@@ -697,6 +673,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     public function nbErrorsTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $nbError=self::nbErrors();
+        $nbError[]=self::metaUrlErrorsAdd($metaUrl);
         $nbErrors = array_sum($nbError);
         return $nbErrors;
     }
@@ -704,6 +681,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     public function errorsListingTranslate($metaTitle=null,$metaDescription=null,$metaUrl=null,$pageTitle=null,$pageMessage=null,$indexationStatus=null,$publicationStatus=null)
     {
         $errors=self::errorsListing();
+        $errors[]=self::metaUrlShowErrorsAdd($metaUrl);
         return $errors;
     }
 
@@ -711,6 +689,30 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     {
         $errors[]=self::checkHomePageShow($group,$languesPaysId);
         return $errors;
+    }
+
+    public function verificationDeleteTrue()
+    {
+        if(self::checkHomePageErrors()==0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public function noErrorsValidation()
+    {
+        if(self::nbErrorsNew()==0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     //partie désactivation

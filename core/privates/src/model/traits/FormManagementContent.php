@@ -7,8 +7,8 @@ trait FormManagementContent
 {
     protected function formMetaDatasFiles($fichiersFormulaires)
     {
-        $return ='<p><label for="fichiers">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br/>
-                  <textarea id="fichiers" name="fichiers" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>';
+        $return ='<p><label for="files">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br/>
+                  <textarea id="files" name="files" rows="1" cols="30" maxlength="200">'.$fichiersFormulaires.'</textarea></p>';
         return $return;
     }
     

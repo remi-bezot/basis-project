@@ -84,7 +84,7 @@ class BlogAdminFormControlView
     }
     //end setters
     
-    private function nbErrorsAdd()
+    private function nbErrorsNew()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
         $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -95,10 +95,10 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->nbErrorsAdd();
+        return $blogAdminFormControlAffectation->nbErrorsNew();
     }
 
-    private function errorsListingAdd()
+    private function errorsListingNew()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
         $blogAdminFormControlAffectation->setMetaTitle($this->metaTitle);
@@ -109,7 +109,7 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setPageMessage($this->pageMessage);
         $blogAdminFormControlAffectation->setIndexationStatus($this->indexationStatus);
         $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
-        return $blogAdminFormControlAffectation->errorsListingAdd();
+        return $blogAdminFormControlAffectation->errorsListingNew();
     }
     
     private function nbErrorsUpdate()
@@ -178,10 +178,10 @@ class BlogAdminFormControlView
     }
 
     //begin part add
-    public function showErrorsAdd()
+    public function showErrorsNew()
     {
-        echo '<p>Il existe '.self::nbErrorsAdd().' erreurs';
-        foreach(self::errorsListingAdd() as $errorsEcho)
+        echo '<p>Il existe '.self::nbErrorsNew().' erreurs';
+        foreach(self::errorsListingNew() as $errorsEcho)
         {
             echo "<p>$errorsEcho</p>";
         }
