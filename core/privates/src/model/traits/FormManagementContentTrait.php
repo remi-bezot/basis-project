@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Core\privates\src\model\traits ;
 
-trait FormManagementContent
+trait FormManagementContentTrait
 {
     protected function formMetaDatasFiles($fichiersFormulaires)
     {

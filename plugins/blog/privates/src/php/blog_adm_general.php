@@ -34,8 +34,10 @@ switch($action)
     break;
 
     case"gestion_blog_p1":
-$scriptjs = [
-                ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+
+        $scriptjs =
+            [
+                ["3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
             ];
         echo'<p>Gestion du blog :</p>
         <p>Veuillez sélectionner la langue et le pays des articles à afficher</p>
@@ -50,9 +52,10 @@ $scriptjs = [
 
     case"gestion_blog_p2":
 
-        $scriptjs = [
-                        ["7","3","plugins/blog/privates/src/js/js_blog.php","2"]
-                    ];
+        $scriptjs =
+            [
+                ["3","plugins/blog/privates/src/js/js_blog.php","2"]
+            ];
 
         $langageCountrySelected = new CountryLanguage;
         $langageCountrySelected->setPost($_POST);
@@ -473,9 +476,10 @@ $scriptjs = [
         else
         {
             $group = $_POST['group'];
-            $scriptjs = [
-                        ["7","3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
-                    ];
+            $scriptjs =
+                [
+                    ["3","plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php","3"]
+                ];
 
             echo'<p>Traduction :</p>
             <p>Veuillez sélectionner la langue et le pays des articles à traduire</p>
@@ -494,7 +498,24 @@ $scriptjs = [
     break;
 
     case"gestion_commentaires":
+        
+        $scriptjs =
+                [
+                    ["3","plugins/blog/privates/src/js/commentsManagement.php","2"]
+                ];
 
+        echo'Afficher les commentaires<br/>
+            En attente de validation<br/>
+            Validés<br/>
+            Supprimés<br/>
+            Signalés<br/>';
+        $commentsStatus = 1;
+        $currentPage=1;
+        $commentsManagementView = new Plugins\blog\privates\views\CommentsManagementView;
+        $commentsManagementView->setCommentsStatus($commentsStatus);
+        $commentsManagementView->setCurrentPage($currentPage);
+        $commentsManagementView->showCommentsManagement();
+        
     break;
 
     case"configuration_partie_blog":

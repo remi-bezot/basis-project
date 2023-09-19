@@ -75,4 +75,51 @@ trait NumberingManagementTrait
     {
         return ceil($nb/$this->numberShow);
     }
+    
+    public function numberPages($currentPage,$nb)
+    {
+        $previous = self::previous($currentPage);
+        $next = self::next($currentPage);
+        $previousLink="";
+        $nextLink="";
+        $return='';
+        $return2='';
+        $numberPagesShow=self::numberShowPages($nb);
+        for($i=1;$i<=$numberPagesShow;$i++)
+        {
+            if((($currentPage-1) != 0) && ($currentPage != ($i-1)))
+            {
+                $submitPrevious=self::submitPrevious();
+                $previousLink = "<form class = form_numeros_page name = form_numeros_page method = POST>
+                <input type = hidden class = page_courante name = page_courante value = $previous>
+                $submitPrevious
+                </form>";
+            }
+            if($i != $currentPage)
+            {
+                $return2 .= "<form class = form_numeros_page name = form_numeros_page method = POST>
+                <input type = hidden class = page_courante name = page_courante value = $i>
+                <input type=submit value=$i>
+                </form>";
+            }
+            else
+            {
+                $return2 .= "$i ";
+            }
+            if($currentPage != $numberPagesShow && ($currentPage != ($i+1)))
+            {
+                $submitNext=self::submitNext();
+            
+                $nextLink = "<form class = form_numeros_page name = form_numeros_page method = POST>
+                <input type = hidden class = page_courante name = page_courante value = $next>
+                $submitNext
+                </form>";
+            }
+            if($i == $numberPagesShow)
+            {
+                $return .= "<div id = numeros_de_page>$previousLink $return2 $nextLink</div>";
+            }
+        }
+        return $return;
+    }
 }

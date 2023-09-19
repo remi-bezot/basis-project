@@ -12,7 +12,7 @@ class InclusionFichiersSystemePluginsCssAdmin
 {
     private $inclusion_fichiers_systeme_plugins;
 
-    private int $partie_site;
+    private $partie_site;
     private int $decoupage_structurel;
     private int $types_extension;
     private $countryLangageAbbreviated;
@@ -31,6 +31,7 @@ class InclusionFichiersSystemePluginsCssAdmin
     
     public function setPartieSite($partie_site)
     {
+        $partie_site = $partie_site.=",3";
         $this->partie_site=$partie_site;
     }
 
@@ -97,10 +98,10 @@ class InclusionFichiersSystemePluginsCssAdmin
         {
             if(in_array($plugins_elements_totaux_d->plugins_id,$explode_plugin) OR $plugins_elements_totaux_d->plugins_elements_css_caracteristique == 1 OR $plugins_elements_totaux_d->plugins_type == 1)
             {
-                $plugins_elements_totaux_fichiers_css[0][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_chemin;
-                $plugins_elements_totaux_fichiers_css[1][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_types_extension;
-                $plugins_elements_totaux_fichiers_css[2][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->media_nom;
-                $plugins_elements_totaux_fichiers_css[3][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->css_taille_variable;
+                $plugins_elements_totaux_fichiers_css[0][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_chemin;
+                $plugins_elements_totaux_fichiers_css[1][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_types_extension;
+                $plugins_elements_totaux_fichiers_css[2][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->media_nom;
+                $plugins_elements_totaux_fichiers_css[3][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->css_taille_variable;
             }
         }
 
@@ -108,10 +109,10 @@ class InclusionFichiersSystemePluginsCssAdmin
 
         foreach($plugins_elements as $plugins_elements_d)
         {
-            $plugins_elements_totaux_fichiers_css[0][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->plugins_elements_css_chemin;
-            $plugins_elements_totaux_fichiers_css[1][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->plugins_elements_css_types_extension;
-            $plugins_elements_totaux_fichiers_css[2][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->media_nom;
-            $plugins_elements_totaux_fichiers_css[3][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->css_taille_variable;
+            $plugins_elements_totaux_fichiers_css[0][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->plugins_elements_css_chemin;
+            $plugins_elements_totaux_fichiers_css[1][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->plugins_elements_css_types_extension;
+            $plugins_elements_totaux_fichiers_css[2][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->media_nom;
+            $plugins_elements_totaux_fichiers_css[3][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_site][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->css_taille_variable;
         }
 
         return $plugins_elements_totaux_fichiers_css;
@@ -138,31 +139,37 @@ class InclusionFichiersSystemePluginsCssAdmin
 
         if(!empty($plugins_elements_totaux_fichiers_css[0][$this->decoupage_structurel]))
         {
+            
             foreach($plugins_elements_totaux_fichiers_css[0][$this->decoupage_structurel] as $key=>$valeur)
             {
+                
                 foreach($valeur as $key2=>$valeur2)
                 {
-                    if($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2] != '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2] != '')
+
+                    foreach($valeur2 as $key3=>$value3)
                     {
-                        echo '<link rel="stylesheet" href="'.$valeur2.'" media="'.$plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2].' and '.$plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2].'"/>';
+                    if($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2][$key3] != '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2][$key3] != '')
+                    {
+                        echo '<link rel="stylesheet" href="'.$value3.'" media="'.$plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2][$key3].' and '.$plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2][$key3].'"/>';
                     }
-                    elseif($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2] != '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2] == '')
+                    elseif($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2][$key3] != '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2][$key3] == '')
                     {
-                        echo '<link rel="stylesheet" href="'.$valeur2.'" media="'.$plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2].'"/>';
+                        echo '<link rel="stylesheet" href="'.$value3.'" media="'.$plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2][$key3].'"/>';
                     }
-                    elseif($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2] == '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2] != '')
+                    elseif($plugins_elements_totaux_fichiers_css[2][$this->decoupage_structurel][$key][$key2][$key3] == '' && $plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2][$key3] != '')
                     {
-                        echo '<link rel="stylesheet" href="'.$valeur2.'" media="'.$plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2].'"/>';
+                        echo '<link rel="stylesheet" href="'.$value3.'" media="'.$plugins_elements_totaux_fichiers_css[3][$this->decoupage_structurel][$key][$key2][$key3].'"/>';
                     }
                     else
                     {
-                        echo '<link rel="stylesheet" href="'.$valeur2.'"/>';
+                        echo '<link rel="stylesheet" href="'.$value3.'"/>';
+                    }
                     }
                 }
             }
         }
 
-        unset($valeur2);
+        unset($value3);
         unset($key2);
         unset($plugins_elements_totaux_fichiers_css);
         unset($valeur);

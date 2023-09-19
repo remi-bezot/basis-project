@@ -145,6 +145,22 @@ text-align: center;
     text-decoration:underline;
 }
 
+.commentsContent
+{
+    border: 1px solid #aaa;
+}
+
+.commentsNicknameTitle
+{
+    text-decoration:underline;
+    font-weight: bold;
+}
+
+.commentsMessage
+{
+    
+}
+
 @media all and (max-width: 480px)
 {
 .categorie_principale
