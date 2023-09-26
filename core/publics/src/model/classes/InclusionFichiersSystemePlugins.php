@@ -12,7 +12,7 @@ class InclusionFichiersSystemePlugins
     private $inclusion_fichiers_systeme_plugins;
     private $plugins;
 
-    private int $sitePart;
+    private $sitePart;
     private int $structuralCutting;
     private int $typesExtension;
     private $url;
@@ -30,6 +30,7 @@ class InclusionFichiersSystemePlugins
     
     public function setPartieSite($sitePart)
     {
+        $sitePart = $sitePart.=",3";
         $this->sitePart=$sitePart;
     }
 
@@ -148,8 +149,44 @@ class InclusionFichiersSystemePlugins
         }
         return $pluginsTotalElementsFiles;
     }
+    
+    private function elementsPluginSpecifics($arrayIncludes,$plugins_elements_totaux_fichiers)
+    {
+        foreach($arrayIncludes as $arrayIncludes2)
+        {
+            if(!empty($order[$this->decoupage_structurel][2][$arrayIncludes2[2]]))
+            {
+                $order[$this->decoupage_structurel][2][$arrayIncludes2[2]] = $order[$this->decoupage_structurel][2][$arrayIncludes2[2]]+1;
+            }
+            elseif(!empty($plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][2][$arrayIncludes2[2]]))
+            {
+                $order[$this->decoupage_structurel][2][$arrayIncludes2[2]] = max($plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][2][$arrayIncludes2[2]])+1;
+            }
+            else
+            {
+                $order[$this->decoupage_structurel][2][$arrayIncludes2[2]]=1;
+            }
+            //lien
+            $plugins_elements_totaux_fichiers[0][$this->decoupage_structurel][2][$arrayIncludes2[2]][$order[$this->decoupage_structurel][2][$arrayIncludes2[2]]] = $arrayIncludes2[1];
+            //type extension
+            $plugins_elements_totaux_fichiers[1][$this->decoupage_structurel][2][$arrayIncludes2[2]][$order[$this->decoupage_structurel][2][$arrayIncludes2[2]]]=$arrayIncludes2[0];
+            
+            //plugin
+            $plugins_elements_totaux_fichiers[2][$this->decoupage_structurel][2][$arrayIncludes2[2]][$order[$this->decoupage_structurel][2][$arrayIncludes2[2]]]=$arrayIncludes2[2];
+            
+            //sous decoupage
+            //$pluginsSpecificsFiles2[3][$this->decoupage_structurel][2][$arrayIncludes2[2]][$order[$this->decoupage_structurel][2][$arrayIncludes2[2]]]=$arrayIncludes2[0];
+            
+            //ordre
+            $plugins_elements_totaux_fichiers[3][$this->decoupage_structurel][2][$arrayIncludes2[2]][$order[$this->decoupage_structurel][2][$arrayIncludes2[2]]]=$order[$this->decoupage_structurel][2][$arrayIncludes2[2]];
+        }
+        if(!empty($plugins_elements_totaux_fichiers))
+        {
+            return $plugins_elements_totaux_fichiers;
+        }
+    }
 
-    private function elementsPluginFusion()
+    private function elementsPluginFusionDb()
     {
         $pluginId = self::PluginsId();
         $explodePlugin = explode(',',$pluginId);
@@ -194,12 +231,6 @@ class InclusionFichiersSystemePlugins
                 $pluginsTotalElementsFiles[2][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_load;
             }
         }
-        if(empty($pluginsTotalElementsFiles))
-        {
-            $pluginsTotalElementsFiles=null;
-        }
-
-        
 
         if(empty($pluginsTotalElementsFiles))
         {
@@ -207,6 +238,20 @@ class InclusionFichiersSystemePlugins
         }
 
         return $pluginsTotalElementsFiles;
+    }
+    
+    private function elementsPluginFusion($arrayIncludes=false)
+    {
+        $plugins_elements_totaux_fichiers = self::elementsPluginFusionDb();
+        if(is_array($arrayIncludes))
+        {
+            $return = self::elementsPluginSpecifics($arrayIncludes,$plugins_elements_totaux_fichiers);
+        }
+        else
+        {
+            $return = $plugins_elements_totaux_fichiers;
+        }
+        return $return;
     }
 
     private function elementsPluginTrie()

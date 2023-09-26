@@ -105,62 +105,62 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         //en attente
         if($commentsStatus == 1)
         {
-            $return = "<form method=post name=validate class=formDesign>
-                      <input type=submit value=Valider class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+            $return = '<form method="post" name="publish" class="publish formDesign">
+                      <input type="submit" value="Publier" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=delete class=formDesign>
-                      <input type=submit value=Supprimer class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+                      <form method="post" name="delete" class="delete formDesign">
+                      <input type="submit" value="Supprimer" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=report class=formDesign>
-                      <input type=submit value=Signaler class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
-                      </form>";
+                      <form method="post" name="report" class="report formDesign">
+                      <input type="submit" value="Signaler" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
         }
         //validé
         elseif($commentsStatus == 2)
         {
-            $return = "<form method=post name=disable class=formDesign>
-                      <input type=submit value=Désactiver class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+            $return = '<form method="post" name="disable" class="disable formDesign">
+                      <input type="submit" value="Désactiver" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=delete class=formDesign>
-                      <input type=submit value=Supprimer class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+                      <form method="post" name="delete" class="delete formDesign">
+                      <input type="submit" value="Supprimer" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=report class=formDesign>
-                      <input type=submit value=Signaler class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
-                      </form>";
+                      <form method="post" name="report" class="report formDesign">
+                      <input type="submit" value="Signaler" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
         }
         //désactivé
         elseif($commentsStatus == 3)
         {
-            $return = "<form method=post name=reactivate class=formDesign>
-                      <input type=submit value=Réactiver class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+            $return = '<form method="post" name="reactivate" class="reactivate formDesign">
+                      <input type="submit" value="Réactiver" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=delete class=formDesign>
-                      <input type=submit value=Supprimer class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+                      <form method="post" name="delete" class="delete formDesign">
+                      <input type="submit" value="Supprimer" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=report class=formDesign>
-                      <input type=submit value=Signaler class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
-                      </form>";
+                      <form method="post" name="report" class="report formDesign">
+                      <input type="submit" value="Signaler" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
         }
         //signalé
         elseif($commentsStatus == 4)
         {
-            $return = "<form method=post name=validate class=formDesign>
-                      <input type=submit value=Valider class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
+            $return = '<form method="post" name="publish" class="publish formDesign">
+                      <input type="submit" value="Publier" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
                       </form>
-                      <form method=post name=delete class=formDesign>
-                      <input type=submit value=Supprimer class=inputDesign>
-                      <input type=hidden name=commentId value=$commentsId>
-                      </form>";
+                      <form method="post" name="delete" class="delete formDesign">
+                      <input type="submit" value="Supprimer" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
         }
         return $return;
     }

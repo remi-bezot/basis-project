@@ -1,9 +1,7 @@
 <?php
-
 header('content-type: text/html; charset=utf-8');
 
 include $_SERVER['DOCUMENT_ROOT'].'/core/privates/src/php/includes_generales_prive.php';
-$db = PDO2::getInstance();
 
 $blogStaticTranslation = $_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $currentPage = 1;
@@ -16,6 +14,12 @@ if(!empty($_POST['page_courante']))
 }
 $url = $_POST['titre_url'];
 $paysLanguesAbrege = $_POST['langue_pays_abrege'];
+$action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
+
+switch($action)
+{
+    
+}
 
 $commentaires = new Commentaires;
 $commentaires->setUrl($url);
