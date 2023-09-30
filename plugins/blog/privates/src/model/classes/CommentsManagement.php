@@ -100,67 +100,79 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         return $this->FormatageTextes;
     }
     
+    private function buttonCommentsManagementPublish($commentsId)
+    {
+        $button='<form method="post" name="publish" class="publish formDesign">
+                      <input type="submit" value="Publier" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
+        return $button;
+    }
+    
+    private function buttonCommentsManagementDelete($commentsId)
+    {
+        $button='<form method="post" name="delete" class="delete formDesign">
+                      <input type="submit" value="Supprimer" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
+        return $button;
+    }
+    
+    private function buttonCommentsManagementReport($commentsId)
+    {
+        $button='<form method="post" name="report" class="report formDesign">
+                      <input type="submit" value="Signaler" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
+        return $button;
+    }
+    
+    private function buttonCommentsManagementDisable($commentsId)
+    {
+        $button='<form method="post" name="disable" class="disable formDesign">
+                      <input type="submit" value="Désactiver" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
+        return $button;
+    }
+    
+    private function buttonCommentsManagementReactivate($commentsId)
+    {
+        $button='<form method="post" name="reactivate" class="reactivate formDesign">
+                      <input type="submit" value="Réactiver" class="inputDesign">
+                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      </form>';
+        return $button;
+    }
+    
     private function buttonCommentsManagement($commentsStatus,$commentsId)
     {
         //en attente
         if($commentsStatus == 1)
         {
-            $return = '<form method="post" name="publish" class="publish formDesign">
-                      <input type="submit" value="Publier" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="delete" class="delete formDesign">
-                      <input type="submit" value="Supprimer" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="report" class="report formDesign">
-                      <input type="submit" value="Signaler" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>';
+            $return = ''.self::buttonCommentsManagementPublish($commentsId).'
+                      '.self::buttonCommentsManagementDelete($commentsId).'
+                      '.self::buttonCommentsManagementReport($commentsId).'';
         }
         //validé
         elseif($commentsStatus == 2)
         {
-            $return = '<form method="post" name="disable" class="disable formDesign">
-                      <input type="submit" value="Désactiver" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="delete" class="delete formDesign">
-                      <input type="submit" value="Supprimer" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="report" class="report formDesign">
-                      <input type="submit" value="Signaler" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>';
+            $return = ''.self::buttonCommentsManagementDisable($commentsId).'
+                      '.self::buttonCommentsManagementDelete($commentsId).'
+                      '.self::buttonCommentsManagementReport($commentsId).'';
         }
         //désactivé
         elseif($commentsStatus == 3)
         {
-            $return = '<form method="post" name="reactivate" class="reactivate formDesign">
-                      <input type="submit" value="Réactiver" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="delete" class="delete formDesign">
-                      <input type="submit" value="Supprimer" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="report" class="report formDesign">
-                      <input type="submit" value="Signaler" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>';
+            $return = ''.self::buttonCommentsManagementReactivate($commentsId).'
+                      '.self::buttonCommentsManagementDelete($commentsId).'
+                      '.self::buttonCommentsManagementReport($commentsId).'';
         }
         //signalé
         elseif($commentsStatus == 4)
         {
-            $return = '<form method="post" name="publish" class="publish formDesign">
-                      <input type="submit" value="Publier" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>
-                      <form method="post" name="delete" class="delete formDesign">
-                      <input type="submit" value="Supprimer" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
-                      </form>';
+            $return = ''.self::buttonCommentsManagementPublish($commentsId).'
+                      '.self::buttonCommentsManagementDelete($commentsId).'';
         }
         return $return;
     }
