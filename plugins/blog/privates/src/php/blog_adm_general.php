@@ -503,18 +503,7 @@ switch($action)
                 [
                     ["3","plugins/blog/privates/src/js/commentsManagement.php","2"]
                 ];
-
-        echo'Afficher les commentaires<br/>
-            En attente de validation<br/>
-            Validés<br/>
-            Supprimés<br/>
-            Signalés<br/>';
-        $commentsStatus = 1;
-        $currentPage=1;
-        $commentsManagementView = new Plugins\blog\privates\views\CommentsManagementView;
-        $commentsManagementView->setCommentsStatus($commentsStatus);
-        $commentsManagementView->setCurrentPage($currentPage);
-        $commentsManagementView->showCommentsManagement();
+        echo'<div class="comments"></div>';
         
     break;
 

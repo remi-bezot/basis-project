@@ -5,7 +5,7 @@ namespace Plugins\blog\privates\src\model\classes ;
 
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\privates\src\model\interfaces\BlogInterface
 {
-    use \Core\privates\src\model\traits\FormManagementContent;
+    use \Core\privates\src\model\traits\FormManagementContentTrait;
 
     private $BlogManager;
     private $FormatageTextes;

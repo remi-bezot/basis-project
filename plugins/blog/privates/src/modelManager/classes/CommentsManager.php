@@ -27,6 +27,7 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
     private $oldUrl;
     private $publicationStatus;
     private $countryLanguageAbbreviated;
+    private $currentPage;
     //fin variables setters getters
 
     private static $articlesBlogCommentairesManagerPrepare;
@@ -35,6 +36,11 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
     private static $gestionArticlesTraductionBlogAdminManagerPrepare;
 
     private int $canonical = 1;
+    
+    public function setCurrentPage($currentPage)
+    {
+        $this->currentPage=$currentPage;
+    }
 
     private function setGestionUrlTitre(GestionUrlTitreInterface $titleUrlManagement)
     {
@@ -114,12 +120,12 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
     }
     //fin setters
 
-    private function commentsManagementManagerPrepare($numberShow,$currentPage)
+    private function commentsManagementManagerPrepare($numberShow)
     {
         if(empty(self::$articlesBlogCommentairesManagerPrepare))
         {
-            $begin=self::valueBegin($numberShow,$currentPage);
-            $end=self::valueEnd($numberShow,$currentPage);
+            $begin=self::valueBegin($numberShow,$this->currentPage);
+            $end=self::valueEnd($numberShow,$this->currentPage);
             self::$articlesBlogCommentairesManagerPrepare = self::getDbInstance()->prepare("SELECT
             blog_messages_commentaires_commentaire,blog_messages_commentaires_id,blog_messages_commentaires_pseudo,
             (SELECT COUNT(DISTINCT blog_messages_commentaires_id) FROM blog_messages_commentaires
@@ -138,9 +144,9 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
             return self::$articlesBlogCommentairesManagerPrepare;
     }
 
-    public function commentsManagementManager($commentsStatus,$numberShow,$currentPage)
+    public function commentsManagementManager($commentsStatus,$numberShow)
     {
-        $articlesBlogCommentairesManagerPrepare=self::commentsManagementManagerPrepare($numberShow,$currentPage);
+        $articlesBlogCommentairesManagerPrepare=self::commentsManagementManagerPrepare($numberShow);
 
         $attributes = array(
             'blog_messages_commentaires_etat'=>$commentsStatus

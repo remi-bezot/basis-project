@@ -1,48 +1,124 @@
 <script>
+    function clicPublish()
+    {
+        $('.publish').on("click", function (e)
+        {
+            e.preventDefault();
+            var datas = $(this).serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: "plugins/blog/privates/src/ajax/commentsManagement.php",
+                dataType: 'json', // JSON
+                data: datas
+            }).done(function (arg)
+            {
+                $('.comments').html(arg); // affichage des résultats dans le bloc
+                functionscallBack();
+            });
+        });
+    }
+
+    function clicDelete()
+    {
+        $('.delete').on("click", function (e)
+        {
+            e.preventDefault();
+            var datas = $(this).serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: "plugins/blog/privates/src/ajax/commentsManagement.php",
+                dataType: 'json', // JSON
+                data: datas
+            }).done(function (arg)
+            {
+                $('.comments').html(arg); // affichage des résultats dans le bloc
+                functionscallBack();
+            });
+        });
+    }
+    
+    function clicReport()
+    {
+        $('.report').on("click", function (e)
+        {
+            e.preventDefault();
+            var datas = $(this).serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: "plugins/blog/privates/src/ajax/commentsManagement.php",
+                dataType: 'json', // JSON
+                data: datas
+            }).done(function (arg)
+            {
+                $('.comments').html(arg); // affichage des résultats dans le bloc
+                functionscallBack();
+            });
+        });
+    }
+    
+    function clicDisable()
+    {
+        $('.disable').on("click", function (e)
+        {
+            e.preventDefault();
+            var datas = $(this).serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: "plugins/blog/privates/src/ajax/commentsManagement.php",
+                dataType: 'json', // JSON
+                data: datas
+            }).done(function (arg)
+            {
+                $('.comments').html(arg); // affichage des résultats dans le bloc
+                functionscallBack();
+            });
+        });
+    }
+    
+    function clicReactivate()
+    {
+        $('.reactivate').on("click", function (e)
+        {
+            e.preventDefault();
+            var datas = $(this).serialize();
+
+            $.ajax({
+                type: 'POST',
+                url: "plugins/blog/privates/src/ajax/commentsManagement.php",
+                dataType: 'json', // JSON
+                data: datas
+            }).done(function (arg)
+            {
+                $('.comments').html(arg); // affichage des résultats dans le bloc
+                functionscallBack();
+            });
+        });
+    }
+
+    function functionscallBack()
+    {
+        clicPublish();
+        clicDelete();
+        clicReport();
+        clicDisable();
+        clicReactivate();
+        clic_lien_num("plugins/blog/privates/src/ajax/commentsManagement.php");
+    }
+
 $(document).ready(function (e)
 {
-    clic_lien_num();
-    
-    $('.publish').on("click", function (e)
-    {
-	e.preventDefault();
-        var commentId = $(this).children(".commentId").val();
-        
-        $.ajax({
+    $.ajax({
             type: 'POST',
-            url: "plugins/blog/privates/src/ajax/aj_recherche_lien_blog2.php",
+            url: "plugins/blog/privates/src/ajax/commentsManagement.php",
             dataType: 'json', // JSON
-            data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante='+page_courante+'&titre_url='+titre_url+'&nb_titre='+nb_titre+'&plugin_id='+plugin_id,
 	}).done(function (arg)
 	{
-            $('.affichage_message_blog').html(arg); // affichage des résultats dans le bloc
-
+            $('.comments').html(arg); // affichage des résultats dans le bloc
+            functionscallBack();
 	});
-
-    });
-    
-    $('.delete').on("click", function (e)
-    {
-	e.preventDefault();
-        var commentId = $(this).children(".commentId").val();
-    });
-    
-    $('.report').on("click", function (e)
-    {
-	e.preventDefault();
-        var commentId = $(this).children(".commentId").val();
-    });
-    
-    $('.disable').on("click", function (e)
-    {
-	e.preventDefault();
-        var commentId = $(this).children(".commentId").val();
-    });
-    
-    $('.reactivate').on("click", function (e)
-    {
-	e.preventDefault();
-        var commentId = $(this).children(".commentId").val();
-    });
 });
 </script>

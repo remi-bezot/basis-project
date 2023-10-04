@@ -45,15 +45,16 @@ class CommentsManagementView
     
     private function commentsManagementDatas()
     {
-        return self::commentsManagementAllocation()->commentsManagementDatas($this->commentsStatus,$this->currentPage);
+        $commentsManagementAllocation=self::commentsManagementAllocation();
+        $commentsManagementAllocation->setCurrentPage($this->currentPage);
+        return $commentsManagementAllocation->commentsManagementDatas($this->commentsStatus);
     }
     
     public function showCommentsManagement()
     {
         $commentsManagementDatas=self::commentsManagementDatas();
 
-            //echo $datas[''];
-            echo"$commentsManagementDatas";
+            return $commentsManagementDatas;
         
     }
 }

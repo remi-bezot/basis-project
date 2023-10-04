@@ -1,7 +1,7 @@
 <script>
 var plugin_id = <?php echo json_encode($pluginId); ?>;
 
-function clic_lien_num(langue_pays_abrege,titre_url)
+function clic_lien_num(url)
 {
     var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
@@ -14,21 +14,19 @@ function clic_lien_num(langue_pays_abrege,titre_url)
 
 	$.ajax({
             type: 'POST',
-            url: "plugins/blog/privates/src/ajax/aj_recherche_lien_blog2.php",
+            url: url,
             dataType: 'json', // JSON
             data: 'langue_pays_abrege='+langue_pays_abrege+'&page_courante='+page_courante+'&titre_url='+titre_url+'&nb_titre='+nb_titre+'&plugin_id='+plugin_id,
 	}).done(function (arg)
 	{
             $('.affichage_message_blog').html(arg); // affichage des résultats dans le bloc
 
-            clic_lien_num(langue_pays_abrege,titre_url);
-            clic_mot_categorie(langue_pays_abrege, titre_url);
-            clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+            functionsCallBack();
 	});
     });
 }
 
-function clic_mot_categorie(langue_pays_abrege,titre_url)
+function clic_mot_categorie()
 {
     $(document).ready(function (e)
     {
@@ -63,9 +61,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 		{
                     $('.affichage_message_blog').html(arg); // affichage des résultats dans le bloc
 
-                    clic_lien_num(langue_pays_abrege,titre_url);
-                    clic_mot_categorie(langue_pays_abrege,titre_url);
-                    clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+                    functionsCallBack();
 		});
             });
 	});
@@ -96,9 +92,7 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
 		{
                     $('.affichage_message_blog').html(arg); // affichage des résultats dans le bloc
 
-                    clic_lien_num(langue_pays_abrege,titre_url);
-                    clic_mot_categorie(langue_pays_abrege,titre_url);
-                    clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+                    cfunctionsCallBack();
 		});
             });
 	});
@@ -116,14 +110,13 @@ function clic_mot_categorie(langue_pays_abrege,titre_url)
             }).done(function (arg)
             {
 		$('.affichage_menu').html(arg); // affichage des résultats dans le bloc
-		clic_lien_num(langue_pays_abrege,titre_url);
-		clic_mot_categorie(langue_pays_abrege,titre_url);
+		functionsCallBack();
             });
 	});
     });
 }
 
-function clic_lien_num_commentaires(langue_pays_abrege,titre_url)
+function clic_lien_num_commentaires()
 {
     var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
@@ -143,14 +136,12 @@ function clic_lien_num_commentaires(langue_pays_abrege,titre_url)
 	{
             $('.class_commentaires').html(arg); // affichage des résultats dans le bloc
 
-            clic_lien_num(langue_pays_abrege,titre_url);
-            clic_mot_categorie(langue_pays_abrege, titre_url);
-            clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+            functionsCallBack();
 	});
     });
 }
 
-function afficherCommentaires(langue_pays_abrege,titre_url)
+function afficherCommentaires()
 {
     var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
@@ -165,9 +156,7 @@ function afficherCommentaires(langue_pays_abrege,titre_url)
     {
 	$('.class_commentaires').html(arg); // affichage des résultats dans le bloc
 
-	clic_lien_num(langue_pays_abrege,titre_url);
-	clic_mot_categorie(langue_pays_abrege, titre_url);
-	clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+	functionsCallBack();
     });
 }
 
@@ -209,14 +198,12 @@ $(document).ready(function (e)
         {
             $('.affichage_message_blog').html(arg); // affichage des résultats dans le bloc
 
-            clic_lien_num(langue_pays_abrege, titre_url);
-            clic_mot_categorie(langue_pays_abrege, titre_url);
+            functionsCallBackAll();
             var session = 1;
 		
             if(nb_titre > 1)
             {
-                afficherCommentaires(langue_pays_abrege, titre_url);
-                clic_lien_num_commentaires(langue_pays_abrege, titre_url);
+                functionsCallBackComments();
 
                 if(session == 1)
                 {
@@ -239,4 +226,22 @@ $(document).ready(function (e)
         });
     });
 });
+
+function functionsCallBackAll()
+{
+    clic_lien_num("plugins/blog/privates/src/ajax/aj_recherche_lien_blog2.php");
+    clic_mot_categorie();
+}
+
+function functionsCallBack()
+{
+    functionsCallBackAll();
+    clic_lien_num_commentaires();
+}
+
+function functionsCallBackComments()
+{
+    afficherCommentaires();
+    clic_lien_num_commentaires();
+}
 </script>

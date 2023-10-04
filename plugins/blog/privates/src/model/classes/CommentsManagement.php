@@ -23,6 +23,7 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
     private $group;
     private $countryLanguageAbbreviated;
     private $root;
+    private $currentPage;
     
     private $numberShow=2;
 
@@ -71,6 +72,11 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
     {
         $this->root=$root;
     }
+    
+    public function setCurrentPage($currentPage)
+    {
+        $this->currentPage=$currentPage;
+    }
     //fin setters
 
     public function getLanguePaysAbrege()
@@ -89,9 +95,11 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         return self::commentsManager(new \Plugins\blog\privates\src\modelManager\classes\CommentsManager);
     }
 
-    public function commentsManagementManager($commentsStatus,$currentPage)
+    public function commentsManagementManager($commentsStatus)
     {
-        return self::commentsManagerAllocation()->commentsManagementManager($commentsStatus,$this->numberShow,$currentPage);
+        $commentsManagerAllocation=self::commentsManagerAllocation();
+        $commentsManagerAllocation->setCurrentPage($this->currentPage);
+        return $commentsManagerAllocation->commentsManagementManager($commentsStatus,$this->numberShow);
     }
 
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
@@ -105,6 +113,8 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         $button='<form method="post" name="publish" class="publish formDesign">
                       <input type="submit" value="Publier" class="inputDesign">
                       <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="action" name="action" value="publish">
+                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
                       </form>';
         return $button;
     }
@@ -114,6 +124,8 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         $button='<form method="post" name="delete" class="delete formDesign">
                       <input type="submit" value="Supprimer" class="inputDesign">
                       <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="action" name="action" value="delete">
+                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
                       </form>';
         return $button;
     }
@@ -123,6 +135,8 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         $button='<form method="post" name="report" class="report formDesign">
                       <input type="submit" value="Signaler" class="inputDesign">
                       <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="action" name="action" value="report">
+                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
                       </form>';
         return $button;
     }
@@ -132,6 +146,8 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         $button='<form method="post" name="disable" class="disable formDesign">
                       <input type="submit" value="Désactiver" class="inputDesign">
                       <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="action" name="action" value="disable">
+                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
                       </form>';
         return $button;
     }
@@ -141,6 +157,8 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         $button='<form method="post" name="reactivate" class="reactivate formDesign">
                       <input type="submit" value="Réactiver" class="inputDesign">
                       <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="action" name="action" value="reactivate">
+                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
                       </form>';
         return $button;
     }
@@ -177,10 +195,11 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
         return $return;
     }
 
-    public function commentsManagementDatas($commentsStatus,$currentPage)
+    public function commentsManagementDatas($commentsStatus)
     {
-        $commentsManagementManager = self::commentsManagementManager($commentsStatus,$currentPage);
+        $commentsManagementManager = self::commentsManagementManager($commentsStatus);
         $return='';
+        $nb=0;
         
         foreach($commentsManagementManager as $datas)
         {
@@ -190,7 +209,7 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
             $return.="<div class=commentsContent>$button <br/><span class=commentsNicknameTitle>Pseudo</span> :<br/> <span class=commentsNickname>$datas->blog_messages_commentaires_pseudo</span> <p class=commentsMessage>Commentaire :<br/>$datas->blog_messages_commentaires_commentaire</p></div>";
         }
 
-        $return .= self::numberPages($currentPage,$nb);
+        $return .= self::numberPages($this->currentPage,$nb);
         return $return;
     }
 }
