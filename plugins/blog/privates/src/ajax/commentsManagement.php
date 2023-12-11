@@ -16,36 +16,52 @@ else
 {
     $currentPage = $_POST['currentPage'];
 }
-$commentsStatus = 1;
+if(!empty($_POST['commentId']))
+{
+    $commentId = $_POST['commentId'];
+}
+else
+{
+    $commentId = null;
+}
+$commentStatus = 1;
 
 switch($action)
 {
     case "publish":
         
-        $retour_encode.="p";
+        $CommentsManager = new Plugins\blog\privates\views\CommentsManagementView;
+        $CommentsManager->setCommentStatus($commentStatus);
+        $CommentsManager->setCommentId($commentId);
+        $retour_encode=$CommentsManager->showCommentsManagementUpdate();
+        //function update status db
         
     break;
 
     case "delete":
         
+        //function delete db
         $retour_encode.="d";
         
     break;
 
     case "report":
         
+        //function update status db
         $retour_encode="p";
         
     break;
 
     case "disable":
         
+        //function update status db
         $retour_encode="p";
         
     break;
 
     case "reactivate":
         
+        //function update status db
         $retour_encode="p";
         
     break;
@@ -65,8 +81,8 @@ if(!empty($_POST['page_courante']))
     break;
 }
 $commentsManagementView = new Plugins\blog\privates\views\CommentsManagementView;
-        $commentsManagementView->setCommentsStatus($commentsStatus);
-        $commentsManagementView->setCurrentPage($currentPage);
-        $retour_encode.=$commentsManagementView->showCommentsManagement();
+$commentsManagementView->setCommentStatus($commentStatus);
+$commentsManagementView->setCurrentPage($currentPage);
+$retour_encode.=$commentsManagementView->showCommentsManagement();
 
 echo json_encode($retour_encode);

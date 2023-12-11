@@ -15,7 +15,8 @@ class CommentsManagementView
     protected $currentPage;
     protected $countryLanguageAbbreviated;
     protected int $numberShow = 2;
-    private $commentsStatus;
+    private $commentStatus;
+    private $commentId;
 
     public function setCurrentPage($currentPage)
     {
@@ -27,9 +28,14 @@ class CommentsManagementView
         $this->traductionStatiqueBlog = $traductionStatiqueBlog;
     }
     
-    public function setCommentsStatus($commentsStatus)
+    public function setCommentStatus($commentStatus)
     {
-        $this->commentsStatus = $commentsStatus;
+        $this->commentStatus = $commentStatus;
+    }
+    
+    public function setCommentId($commentId)
+    {
+        $this->commentId=$commentId;
     }
 
     private function commentsManagement(\Plugins\blog\privates\src\model\interfaces\CommentsManagementInterface $CommentsManagement)
@@ -47,7 +53,8 @@ class CommentsManagementView
     {
         $commentsManagementAllocation=self::commentsManagementAllocation();
         $commentsManagementAllocation->setCurrentPage($this->currentPage);
-        return $commentsManagementAllocation->commentsManagementDatas($this->commentsStatus);
+        $commentsManagementAllocation->setCommentStatus($this->commentStatus);
+        return $commentsManagementAllocation->commentsManagementDatas();
     }
     
     public function showCommentsManagement()
@@ -55,6 +62,27 @@ class CommentsManagementView
         $commentsManagementDatas=self::commentsManagementDatas();
 
             return $commentsManagementDatas;
-        
+    }
+    
+    private function commentsManagementUpdate()
+    {
+        $commentsManagementAllocation=self::commentsManagementAllocation();
+        $commentsManagementAllocation->setCommentId($this->commentId);
+        $commentsManagementAllocation->setCommentStatus($this->commentStatus);
+        return $commentsManagementAllocation->commentsManagementUpdate();
+    }
+    
+    public function showCommentsManagementUpdate()
+    {
+        $count=self::commentsManagementUpdate();
+        if($count>=1)
+        {
+            $return="Mise à jour effectuée avec succès";
+        }
+        else
+        {
+            $return="Echec de la mise à jour";
+        }
+        return $return;
     }
 }

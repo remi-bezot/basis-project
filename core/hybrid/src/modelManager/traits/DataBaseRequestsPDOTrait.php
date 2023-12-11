@@ -49,19 +49,15 @@ trait DataBaseRequestsPDOTrait
 
     public function execute($statement,$attributes=null,$countSimple=null)
     {
-        
         [$datas,$count]=self::executeRowCount($statement,$attributes,$countSimple);
         unset($count);
         return $datas;
-
     }
     
     public function rowCount($statement,$attributes=null,$countSimple=null)
     {
-        
         [$datas,$count]=self::executeRowCount($statement,$attributes,$countSimple);
         unset($datas);
         return $count;
-         
     }
 }

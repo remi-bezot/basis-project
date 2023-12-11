@@ -28,9 +28,12 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
     private $publicationStatus;
     private $countryLanguageAbbreviated;
     private $currentPage;
+    private $commentStatus;
+    private $commentId;
     //fin variables setters getters
 
     private static $articlesBlogCommentairesManagerPrepare;
+    private static $commentsManagementManagerUpdatePrepare;
     private static $articlesBlogAdminManagerPrepare;
     private static $gestionArticlesBlogAdminManagerPrepare;
     private static $gestionArticlesTraductionBlogAdminManagerPrepare;
@@ -118,6 +121,16 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
+    
+    public function setCommentStatus($commentStatus)
+    {
+        $this->commentStatus=$commentStatus;
+    }
+    
+    public function setCommentId($commentId)
+    {
+        $this->commentId=$commentId;
+    }
     //fin setters
 
     private function commentsManagementManagerPrepare($numberShow)
@@ -144,15 +157,40 @@ class CommentsManager implements \Plugins\blog\privates\src\modelManager\interfa
             return self::$articlesBlogCommentairesManagerPrepare;
     }
 
-    public function commentsManagementManager($commentsStatus,$numberShow)
+    public function commentsManagementManager($numberShow)
     {
         $articlesBlogCommentairesManagerPrepare=self::commentsManagementManagerPrepare($numberShow);
 
         $attributes = array(
-            'blog_messages_commentaires_etat'=>$commentsStatus
+            'blog_messages_commentaires_etat'=>$this->commentStatus
             );
         $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
         return $articlesBlogCommentairesManager;
+    }
+    
+    private function commentsManagementManagerUpdatePrepare()
+    {
+        if(empty(self::$commentsManagementManagerUpdatePrepare))
+        {
+            self::$commentsManagementManagerUpdatePrepare = self::getDbInstance()->prepare("UPDATE blog_messages_commentaires
+                SET blog_messages_commentaires_etat=:blog_messages_commentaires_etat
+                WHERE blog_messages_commentaires_id = :blog_messages_commentaires_id
+            ");
+        }
+            return self::$commentsManagementManagerUpdatePrepare;
+    }
+
+    public function commentsManagementManagerUpdate()
+    {
+        $commentsManagementManagerUpdatePrepare=self::commentsManagementManagerUpdatePrepare();
+
+        $attributes = array(
+            'blog_messages_commentaires_etat'=>$this->commentStatus,
+            'blog_messages_commentaires_id'=>$this->commentId
+            );
+        //$commentsManagementManagerUpdate = self::execute($commentsManagementManagerUpdatePrepare,$attributes);
+        $count=self::rowCount($commentsManagementManagerUpdatePrepare,$attributes);
+        return $count;
     }
 }
