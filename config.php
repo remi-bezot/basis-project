@@ -1,7 +1,7 @@
 <?php
 
 // Identifiants pour la base de données. Nécessaires a PDO2.
-define('SQL_DSN',      'mysql:dbname=amacvpasas;host=localhost');
+define('SQL_DSN',      'mysql:dbname=jeu_v6;host=localhost');
 define('SQL_USERNAME', 'root');
 define('SQL_PASSWORD', '');
 
