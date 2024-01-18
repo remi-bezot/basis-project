@@ -90,7 +90,7 @@ class MetaData
         if(!empty($currentUrl))
         {
             $redirect = header("Status: 301 Moved Permanently", false, 301);
-            $redirect .= header("Location: http://cmsv2/fr-FR/$urlActivate");
+            $redirect .= header("Location: http://jeuv1/fr-FR/$urlActivate");
 //$ok .= exit();
         }
         else

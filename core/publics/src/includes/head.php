@@ -118,6 +118,7 @@ use \Core\publics\src\model\classes\MetaData ;
         echo $bots;
         unset($bots);
 ?>
+        
         <link rel="icon" type="image/x-icon" href="core/allFiles/pictures/amacvpav6.ico" />
         <script src="core/publics/src/js/menu.js"></script>
     </head>
