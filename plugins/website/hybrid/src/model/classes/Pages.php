@@ -1,30 +1,30 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\website\hybrid\src\model\classes ;
+namespace Plugins\website\hybrid\src\model\classes;
 
-use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface ;
-use \Plugins\website\hybrid\src\modelManager\classes\PagesManager ;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
-use \Core\publics\src\model\classes\FormatageTextes ;
-use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
-use \Core\hybrid\src\model\classes\GestionBbCode ;
-use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
+use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface;
+use \Plugins\website\hybrid\src\modelManager\classes\PagesManager;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait;
+use \Core\publics\src\model\interfaces\FormatingTextInterface;
+use \Core\publics\src\model\classes\FormatingText;
+use \Core\hybrid\src\model\interfaces\ManagementBbCodeInterface;
+use \Core\hybrid\src\model\classes\ManagementBbCode;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait;
 
 class Pages
 {
-    use CountryLanguageTrait,NumberingManagementTrait;
-
+    use CountryLanguageTrait;
+    use NumberingManagementTrait;
+    
     private $pagesManager;
-    private $FormatageTextes;
+    private $FormatingText;
     private $GestionBbCode;
-
     private static $GetGestionBbCode;
-
     protected $numberPages;
-    protected $suivant_lien='';
-    protected $precedent_lien='';
+    protected $suivant_lien = '';
+    protected $precedent_lien = '';
     protected $titre_url;
     protected $langageCountryAbbreviated;
     protected int $precedent;
@@ -46,98 +46,99 @@ class Pages
 
     public function __construct()
     {
+        
     }
-    
+
     //debut setters
     public function setSuivantLien($suivant_lien)
     {
-        $this->suivant_lien=$suivant_lien;
+        $this->suivant_lien = $suivant_lien;
     }
 
     public function setPrecedent($precedent)
     {
-        $this->precedent=$precedent;
+        $this->precedent = $precedent;
     }
 
     public function setSuivant($suivant)
     {
-        $this->suivant=$suivant;
+        $this->suivant = $suivant;
     }
 
     public function setUrlTitle($titre_url)
     {
-        $this->titre_url=$titre_url;
+        $this->titre_url = $titre_url;
     }
 
     public function setCountryLanguageAbbreviated($langageCountryAbbreviated)
     {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
+        $this->langageCountryAbbreviated = $langageCountryAbbreviated;
     }
 
     public function setPagesId($pagesId)
     {
-        $this->pagesId=$pagesId;
+        $this->pagesId = $pagesId;
     }
 
     public function setDonneesStructureId($donneesStructureId)
     {
-        $this->donneesStructureId=$donneesStructureId;
+        $this->donneesStructureId = $donneesStructureId;
     }
 
     public function setPluginId($pluginId)
     {
-        $this->pluginId=$pluginId;
+        $this->pluginId = $pluginId;
     }
 
     public function setAction($action)
     {
-        $this->action=$action;
+        $this->action = $action;
     }
 
     public function setSousAction($sousAction)
     {
-        $this->sousAction=$sousAction;
+        $this->sousAction = $sousAction;
     }
 
     public function setPost($post)
     {
-        $this->post=$post;
+        $this->post = $post;
     }
 
     public function setRacine($racine)
     {
-        $this->racine=$racine;
+        $this->racine = $racine;
     }
-    
+
     public function setGroup($group)
     {
-        $this->group=$group;
+        $this->group = $group;
     }
-    
+
     public function setBegin($debut)
     {
-        $this->debut=$debut;
+        $this->debut = $debut;
     }
 
     public function setEnd($end)
     {
-        $this->end=$end;
+        $this->end = $end;
     }
 
     public function setCategorie($categorie)
     {
-        $this->categorie=$categorie;
+        $this->categorie = $categorie;
     }
-    //fin setters
 
+    //fin setters
     public function setCurrentPage($currentPage)
     {
-        $this->currentPage=$currentPage;
+        $this->currentPage = $currentPage;
     }
 
     public function setPagesManager(PagesManagerInterface $pagesManager)
     {
-        $this->pagesManager=$pagesManager;
+        $this->pagesManager = $pagesManager;
         return $this->pagesManager;
     }
 
@@ -148,56 +149,55 @@ class Pages
 
     public function setExtraitPages()
     {
-        return $this->getPagesManager()->extraitPagesManager($this->langageCountryAbbreviated);
+        return self::getPagesManager()->extraitPagesManager($this->langageCountryAbbreviated);
     }
 
     public function setPages()
     {
-        return $this->getPagesManager()->pagesManager();
+        return self::getPagesManager()->pagesManager();
     }
 
     public function setPagesAdmin()
     {
-        return $this->getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated,$this->pluginId);
+        return self::getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated, $this->pluginId);
     }
 
     public function setGestionPagesAdmin()
     {
-        return $this->getPagesManager()->gestionPagesAdminManager($this->pagesId);
+        return self::getPagesManager()->gestionPagesAdminManager($this->pagesId);
     }
-    
+
     public function setGestionArticlesTraductionBlogAdmin()
     {
-        return $this->getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
+        return self::getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
     }
 
-    public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
+    private function formatingText(FormatingTextInterface $FormatingText)
     {
-        $this->FormatageTextes=$FormatageTextes;
-        return $this->FormatageTextes;
+        $this->FormatingText = $FormatingText;
+        return $this->FormatingText;
     }
 
-    public function getFormatageTextes()
+    public function formatingTextAllocation()
     {
-        return $this->setFormatageTextes(new FormatageTextes);
+        return $this->formatingText(new FormatingText);
     }
 
     public function ajoutCode($texte)
     {
-        return $this->getFormatageTextes()->traitementAjoutCode($texte);
+        return $this->formatingTextAllocation()->traitementAjoutCode($texte);
     }
 
-    public function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
+    public function setGestionBbCode(ManagementBbCodeInterface $GestionBbCode)
     {
-        $this->GestionBbCode=$GestionBbCode;
+        $this->GestionBbCode = $GestionBbCode;
         return $this->GestionBbCode;
     }
 
     public function getGestionBbCode()
     {
-        if(empty(self::$GetGestionBbCode))
-        {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
+        if (empty(self::$GetGestionBbCode)) {
+            self::$GetGestionBbCode = $this->setGestionBbCode(new ManagementBbCode);
         }
         return self::$GetGestionBbCode;
     }
@@ -207,10 +207,10 @@ class Pages
         return $this->getGestionBbCode()->code($texte);
     }
 
-    protected function bbcode_include($formulaire,$champsReception)
+    protected function bbcode_include($formulaire, $champsReception)
     {
-        $langueAbrege=self::CountryLanguageAbbreviated();
-        return $this->getGestionBbCode()->bbcode_include($langueAbrege,$formulaire,$champsReception,$this->racine);
+        $langueAbrege = self::CountryLanguageAbbreviated();
+        return $this->getGestionBbCode()->bbcodeInclude($langueAbrege, $formulaire, $champsReception, $this->racine);
     }
 
     public function setTraductionStatiquePages($traductionStatique)

@@ -1,11 +1,12 @@
 <?php
+
 declare(strict_types=1);
-namespace Plugins\website\publics\views ;
 
-use \Plugins\website\hybrid\views\PagesViews ;
+namespace Plugins\website\publics\views;
 
-use \Plugins\website\publics\src\model\interfaces\PagesInterface ;
-use \Plugins\website\publics\src\model\classes\PagesPublic ;
+use \Plugins\website\hybrid\views\PagesViews;
+use \Plugins\website\publics\src\model\interfaces\PagesInterface;
+use \Plugins\website\publics\src\model\classes\PagesPublic;
 
 class PagesViewsPublic extends PagesViews
 {
@@ -13,7 +14,7 @@ class PagesViewsPublic extends PagesViews
 
     public function PagesPublicInterface(PagesInterface $pagesPublic)
     {
-        $this->pagesPublic=$pagesPublic;
+        $this->pagesPublic = $pagesPublic;
         return $this->pagesPublic;
     }
 
@@ -24,31 +25,31 @@ class PagesViewsPublic extends PagesViews
 
     public function showHomePagesPages()
     {
-        $blog=self::PagesPublic();
+        $blog = self::PagesPublic();
         //$blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->showHomePagesBlog();
     }
-    
+
     public function pages()
     {
-        $blog=self::PagesPublic();
+        $blog = self::PagesPublic();
         //$blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->pages();
     }
 
     public function showHomePages()
     {
-        $return ='<div id = "corps_page"><article>';
-        $return.=self::showHomePagesPages();
-        $return .='</article></div>';
+        $return = '<div id = "corps_page"><article>';
+        $return .= self::showHomePagesPages();
+        $return .= '</article></div>';
         return $return;
     }
-    
+
     public function showPages()
     {
-        $return ='<div id = "corps_page"><article>';
-        $return.=self::pages();
-        $return .='</article></div>';
+        $return = '<div id = "corps_page"><article>';
+        $return .= self::pages();
+        $return .= '</article></div>';
         return $return;
     }
 
@@ -61,5 +62,4 @@ class PagesViewsPublic extends PagesViews
     {
         return self::afficherArticlesBlogCommentaires();
     }
-    
 }

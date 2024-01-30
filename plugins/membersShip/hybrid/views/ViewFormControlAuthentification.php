@@ -1,15 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\membersShip\hybrid\views ;
+namespace Plugins\membersShip\hybrid\views;
 
-use \Plugins\membersShip\hybrid\src\model\AuthentificationInterface ;
-use \Plugins\membersShip\hybrid\src\model\Authentification ;
+use \Plugins\membersShip\hybrid\src\model\AuthentificationInterface;
+use \Plugins\membersShip\hybrid\src\model\Authentification;
 
 class ViewFormControlAuthentification
 {
     private $authentification;
-
     private $langue_pays_abrege;
     private $group;
     private $firstName;
@@ -25,94 +25,94 @@ class ViewFormControlAuthentification
 
     public function setCountryLanguageAbbreviated($langue_pays_abrege)
     {
-        $this->langue_pays_abrege=$langue_pays_abrege;
+        $this->langue_pays_abrege = $langue_pays_abrege;
     }
 
     public function setPluginId($pluginId)
     {
-        $this->pluginId=$pluginId;
+        $this->pluginId = $pluginId;
     }
 
     public function setAction($action)
     {
-        $this->action=$action;
+        $this->action = $action;
     }
 
     public function setSousAction($sousAction)
     {
-        $this->sousAction=$sousAction;
+        $this->sousAction = $sousAction;
     }
 
     public function setPost($post)
     {
-        $this->post=$post;
+        $this->post = $post;
     }
 
     public function setRacine($racine)
     {
-        $this->racine=$racine;
+        $this->racine = $racine;
     }
-    
+
     public function setGroup($group)
     {
-        $this->group=$group;
+        $this->group = $group;
     }
-    
+
     public function setFirstName($firstName)
     {
-        $this->firstName=$firstName;
+        $this->firstName = $firstName;
     }
-    
+
     public function setLastName($lastName)
     {
-        $this->lastName=$lastName;
+        $this->lastName = $lastName;
     }
-    
+
     public function setEmail($email)
     {
-        $this->email=$email;
+        $this->email = $email;
     }
-    
+
     public function setNickname($nickname)
     {
-        $this->nickname=$nickname;
+        $this->nickname = $nickname;
     }
-    
+
     public function setPassword($password)
     {
-        $this->password=$password;
+        $this->password = $password;
     }
-    
+
     public function setPasswordConfirm($passwordConfirm)
     {
-        $this->passwordConfirm=$passwordConfirm;
+        $this->passwordConfirm = $passwordConfirm;
     }
-    
+
     public function setAdress1($adress1)
     {
-        $this->adress1=$adress1;
+        $this->adress1 = $adress1;
     }
 
     public function setAdress2($adress2)
     {
-        $this->adress2=$adress2;
+        $this->adress2 = $adress2;
     }
 
     public function setAdress3($adress3)
     {
-        $this->adress3=$adress3;
+        $this->adress3 = $adress3;
     }
 
     //fin setters
-    
+
     protected function authentification(AuthentificationInterface $authentification)
     {
-        $this->authentification=$authentification;
+        $this->authentification = $authentification;
         return $this->authentification;
     }
 
     protected function authentificationAffectation()
     {
-       return self::authentification(new Authentification);
+        return self::authentification(new Authentification);
     }
 }

@@ -1,6 +1,8 @@
 <?php
-namespace Core\publics\src\model\interfaces ;
+
+namespace Core\publics\src\model\interfaces;
 
 interface MenuInterface
-{   
+{
+    
 }

@@ -41,7 +41,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         return $this->titleUrlManagement;
     }
 
-    protected function getGestionUrlTitre()
+    protected function managementUrlTitleAssignment()
     {
         return self::setGestionUrlTitre(new GestionUrlTitre);
     }

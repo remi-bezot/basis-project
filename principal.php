@@ -1,81 +1,78 @@
 <?php
 include 'core/privates/src/php/includes_generales_prive.php';
 session_start();
-if(!empty($_COOKIE['LOGGED_USER']))
-{
-   $loggedUser = $_COOKIE['LOGGED_USER'];
-}
-elseif(!empty($_SESSION['LOGGED_USER']))
-{
+if (!empty($_COOKIE['LOGGED_USER'])) {
+    $loggedUser = $_COOKIE['LOGGED_USER'];
+} elseif (!empty($_SESSION['LOGGED_USER'])) {
     $loggedUser = $_SESSION['LOGGED_USER'];
-}
-else
-{
+} else {
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\modelManager\classes\DataBaseConnexion ;
+use \Core\hybrid\src\modelManager\classes\DataBaseConnexion;
+
 $dataBaseConnexion = new DataBaseConnexion;
 
-use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO ;
+use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO;
+
 $dataBaseRequestspdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
-use \Core\hybrid\src\model\classes\UserRights ;
-$userRights=new UserRights;
+use \Core\hybrid\src\model\classes\UserRights;
+
+$userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-use \Core\hybrid\src\model\classes\GestionUrl ;
-$urlManagement = new GestionUrl;
-$root=$urlManagement->urlRacine();
-$currentUrl=$urlManagement->urlEnCours();
-$queryParams=$urlManagement->decompositionUrlServerConcatenation();
+use \Core\hybrid\src\model\classes\ManagementUrl;
 
-use \Core\hybrid\src\model\classes\GestionUrlTitre ;
-$GestionUrlTitre = new GestionUrlTitre;
-$urlTitle=$GestionUrlTitre->titreUrl();
-$explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
-$numberTitle=$GestionUrlTitre->nbTitre($explodeTitle);
-$rootTitle=$GestionUrlTitre->explodeTitreRacine($urlTitle);
+$urlManagement = new ManagementUrl;
+$root = $urlManagement->urlRoot();
+$currentUrl = $urlManagement->currentUrl();
+$queryParams = $urlManagement->decompositionUrlServerConcatenation();
 
-use \Core\hybrid\src\model\classes\GestionBbCode ;
-$gestionbbcode = new GestionBbCode;
+use \Core\hybrid\src\model\classes\ManagementUrlTitle;
 
-$langageSelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
-$langageCountryAbbreviated = $langageSelected->countryLanguageAbbreviated();
-$langageCountryId = $langageSelected->countryLanguageId();
+$titleUrlManagement = new ManagementUrlTitle;
+$urlTitle = $titleUrlManagement->titleUrl();
+//$explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
+$numberTitle = $titleUrlManagement->nbTitle();
+$rootTitle = $titleUrlManagement->explodeTitleRoot();
 
-use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
-$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
+use Core\hybrid\src\model\classes\ManagementBbCode;
 
-use \Core\hybrid\src\model\classes\Arrays ;
+$gestionbbcode = new ManagementBbCode;
+
+use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
+
+$langageSelected = new CountryLanguage;
+$countryLanguageAbbreviated = $langageSelected->countryLanguageAbbreviated();
+$countryLanguageId = $langageSelected->countryLanguageId();
+
+use \Core\privates\src\model\classes\PluginsIncludeFiles;
+
+$inclusionfichierssystemeplugins = new PluginsIncludeFiles;
+
+use \Core\hybrid\src\model\classes\Arrays;
+
 $arrays = new Arrays;
 $tableau = $arrays->filetotab("fichier.txt");
 $tableau_config = $arrays->filetotab("fichier1.txt");
 $tableau_pays_langue = $arrays->filetotab("langues_pays.txt");
 $admin_traduction = $arrays->filetotab("admin_traduction.txt");
-
 ob_start();
-
 // Si un module est specifié, on regarde s'il existe
-if(!empty($_GET['module']))
-{
-    $module = dirname(__FILE__).'/modules/'.$_GET['module'].'/';
+if (!empty($_GET['module'])) {
+    $module = dirname(__FILE__) . '/modules/' . $_GET['module'] . '/';
     // Si l'action est specifiée, on l'utilise, sinon, on tente une action par défaut
-    $action = (!empty($_GET['action'])) ? $_GET['action'].'.php' : 'principal.php';
+    $action = (!empty($_GET['action'])) ? $_GET['action'] . '.php' : 'principal.php';
     // Si l'action existe, on l'exécute
-    if (is_file($module.$action))
-    {
-        include $module.$action;
-	// Sinon, on affiche la page d'accueil !
-    }
-    else
-    {
+    if (is_file($module . $action)) {
+        include $module . $action;
+        // Sinon, on affiche la page d'accueil !
+    } else {
         include 'core/privates/src/php/principal_general.php';
     }
     // Module non specifié ou invalide ? On affiche la page d'accueil !
-}
-else
-{
+} else {
     include 'core/privates/src/php/principal_general.php';
 }
 // Fin de la tamporisation de sortie

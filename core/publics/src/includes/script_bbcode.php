@@ -1,102 +1,98 @@
 <script>
-function bbcode(bbdebut, bbfin)
-{
-var input = window.document.formulaire.message;
-input.focus();
-if(typeof document.selection != 'undefined')
-{
-var range = document.selection.createRange();
-var insText = range.text;
-range.text = bbdebut + insText + bbfin;
-range = document.selection.createRange();
-if (insText.length == 0)
-{
-range.move('character', -bbfin.length);
-}
-else
-{
-range.moveStart('character', bbdebut.length + insText.length + bbfin.length);
-}
-range.select();
-}
-else if(typeof input.selectionStart != 'undefined')
-{
-var start = input.selectionStart;
-var end = input.selectionEnd;
-var insText = input.value.substring(start, end);
-input.value = input.value.substr(0, start) + bbdebut + insText + bbfin + input.value.substr(end);
-var pos;
-if (insText.length == 0)
-{
-pos = start + bbdebut.length;
-}
-else
-{
-pos = start + bbdebut.length + insText.length + bbfin.length;
-}
-input.selectionStart = pos;
-input.selectionEnd = pos;
-}
- 
-else
-{
-var pos;
-var re = new RegExp('^[0-9]{0,3}$');
-while(!re.test(pos))
-{
-pos = prompt("insertion (0.." + input.value.length + "):", "0");
-}
-if(pos > input.value.length)
-{
-pos = input.value.length;
-}
-var insText = prompt("Veuillez taper le texte");
-input.value = input.value.substr(0, pos) + bbdebut + insText + bbfin + input.value.substr(pos);
-}
-}
-function smilies(img)
-{
-window.document.formulaire.message.value += '' + img + '';
-}
-
-
-function pop_up(page)
-	{
-		window.open(page,'', 'top=300, left=500, width=300, height=300, resizable=no, toolbar=no, scrollbars=yes, status=no');
-	}
-	
-function MM_openBrWindow(theURL,winName,features)
-    { 
-    window.open(theURL,winName,features);
-    }
-function decision(message, url)
+    function bbcode(bbdebut, bbfin)
     {
-    if(confirm(message)) location.href = url;
+        var input = window.document.formulaire.message;
+        input.focus();
+        if (typeof document.selection != 'undefined')
+        {
+            var range = document.selection.createRange();
+            var insText = range.text;
+            range.text = bbdebut + insText + bbfin;
+            range = document.selection.createRange();
+            if (insText.length == 0)
+            {
+                range.move('character', -bbfin.length);
+            } else
+            {
+                range.moveStart('character', bbdebut.length + insText.length + bbfin.length);
+            }
+            range.select();
+        } else if (typeof input.selectionStart != 'undefined')
+        {
+            var start = input.selectionStart;
+            var end = input.selectionEnd;
+            var insText = input.value.substring(start, end);
+            input.value = input.value.substr(0, start) + bbdebut + insText + bbfin + input.value.substr(end);
+            var pos;
+            if (insText.length == 0)
+            {
+                pos = start + bbdebut.length;
+            } else
+            {
+                pos = start + bbdebut.length + insText.length + bbfin.length;
+            }
+            input.selectionStart = pos;
+            input.selectionEnd = pos;
+        } else
+        {
+            var pos;
+            var re = new RegExp('^[0-9]{0,3}$');
+            while (!re.test(pos))
+            {
+                pos = prompt("insertion (0.." + input.value.length + "):", "0");
+            }
+            if (pos > input.value.length)
+            {
+                pos = input.value.length;
+            }
+            var insText = prompt("Veuillez taper le texte");
+            input.value = input.value.substr(0, pos) + bbdebut + insText + bbfin + input.value.substr(pos);
+        }
     }
-	
-	
+    function smilies(img)
+    {
+        window.document.formulaire.message.value += '' + img + '';
+    }
+
+
+    function pop_up(page)
+    {
+        window.open(page, '', 'top=300, left=500, width=300, height=300, resizable=no, toolbar=no, scrollbars=yes, status=no');
+    }
+
+    function MM_openBrWindow(theURL, winName, features)
+    {
+        window.open(theURL, winName, features);
+    }
+    function decision(message, url)
+    {
+        if (confirm(message))
+            location.href = url;
+    }
+
+
     // Spoiler
     function switch_spoiler(div2)
     {
-            if (div2.getElementsByTagName('div').length > 0)
+        if (div2.getElementsByTagName('div').length > 0)
             var divs = div2.getElementsByTagName('div');
-            else
+        else
             var divs = div2.parentNode.nextSibling.getElementsByTagName('div');
-    var div3 = divs[0];
-            if (div3.style.visibility == 'visible')
+        var div3 = divs[0];
+        if (div3.style.visibility == 'visible')
             div3.style.visibility = 'hidden';
-            else
+        else
             div3.style.visibility = 'visible';
-    return false;
+        return false;
     }
     function switch_spoiler_hidden(div2)
     {
-    var divs = div2.parentNode.nextSibling.getElementsByTagName('div');
-    var div3 = divs[0];
-            if (div3.style.display == 'block')
+        var divs = div2.parentNode.nextSibling.getElementsByTagName('div');
+        var div3 = divs[0];
+        if (div3.style.display == 'block')
             div3.style.display = 'none';
-            else
+        else
             div3.style.display = 'block';
-    return false;
+        return false;
     }
 </script>

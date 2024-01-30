@@ -1,27 +1,27 @@
 <?php
-declare(strict_types=1);
-namespace Core\publics\src\modelManager\classes ;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Core\publics\src\modelManager\interfaces\MetaDataManagerInterface ;
+declare(strict_types=1);
+
+namespace Core\publics\src\modelManager\classes;
+
+use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+use \Core\publics\src\modelManager\interfaces\MetaDataManagerInterface;
 
 class MetaDataManager extends \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte implements MetaDataManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 
     private $urlTitle;
-
     private static $metaDataPrepare;
 
-    public function setTitreUrl($urlTitle)
+    public function setUrlTitle($urlTitle)
     {
-        $this->urlTitle=$urlTitle;
+        $this->urlTitle = $urlTitle;
     }
 
     private function metaDisplayPrepare()
     {
-        if(empty(self::$metaDataPrepare))
-        {
+        if (empty(self::$metaDataPrepare)) {
             self::$metaDataPrepare = self::getDbInstance()->prepare('SELECT
                 donnees_structure_id,donnees_structure_fichier,donnees_structure_url,donnees_structure_titre_meta,
                 donnees_structure_description_meta,
@@ -37,14 +37,14 @@ class MetaDataManager extends \Core\hybrid\src\modelManager\classes\MetaDataMana
 
     public function MetaDataDisplayExecute()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $metaDataPrepare=self::metaDisplayPrepare();
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $metaDataPrepare = self::metaDisplayPrepare();
 
         $attributes = array(
-            'donnees_structure_url'=>$this->urlTitle,
-            'pays_langues_abrege'=>$countryLanguageAbbreviated
-            );
-        $metaDataDisplay = self::execute($metaDataPrepare,$attributes);
+            'donnees_structure_url' => $this->urlTitle,
+            'pays_langues_abrege' => $countryLanguageAbbreviated
+        );
+        $metaDataDisplay = self::execute($metaDataPrepare, $attributes);
 
         return $metaDataDisplay;
     }

@@ -22,7 +22,6 @@ class Resources implements \Plugins\gamePart\hybrid\src\model\interfaces\Resourc
     private $ResourcesManager;
     private $FilterInterface;
     private $textFormatting;
-    private $GestionBbCode;
     private $DateClassInterface;
     private $arrays;
 
@@ -40,9 +39,7 @@ class Resources implements \Plugins\gamePart\hybrid\src\model\interfaces\Resourc
     protected $currentPageCategory='';
     protected $traductionStatiqueBlog;
     protected $currentPage;
-    protected $urlTitle;
     protected $category;
-    protected $memberId;
 
     public function __construct()
     {
@@ -55,22 +52,11 @@ class Resources implements \Plugins\gamePart\hybrid\src\model\interfaces\Resourc
     {
         $this->currentPage=$currentPage;
     }
-    public function setUrlTitle($urlTitle)
-    {
-        $this->urlTitle=$urlTitle;
-    }
-    public function getTitreUrl()
-    {
-        return $this->titleUrl;
-    }
     public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
     {
         $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
-    public function setMemberId($memberId)
-    {
-        $this->memberId=$memberId;
-    }
+    
     public function getLanguePaysAbrege()
     {
         return $this->countryLanguageAbbreviated;
@@ -109,23 +95,6 @@ class Resources implements \Plugins\gamePart\hybrid\src\model\interfaces\Resourc
     protected function ajoutCode($texte)
     {
         return $this->getFormatageTextes()->traitementAjoutCode($texte);
-    }
-    private function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
-    {
-        $this->GestionBbCode=$GestionBbCode;
-        return $this->GestionBbCode;
-    }
-    private function getGestionBbCode()
-    {
-        if(empty(self::$GetGestionBbCode))
-        {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
-        }
-        return self::$GetGestionBbCode;
-    }
-    protected function bbcode($texte)
-    {
-        return $this->getGestionBbCode()->code($texte);
     }
     private function setDateClass(DateClassInterface $DateClassInterface)
     {

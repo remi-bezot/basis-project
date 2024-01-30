@@ -1,33 +1,33 @@
 <?php
-use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser ;
-use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager ;
-use \Plugins\membersShip\hybrid\views\ViewUser ;
-use \Plugins\membersShip\hybrid\views\ViewFormUser ;
-use \Plugins\membersShip\hybrid\views\ViewValidatorUser ;
-use \Core\hybrid\src\model\classes\Arrays ;
 
-include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
+use \Plugins\membersShip\hybrid\src\model\classes\ValidatorUser;
+use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager;
+use \Plugins\membersShip\hybrid\views\ViewUser;
+use \Plugins\membersShip\hybrid\views\ViewFormUser;
+use \Plugins\membersShip\hybrid\views\ViewValidatorUser;
+use \Core\hybrid\src\model\classes\Arrays;
+
+include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 $arrays = new Arrays;
-$action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
-$sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
+$action = (isset($_POST['action'])) ? htmlspecialchars($_POST['action']) : '';
+$sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousAction']) : '';
 
-$adress1 =(isset($_POST['adresse1']))? htmlspecialchars($_POST['adresse1']):'';
-$adress2 =(isset($_POST['adresse2']))? htmlspecialchars($_POST['adresse2']):'';
-$adress3 =(isset($_POST['adresse3']))? htmlspecialchars($_POST['adresse3']):'';
+$adress1 = (isset($_POST['adresse1'])) ? htmlspecialchars($_POST['adresse1']) : '';
+$adress2 = (isset($_POST['adresse2'])) ? htmlspecialchars($_POST['adresse2']) : '';
+$adress3 = (isset($_POST['adresse3'])) ? htmlspecialchars($_POST['adresse3']) : '';
 
-$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
-$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
+$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
+$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
 $return = '';
 
-$titre_url = $_POST['titre_url'];
-$explode_url = explode(',',$titre_url);
-$langue_pays_abrege=$_POST['langue_pays_abrege'];
+$urlTitle = $_POST['titre_url'];
+$explode_url = explode(',', $urlTitle);
+$countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
 
 //$authentificationView=new AuthentificationView;
 
-switch($action) //1er switch
-{
+switch ($action) { //1er switch
     case "inscription_transmission":
 
         $validatorUser = new ValidatorUser;
@@ -42,8 +42,7 @@ switch($action) //1er switch
         $validatorUser->setAdress2($adress2);
         $validatorUser->setAdress3($adress3);
 
-        if($validatorUser->nbErrors() == 0)
-        {
+        if ($validatorUser->nbErrors() == 0) {
             $key = self::emailCreateKey();
 
             $userManager = new UserManager;
@@ -55,38 +54,33 @@ switch($action) //1er switch
             $userManager->setKey($key);
             $userManager->newMember();
 
-            if($userManager == true)
-            {
+            if ($userManager == true) {
                 $validatorUser = new ValidatorUser;
                 $validatorUser->setEmail($_POST['email']);
                 $validatorUser->setKey($key);
                 $validatorUser->setNickname($_POST['nickname']);
-                $validatorUser->setCountryLangage($langue_pays_abrege);
-                
-                if($validatorUser->mailConfirm() == true)
-                {
+                $validatorUser->setCountryLangage($countryLanguageAbbreviated);
+
+                if ($validatorUser->mailConfirm() == true) {
                     $viewUser = new ViewUser;
-                    $viewUser->setLanguePaysAbrege($langue_pays_abrege);
+                    $viewUser->setLanguePaysAbrege($countryLanguageAbbreviated);
                     $return = $viewUser->registrerTrue();
                 }
-                
             }
             /*
-            $viewAuthentification = new ViewAuthentification;
-            $viewAuthentification->setEmail($_POST['email']);
-            $viewAuthentification->setFirstName($_POST['firstName']);
-            $viewAuthentification->setLastName($_POST['lastName']);
-            $viewAuthentification->setPassword($_POST['password']);
-            $viewAuthentification->setNickname($_POST['nickname']);
-            $viewAuthentification->setLanguePaysAbrege($langue_pays_abrege);
-            $retour_d = $viewAuthentification->registerMailConfirm();
+              $viewAuthentification = new ViewAuthentification;
+              $viewAuthentification->setEmail($_POST['email']);
+              $viewAuthentification->setFirstName($_POST['firstName']);
+              $viewAuthentification->setLastName($_POST['lastName']);
+              $viewAuthentification->setPassword($_POST['password']);
+              $viewAuthentification->setNickname($_POST['nickname']);
+              $viewAuthentification->setLanguePaysAbrege($langue_pays_abrege);
+              $retour_d = $viewAuthentification->registerMailConfirm();
              */
-        }
-        else
-        {
+        } else {
             $viewValidatorUser = new ViewValidatorUser;
             $viewValidatorUser->setPost($_POST);
-            
+
             $viewValidatorUser->setEmail($_POST['email']);
             $viewValidatorUser->setFirstName($_POST['firstName']);
             $viewValidatorUser->setLastName($_POST['lastName']);
@@ -96,27 +90,27 @@ switch($action) //1er switch
             $viewValidatorUser->setAdress1($adress1);
             $viewValidatorUser->setAdress2($adress2);
             $viewValidatorUser->setAdress3($adress3);
-            
+
             $return = $viewValidatorUser->showErrorsRegister();
-        
-            $return .='<form method="post" action="" name="returnForm" class="returnForm">
+
+            $return .= '<form method="post" action="" name="returnForm" class="returnForm">
             <input type="hidden" name="action" value="retour" class="valeur_action"/>
-            <input type="hidden" name="email" value="'.$_POST['email'].'" class="valeur_action"/>
-            <input type="hidden" name="firstName" value="'.$_POST['firstName'].'" class="valeur_action"/>
-            <input type="hidden" name="lastName" value="'.$_POST['lastName'].'" class="valeur_action"/>
-            <input type="hidden" name="nickname" value="'.$_POST['nickname'].'" class="valeur_action"/>
-            <input type="hidden" id="adresse1_lab" name="adresse1" maxlength="50" value="'.$adress1.'"></p>
-            <input type="hidden" id="adresse2_lab" name="adresse2" maxlength="50" value="'.$adress2.'"></p>
-            <input type="hidden" id="adresse3_lab" name="adresse3" maxlength="50" value="'.$adress3.'"></p>
+            <input type="hidden" name="email" value="' . $_POST['email'] . '" class="valeur_action"/>
+            <input type="hidden" name="firstName" value="' . $_POST['firstName'] . '" class="valeur_action"/>
+            <input type="hidden" name="lastName" value="' . $_POST['lastName'] . '" class="valeur_action"/>
+            <input type="hidden" name="nickname" value="' . $_POST['nickname'] . '" class="valeur_action"/>
+            <input type="hidden" id="adresse1_lab" name="adresse1" maxlength="50" value="' . $adress1 . '"></p>
+            <input type="hidden" id="adresse2_lab" name="adresse2" maxlength="50" value="' . $adress2 . '"></p>
+            <input type="hidden" id="adresse3_lab" name="adresse3" maxlength="50" value="' . $adress3 . '"></p>
             <input type="submit" name="retour" value="Retour" class="desactivate"/>
             </form>';
         }
-        
-    break;
-    
+
+        break;
+
     case "retour":
-        
-        $viewFormUser=new ViewFormUser;
+
+        $viewFormUser = new ViewFormUser;
         $viewFormUser->setEmail($_POST['email']);
         $viewFormUser->setFirstName($_POST['firstName']);
         $viewFormUser->setLastName($_POST['lastName']);
@@ -125,15 +119,15 @@ switch($action) //1er switch
         $viewFormUser->setAdress2($adress2);
         $viewFormUser->setAdress3($adress3);
         $return = $viewFormUser->registrationForm();
-        
-    break;
+
+        break;
 
     default:
-        
-        $viewFormUser=new ViewFormUser;
+
+        $viewFormUser = new ViewFormUser;
         $return = $viewFormUser->registrationForm();
-        
-    break;
+
+        break;
 }
 
 echo json_encode($return); // il n'y a plus qu'à convertir en JSON

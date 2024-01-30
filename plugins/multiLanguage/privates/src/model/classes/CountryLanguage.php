@@ -1,6 +1,8 @@
 <?php
+
 declare(strict_types=1);
-namespace Plugins\multiLanguage\privates\src\model\classes ;
+
+namespace Plugins\multiLanguage\privates\src\model\classes;
 
 class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage
 {
@@ -8,7 +10,7 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     private function countryLanguageManager(Plugins\multiLanguage\privates\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
     {
-        $this->countryLanguageManager=$countryLanguageManager;
+        $this->countryLanguageManager = $countryLanguageManager;
         return $this->countryLanguageManager;
     }
 
@@ -19,24 +21,22 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     public function languageSelectedFormAdmin()
     {
-        $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
+        $langueSelectionneeFormulairesManager = parent::setlangueSelectionneeFormulairesManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,3],
-            [$langageCountryAbbreviated,4],
+        $wordArray = [
+            [$langageCountryAbbreviated, 3],
+            [$langageCountryAbbreviated, 4],
         ];
         $arrays = parent::constructArray($wordArray);
 
-        $return = '<label for="languagesForm">'.$arrays[0].' :</label>
+        $return = '<label for="languagesForm">' . $arrays[0] . ' :</label>
 
         <select id="languagesForm" name="languagesForm">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $datas)
-        {
-            if(empty($arrayLangages[$datas->pays_langues_langue]))
-            {
-                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+        foreach ($langueSelectionneeFormulairesManager as $datas) {
+            if (empty($arrayLangages[$datas->pays_langues_langue])) {
+                $return .= '<option value="' . $datas->langues_abrege . '">' . $datas->langues_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_langue] = 1;
             }
         }
@@ -47,22 +47,20 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     public function countriesSelectedFormAdmin()
     {
-        $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
+        $paysSelectionneeFormulairesManager = parent::setpaysSelectionneeFormulairesManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,1],
-            [$langageCountryAbbreviated,2],
+        $wordArray = [
+            [$langageCountryAbbreviated, 1],
+            [$langageCountryAbbreviated, 2],
         ];
         $arrays = parent::constructArray($wordArray);
-        $return = '<label for="countriesForm">'.$arrays[0].' : </label>
+        $return = '<label for="countriesForm">' . $arrays[0] . ' : </label>
         <select id="countriesForm" name = "countriesForm">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
-        {
-            if(empty($arrayLangages[$datas->pays_langues_pays]))
-            {
-                $return .= '<option name = "countriesFormOp" value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+        foreach ($paysSelectionneeFormulairesManager as $datas) { // on effectue une boucle pour obtenir les donn�es
+            if (empty($arrayLangages[$datas->pays_langues_pays])) {
+                $return .= '<option name = "countriesFormOp" value="' . $datas->pays_abrege . '">' . $datas->pays_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_pays] = 1;
             }
         }
@@ -70,25 +68,23 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
         return $return;
     }
-    
+
     public function languagesTranslationInterface()
     {
-        $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesManager();
+        $langueSelectionneeFormulairesManager = parent::setlangueSelectionneeFormulairesManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,2],
-            [$langageCountryAbbreviated,4],
+        $wordArray = [
+            [$langageCountryAbbreviated, 2],
+            [$langageCountryAbbreviated, 4],
         ];
         $arrays = parent::constructArray($wordArray);
-        $return = '<label for="languagesTranslationInterface">'.$arrays[0].' :</label>
+        $return = '<label for="languagesTranslationInterface">' . $arrays[0] . ' :</label>
         <select name = "languagesTranslationInterface" id="languagesTranslationInterface">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $datas)
-        {
-            if(empty($arrayLangages[$datas->pays_langues_langue]))
-            {
-                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+        foreach ($langueSelectionneeFormulairesManager as $datas) {
+            if (empty($arrayLangages[$datas->pays_langues_langue])) {
+                $return .= '<option value="' . $datas->langues_abrege . '">' . $datas->langues_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_langue] = 1;
             }
         }
@@ -99,23 +95,21 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     public function countriesTranslationInterface()
     {
-        $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
+        $paysSelectionneeFormulairesManager = parent::setpaysSelectionneeFormulairesManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,7],
-            [$langageCountryAbbreviated,8],
+        $wordArray = [
+            [$langageCountryAbbreviated, 7],
+            [$langageCountryAbbreviated, 8],
         ];
         $arrays = parent::constructArray($wordArray);
-        $return = '<label for="countriesTranslationInterface">'.$arrays[0].' : </label>
+        $return = '<label for="countriesTranslationInterface">' . $arrays[0] . ' : </label>
 
         <select name = "countriesTranslationInterface" id="countriesTranslationInterface">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
-        {
-            if(empty($arrayLangages[$datas->pays_langues_pays]))
-            {
-                $return .= '<option value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+        foreach ($paysSelectionneeFormulairesManager as $datas) { // on effectue une boucle pour obtenir les donn�es
+            if (empty($arrayLangages[$datas->pays_langues_pays])) {
+                $return .= '<option value="' . $datas->pays_abrege . '">' . $datas->pays_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_pays] = 1;
             }
         }
@@ -123,25 +117,23 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
         return $return;
     }
-    
+
     public function languageTranslationForm()
     {
-        $langueSelectionneeFormulairesManager=parent::setlangueSelectionneeFormulairesTraductionManager();
+        $langueSelectionneeFormulairesManager = parent::setlangueSelectionneeFormulairesTraductionManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,2],
-            [$langageCountryAbbreviated,4],
+        $wordArray = [
+            [$langageCountryAbbreviated, 2],
+            [$langageCountryAbbreviated, 4],
         ];
         $arrays = parent::constructArray($wordArray);
-        $return = '<label for="languagesTranslationForm">'.$arrays[0].' :</label>
+        $return = '<label for="languagesTranslationForm">' . $arrays[0] . ' :</label>
         <select name = "languagesTranslationForm" id="languagesTranslationForm">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($langueSelectionneeFormulairesManager as $datas)
-        {
-            if(empty($arrayLangages[$datas->pays_langues_langue]))
-            {
-                $return .= '<option value="'.$datas->langues_abrege.'">'.$datas->langues_nom.'</option>';
+        foreach ($langueSelectionneeFormulairesManager as $datas) {
+            if (empty($arrayLangages[$datas->pays_langues_langue])) {
+                $return .= '<option value="' . $datas->langues_abrege . '">' . $datas->langues_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_langue] = 1;
             }
         }
@@ -152,23 +144,21 @@ class CountryLanguage extends \Plugins\multiLanguage\hybrid\src\model\classes\Co
 
     public function CountriesTranslationForm()
     {
-        $paysSelectionneeFormulairesManager=parent::setpaysSelectionneeFormulairesManager();
+        $paysSelectionneeFormulairesManager = parent::setpaysSelectionneeFormulairesManager();
         $langageCountryAbbreviated = parent::countryLanguageAbbreviated();
-        $wordArray=[
-            [$langageCountryAbbreviated,7],
-            [$langageCountryAbbreviated,8],
+        $wordArray = [
+            [$langageCountryAbbreviated, 7],
+            [$langageCountryAbbreviated, 8],
         ];
         $arrays = parent::constructArray($wordArray);
-        $return = '<label for="countriesTranslationForm">'.$arrays[0].' : </label>
+        $return = '<label for="countriesTranslationForm">' . $arrays[0] . ' : </label>
 
         <select name = "countriesTranslationForm" id="countriesTranslationForm">
-        <option value="">--'.$arrays[1].'--</option>';
+        <option value="">--' . $arrays[1] . '--</option>';
 
-        foreach($paysSelectionneeFormulairesManager as $datas) // on effectue une boucle pour obtenir les donn�es
-        {
-            if(empty($arrayLangages[$datas->pays_langues_pays]))
-            {
-                $return .= '<option value="'.$datas->pays_abrege.'">'.$datas->pays_nom.'</option>';
+        foreach ($paysSelectionneeFormulairesManager as $datas) { // on effectue une boucle pour obtenir les donn�es
+            if (empty($arrayLangages[$datas->pays_langues_pays])) {
+                $return .= '<option value="' . $datas->pays_abrege . '">' . $datas->pays_nom . '</option>';
                 $arrayLangages[$datas->pays_langues_pays] = 1;
             }
         }

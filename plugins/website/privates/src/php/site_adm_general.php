@@ -50,12 +50,12 @@ switch($action) //1er switch
         
         $langageCountrySelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
         $langageCountrySelected->setPost($_POST);
-        $langageCountryAbbreviated = $langageSelected->countryLanguageAbbreviated();
+        $countryLanguageAbbreviated = $langageSelected->countryLanguageAbbreviated();
 
         echo'<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
         <input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$countryLanguageAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_pages_creation" value="Créer une page" />
         </form>';
         echo'<div class="affichage_menu_pages"></div><div class="affichage_message_pages"></div>';
@@ -80,8 +80,8 @@ switch($action) //1er switch
             }
             if(!empty($_POST['langue_pays_abrege']))
             {
-                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-                $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+                $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
+                $pages->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             }
 
             $pages->setPluginId($pluginId);
@@ -193,8 +193,8 @@ switch($action) //1er switch
 
         if(empty($_POST['gestion_pages_transmission']))
         {
-            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-            $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+            $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
+            $pages->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             $pages->setPluginId($pluginId);
             $pages->setAction($action);
 
@@ -370,14 +370,14 @@ switch($action) //1er switch
 
             if(!empty($_POST['gestion_pages_retour']))
             {
-                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
                 $blog->setPost($_POST);
             }
             else
             {
-                $langageCountryAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
+                $countryLanguageAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
             }
-            $pages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+            $pages->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             $pages->setPluginId($pluginId);
             $pages->setAction($action);
             $pages->setSousAction($sousAction);
@@ -477,7 +477,7 @@ switch($action) //1er switch
             <input type="hidden" name="sous_action" value="gestion_pages_traduction2" class="valeur_action"/>
             <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
             <input type="hidden" name="pagesId" value="'.$pagesId.'" class="valeur_action"/>
-            <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
+            <input type="hidden" name="langue_pays_abrege" value="'.$countryLanguageAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
             include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_pages" value="Suivant" />

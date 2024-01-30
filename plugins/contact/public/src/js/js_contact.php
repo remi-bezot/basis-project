@@ -1,5 +1,5 @@
 <script>
-var url_c = <?php echo json_encode($langue_pays_abrege); ?>;
+var url_c = <?php echo json_encode($countryLanguageAbbreviated); ?>;
 
 function forum(e,datas)
 {

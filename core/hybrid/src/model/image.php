@@ -1,101 +1,109 @@
 <?php
 
-class Image {
+class Image
+{
+    protected $resource;
+    protected $info;
+    protected $filename;
 
-	protected $resource;
-	protected $info;
-	protected $filename;
+    public function __construct($filename)
+    {
 
-	public function __construct($filename) {
+        if (is_file($filename)) {
 
-		if (is_file($filename)) {
+            $this->filename = $filename;
+            $this->info = getimagesize($this->filename);
+        } else {
 
-			$this->filename  = $filename;
-			$this->info      = getimagesize($this->filename);
+            trigger_error("Le fichier '$filename' n'existe pas !", E_USER_WARNING);
+        }
+    }
 
-		} else {
+    public function resize_to($max_width, $max_height)
+    {
 
-			trigger_error("Le fichier '$filename' n'existe pas !", E_USER_WARNING);
-		}
-	}
+        //If image dimension is smaller, do not resize
+        if ($this->info[0] <= $max_width && $this->info[1] <= $max_height) {
 
-	public function resize_to($max_width, $max_height) {
+            $new_height = $this->info[1];
+            $new_width = $this->info[0];
+        } else {
 
-		//If image dimension is smaller, do not resize
-		if ($this->info[0] <= $max_width && $this->info[1] <= $max_height) {
+            if ($max_width / $this->info[0] > $max_height / $this->info[1]) {
 
-			$new_height = $this->info[1];
-			$new_width = $this->info[0];
+                $new_width = (int) round($this->info[0] * ($max_height / $this->info[1]));
+                $new_height = $max_height;
+            } else {
 
-		} else {
+                $new_width = $max_width;
+                $new_height = (int) round($this->info[1] * ($max_width / $this->info[0]));
+            }
+        }
 
-			if ($max_width/$this->info[0] > $max_height/$this->info[1]) {
+        $new_img = imagecreatetruecolor($new_width, $new_height);
 
-				$new_width = (int)round($this->info[0]*($max_height/$this->info[1]));
-				$new_height = $max_height;
+        // If image is PNG or GIF, set it transparent
+        if (($this->info[2] == 1) OR ($this->info[2] == 3)) {
 
-			} else {
+            imagealphablending($new_img, false);
+            imagesavealpha($new_img, true);
+            $transparent = imagecolorallocatealpha($new_img, 255, 255, 255, 127);
+            imagefilledrectangle($new_img, 0, 0, $new_width, $new_height, $transparent);
+        }
 
-				$new_width = $max_width;
-				$new_height = (int)round($this->info[1]*($max_width/$this->info[0]));
-			}
-		}
+        imagecopyresampled($new_img, $this->get_resource(), 0, 0, 0, 0, $new_width, $new_height, $this->info[0], $this->info[1]);
 
-		$new_img = imagecreatetruecolor($new_width, $new_height);
+        imagedestroy($this->resource);
+        $this->resource = $new_img;
 
-		// If image is PNG or GIF, set it transparent
-		if(($this->info[2] == 1) OR ($this->info[2]==3)) {
+        $this->info[0] = $new_width;
+        $this->info[1] = $new_height;
 
-			imagealphablending($new_img, false);
-			imagesavealpha($new_img, true);
-			$transparent = imagecolorallocatealpha($new_img, 255, 255, 255, 127);
-			imagefilledrectangle($new_img, 0, 0, $new_width, $new_height, $transparent);
-		}
+        return $this;
+    }
 
-		imagecopyresampled($new_img, $this->get_resource(), 0, 0, 0, 0, $new_width, $new_height, $this->info[0], $this->info[1]);
+    public function save_as($filename)
+    {
 
-		imagedestroy($this->resource);
-		$this->resource = $new_img;
+        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        switch ($this->info[2]) {
 
-		$this->info[0] = $new_width;
-		$this->info[1] = $new_height;
+            case IMAGETYPE_PNG: imagepng($this->get_resource(), $filename);
+                break;
+            case IMAGETYPE_JPEG: imagejpeg($this->get_resource(), $filename);
+                break;
+            case IMAGETYPE_GIF: imagegif($this->get_resource(), $filename);
+                break;
+            default :
+                trigger_error("Type de fichier incompatible. Veuillez sauvegarder l' image en .gif, .png ou .jpg", E_USER_WARNING);
+        }
+        $this->filename = $filename;
+        return $this;
+    }
 
-		return $this;
-	}
+    public function get_filename()
+    {
 
-	public function save_as($filename) {
+        return $this->filename;
+    }
 
-		$extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-		switch($this->info[2]) {
+    protected function get_resource()
+    {
 
-			case IMAGETYPE_PNG:  imagepng ($this->get_resource(), $filename); break;
-			case IMAGETYPE_JPEG: imagejpeg($this->get_resource(), $filename); break;
-			case IMAGETYPE_GIF:  imagegif ($this->get_resource(), $filename); break;
-			default :
-				trigger_error("Type de fichier incompatible. Veuillez sauvegarder l' image en .gif, .png ou .jpg", E_USER_WARNING);
-		}
-		$this->filename = $filename;
-		return $this;
-	}
+        if (empty($this->resource)) {
 
-	public function get_filename() {
+            switch ($this->info[2]) {
 
-		return $this->filename;
-	}
-
-	protected function get_resource() {
-
-		if (empty($this->resource)) {
-
-			switch($this->info[2]) {
-
-				case IMAGETYPE_PNG:  $this->resource = imagecreatefrompng($this->filename); break;
-				case IMAGETYPE_JPEG: $this->resource = imagecreatefromjpeg($this->filename);  break;
-				case IMAGETYPE_GIF:  $this->resource = imagecreatefromgif($this->filename); break;
-				default :
-					trigger_error("Type de fichier incompatible. Veuillez utiliser une image .gif, .png ou .jpg", E_USER_WARNING);
-			}
-		}
-		return $this->resource;
-	}
+                case IMAGETYPE_PNG: $this->resource = imagecreatefrompng($this->filename);
+                    break;
+                case IMAGETYPE_JPEG: $this->resource = imagecreatefromjpeg($this->filename);
+                    break;
+                case IMAGETYPE_GIF: $this->resource = imagecreatefromgif($this->filename);
+                    break;
+                default :
+                    trigger_error("Type de fichier incompatible. Veuillez utiliser une image .gif, .png ou .jpg", E_USER_WARNING);
+            }
+        }
+        return $this->resource;
+    }
 }

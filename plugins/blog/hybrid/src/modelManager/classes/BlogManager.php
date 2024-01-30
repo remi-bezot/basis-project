@@ -13,9 +13,9 @@ class BlogManager implements BlogManagerInterface
     protected $langageCountryAbbreviated;
     protected $urlTitle;
     
-    public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
+        $this->langageCountryAbbreviated=$countryLanguageAbbreviated;
     }
     
     public function setUrlTitle($urlTitle)

@@ -17,27 +17,24 @@ $tableau = filetotab("../../fichier.txt");
 
 $etat = 1;
 
-$retour = '<label for="langues">'.$tableau[$_POST['url_c']][3].' :</label>
+$retour = '<label for="langues">' . $tableau[$_POST['url_c']][3] . ' :</label>
 
 <select id="langues">
-    <option value="">--'.$tableau[$_POST['url_c']][4].'--</option>';
+    <option value="">--' . $tableau[$_POST['url_c']][4] . '--</option>';
 
 $requete = $db->prepare('SELECT * FROM langues WHERE langues_etat = :langues_etat'); // j'effectue ma requête SQL grâce au mot-clé LIKE
 
-$requete->bindParam(':langues_etat',$etat,PDO::PARAM_STR);
+$requete->bindParam(':langues_etat', $etat, PDO::PARAM_STR);
 
 $requete->execute();
 
 //$array = array(); // on créé le tableau
 
-while($donnee = $requete->fetch()) // on effectue une boucle pour obtenir les données
-{
-  //  array_push($array, $donnee['nom_commune']); // et on ajoute celles-ci à notre tableau
-   $retour .= '<option value="'.$donnee['langues_id'].'">'.$donnee['langues_nom'].'</option>';
+while ($donnee = $requete->fetch()) { // on effectue une boucle pour obtenir les données
+    //  array_push($array, $donnee['nom_commune']); // et on ajoute celles-ci à notre tableau
+    $retour .= '<option value="' . $donnee['langues_id'] . '">' . $donnee['langues_nom'] . '</option>';
 }
 
 $retour .= '</select>';
 
 echo json_encode($retour); // il n'y a plus qu'à convertir en JSON
-
-?>

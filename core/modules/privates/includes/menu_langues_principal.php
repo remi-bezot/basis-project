@@ -1,52 +1,51 @@
 <div id="pays_langues">
-<div class="langues"></div>
-<div class="pays"></div>
+    <div class="langues"></div>
+    <div class="pays"></div>
 </div>
 <script>
-var url_c = <?php echo json_encode($langue_pays_abrege); ?>;
+    var url_c = <?php echo json_encode($countryLanguageAbbreviated); ?>;
 
-$(document).ready(function(e) {
-	$.ajax({
-	
-	type: 'POST',
-		url: "modules/ajax/aj_langues_principal.php",
-		dataType: 'json',
-		data: 'url_c='+url_c,
-		
+    $(document).ready(function (e) {
+        $.ajax({
 
-}).done(function( arg ) {
-	
-$('.langues').html(arg);
+            type: 'POST',
+            url: "modules/ajax/aj_langues_principal.php",
+            dataType: 'json',
+            data: 'url_c=' + url_c,
 
-$("#langues").change(function (event) {
-	
-var langues_ok = $(this).children("option:selected").val();
-	
-	$.ajax({
-	
-	type: 'POST',
-		url: "modules/ajax/aj_pays_principal.php",
-		dataType: 'json',
-		data: 'url_c='+url_c,
+        }).done(function (arg) {
 
-}).done(function( arg ) {
-	
-$('.pays').html(arg);
+            $('.langues').html(arg);
 
-$("#pays").change(function (event) {
-	
-var pays_ok = $(this).children("option:selected").val();
+            $("#langues").change(function (event) {
 
-var pays_langue = langues_ok.concat('-', pays_ok);
+                var langues_ok = $(this).children("option:selected").val();
 
-window.location.href = 'http://localhost/site_entreprise/'+pays_langue+'\/principal';
+                $.ajax({
 
-});
+                    type: 'POST',
+                    url: "modules/ajax/aj_pays_principal.php",
+                    dataType: 'json',
+                    data: 'url_c=' + url_c,
 
-});
+                }).done(function (arg) {
 
+                    $('.pays').html(arg);
+
+                    $("#pays").change(function (event) {
+
+                        var pays_ok = $(this).children("option:selected").val();
+
+                        var pays_langue = langues_ok.concat('-', pays_ok);
+
+                        window.location.href = 'http://localhost/site_entreprise/' + pays_langue + '\/principal';
+
+                    });
+
+                });
+
+            });
         });
-});
-});
+    });
 
 </script>

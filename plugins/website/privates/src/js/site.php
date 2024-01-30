@@ -2,7 +2,7 @@
 var plugin_id = <?php echo json_encode($pluginId); ?>;
 function clic_lien_num()
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
     $('.form_numeros_page').on("click", function (e)
     {
         e.preventDefault();
@@ -22,7 +22,7 @@ function clic_lien_num()
 
 $(document).ready(function (e)
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
     $.ajax({
 	type: 'POST',
 	url: "plugins/website/privates/src/ajax/aj_pages.php",

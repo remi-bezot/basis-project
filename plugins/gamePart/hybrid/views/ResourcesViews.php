@@ -12,7 +12,6 @@ class ResourcesViews
 
     protected $traductionStatiqueBlog;
     protected $countryLanguageAbbreviated;
-    protected $memberId;
 
     public function __construct()
     {
@@ -20,10 +19,6 @@ class ResourcesViews
     public function setLanguageCountryAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
-    }
-    public function setMemberId($memberId)
-    {
-        $this->memberId=$memberId;
     }
     private function resources(\Plugins\gamePart\hybrid\src\model\interfaces\ResourcesInterface $ResourcesInterface)
     {

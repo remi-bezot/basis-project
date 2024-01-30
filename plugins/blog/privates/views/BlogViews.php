@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace Plugins\blog\privates\views ;
 
-class BlogViews extends \Plugins\blog\hybrid\views\BlogViews
+class BlogViews extends \Plugins\blog\hybrid\views\BlogView
 {
     private $Blog;
 

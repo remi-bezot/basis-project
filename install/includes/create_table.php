@@ -1,6 +1,27 @@
 <?php
 
-    $createCssSize = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'css_size`
+$createMessages = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'members`
+    (
+    `members_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `members_last connection` datetime(6) NOT NULL,
+    `members_username` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_password` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_password_new` varchar(300) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_last_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_first_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_email` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_confirm_key` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    `members_status_member` int DEFAULT "1",
+    `members_status_email` int DEFAULT "1",
+    `members_type` int NOT NULL,
+    `members_rights` int DEFAULT "2",
+    PRIMARY KEY (`members_id`)
+    )
+    ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
+
+unset($createMessages);
+
+$createCssSize = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'css_size`
     (
     `css_size_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `css_size_mini` int NOT NULL,
@@ -10,49 +31,49 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
 
-    unset($createCssSize);
+unset($createCssSize);
 
-    $createMedia = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'media`
+$createMedia = $db->query('CREATE TABLE IF NOT EXISTS `' . prefix . 'media`
     (
     `media_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `media_name` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     PRIMARY KEY (`media_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createMedia);
 
-    $createRights = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'rights`
+unset($createMedia);
+
+$createRights = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'rights`
     (
     `rights_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `rights_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     PRIMARY KEY (`rights_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createRights);
 
-    $createStatus = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'status`
+unset($createRights);
+
+$createStatus = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'status`
     (
     `status_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `status_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     PRIMARY KEY (`status_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createStatus);
 
-    $createTypeExtension = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'type_extension`
+unset($createStatus);
+
+$createTypeExtension = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'type_extension`
     (
     `type_extension_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `type_extension_name` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     PRIMARY KEY (`type_extension_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createTypeExtension);
 
-    $createCountry = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'country`
+unset($createTypeExtension);
+
+$createCountry = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'country`
     (
     `country_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `country_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -61,10 +82,10 @@
     PRIMARY KEY (`country_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createCountry);
 
-    $createLanguage = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'language`
+unset($createCountry);
+
+$createLanguage = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'language`
     (
     `language_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `language_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -73,10 +94,10 @@
     PRIMARY KEY (`language_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createLanguage);
 
-    $createCountryLangage = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'country_language`
+unset($createLanguage);
+
+$createCountryLangage = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'country_language`
     (
     `country_language_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `country_language_language` int NOT NULL,
@@ -87,10 +108,10 @@
     PRIMARY KEY (`country_language_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createCountryLangage);
-    
-    $createStructuralPart = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_part`
+
+unset($createCountryLangage);
+
+$createStructuralPart = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'structural_part`
     (
     `structural_part_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_part_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -98,54 +119,54 @@
     PRIMARY KEY (`structural_part_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createStructuralPart);
 
-    $createStructuralCutting = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_cutting`
+unset($createStructuralPart);
+
+$createStructuralCutting = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'structural_division`
     (
-    `structural_cutting_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `structural_cutting_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-    PRIMARY KEY (`structural_cutting_id`)
+    `structural_division_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `structural_division_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+    PRIMARY KEY (`structural_division_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createStructuralCutting);
 
-    $createSubstructuralCutting = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'substructural_cutting`
+unset($createStructuralCutting);
+
+$createSubstructuralCutting = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'substructural_division`
     (
-    `substructural_cutting_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `substructural_division_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `subtructural_cutting_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `subtructural_cutting_principal` int NOT NULL,
     `subtructural_cutting_order` int NOT NULL DEFAULT '0',
-    PRIMARY KEY (`substructural_cutting_id`)
+    PRIMARY KEY (`substructural_division_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createSubstructuralCutting);
 
-    $createStructuralSection = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_section`
+unset($createSubstructuralCutting);
+
+$createStructuralSection = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_section`
     (
     `structural_section_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_section_key_word` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     PRIMARY KEY (`structural_section_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createStructuralSection);
 
-    $createStructuralSectionTranslation = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_section_translation`
+unset($createStructuralSection);
+
+$createStructuralSectionTranslation = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_section_translation`
     (
     `structural_section_translation_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_section_translation_word` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `structural_section_translation_coutry_language` int NOT NULL,
     `structural_section_translation_key` int NOT NULL,
-    PRIMARY KEY (`substructural_cutting_id`)
+    PRIMARY KEY (`substructural_division_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
 
-    unset($createStructuralSectionTranslation);
+unset($createStructuralSectionTranslation);
 
-    $createPlugins = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins`
+$createPlugins = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins`
     (
     `plugins_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `plugins_folder` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -157,9 +178,9 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
 
-    unset($createPlugins);
+unset($createPlugins);
 
-    $createPluginsTranslation = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins_translation`
+$createPluginsTranslation = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'plugins_translation`
     (
     `plugins_translation_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `plugins_translation_plugin` int NOT NULL,
@@ -169,17 +190,17 @@
     PRIMARY KEY (`plugins_translation_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createPluginsTranslation);
 
-    $createPluginsElements = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins_elements`
+unset($createPluginsTranslation);
+
+$createPluginsElements = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins_elements`
     (
     `plugins_elements_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `plugins_elements_url` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `plugins_elements_path` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `plugins_elements_plugin` int NOT NULL,
     `plugins_elements_part` int NOT NULL,
-    `plugins_elements_structural_cutting` int NOT NULL,
+    `plugins_elements_structural_division` int NOT NULL,
     `plugins_elements_under_cutting` int NOT NULL,
     `plugins_elements_type_extension` int NOT NULL,
     `plugins_elements_subextension` int NOT NULL,
@@ -191,17 +212,17 @@
     PRIMARY KEY (`plugins_elements_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createPluginsElements);
 
-    $createPluginsElementsCss = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'plugins_elements_css`
+unset($createPluginsElements);
+
+$createPluginsElementsCss = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'plugins_elements_css`
     (
     `plugins_elements_css_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `plugins_elements_css_url` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `plugins_elements_css_path` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
     `plugins_elements_css_plugin` int NOT NULL,
     `plugins_elements_css_part` int NOT NULL,
-    `plugins_elements_css_structural_cutting` int NOT NULL,
+    `plugins_elements_css_structural_division` int NOT NULL,
     `plugins_elements_css_under_cutting` int NOT NULL,
     `plugins_elements_css_type_extension` int NOT NULL,
     `plugins_elements_css_subextension` int NOT NULL,
@@ -213,10 +234,10 @@
     PRIMARY KEY (`plugins_elements_css_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
-    
-    unset($createPluginsElementsCss);
-    
-    $createMenuLayout = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'menu_layout`
+
+unset($createPluginsElementsCss);
+
+$createMenuLayout = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'menu_layout`
     (
     `menu_layout_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `menu_layout_key_word` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -224,10 +245,10 @@
     PRIMARY KEY (`menu_layout_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createMenuLayout);
 
-    $createMenu = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'menu`
+unset($createMenuLayout);
+
+$createMenu = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'menu`
     (
     `menu_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `menu_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -245,10 +266,10 @@
     PRIMARY KEY (`menu_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createMenu);
-    
-    $createStructuralData = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data`
+
+unset($createMenu);
+
+$createStructuralData = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data`
     (
     `structural_data_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_data_file` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -267,10 +288,10 @@
     PRIMARY KEY (`structural_data_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createStructuralData);
-    
-    $createStructuralDataConfiguration = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data_configuration`
+
+unset($createStructuralData);
+
+$createStructuralDataConfiguration = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'structural_data_configuration`
     (
     `structural_data_configuration_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_data_configuration_key_word` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -278,9 +299,9 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
 
-    unset($createStructuralDataConfiguration);
-    
-    $createStructuralDataConfigurationTranslate = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data_configuration_translate`
+unset($createStructuralDataConfiguration);
+
+$createStructuralDataConfigurationTranslate = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'structural_data_configuration_translate`
     (
     `structural_data_configuration_translate_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_data_configuration_translate_word` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -290,9 +311,9 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
 
-    unset($createStructuralDataConfigurationTranslate);
+unset($createStructuralDataConfigurationTranslate);
 
-    $createStructuralDataDrafts = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data_drafts`
+$createStructuralDataDrafts = $db->query("CREATE TABLE IF NOT EXISTS `'.$prefix.'structural_data_drafts`
     (
     `structural_data_drafts_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `structural_data_drafts_file` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
@@ -311,10 +332,10 @@
     PRIMARY KEY (`structural_data_drafts_id`)
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci");
-    
-    unset($createStructuralDataDrafts);
 
-    $createStaticTranslation = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'static_translation`
+unset($createStructuralDataDrafts);
+
+$createStaticTranslation = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'static_translation`
     (
     `static_translation_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `static_translation_key` int NOT NULL,
@@ -325,9 +346,9 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
 
-    unset($createStaticTranslation);
+unset($createStaticTranslation);
 
-    $createAdminTranslation = $db->query('CREATE TABLE IF NOT EXISTS `'.$prefix.'admin_translation`
+$createAdminTranslation = $db->query('CREATE TABLE IF NOT EXISTS `' . $prefix . 'admin_translation`
     (
     `admin_translation_id` int NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `admin_translation_key` int NOT NULL,
@@ -338,9 +359,9 @@
     )
     ENGINE = InnoDB CHARACTER SET utf8 COLLATE utf8_general_ci');
 
-    unset($createStaticTranslation);
+unset($createStaticTranslation);
 
-    //si page uniquement include pages
+//si page uniquement include pages
     
     //si blog uniquement include blog
     

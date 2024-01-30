@@ -3,7 +3,7 @@ var plugin_id = <?php echo json_encode($pluginId); ?>;
 
 function clic_lien_num(url)
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
     var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
@@ -30,7 +30,7 @@ function clic_mot_categorie()
 {
     $(document).ready(function (e)
     {
-	var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+	var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
 	var titre_url = <?php echo json_encode($urlTitle); ?>;
 	var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
@@ -118,7 +118,7 @@ function clic_mot_categorie()
 
 function clic_lien_num_commentaires()
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
     var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
@@ -143,7 +143,7 @@ function clic_lien_num_commentaires()
 
 function afficherCommentaires()
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
     var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
@@ -162,8 +162,8 @@ function afficherCommentaires()
 
 $(document).ready(function (e)
 {
-    var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
-    var langue_pays_id = <?php echo json_encode($langageCountryId); ?>;
+    var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
+    var langue_pays_id = <?php echo json_encode($countryLanguageId); ?>;
     var titre_url = <?php echo json_encode($urlTitle); ?>;
     var racine = <?php echo json_encode($root); ?>;
     var racine_titre = <?php echo json_encode($rootTitle); ?>;

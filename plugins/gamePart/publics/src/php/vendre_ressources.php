@@ -53,18 +53,6 @@ else
 $ressource = '';
 }
 
-/*
-$sql = 'SELECT * FROM ressources_liste
-		LEFT JOIN ressources ON ressources_id = ressources_liste_type
-		LEFT JOIN membres ON membres_id = ressources_liste_membre
-		WHERE ressources_liste_id = :ressources_liste_id';
-		
-	$query5=$db->prepare($sql);
-     //   $query5->bindValue(':mois_evenement',$_GET['idev'], PDO::PARAM_STR);
-	  $query5->bindValue(':ressources_liste_id',$ressource, PDO::PARAM_STR);
-	  
-	         $query5->execute();
-*/
 if($type_vente == 1)
 {
 $ressource = isset($_POST['ressource'])?htmlspecialchars($_POST['ressource']):'';

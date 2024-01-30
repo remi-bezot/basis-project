@@ -1,233 +1,207 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\multiLanguage\hybrid\src\model\classes ;
 
-use \Core\hybrid\src\model\interfaces\GestionUrlLanguesInterface ;
-use \Core\hybrid\src\model\classes\GestionUrlLangues ;
+declare(strict_types=1);
+
+namespace Plugins\multiLanguage\hybrid\src\model\classes;
+
+use \Core\hybrid\src\model\interfaces\ManagementUrlLanguageInterface;
+use \Core\hybrid\src\model\classes\ManagementUrlLanguage;
 
 //use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
 class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfaces\CountryLanguageInterface
 {
-    //use CountryLanguageTrait;
-
-    //private $countryLanguageManager;
-    
-    private $gestionUrlLangues;
-    private $countryLanguageManager;
-
+    private $UrlManagementLanguage;
+    private $CountryLanguageManager;
     private static $countryLanguageIdDatas;
     private static $langageCountryAbbreviatedDatas;
     private static $langageCountryCountDatas;
-
     protected $array;
     protected $postLanguageCountry;
     protected $post;
     protected $group;
     private $countryLanguageAbbreviated;
-
     private $arrays;
 
     public function setTableau($array)
     {
-        if(!is_array($array))
-        {
-            $array=array();
+        if (!is_array($array)) {
+            $array = array();
         }
-        $this->array=$array;
+        $this->array = $array;
     }
 
     public function setPostUrl($postLanguageCountry)
     {
-        $this->postLanguageCountry=$postLanguageCountry;
-    }
-    
-    public function setPost($post)
-    {
-        $this->post=$post;
-    }
-    
-    public function setGroup($group)
-    {
-        $this->group=$group;
-    }
-    
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
-    {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
-    }
-    
-    private function gestionUrlCountryLanguageInterface(GestionUrlLanguesInterface $gestionUrlLangues)
-    {
-        $this->gestionUrlLangues=$gestionUrlLangues;
-        return $this->gestionUrlLangues;
-    }
-    
-    protected function gestionUrlCountryLanguage()
-    {
-        return self::gestionUrlCountryLanguageInterface(new GestionUrlLangues);
-    }
-    
-    protected function languageCountryPart()
-    {
-        return self::gestionUrlCountryLanguage()->languageCountryPart();
+        $this->postLanguageCountry = $postLanguageCountry;
     }
 
-    private function countryLanguageManager(\Plugins\multiLanguage\hybrid\src\modelManager\interfaces\CountryLanguageManagerInterface $countryLanguageManager)
+    public function setPost($post)
     {
-        $this->countryLanguageManager=$countryLanguageManager;
-        return $this->countryLanguageManager;
+        $this->post = $post;
+    }
+
+    public function setGroup($group)
+    {
+        $this->group = $group;
+    }
+
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    {
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
+    }
+
+    private function managementUrlLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
+    {
+        $this->UrlManagementLanguage = $UrlManagementLanguage;
+        return $this->UrlManagementLanguage;
+    }
+
+    protected function managementUrlLanguageAllocation()
+    {
+        return self::managementUrlLanguageInterface(new ManagementUrlLanguage);
+    }
+
+    protected function countryLanguagePart()
+    {
+        return self::managementUrlLanguageAllocation()->countryLanguagePart();
+    }
+
+    private function countryLanguageManagerInterface(\Plugins\multiLanguage\hybrid\src\modelManager\interfaces\CountryLanguageManagerInterface $CountryLanguageManager)
+    {
+        $this->CountryLanguageManager = $CountryLanguageManager;
+        return $this->CountryLanguageManager;
     }
 
     protected function countryLanguageManagerAllocation()
     {
-        return self::countryLanguageManager(new \Plugins\multiLanguage\hybrid\src\modelManager\classes\CountryLanguageManager);
+        return self::countryLanguageManagerInterface(new \Plugins\multiLanguage\hybrid\src\modelManager\classes\CountryLanguageManager);
     }
 
-    public function setPaysLanguesAbrege()
+    public function countryLanguageAbbreviatedManager()
     {
         return self::countryLanguageManagerAllocation()->langueSelectionneePaysLanguesAbregeManager();
     }
 
-    public function setPaysLanguesId()
+    public function countryLanguageIdManager()
     {
         return self::countryLanguageManagerAllocation()->langueSelectionneePaysLanguesIdManager();
     }
-    
-    public function langueSelectionneeDefautResultat()
+
+    public function languageSelectedDefault()
     {
-        return self::countryLanguageManagerAllocation()->langueSelectionneeDefautResultat();
+        return self::countryLanguageManagerAllocation()->languageSelectedDefault();
     }
 
     public function setlangueSelectionneeFormulairesManager()
     {
-        return self::countryLanguageManagerAllocation()->langueSelectionneeFormulairesManager();
+        return self::countryLanguageManagerAllocation()->languageSelectedFormManager();
     }
 
     public function setpaysSelectionneeFormulairesManager()
     {
-        return self::countryLanguageManagerAllocation()->paysSelectionneeFormulairesManager();
+        return self::countryLanguageManagerAllocation()->countrySelectedFormManager();
     }
 
     protected function setpaysSelectionneeFormulairesTraductionManager()
     {
         return self::countryLanguageManagerAllocation()->paysSelectionneeFormulairesTraductionManager($this->group);
     }
-    
+
     protected function setlangueSelectionneeFormulairesTraductionManager()
     {
         return self::countryLanguageManagerAllocation()->langueSelectionneeFormulairesTraductionManager($this->group);
     }
-    
-    protected function langueSelectionneeValeurAttribuee()
+
+    protected function languageSelectedUser()
     {
-        return self::countryLanguageManagerAllocation()->langueSelectionneeValeurAttribueeManager();
+        return self::countryLanguageManagerAllocation()->languageSelectedValueAffectedManager();
     }
 
     private function countryLanguage()
     {
-        if((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$langageCountryCountDatas)))
-        {
-            if(!empty(self::languageCountryPart()))
-            {
-                $datas = self::langueSelectionneeValeurAttribuee();
-                if($datas->count == 1)
-                {
+        if ((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$langageCountryCountDatas))) {
+            if (!empty(self::countryLanguagePart())) {
+                $datas = self::languageSelectedUser();
+                if ($datas->count == 1) {
+                    self::$countryLanguageIdDatas = $datas->pays_langues_id;
+                    self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
+                    self::$langageCountryCountDatas = $datas->count;
+                    unset($datas);
+                } else {
+                    $datas = self::languageSelectedDefault();
                     self::$countryLanguageIdDatas = $datas->pays_langues_id;
                     self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
                     self::$langageCountryCountDatas = $datas->count;
                     unset($datas);
                 }
-                else
-                {
-                    $datas = self::langueSelectionneeDefautResultat();
-                    self::$countryLanguageIdDatas = $datas->pays_langues_id;
-                    self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                    self::$langageCountryCountDatas = $datas->count;
-                    unset($datas);
-                }
-            }
-            else
-            {
-                $datas = self::langueSelectionneeDefautResultat();
+            } else {
+                $datas = self::languageSelectedDefault();
                 self::$countryLanguageIdDatas = $datas->pays_langues_id;
                 self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
                 self::$langageCountryCountDatas = $datas->count;
                 unset($datas);
             }
         }
-        return[self::$countryLanguageIdDatas,self::$langageCountryAbbreviatedDatas,self::$langageCountryCountDatas];
+        return[self::$countryLanguageIdDatas, self::$langageCountryAbbreviatedDatas, self::$langageCountryCountDatas];
     }
-    
+
     public function countryLanguageId()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
-        unset($langageCountryAbbreviatedDatas);
-        unset($langageCountryCountDatas);
+        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
+        unset($countryLanguageAbbreviatedDatas);
+        unset($countryLanguageCountDatas);
         return $countryLanguageIdDatas;
     }
 
     public function countryLanguageAbbreviated()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
+        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
         unset($countryLanguageIdDatas);
-        unset($langageCountryCountDatas);
-        return $langageCountryAbbreviatedDatas;
+        unset($countryLanguageCountDatas);
+        return $countryLanguageAbbreviatedDatas;
     }
-    
+
     public function countryLanguageCount()
     {
-        [$countryLanguageIdDatas,$langageCountryAbbreviatedDatas,$langageCountryCountDatas] = self::countryLanguage();
+        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
         unset($countryLanguageIdDatas);
-        unset($langageCountryAbbreviatedDatas);
-        return $langageCountryCountDatas;
+        unset($countryLanguageAbbreviatedDatas);
+        return $countryLanguageCountDatas;
     }
 
     protected function constructArray($wordArray)
     {
-        foreach($wordArray as $wordDatas)
-        {
-            if(!empty($this->array[$wordDatas[0]][$wordDatas[1]]))
-            {
+        foreach ($wordArray as $wordDatas) {
+            if (!empty($this->array[$wordDatas[0]][$wordDatas[1]])) {
                 $array[] = $this->array[$wordDatas[0]][$wordDatas[1]];
-            }
-            else
-            {
+            } else {
                 $array[] = '';
             }
         }
-        $this->arrays=$array;
+        $this->arrays = $array;
         return $this->arrays;
     }
-    
+
     public function CountryLanguageSelected()
     {
-        if(!empty($this->post['languagesForm']) && !empty($this->post['countriesForm']))
-        {
-            if(!empty($this->post['languagesForm']))
-            {
-                $langue = $this->post['languagesForm'];
+        if (!empty($this->post['languagesForm']) && !empty($this->post['countriesForm'])) {
+            if (!empty($this->post['languagesForm'])) {
+                $language = $this->post['languagesForm'];
             }
-            if(!empty($this->post['countriesForm']))
-            {
-                $pays = $this->post['countriesForm'];
+            if (!empty($this->post['countriesForm'])) {
+                $country = $this->post['countriesForm'];
             }
-            $countryLanguageAbbreviated = "$langue-$pays";
-        }
-        elseif(!empty($this->post['languagesTranslationForm']) && !empty($this->post['countriesTranslationForm']))
-        {
-            if(!empty($this->post['languagesTranslationForm']))
-            {
-                $langue = $this->post['languagesTranslationForm'];
+            $countryLanguageAbbreviated = "$language-$country";
+        } elseif (!empty($this->post['languagesTranslationForm']) && !empty($this->post['countriesTranslationForm'])) {
+            if (!empty($this->post['languagesTranslationForm'])) {
+                $language = $this->post['languagesTranslationForm'];
             }
-            if(!empty($this->post['countriesTranslationForm']))
-            {
-                $pays = $this->post['countriesTranslationForm'];
+            if (!empty($this->post['countriesTranslationForm'])) {
+                $country = $this->post['countriesTranslationForm'];
             }
-            $countryLanguageAbbreviated = "$langue-$pays";
-        }
-        else
-        {
+            $countryLanguageAbbreviated = "$language-$country";
+        } else {
             $countryLanguageAbbreviated = $this->post['langue_pays_abrege'];
         }
         return $countryLanguageAbbreviated;

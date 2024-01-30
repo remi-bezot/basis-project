@@ -1,6 +1,6 @@
 <script>
     
-var languageCountryAbbreviated = <?php echo json_encode($langue_pays_abrege); ?>;
+var languageCountryAbbreviated = <?php echo json_encode($countryLanguageAbbreviated); ?>;
 var languageCountryId = <?php echo json_encode($langue_pays_id); ?>;
 var urlTitle = <?php echo json_encode($var_titre_url); ?>;
 var loggedUser = <?php echo json_encode($loggedUser); ?>;

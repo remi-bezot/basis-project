@@ -1,86 +1,80 @@
 <?php
-declare(strict_types=1);
-namespace Core\hybrid\src\model\classes ;
 
-use \Core\hybrid\src\modelManager\interfaces\UserRightsManagerInterface ;
-use \Core\hybrid\src\modelManager\classes\UserRightsManager ;
-use \Core\hybrid\src\model\interfaces\UserRightsInterface ;
-use \Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface ;
-use \Plugins\membersShip\hybrid\src\model\classes\UserDatas ;
+declare(strict_types=1);
+
+namespace Core\hybrid\src\model\classes;
+
+use \Core\hybrid\src\modelManager\interfaces\UserRightsManagerInterface;
+use \Core\hybrid\src\modelManager\classes\UserRightsManager;
+use \Core\hybrid\src\model\interfaces\UserRightsInterface;
+use \Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface;
+use \Plugins\membersShip\hybrid\src\model\classes\UserDatas;
 
 class UserRights implements UserRightsInterface
 {
-    private $userRightsManager;
-    private $userDatas;
-
+    private $UserRightsManager;
+    private $UserDatas;
     private static $isUser;
     private static $isAdmin;
-    
     private $loggedUser;
 
     public function __construct()
     {
+        
     }
 
     public function setLoggedUser($loggedUser)
     {
-	$this->loggedUser=$loggedUser;
+        $this->loggedUser = $loggedUser;
     }
 
-    private function userRightsManager(UserRightsManagerInterface $userRightsManager)
+    private function userRightsManager(UserRightsManagerInterface $UserRightsManager)
     {
-        $this->userRightsManager=$userRightsManager;
-        return $this->userRightsManager;
+        $this->UserRightsManager = $UserRightsManager;
+        return $this->UserRightsManager;
     }
 
-    protected function userRightsManagerAffectation()
+    protected function userRightsManagerAssignment()
     {
         return self::userRightsManager(new UserRightsManager);
     }
 
-    private function userDatas(UserDatasInterface $userDatas)
+    private function userDatas(UserDatasInterface $UserDatas)
     {
-        $this->userDatas=$userDatas;
-        return $this->userDatas;
+        $this->UserDatas = $UserDatas;
+        return $this->UserDatas;
     }
 
-    protected function userDatasAffectation()
+    protected function userDatasAssignment()
     {
         return self::userDatas(new UserDatas);
     }
+
     /*
-    private function userId()
-    {
-        return self::userDatasAffectation()->userId($this->loggedUser);
-    }
-    */
+      private function userId()
+      {
+      return self::userDatasAffectation()->userId($this->loggedUser);
+      }
+     */
+
     private function userType($loggedUser)
     {
-        return self::userDatasAffectation()->userType($loggedUser);
+        return self::userDatasAssignment()->userType($loggedUser);
     }
 
     public function isAdmin($loggedUser = null)
     {
-        if(empty(self::$isAdmin))
-        {
-            if(!empty($this->loggedUser))
-            {
+        if (empty(self::$isAdmin)) {
+            if (!empty($this->loggedUser)) {
                 $loggedUser = $this->loggedUser;
-            }
-            elseif(!empty($loggedUser))
-            {
+            } elseif (!empty($loggedUser)) {
                 $loggedUser = $loggedUser;
-            }
-            else
-            {
+            } else {
                 $loggedUser = null;
             }
-            if(self::userType($loggedUser) == 1)
-            {
+            if (self::userType($loggedUser) == 1) {
                 self::$isAdmin = true;
-            }
-            else
-            {
+            } else {
                 self::$isAdmin = false;
             }
         }
@@ -89,26 +83,17 @@ class UserRights implements UserRightsInterface
 
     public function isUser($loggedUser = null)
     {
-        if(empty(self::$isUser))
-        {
-            if(!empty($this->loggedUser))
-            {
+        if (empty(self::$isUser)) {
+            if (!empty($this->loggedUser)) {
                 $loggedUser = $this->loggedUser;
-            }
-            elseif(!empty($loggedUser))
-            {
+            } elseif (!empty($loggedUser)) {
                 $loggedUser = $loggedUser;
-            }
-            else
-            {
+            } else {
                 $loggedUser = null;
             }
-            if(!empty($loggedUser))
-            {
+            if (!empty($loggedUser)) {
                 self::$isUser = true;
-            }
-            else
-            {
+            } else {
                 self::$isUser = false;
             }
         }

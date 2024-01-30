@@ -17,8 +17,6 @@ class CommentsView
     protected $currentPage;
     protected $countryLanguageAbbreviated;
     protected int $numberShow = 2;
-    
-    private static $gestionBbCodeAllocation;
 
     public function __construct()
     {
@@ -34,14 +32,14 @@ class CommentsView
         $this->traductionStatiqueBlog = $traductionStatiqueBlog;
     }
 
-    public function setBlog(BlogInterface $Blog)
+    public function blogInterface(BlogInterface $Blog)
     {
         $this->Blog=$Blog;
         return $this->Blog;
     }
 
-    public function getBlog()
+    public function blogAssignment()
     {
-        return self::setBlog(new Blog);
+        return self::blogInterface(new Blog);
     }
 }

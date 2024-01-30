@@ -1,177 +1,158 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\multiLanguage\hybrid\src\modelManager\classes ;
+namespace Plugins\multiLanguage\hybrid\src\modelManager\classes;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Core\hybrid\src\model\interfaces\GestionUrlLanguesInterface ;
-use \Core\hybrid\src\model\classes\GestionUrlLangues ;
+use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+use \Core\hybrid\src\model\interfaces\ManagementUrlLanguageInterface;
+use \Core\hybrid\src\model\classes\ManagementUrlLanguage;
 
 class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelManager\interfaces\CountryLanguageManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 
-    private $gestionUrlLangues;
-
+    private $UrlManagementLanguage;
     private int $valueCountryLanguageDefault = 1;
     private int $status = 1;
-
-    private static $langue_region_defaut;
-    private static $verification_langue_url;
-    private static $select_langues_pays;
-    private static $langueManagerPrepare;
-    private static $paysManagerPrepare;
-    private static $langueTraductionManagerPrepare;
-    private static $paysTraductionManagerPrepare;
+    private static $languageSelectedDefaultPrepare;
+    private static $languageSelectedValueAffectedPrepare;
+    private static $languageSelectedFormManagerPrepare;
+    private static $countrySelectedFormManagerPrepare;
+    private static $languageSelectedFormTransalationManagerPrepare;
+    private static $countrySelectedFormTransalationManagerPrepare;
+    private static $languageSelectedNbPrepare;
 
     public function __construct()
     {
+        
     }
 
-    private function gestionUrlCountryLanguageInterface(GestionUrlLanguesInterface $gestionUrlLangues)
+    private function urlManagementLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
     {
-        $this->gestionUrlLangues=$gestionUrlLangues;
-        return $this->gestionUrlLangues;
-    }
-    
-    protected function gestionUrlCountryLanguage()
-    {
-        return self::gestionUrlCountryLanguageInterface(new GestionUrlLangues);
-    }
-    
-    protected function languageCountryPart()
-    {
-        return self::gestionUrlCountryLanguage()->languageCountryPart();
+        $this->UrlManagementLanguage = $UrlManagementLanguage;
+        return $this->UrlManagementLanguage;
     }
 
-    private function langeSelectionneeDefautPrepare()
+    protected function urlManagementLanguageAllocation()
     {
-        if(empty(self::$langue_region_defaut))
-        {
-            self::$langue_region_defaut = self::getDbInstance()->prepare('SELECT
+        return self::urlManagementLanguageInterface(new ManagementUrlLanguage);
+    }
+
+    protected function countryLanguagePart()
+    {
+        return self::urlManagementLanguageAllocation()->countryLanguagePart();
+    }
+
+    private function languageSelectedDefaultPrepare()
+    {
+        if (empty(self::$languageSelectedDefaultPrepare)) {
+            self::$languageSelectedDefaultPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_id,pays_langues_abrege,
                 (SELECT COUNT(pays_langues_id) FROM pays_langues
                 WHERE pays_langues_defaut = :pays_langues_defaut) AS count
                 FROM pays_langues
                 WHERE pays_langues_defaut = :pays_langues_defaut');
         }
-        return self::$langue_region_defaut;
+        return self::$languageSelectedDefaultPrepare;
     }
 
-    public function langueSelectionneeDefautResultat()
+    public function languageSelectedDefault()
     {
-        $langue_region_defaut = self::langeSelectionneeDefautPrepare();
-        
+        $languageSelectedDefaultPrepare = self::languageSelectedDefaultPrepare();
         $attributes = array(
-            'pays_langues_defaut'=>$this->valueCountryLanguageDefault
-            );
-
-        $langue_region_defaut_d = self::execute($langue_region_defaut,$attributes,1);
-
-        return $langue_region_defaut_d;
+            'pays_langues_defaut' => $this->valueCountryLanguageDefault
+        );
+        $languageSelectedDefault = self::execute($languageSelectedDefaultPrepare, $attributes, 1);
+        return $languageSelectedDefault;
     }
 
-    private function langueSelectionneeValeurAttribueePrepare()
+    private function languageSelectedValueAffectedPrepare()
     {
-        if(empty(self::$select_langues_pays))
-        {
-            self::$select_langues_pays = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$languageSelectedValueAffectedPrepare)) {
+            self::$languageSelectedValueAffectedPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_id,pays_langues_abrege,
                 (SELECT COUNT(pays_langues_id) FROM pays_langues
                 WHERE pays_langues_abrege = :pays_langues_abrege) AS count
                 FROM pays_langues
                 WHERE pays_langues_abrege = :pays_langues_abrege');
         }
-        return self::$select_langues_pays;
+        return self::$languageSelectedValueAffectedPrepare;
     }
 
-    public function langueSelectionneeValeurAttribueeManager()
+    public function languageSelectedValueAffectedManager()
     {
-        $select_langues_pays = self::langueSelectionneeValeurAttribueePrepare();
-
+        $languageSelectedValueAffectedPrepare = self::languageSelectedValueAffectedPrepare();
         $attributes = array(
-            'pays_langues_abrege'=>self::languageCountryPart()
-            );
-
-        $select_langues_pays_do = self::execute($select_langues_pays,$attributes,1);
-
-        return $select_langues_pays_do;
+            'pays_langues_abrege' => self::countryLanguagePart()
+        );
+        $languageSelectedValueAffected = self::execute($languageSelectedValueAffectedPrepare, $attributes, 1);
+        return $languageSelectedValueAffected;
     }
 
-    public function langueSelectionneePaysLanguesAbregeManager()
+    public function languageSelectedCountryLanguageAbbreviatedManager()
     {
-        $langue_region_defaut_d = self::langueSelectionneeDefautResultat();
-        $pays_langues_abrege = $langue_region_defaut_d['pays_langues_abrege'];
-        //$pays_langues_abrege = 'fr-FR';
-        return $pays_langues_abrege;
+        $languageSelectedDefault = self::languageSelectedDefault();
+        $countryLanguageAbbreviated = $languageSelectedDefault['pays_langues_abrege'];
+        return $countryLanguageAbbreviated;
     }
 
-    public function langueSelectionneePaysLanguesIdManager()
+    public function languageSelectedCountryLanguageIdManager()
     {
-        $langue_region_defaut_d = self::langueSelectionneeDefautResultat();
-        $pays_langues_id = $langue_region_defaut_d['pays_langues_id'];
-        //$pays_langues_id = 1;
-        return $pays_langues_id;
+        $languageSelectedDefault = self::languageSelectedDefault();
+        $countryLanguageId = $languageSelectedDefault['pays_langues_id'];
+        return $countryLanguageId;
     }
 
-    private function langueSelectionneeFormulairesManagerPrepare()
+    private function languageSelectedFormManagerPrepare()
     {
-        if(empty(self::$langueManagerPrepare))
-        {
-            self::$langueManagerPrepare = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$languageSelectedFormManagerPrepare)) {
+            self::$languageSelectedFormManagerPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_langue,
                 langues_abrege,langues_nom
                 FROM pays_langues
                 LEFT JOIN langues ON pays_langues_langue = langues_id
                 WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat');
         }
-        return self::$langueManagerPrepare;
+        return self::$languageSelectedFormManagerPrepare;
     }
 
-    public function langueSelectionneeFormulairesManager()
+    public function languageSelectedFormManager()
     {
-        $langueManagerPrepare=self::langueSelectionneeFormulairesManagerPrepare();
-
+        $languageSelectedFormManagerPrepare = self::languageSelectedFormManagerPrepare();
         $attributes = array(
-            'langues_etat'=>$this->status,
-            );
-
-        $langueManager = self::execute($langueManagerPrepare,$attributes);
-
-        return $langueManager;
+            'langues_etat' => $this->status,
+        );
+        $languageSelectedFormManager = self::execute($languageSelectedFormManagerPrepare, $attributes);
+        return $languageSelectedFormManager;
     }
 
-    private function paysSelectionneeFormulairesManagerPrepare()
+    private function countrySelectedFormManagerPrepare()
     {
-        if(empty(self::$paysManagerPrepare))
-        {
-            self::$paysManagerPrepare = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$countrySelectedFormManagerPrepare)) {
+            self::$countrySelectedFormManagerPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_pays,pays_abrege,pays_nom
                 FROM pays_langues
                 LEFT JOIN pays ON pays_langues_pays = pays_id
                 WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat');
         }
-        return self::$paysManagerPrepare;
+        return self::$countrySelectedFormManagerPrepare;
     }
 
-    public function paysSelectionneeFormulairesManager()
+    public function countrySelectedFormManager()
     {
-        $paysManagerPrepare=self::paysSelectionneeFormulairesManagerPrepare();
-
+        $countrySelectedFormManagerPrepare = self::countrySelectedFormManagerPrepare();
         $attributes = array(
-            'pays_etat'=>$this->status,
-            );
-
-        $paysManager = self::execute($paysManagerPrepare,$attributes);
-
-        return $paysManager;
+            'pays_etat' => $this->status,
+        );
+        $countrySelectedFormManager = self::execute($countrySelectedFormManagerPrepare, $attributes);
+        return $countrySelectedFormManager;
     }
-    
-        private function langueSelectionneeFormulairesTraductionManagerPrepare()
+
+    private function languageSelectedFormTransalationManagerPrepare()
     {
-        if(empty(self::$langueTraductionManagerPrepare))
-        {
-            self::$langueTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$languageSelectedFormTransalationManagerPrepare)) {
+            self::$languageSelectedFormTransalationManagerPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_langue,langues_abrege,langues_nom
                 FROM pays_langues
                 LEFT JOIN langues ON pays_langues_langue = langues_id
@@ -179,29 +160,26 @@ class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelM
                 pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
                 AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
         }
-        return self::$langueTraductionManagerPrepare;
+        return self::$languageSelectedFormTransalationManagerPrepare;
     }
 
-    public function langueSelectionneeFormulairesTraductionManager($group)
+    public function languageSelectedFormTransalationManager($group)
     {
-        $langueTraductionManagerPrepare=self::langueSelectionneeFormulairesTraductionManagerPrepare();
-        $un = 1;
+        $languageSelectedFormTransalationManagerPrepare = self::languageSelectedFormTransalationManagerPrepare();
+        $home = 1;
         $attributes = array(
-            'langues_etat'=>$this->status,
-            'group'=>$group,
-            'home'=>$un
-            );
-
-        $langueManager = self::execute($langueTraductionManagerPrepare,$attributes);
-
-        return $langueManager;
+            'langues_etat' => $this->status,
+            'group' => $group,
+            'home' => $home
+        );
+        $languageSelectedFormTransalationManager = self::execute($languageSelectedFormTransalationManagerPrepare, $attributes);
+        return $languageSelectedFormTransalationManager;
     }
-    
-    private function paysSelectionneeFormulairesTraductionManagerPrepare()
+
+    private function countrySelectedFormTransalationManagerPrepare()
     {
-        if(empty(self::$paysTraductionManagerPrepare))
-        {
-            self::$paysTraductionManagerPrepare = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$countrySelectedFormTransalationManagerPrepare)) {
+            self::$countrySelectedFormTransalationManagerPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_pays,
                 pays_abrege,pays_nom
                 FROM pays_langues
@@ -210,46 +188,41 @@ class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelM
                 pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
                 AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
         }
-        return self::$paysTraductionManagerPrepare;
+        return self::$countrySelectedFormTransalationManagerPrepare;
     }
 
-    public function paysSelectionneeFormulairesTraductionManager($group)
+    public function countrySelectedFormTransalationManager($group)
     {
-        $paysTraductionManagerPrepare=self::paysSelectionneeFormulairesTraductionManagerPrepare();
-        $un = 1;
+        $countrySelectedFormTransalationManagerPrepare = self::countrySelectedFormTransalationManagerPrepare();
+        $home = 1;
         $attributes = array(
-            'pays_etat'=>$this->status,
-            'group'=>$group,
-            'home'=>$un
-            );
-
-        $paysManager = self::execute($paysTraductionManagerPrepare,$attributes);
-
-        return $paysManager;
+            'pays_etat' => $this->status,
+            'group' => $group,
+            'home' => $home
+        );
+        $countrySelectedFormTransalationManager = self::execute($countrySelectedFormTransalationManagerPrepare, $attributes);
+        return $countrySelectedFormTransalationManager;
     }
 
-    private function langueSelectionneeNbPrepare()
+    private function languageSelectedNbPrepare()
     {
-        if(empty(self::$verification_langue_url))
-        {
-            self::$verification_langue_url = self::getDbInstance()->prepare('SELECT
+        if (empty(self::$languageSelectedNbPrepare)) {
+            self::$languageSelectedNbPrepare = self::getDbInstance()->prepare('SELECT
                 pays_langues_abrege
                 FROM pays_langues
                 WHERE pays_langues_abrege = :pays_langues_abrege');
         }
-        return self::$verification_langue_url;
+        return self::$languageSelectedNbPrepare;
     }
 
-    public function langueSelectionneeNb($debut_url)
+    public function languageSelectedNb($beginUrl)
     {
-        $verification_langue_url = self::langueSelectionneeNbPrepare();
-
+        $languageSelectedNbPrepare = self::languageSelectedNbPrepare();
         $attributes = array(
-            'pays_langues_abrege'=>$debut_url,
-            );
-
-        self::execute($verification_langue_url,$attributes);
-        $nb_pays_langue = self::rowCount($verification_langue_url,$attributes);
-        return $nb_pays_langue;
+            'pays_langues_abrege' => $beginUrl,
+        );
+        self::execute($languageSelectedNbPrepare, $attributes);
+        $languageSelectedNb = self::rowCount($languageSelectedNbPrepare, $attributes);
+        return $languageSelectedNb;
     }
 }

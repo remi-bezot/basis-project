@@ -10,21 +10,9 @@ class ResourcesManager implements \Plugins\gamePart\hybrid\src\modelManager\inte
     use DataBaseRequestsPDOTrait,CountryLanguageTrait;
 
     protected $langageCountryAbbreviated;
-    protected $urlTitle;
-    protected $memberId;
     
     public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
     {
         $this->langageCountryAbbreviated=$langageCountryAbbreviated;
-    }
-    
-    public function setUrlTitle($urlTitle)
-    {
-        $this->urlTitle=$urlTitle;
-    }
-    
-    public function setMemberId($memberId)
-    {
-        $this->memberId=$memberId;
     }
 }

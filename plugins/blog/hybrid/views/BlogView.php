@@ -6,7 +6,7 @@ use \Plugins\blog\hybrid\src\model\interfaces\BlogInterface ;
 use \Plugins\blog\hybrid\src\model\classes\Blog ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
 
-class BlogViews
+class BlogView
 {
     use CountryLanguageTrait;
     
@@ -27,7 +27,7 @@ class BlogViews
         $this->traductionStatiqueBlog=$traductionStatiqueBlog;
     }
     
-    public function setCategorie($category)
+    public function setCategory($category)
     {
         $this->category=$category;
     }
@@ -47,19 +47,19 @@ class BlogViews
         return $this->urlTitle;
     }
     
-    public function setLanguageCountryAbbreviated($countryLanguageAbbreviated)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
         $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
     }
 
-    public function setBlog(BlogInterface $Blog)
+    public function blogInterface(BlogInterface $Blog)
     {
         $this->Blog=$Blog;
         return $this->Blog;
     }
 
-    public function getBlog()
+    public function blogAssignment()
     {
-        return self::setBlog(new Blog);
+        return self::blogInterface(new Blog);
     }
 }

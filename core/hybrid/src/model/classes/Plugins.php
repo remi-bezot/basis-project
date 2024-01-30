@@ -1,53 +1,49 @@
 <?php
-declare(strict_types=1);
-namespace Core\hybrid\src\model\classes ;
 
-use \Core\hybrid\src\modelManager\interfaces\PluginsManagerInterface ;
-use \Core\hybrid\src\modelManager\classes\PluginsManager ;
-use \Core\hybrid\src\model\interfaces\PluginsInterface ;
+declare(strict_types=1);
+
+namespace Core\hybrid\src\model\classes;
+
+use \Core\hybrid\src\modelManager\interfaces\PluginsManagerInterface;
+use \Core\hybrid\src\modelManager\classes\PluginsManager;
+use \Core\hybrid\src\model\interfaces\PluginsInterface;
 
 class Plugins implements PluginsInterface
 {
-    private $pluginsManager;
+    private $PluginsManager;
 
-    protected function setPluginsManager(PluginsManagerInterface $pluginsManager)
+    protected function pluginsManagerInterface(PluginsManagerInterface $PluginsManager)
     {
-        $this->pluginsManager=$pluginsManager;
-        return $this->pluginsManager;
+        $this->PluginsManager = $PluginsManager;
+        return $this->PluginsManager;
     }
 
-    protected function getPluginsManager()
+    protected function pluginsManagerAssignment()
     {
-       return self::setPluginsManager(new PluginsManager);
+        return self::pluginsManagerInterface(new PluginsManager);
     }
 
-    public function setPluginsIdNb()
+    public function pluginsIdNb()
     {
-        [$nb_total_plugins,$pluginId] = self::getPluginsManager()->verificationPluginsManager();
-        return[$nb_total_plugins,$pluginId];
+        [$nb_total_plugins, $pluginId] = self::pluginsManagerAssignment()->checkPluginsManager();
+        return[$nb_total_plugins, $pluginId];
     }
 
-    public function setPluginsId()
+    public function pluginsId()
     {
-        [$nb_total_plugins,$pluginId] = self::setPluginsIdNb();
-
-        if(!is_string($pluginId))
-        {
-            $pluginId=strval($pluginId);
+        [$nb_total_plugins, $pluginId] = self::pluginsIdNb();
+        unset($nb_total_plugins);
+        if (!is_string($pluginId)) {
+            $pluginId = strval($pluginId);
         }
         return $pluginId;
     }
-    
-    public function getPluginsId()
-    {
-        $pluginId = self::setPluginsId();
-        return $pluginId;
-    }
 
-    public function getPluginsNb()
+    public function pluginsNb()
     {
-        [$nb_total_plugins,$pluginId] = self::setPluginsIdNb();
+        [$nb_total_plugins, $pluginId] = self::pluginsIdNb();
         unset($pluginId);
         return $nb_total_plugins;
     }
+
 }

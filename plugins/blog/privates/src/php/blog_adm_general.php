@@ -59,12 +59,12 @@ switch($action)
 
         $langageCountrySelected = new CountryLanguage;
         $langageCountrySelected->setPost($_POST);
-        $langageCountryAbbreviated = $langageCountrySelected->CountryLanguageSelected();
+        $countryLanguageAbbreviated = $langageCountrySelected->CountryLanguageSelected();
 
         echo'<form method="post" action="" name="formulaire_gestion_blog" class="formulaire_gestion_blog">
         <input type="hidden" name="action" value="gestion_blog_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="'.$countryLanguageAbbreviated.'" class="valeur_action"/>
         <input type="submit" name="gestion_blog_creation" value="Créer un article" />
         </form>
         <div class="affichage_menu_blog"></div><div class="affichage_message_blog"></div>';
@@ -89,8 +89,8 @@ switch($action)
             }
             if(!empty($_POST['langue_pays_abrege']))
             {
-                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-                $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+                $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
+                $blog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             }
 
             $blog->setPluginId($pluginId);
@@ -205,8 +205,8 @@ switch($action)
 
         if(empty($_POST['gestion_blog_transmission']))
         {
-            $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
-            $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+            $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
+            $blog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             $blog->setPluginId($pluginId);
             $blog->setAction($action);
 
@@ -381,14 +381,14 @@ switch($action)
 
             if(!empty($_POST['gestion_blog_retour']))
             {
-                $langageCountryAbbreviated = $_POST['langue_pays_abrege'];
+                $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
                 $blog->setPost($_POST);
             }
             else
             {
-                $langageCountryAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
+                $countryLanguageAbbreviated = ''.$_POST['languagesTranslationForm'].'-'.$_POST['countriesTranslationForm'].'';
             }
-            $blog->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+            $blog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             $blog->setPluginId($pluginId);
             $blog->setAction($action);
             $blog->setSousAction($subAction);
@@ -488,7 +488,7 @@ switch($action)
             <input type="hidden" name="sous_action" value="gestion_blog_traduction2" class="valeur_action"/>
             <input type="hidden" name="plugin_id" value="'.$pluginId.'" class="valeur_action"/>
             <input type="hidden" name="blog_messages_id" value="'.$blogMessagesId.'" class="valeur_action"/>
-            <input type="hidden" name="langue_pays_abrege" value="'.$langageCountryAbbreviated.'" class="valeur_action"/>
+            <input type="hidden" name="langue_pays_abrege" value="'.$countryLanguageAbbreviated.'" class="valeur_action"/>
             <input type="hidden" name="group" value="'.$_POST['group'].'" class="valeur_action"/>';
             include $_SERVER['DOCUMENT_ROOT'].'/plugins/multiLanguage/privates/src/php/formulaire_langues_traduction.php';
             echo'<input type="submit" name="gestion_blog" value="Suivant" />

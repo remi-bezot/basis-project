@@ -39,7 +39,7 @@ switch($action) //1er switch
             $user->login();
             $viewUser = new ViewUser;
             $viewUser->setNickname($_POST['nickname']);
-            $viewUser->setLanguePaysAbrege($langue_pays_abrege);
+            $viewUser->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
             $return = $viewUser->loginTrue();
             //header("Location: $langue_pays_abrege/espace-membres");
         }
@@ -55,7 +55,7 @@ switch($action) //1er switch
             <input type="hidden" name="action" value="retour" class="valeur_action"/>
             <input type="hidden" name="nickname" value="'.$_POST['nickname'].'" class="valeur_action"/>
             <input type="hidden" name="memory" value="'.$memory.'" class="valeur_action"/>
-            <input type="hidden" name="langue_pays_abrege" value="'.$langue_pays_abrege.'" class="valeur_action"/>
+            <input type="hidden" name="langue_pays_abrege" value="'.$countryLanguageAbbreviated.'" class="valeur_action"/>
             <input type="submit" name="return" value="Retour" class="desactivate"/>
             </form>';
         }

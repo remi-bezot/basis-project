@@ -1,8 +1,10 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\membersShip\hybrid\src\model\classes ;
 
-use \Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface ;
+declare(strict_types=1);
+
+namespace Plugins\membersShip\hybrid\src\model\classes;
+
+use \Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface;
 
 class UserDatas implements UserDatasInterface
 {
@@ -11,35 +13,31 @@ class UserDatas implements UserDatasInterface
 
     private function userDatas($datas)
     {
-        if(empty(self::$userId) && empty(self::$userType))
-        {
-            if(!empty($datas))
-            {
-                $arrayDatas = explode(',',$datas);
+        if (empty(self::$userId) && empty(self::$userType)) {
+            if (!empty($datas)) {
+                $arrayDatas = explode(',', $datas);
                 $userId = $arrayDatas[0];
                 $userType = $arrayDatas[1];
-            }
-            else
-            {
+            } else {
                 $userId = null;
                 $userType = null;
             }
             self::$userId = $userId;
             self::$userType = $userType;
         }
-        return [self::$userId,self::$userType];
+        return [self::$userId, self::$userType];
     }
 
     public function userId($loggedUser)
     {
-        [$userId,$userType]=self::userDatas($loggedUser);
+        [$userId, $userType] = self::userDatas($loggedUser);
         unset($userType);
         return $userId;
     }
 
     public function userType($loggedUser)
     {
-        [$userId,$userType]=self::userDatas($loggedUser);
+        [$userId, $userType] = self::userDatas($loggedUser);
         unset($userId);
         return $userType;
     }

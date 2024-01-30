@@ -1,19 +1,21 @@
 <?php
+
 declare(strict_types=1);
-namespace Core\hybrid\src\model\classes ;
+
+namespace Core\hybrid\src\model\classes;
 
 class Form
 {
     private $data;
 
-    public function __construct($data=array())
+    public function __construct($data = array())
     {
-        $this->data=$data;
+        $this->data = $data;
     }
 
     public function input($name)
     {
-        return '<input type="text" name="'.$name.'">';
+        return '<input type="text" name="' . $name . '">';
     }
 
     public function submit()

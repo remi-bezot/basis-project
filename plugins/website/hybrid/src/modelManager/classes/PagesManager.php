@@ -1,43 +1,44 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\website\hybrid\src\modelManager\classes ;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface ;
-use \Core\publics\src\model\traits\UrlTitleManagementTrait ;
+declare(strict_types=1);
+
+namespace Plugins\website\hybrid\src\modelManager\classes;
+
+use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait;
+use \Plugins\website\hybrid\src\modelManager\interfaces\PagesManagerInterface;
+use \Core\publics\src\model\traits\ManagementUrlTitleTrait;
 
 class PagesManager implements PagesManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait,UrlTitleManagementTrait;
+    use DataBaseRequestsPDOTrait;
+    use CountryLanguageTrait;
+    use ManagementUrlTitleTrait;
 
-    //public string $langue_pays_abrege;
     public int $menu_disposition;
     private int $etatStructuralDatas = 2;
     private int $etat = 1;
     private int $mise_avant = 1;
     protected $countryLanguageAbbreviated;
     protected $urlTitle;
-
     private static $extraitArticlesAccueilManagerPrepare;
     private static $extraitArticlesBlogManagerPrepare;
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesPagesManagerPrepare;
-    
+
     public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
-    
-    public function setTitreUrl($urlTitle)
+
+    public function setUrlTitle($urlTitle)
     {
-        $this->urlTitle=$urlTitle;
+        $this->urlTitle = $urlTitle;
     }
 
     private function extraitArticlesAccueilManagerPrepare()
     {
-        if(empty(self::$extraitArticlesAccueilManagerPrepare))
-        {
+        if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
             self::$extraitArticlesAccueilManagerPrepare = self::getDbInstance()->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
@@ -46,37 +47,29 @@ class PagesManager implements PagesManagerInterface
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege');
         }
-            return self::$extraitArticlesAccueilManagerPrepare;
+        return self::$extraitArticlesAccueilManagerPrepare;
     }
 
     public function extraitArticlesAccueilManager()
     {
-        $extraitArticlesAccueilManagerPrepare=self::extraitArticlesAccueilManagerPrepare();
-
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-
+        $extraitArticlesAccueilManagerPrepare = self::extraitArticlesAccueilManagerPrepare();
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
         $attributes = array(
-            'donnees_structure_url'=>'',
-            'pays_langues_abrege'=>$countryLanguageAbbreviated
-            );
-        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare,$attributes);
-
+            'donnees_structure_url' => '',
+            'pays_langues_abrege' => $countryLanguageAbbreviated
+        );
+        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare, $attributes);
         return $affichageExtraitArticlesAccueilManager;
     }
 
-    private function extraitArticlesBlogManagerPrepare($categorie=null)
+    private function extraitArticlesBlogManagerPrepare($categorie = null)
     {
-        if(empty(self::$extraitArticlesBlogManagerPrepare))
-        {
-            if(!empty($categorie))
-            {
-                $requete ='AND blog_categories_messages_categ = :blog_categories_id';
+        if (empty(self::$extraitArticlesBlogManagerPrepare)) {
+            if (!empty($categorie)) {
+                $requete = 'AND blog_categories_messages_categ = :blog_categories_id';
+            } else {
+                $requete = 'AND blog_categories_messages_categ <> :blog_categories_id';
             }
-            else
-            {
-                $requete ='AND blog_categories_messages_categ <> :blog_categories_id';
-            }
-
             self::$extraitArticlesBlogManagerPrepare = self::getDbInstance()->prepare('SELECT
             donnees_structure_url,donnees_structure_titre_page,donnees_structure_message,
                 blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
@@ -87,44 +80,39 @@ class PagesManager implements PagesManagerInterface
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
-            '.$requete.') AS nb_ct
+            ' . $requete . ') AS nb_ct
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE donnees_structure_etat = :donnees_structure_etat AND blog_categories_etat = :blog_categories_etat AND pays_langues_abrege = :pays_langues_abrege
-            '.$requete.'
+            ' . $requete . '
             ORDER BY blog_messages_creation DESC,blog_categories_id
             ');
         }
-            return self::$extraitArticlesBlogManagerPrepare;
+        return self::$extraitArticlesBlogManagerPrepare;
     }
 
-    public function extraitArticlesBlogManager($categorie=null)
+    public function extraitArticlesBlogManager($categorie = null)
     {
-        if($categorie == null)
-        {
+        if ($categorie == null) {
             $categorie = 0;
         }
-        $extraitArticlesBlogManagerPrepare=self::extraitArticlesBlogManagerPrepare();
-
+        $extraitArticlesBlogManagerPrepare = self::extraitArticlesBlogManagerPrepare();
         $attributes = array(
-            'donnees_structure_etat'=>$this->etatStructuralDatas,
-            'blog_categories_etat'=>$this->etat,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
-            'blog_categories_id'=>$categorie
-            );
-
-        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare,$attributes);
-
+            'donnees_structure_etat' => $this->etatStructuralDatas,
+            'blog_categories_etat' => $this->etat,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
+            'blog_categories_id' => $categorie
+        );
+        $extraitArticlesBlogManager = self::execute($extraitArticlesBlogManagerPrepare, $attributes);
         return $extraitArticlesBlogManager;
     }
 
     private function articlesBlogCommentairesManagerPrepare()
     {
-        if(empty(self::$articlesBlogCommentairesManagerPrepare))
-        {
+        if (empty(self::$articlesBlogCommentairesManagerPrepare)) {
             self::$articlesBlogCommentairesManagerPrepare = self::getDbInstance()->prepare('SELECT
                 donnees_structure_titre_page,donnees_structure_message,donnees_structure_titre_meta,donnees_structure_description_meta,
                 blog_messages_id,blog_messages_creation,blog_messages_mise_jour,
@@ -145,28 +133,25 @@ class PagesManager implements PagesManagerInterface
             WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :pays_langues_abrege
             ORDER BY blog_messages_commentaires_date DESC');
         }
-            return self::$articlesBlogCommentairesManagerPrepare;
+        return self::$articlesBlogCommentairesManagerPrepare;
     }
 
     public function articlesBlogCommentairesManager()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $articlesBlogCommentairesManagerPrepare=self::articlesBlogCommentairesManagerPrepare();
-
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $articlesBlogCommentairesManagerPrepare = self::articlesBlogCommentairesManagerPrepare();
         $attributes = array(
-            'blog_messages_url'=>$this->urlTitle,
-            'pays_langues_abrege'=>$countryLanguageAbbreviated,
-            'blog_messages_commentaires_etat'=>$this->etat
-            );
-        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
-
+            'blog_messages_url' => $this->urlTitle,
+            'pays_langues_abrege' => $countryLanguageAbbreviated,
+            'blog_messages_commentaires_etat' => $this->etat
+        );
+        $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare, $attributes);
         return $articlesBlogCommentairesManager;
     }
 
     private function articlesPagesManagerPrepare()
     {
-        if(empty(self::$articlesPagesManagerPrepare))
-        {
+        if (empty(self::$articlesPagesManagerPrepare)) {
             self::$articlesPagesManagerPrepare = self::getDbInstance()->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
@@ -180,17 +165,14 @@ class PagesManager implements PagesManagerInterface
 
     public function articlesPagesManager()
     {
-        $articlesPagesManagerPrepare=self::articlesPagesManagerPrepare();
-
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $urlTitle = self::titreUrl();
-
+        $articlesPagesManagerPrepare = self::articlesPagesManagerPrepare();
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $urlTitle = self::urlTitle();
         $attributes = array(
-            'donnees_structure_url'=>$urlTitle,
-            'pays_langues_abrege'=>$countryLanguageAbbreviated
-            );
-        $articlesPagesCommentairesManager = self::execute($articlesPagesManagerPrepare,$attributes);
-
+            'donnees_structure_url' => $urlTitle,
+            'pays_langues_abrege' => $countryLanguageAbbreviated
+        );
+        $articlesPagesCommentairesManager = self::execute($articlesPagesManagerPrepare, $attributes);
         return $articlesPagesCommentairesManager;
     }
 }

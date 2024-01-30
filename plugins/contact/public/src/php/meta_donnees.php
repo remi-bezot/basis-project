@@ -10,7 +10,7 @@ WHERE contact_menu_url = :contact_menu_url AND pays_langues_abrege = :pays_langu
 
 $affichage_page->bindParam(':contact_menu_url', $var_titre_url, PDO::PARAM_STR);
 $affichage_page->bindParam(':contact_menu_titre_meta', $pages_menu_titre_meta, PDO::PARAM_STR);
-$affichage_page->bindParam(':pays_langues_abrege', $langue_pays_abrege, PDO::PARAM_STR);
+$affichage_page->bindParam(':pays_langues_abrege', $countryLanguageAbbreviated, PDO::PARAM_STR);
 
 $affichage_page->execute();
 
@@ -24,7 +24,7 @@ LEFT JOIN pays_langues ON pays_langues_id = anciennes_url_langue_pays
 WHERE anciennes_url_url = :anciennes_url_url AND pays_langues_abrege = :pays_langues_abrege');
 
 $affichage_ancienne_page->bindParam(':anciennes_url_url', $var_titre_url, PDO::PARAM_STR);
-$affichage_ancienne_page->bindParam(':pays_langues_abrege', $langue_pays_abrege, PDO::PARAM_STR);
+$affichage_ancienne_page->bindParam(':pays_langues_abrege', $countryLanguageAbbreviated, PDO::PARAM_STR);
 
 $affichage_ancienne_page->execute();
 
@@ -58,7 +58,7 @@ WHERE contact_menu_url = :contact_menu_url AND pays_langues_abrege = :pays_langu
 
 $affichage_page->bindValue(':pages_menu_url', $var_titre_url, PDO::PARAM_STR);
 $affichage_page->bindValue(':contact_menu_titre_meta', $pages_menu_titre_meta, PDO::PARAM_STR);
-$affichage_page->bindValue(':pays_langues_abrege', $langue_pays_abrege, PDO::PARAM_STR);
+$affichage_page->bindValue(':pays_langues_abrege', $countryLanguageAbbreviated, PDO::PARAM_STR);
 
 $affichage_page->execute();
 

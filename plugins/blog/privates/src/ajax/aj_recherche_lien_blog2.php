@@ -38,7 +38,7 @@ if($_POST['nb_titre'] == 1)
 {
     $gestionBlog=new BlogViews;
     $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
-    $gestionBlog->setCategorie($category);
+    $gestionBlog->setCategory($category);
     $gestionBlog->setCurrentPage($currentPage);
     $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
     $gestionBlog->setPluginId($pluginId);
@@ -60,7 +60,7 @@ else
         $gestionBlog=new BlogViews;
         $gestionBlog->setTitreUrl($urlTitle);
         $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
-        $gestionBlog->setCategorie($category);
+        $gestionBlog->setCategory($category);
         $gestionBlog->setCurrentPage($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
         $return .=$gestionBlog->afficherArticlesBlog();

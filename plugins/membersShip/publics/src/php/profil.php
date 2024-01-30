@@ -1,17 +1,12 @@
 <?php
-if($userRights->isUser())
-{
-    if($nb_titre == 1)
-    {
+
+if ($userRights->isUser()) {
+    if ($nb_titre == 1) {
         echo'profil<br/>
         messagerie interne';
-    }
-    else
-    {
+    } else {
         echo'on est bon';
     }
-}
-else
-{
+} else {
     echo'pas membre';
 }

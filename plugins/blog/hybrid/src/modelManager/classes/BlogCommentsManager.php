@@ -8,13 +8,13 @@ use \Plugins\blog\hybrid\src\modelManager\interfaces\BlogManagerInterface ;
 
 class BlogManager implements BlogManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
+    use DataBaseRequestsPDOTrait;
+    use CountryLanguageTrait;
 
-    private $gestion_url_titre;
+    private $ManagementUrlTitle;
 
-    //public string $langue_pays_abrege;
     public int $menu_disposition;
-    private int $etat = 1;
+    private int $status = 1;
     private int $mise_avant = 1;
 
     private static $extraitArticlesAccueilManagerPrepare;
@@ -23,20 +23,20 @@ class BlogManager implements BlogManagerInterface
     private static $articlesBlogManagerPrepare;
     private static $articlesBlogAdminManagerPrepare;
 
-    private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
+    private function managementUrlTitle(ManagementUrlTitleInterface $ManagementUrlTitle)
     {
-        $this->gestion_url_titre=$gestion_url_titre;
-        return $this->gestion_url_titre;
+        $this->ManagementUrlTitle=$ManagementUrlTitle;
+        return $this->ManagementUrlTitle;
     }
 
-    protected function getGestionUrlTitre()
+    protected function managementUrlTitleAssignment()
     {
-        return self::setGestionUrlTitre(new GestionUrlTitre);
+        return self::managementUrlTitle(new GestionUrlTitre);
     }
 
     public function getTitreUrl()
     {
-        return self::getGestionUrlTitre()->titreUrl();
+        return self::managementUrlTitleAssignment()->titreUrl();
     }
 
     private function extraitArticlesAccueilManagerPrepare()
@@ -113,8 +113,8 @@ class BlogManager implements BlogManagerInterface
         $extraitArticlesBlogManagerPrepare=self::extraitArticlesBlogManagerPrepare();
         
         $attributes = array(
-            'donnees_structure_etat'=>$this->etat,
-            'blog_categories_etat'=>$this->etat,
+            'donnees_structure_etat'=>$this->status,
+            'blog_categories_etat'=>$this->status,
             'pays_langues_abrege'=>$langue_pays_abrege,
             'blog_categories_id'=>$categorie
             );
@@ -157,7 +157,7 @@ class BlogManager implements BlogManagerInterface
         $attributes = array(
             'blog_messages_url'=>$titre_url,
             'pays_langues_abrege'=>$langue_pays_abrege,
-            'blog_messages_commentaires_etat'=>$this->etat
+            'blog_messages_commentaires_etat'=>$this->status
             );
         $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare,$attributes);
 
@@ -232,7 +232,7 @@ class BlogManager implements BlogManagerInterface
 
         $attributes = array(
             'pays_langues_abrege'=>$langue_pays_abrege,
-            'blog_messages_commentaires_etat'=>$this->etat
+            'blog_messages_commentaires_etat'=>$this->status
             );
         $articlesBlogCommentairesManager = self::execute($articlesBlogAdminManagerPrepare,$attributes);
 

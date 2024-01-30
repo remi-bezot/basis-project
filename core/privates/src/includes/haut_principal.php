@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<?php echo $langageCountryAbbreviated?>">
+<html lang="<?php echo $countryLanguageAbbreviated?>">
     <head>
         <meta charset="utf-8" />
 	<meta http-equiv='cache-control' content='no-cache'>
@@ -31,9 +31,9 @@
         use \Core\privates\src\model\classes\InclusionFichiersSystemePluginsAdmin ;
 	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin;
         //private
-        $inclusionfichierssystemeplugins->setPartieSite(2);
+        $inclusionfichierssystemeplugins->setSitePart(2);
         //head
-        $inclusionfichierssystemeplugins->setDecoupageStructurel(15);
+        $inclusionfichierssystemeplugins->setStructuralDivision(15);
         //js
         $inclusionfichierssystemeplugins->setTypesExtension(2);
         //$inclusionfichierssystemeplugins->setPost($_POST);
@@ -60,9 +60,9 @@
 
 	$inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
         //private
-	$inclusionfichierssystemeplugins->setPartieSite(2);
+	$inclusionfichierssystemeplugins->setSitePart(2);
         //head
-	$inclusionfichierssystemeplugins->setDecoupageStructurel(15);
+	$inclusionfichierssystemeplugins->setStructuralDivision(15);
         //php
 	$inclusionfichierssystemeplugins->setTypesExtension(3);
         if(!empty($plugin_id_post))
@@ -112,9 +112,9 @@
         <?php
         $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
         //private
-        $inclusionfichierssystemeplugins->setPartieSite(2);
+        $inclusionfichierssystemeplugins->setSitePart(2);
         //top
-        $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
+        $inclusionfichierssystemeplugins->setStructuralDivision(1);
         //js
         $inclusionfichierssystemeplugins->setTypesExtension(2);
         if(!empty($plugin_id_post))
@@ -138,9 +138,9 @@
 
         $inclusionfichierssystemeplugins = new InclusionFichiersSystemePluginsAdmin();
         //private
-        $inclusionfichierssystemeplugins->setPartieSite(2);
+        $inclusionfichierssystemeplugins->setSitePart(2);
         //top
-        $inclusionfichierssystemeplugins->setDecoupageStructurel(1);
+        $inclusionfichierssystemeplugins->setStructuralDivision(1);
         //php
         $inclusionfichierssystemeplugins->setTypesExtension(3);
         if(!empty($plugin_id_post))

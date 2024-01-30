@@ -1,29 +1,29 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\website\privates\src\model\classes ;
+namespace Plugins\website\privates\src\model\classes;
 
-use \Plugins\website\hybrid\src\model\classes\Pages ;
-use \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface ;
-use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin ;
+use \Plugins\website\hybrid\src\model\classes\Pages;
+use \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface;
+use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin;
 
 class PagesAdmin extends Pages
 {
     use \Core\privates\src\model\traits\FormManagementContent;
 
     private $pagesManager;
-
     private $retour_d = '';
     private int $boucle = 1;
-    private $retour2='';
-    private $page_courante_categorie='';
+    private $retour2 = '';
+    private $page_courante_categorie = '';
     private $donneesStructureId;
     private $group;
     private $traduction_statique_pages;
 
     public function setPagesManagerPrivate(PagesManagerAdminInterface $pagesManager)
     {
-        $this->pagesManager=$pagesManager;
+        $this->pagesManager = $pagesManager;
         return $this->pagesManager;
     }
 
@@ -34,14 +34,14 @@ class PagesAdmin extends Pages
 
     public function setPagesAdmin()
     {
-        return $this->getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated,$this->pluginId);
+        return $this->getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated, $this->pluginId);
     }
 
     public function setGestionPagesAdmin()
     {
         return $this->getPagesManager()->gestionPagesAdminManager($this->pagesId);
     }
-    
+
     public function setGestionArticlesTraductionBlogAdmin()
     {
         return $this->getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
@@ -49,7 +49,7 @@ class PagesAdmin extends Pages
 
     public function setTraductionStatiquePages($traduction_statique_pages)
     {
-        $this->traduction_statique_pages=$traduction_statique_pages;
+        $this->traduction_statique_pages = $traduction_statique_pages;
     }
 
     private function traductionStatiquePagesLangue()
@@ -60,70 +60,65 @@ class PagesAdmin extends Pages
 
     public function afficherExtraitPagesAdmin()
     {
-        $pagesAdmin=self::setPagesAdmin();
+        $pagesAdmin = self::setPagesAdmin();
 
-        $begin = self::valueBegin($this->numberShow,$this->currentPage);
-        $end = self::valueEnd($this->numberShow,$this->currentPage);
+        $begin = self::valueBegin($this->numberShow, $this->currentPage);
+        $end = self::valueEnd($this->numberShow, $this->currentPage);
 
         self::traductionStatiquePagesLangue();
 
-        $this->retour_d .='<div id = "corps_page"><article>';
+        $this->retour_d .= '<div id = "corps_page"><article>';
 
-        foreach($pagesAdmin as $pagesAdminDatas)
-        {
+        foreach ($pagesAdmin as $pagesAdminDatas) {
             $nb_total_mess = $pagesAdminDatas->nb_count;
-            if(empty($tableau_mess_id[$pagesAdminDatas->pages_id]))
-            {
+            if (empty($tableau_mess_id[$pagesAdminDatas->pages_id])) {
                 $this->numberPages++;
 
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
-                {
-                    $nb_moins1 = $this->numberPages-1;
-                    $this->retour_d .= $partie1[$this->numberPages-1] .= $partie2[$nb_moins1];
+                if (!empty($partie1[$this->numberPages - 1]) && ($this->numberPages - 1 >= $begin && $this->numberPages - 1 <= $end)) {
+                    $nb_moins1 = $this->numberPages - 1;
+                    $this->retour_d .= $partie1[$this->numberPages - 1] .= $partie2[$nb_moins1];
                     unset($partie1[$nb_moins1]);
                     unset($partie2[$nb_moins1]);
                 }
 
                 $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
-                
-                $partie2[$this->numberPages] ='<h2 class="pages_h2">'.$pagesAdminDatas->pages_title.'</h2>
+
+                $partie2[$this->numberPages] = '<h2 class="pages_h2">' . $pagesAdminDatas->pages_title . '</h2>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
-                <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_abrege" value="'.$pagesAdminDatas->pays_langues_abrege.'" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-                <input type="submit" name="gestion_pages" value="'.$this->traductionStatique[1].'" />
+                <input type="hidden" name="pagesId" value="' . $pagesAdminDatas->pages_id . '" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="' . $pagesAdminDatas->pays_langues_abrege . '" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+                <input type="submit" name="gestion_pages" value="' . $this->traductionStatique[1] . '" />
                 </form>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_suppression" class="valeur_action"/>
-                <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
-                <input type="hidden" name="donnees_structure_groupe" value="'.$pagesAdminDatas->donnees_structure_groupe.'" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_id" value="'.$pagesAdminDatas->donnees_structure_langue_pays.'" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_abrege" value="'.$pagesAdminDatas->pays_langues_abrege.'" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-                <input type="hidden" name="donnees_structure_url" value="'.$pagesAdminDatas->donnees_structure_url.'" class="valeur_action"/>
+                <input type="hidden" name="pagesId" value="' . $pagesAdminDatas->pages_id . '" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_groupe" value="' . $pagesAdminDatas->donnees_structure_groupe . '" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_id" value="' . $pagesAdminDatas->donnees_structure_langue_pays . '" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="' . $pagesAdminDatas->pays_langues_abrege . '" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_url" value="' . $pagesAdminDatas->donnees_structure_url . '" class="valeur_action"/>
                 <input type="submit" name="gestion_pages" value="Supprimer la page" />
                 </form>';
-                if($pagesAdminDatas->donnees_structure_etat == 2)
-                {
-                $partie2[$this->numberPages].= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                if ($pagesAdminDatas->donnees_structure_etat == 2) {
+                    $partie2[$this->numberPages] .= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_desactivation" class="valeur_action"/>
-                <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
-                <input type="hidden" name="donnees_structure_groupe" value="'.$pagesAdminDatas->donnees_structure_groupe.'" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_id" value="'.$pagesAdminDatas->donnees_structure_langue_pays.'" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_abrege" value="'.$pagesAdminDatas->pays_langues_abrege.'" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-                <input type="hidden" name="donnees_structure_url" value="'.$pagesAdminDatas->donnees_structure_url.'" class="valeur_action"/>
+                <input type="hidden" name="pagesId" value="' . $pagesAdminDatas->pages_id . '" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_groupe" value="' . $pagesAdminDatas->donnees_structure_groupe . '" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_id" value="' . $pagesAdminDatas->donnees_structure_langue_pays . '" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="' . $pagesAdminDatas->pays_langues_abrege . '" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+                <input type="hidden" name="donnees_structure_url" value="' . $pagesAdminDatas->donnees_structure_url . '" class="valeur_action"/>
                 <input type="submit" name="gestion_blog" value="Désactiver la page" />
                 </form>';
                 }
-                if($pagesAdminDatas->donnees_structure_etat == 2 OR $pagesAdminDatas->donnees_structure_etat == 3)
-                {
-                $partie2[$this->numberPages].='<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
+                if ($pagesAdminDatas->donnees_structure_etat == 2 OR $pagesAdminDatas->donnees_structure_etat == 3) {
+                    $partie2[$this->numberPages] .= '<form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
                 <input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
-                <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-                <input type="hidden" name="pagesId" value="'.$pagesAdminDatas->pages_id.'" class="valeur_action"/>
-                <input type="hidden" name="group" value="'.$pagesAdminDatas->donnees_structure_groupe.'" class="valeur_action"/>
+                <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+                <input type="hidden" name="pagesId" value="' . $pagesAdminDatas->pages_id . '" class="valeur_action"/>
+                <input type="hidden" name="group" value="' . $pagesAdminDatas->donnees_structure_groupe . '" class="valeur_action"/>
                 <input type="submit" name="gestion_pages" value="Traduire la page" />
                 </form>
                 </section>';
@@ -131,55 +126,44 @@ class PagesAdmin extends Pages
                 $tableau_mess_id[$pagesAdminDatas->pages_id] = $pagesAdminDatas->pages_id;
             }
 
-            if($this->boucle == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
-            {
-                $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages]; 
+            if ($this->boucle == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
+                $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages];
             }
 
-            if($this->numberPages >= $end+1 OR $nb_total_mess == $this->boucle)
-            {
-                $numberPagesShow = ceil($nb_total_mess/$this->numberShow);
+            if ($this->numberPages >= $end + 1 OR $nb_total_mess == $this->boucle) {
+                $numberPagesShow = ceil($nb_total_mess / $this->numberShow);
 
-                for($i=1;$i<=$numberPagesShow;$i++)
-                {
-                    if((($this->currentPage-1) != 0) && ($this->currentPage != ($i-1)))
-                    {
+                for ($i = 1; $i <= $numberPagesShow; $i++) {
+                    if ((($this->currentPage - 1) != 0) && ($this->currentPage != ($i - 1))) {
                         $valeur_precedent = $this->currentPage - 1;
                         $precedent_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_precedent.','.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.ucfirst('Précédent').'">
+                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "' . $valeur_precedent . ',' . $this->page_courante_categorie . '">
+                        <input type="submit" value="' . ucfirst('Précédent') . '">
                         </form>';
-
                     }
 
-                    if($i != $this->currentPage)
-                    {
+                    if ($i != $this->currentPage) {
                         $this->retour2 .= '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$i.','.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.$i.'">
+                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "' . $i . ',' . $this->page_courante_categorie . '">
+                        <input type="submit" value="' . $i . '">
                         </form>';
-                    }
-                    else
-                    {
-                        $this->retour2 .= ''.$i.' ';
+                    } else {
+                        $this->retour2 .= '' . $i . ' ';
                     }
 
-                    if($this->currentPage != $numberPagesShow && ($this->currentPage != ($i+1)))
-                    {
+                    if ($this->currentPage != $numberPagesShow && ($this->currentPage != ($i + 1))) {
                         $valeur_suivant = $this->currentPage + 1;
                         $this->suivant_lien = '<form class = "form_numeros_page" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "'.$valeur_suivant.','.$this->page_courante_categorie.'">
-                        <input type="submit" value="'.ucfirst('Suivant').'">
+                        <input type = "hidden" class = "page_courante" name = "page_courante" value = "' . $valeur_suivant . ',' . $this->page_courante_categorie . '">
+                        <input type="submit" value="' . ucfirst('Suivant') . '">
                         </form>';
                     }
-                    if($i == $numberPagesShow)
-                    {
-                        $this->retour_d .= '<div id = "numeros_de_page">'.$this->precedent_lien.''.$this->retour2.''.$this->suivant_lien.'</div>';
+                    if ($i == $numberPagesShow) {
+                        $this->retour_d .= '<div id = "numeros_de_page">' . $this->precedent_lien . '' . $this->retour2 . '' . $this->suivant_lien . '</div>';
                     }
-
                 }
 
-            break;
+                break;
             }
 
             $this->boucle++;
@@ -190,87 +174,75 @@ class PagesAdmin extends Pages
 
     private function gestionPagesAdmin()
     {
-        if(empty($this->post))
-        {
+        if (empty($this->post)) {
             $donnees = self::setGestionPagesAdmin();
 
-            foreach($donnees as $datas)
-            {
-                if(empty($tableau[$datas->pages_id]))
-                {
-                    $valeur['fichiers']=$datas->donnees_structure_fichier;
-                    $valeur['url']=$datas->donnees_structure_url;
+            foreach ($donnees as $datas) {
+                if (empty($tableau[$datas->pages_id])) {
+                    $valeur['fichiers'] = $datas->donnees_structure_fichier;
+                    $valeur['url'] = $datas->donnees_structure_url;
                     $valeur['ancienne_url'] = $datas->donnees_structure_url;
-                    $valeur['titre_meta']=$datas->donnees_structure_titre_meta;
-                    $valeur['meta_description']=$datas->donnees_structure_description_meta;
-                    $valeur['titre_page']=$datas->pages_title;
-                    $valeur['message']=$datas->pages_message;
-                    $valeur['donnees_structure_id']=$datas->donnees_structure_id;
-                    $valeur['indexationStatus']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStatus']=$datas->donnees_structure_etat;
-                    $valeur['donnees_structure_home']=$datas->donnees_structure_home;
+                    $valeur['titre_meta'] = $datas->donnees_structure_titre_meta;
+                    $valeur['meta_description'] = $datas->donnees_structure_description_meta;
+                    $valeur['titre_page'] = $datas->pages_title;
+                    $valeur['message'] = $datas->pages_message;
+                    $valeur['donnees_structure_id'] = $datas->donnees_structure_id;
+                    $valeur['indexationStatus'] = $datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatus'] = $datas->donnees_structure_etat;
+                    $valeur['donnees_structure_home'] = $datas->donnees_structure_home;
 
-                    $tableau[$datas->pages_id]=1;
+                    $tableau[$datas->pages_id] = 1;
                 }
             }
-        }
-        else
-        {
+        } else {
             $valeur = $this->post;
         }
         return $valeur;
     }
-    
+
     private function gestionPagesAdminTraduction()
     {
-        if(empty($this->post))
-        {
+        if (empty($this->post)) {
             $donnees = self::setGestionArticlesTraductionBlogAdmin();
 
-            foreach($donnees as $datas)
-            {
-                if(empty($tableau[$datas->pages_id]))
-                {
-                    $valeur['filesDb']=$datas->donnees_structure_fichier;
-                    $valeur['urlDb']=$datas->donnees_structure_url;
+            foreach ($donnees as $datas) {
+                if (empty($tableau[$datas->pages_id])) {
+                    $valeur['filesDb'] = $datas->donnees_structure_fichier;
+                    $valeur['urlDb'] = $datas->donnees_structure_url;
                     //$valeur['oldUrl'] = $datas->donnees_structure_url;
-                    $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
-                    $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->pages_title;
-                    $valeur['messageDb']=$datas->pages_message;
-                    $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
-                    $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
-                    
-                    $tableau[$datas->pages_id]=1;
+                    $valeur['metaTitleDb'] = $datas->donnees_structure_titre_meta;
+                    $valeur['metaDescriptionDb'] = $datas->donnees_structure_description_meta;
+                    $valeur['pageTitleDb'] = $datas->pages_title;
+                    $valeur['messageDb'] = $datas->pages_message;
+                    $valeur['donnees_structure_idDb'] = $datas->donnees_structure_id;
+                    $valeur['indexationStatusDb'] = $datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb'] = $datas->donnees_structure_etat;
+                    $valeur['donnees_structure_homeDb'] = $datas->donnees_structure_home;
+
+                    $tableau[$datas->pages_id] = 1;
                 }
             }
-        }
-        else
-        {
+        } else {
             $donnees = self::setGestionArticlesBlogAdmin();
 
-            foreach($donnees as $datas)
-            {
-                if(empty($tableau[$datas->pages_id]))
-                {
-                    $valeur['filesDb']=$datas->donnees_structure_fichier;
-                    $valeur['urlDb']=$datas->donnees_structure_url;
+            foreach ($donnees as $datas) {
+                if (empty($tableau[$datas->pages_id])) {
+                    $valeur['filesDb'] = $datas->donnees_structure_fichier;
+                    $valeur['urlDb'] = $datas->donnees_structure_url;
                     //$valeur['oldUrlDb'] = $datas->donnees_structure_url;
-                    $valeur['metaTitleDb']=$datas->donnees_structure_titre_meta;
-                    $valeur['metaDescriptionDb']=$datas->donnees_structure_description_meta;
-                    $valeur['pageTitleDb']=$datas->pages_title;
-                    $valeur['messageDb']=$datas->pages_message;
-                    $valeur['donnees_structure_idDb']=$datas->donnees_structure_id;
-                    $valeur['indexationStatusDb']=$datas->donnees_structure_etat_indexation;
-                    $valeur['publicationStatusDb']=$datas->donnees_structure_etat;
-                    $valeur['donnees_structure_homeDb']=$datas->donnees_structure_home;
-                    
-                    $tableau[$datas->pages_id]=1;
+                    $valeur['metaTitleDb'] = $datas->donnees_structure_titre_meta;
+                    $valeur['metaDescriptionDb'] = $datas->donnees_structure_description_meta;
+                    $valeur['pageTitleDb'] = $datas->pages_title;
+                    $valeur['messageDb'] = $datas->pages_message;
+                    $valeur['donnees_structure_idDb'] = $datas->donnees_structure_id;
+                    $valeur['indexationStatusDb'] = $datas->donnees_structure_etat_indexation;
+                    $valeur['publicationStatusDb'] = $datas->donnees_structure_etat;
+                    $valeur['donnees_structure_homeDb'] = $datas->donnees_structure_home;
+
+                    $tableau[$datas->pages_id] = 1;
                 }
             }
-            
+
             $valeur['files'] = $_POST['files'];
             $valeur['url'] = $_POST['url'];
             $valeur['metaTitle'] = $_POST['metaTitle'];
@@ -282,69 +254,67 @@ class PagesAdmin extends Pages
             $valeur['sous_action'] = $_POST['sous_action'];
 
             //$valeur = $this->post;
-
         }
         return $valeur;
     }
 
     private function formBodyPageTitle($titrePageFormulaires)
     {
-        $return='<p><label for="titre_page">Titre de la page (Maximum 100 caractères) * :</label><br/>
-                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">'.$titrePageFormulaires.'</textarea>
+        $return = '<p><label for="titre_page">Titre de la page (Maximum 100 caractères) * :</label><br/>
+                <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">' . $titrePageFormulaires . '</textarea>
                 </p>';
         return $return;
     }
-    
+
     private function formBodyMessage($messageFormulaires)
     {
-        $return='<p><label for="message">Message de la page * :</label><br/>
-                <textarea id="message" name="message" rows="20" cols="80">'.$messageFormulaires.'</textarea></p>';
+        $return = '<p><label for="message">Message de la page * :</label><br/>
+                <textarea id="message" name="message" rows="20" cols="80">' . $messageFormulaires . '</textarea></p>';
         return $return;
     }
 
-    private function formulairePagesAdminSubmitModification($donneesStructureId=null,$ancienneUrl=null,$donneesStructureHome=null)
-    {        
+    private function formulairePagesAdminSubmitModification($donneesStructureId = null, $ancienneUrl = null, $donneesStructureHome = null)
+    {
         $retour = '<input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
-        <input type="hidden" name="ancienne_url" value="'.$ancienneUrl.'" class="valeur_action"/>
-        <input type="hidden" name="donnees_structure_home" value="'.$donneesStructureHome.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
+        <input type="hidden" name="ancienne_url" value="' . $ancienneUrl . '" class="valeur_action"/>
+        <input type="hidden" name="donnees_structure_home" value="' . $donneesStructureHome . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Modifier" />
         <input type="reset" value="Réinitialiser">';
         return $retour;
     }
 
-    public function formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$publicationStatus,$donneesStructureHome)
+    public function formulairePagesAdminModification($fichiersFormulaires, $urlFormulaires, $titreMetaFormulaires, $descriptionMetaFormulaires, $titrePageFormulaires, $messageFormulaires, $donneesStructureId, $id, $donneesStructureEtatIndexation, $ancienneUrl, $publicationStatus, $donneesStructureHome)
     {
-        
+
         $retour = '<form name="formulaire_gestion" method="post" action="" class="formulaire_gestion" id="formulaire_gestion">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        '.self::formMetaDatasFiles($fichiersFormulaires).'
-        '.self::formMetaDatasMetaUrl($urlFormulaires,$donneesStructureHome).'
-        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
-        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
-        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
-        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
-        $retour.='</fieldset>
+        ' . self::formMetaDatasFiles($fichiersFormulaires) . '
+        ' . self::formMetaDatasMetaUrl($urlFormulaires, $donneesStructureHome) . '
+        ' . self::formMetaDatasMetaTitle($titreMetaFormulaires) . '
+        ' . self::formMetaDatasMetaDescription($descriptionMetaFormulaires) . '
+        ' . self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation) . '
+        ' . self::formMetaDatasPublicationStatus($publicationStatus) . '';
+        $retour .= '</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        '.self::formBodyPageTitle($titrePageFormulaires).'
-        '.self::formBodyMessage($messageFormulaires).'
+        ' . self::formBodyPageTitle($titrePageFormulaires) . '
+        ' . self::formBodyMessage($messageFormulaires) . '
         </fieldset>';
-        $retour .= ''.$donneesStructureId.'';
-        $retour .= ''.$id.'';
-        $retour .= self::formulairePagesAdminSubmitModification($donneesStructureId,$ancienneUrl,$donneesStructureHome);
+        $retour .= '' . $donneesStructureId . '';
+        $retour .= '' . $id . '';
+        $retour .= self::formulairePagesAdminSubmitModification($donneesStructureId, $ancienneUrl, $donneesStructureHome);
         $retour .= '</form>';
         //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
 
-    public function formulairePagesAdminAlimentationModification($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureId=null,$donneesStructureEtatIndexation=null,$statePublication=null,$donneesStructureHome=null)
+    public function formulairePagesAdminAlimentationModification($fichiersFormulaires = null, $urlFormulaires = null, $titreMetaFormulaires = null, $descriptionMetaFormulaires = null, $titrePageFormulaires = null, $messageFormulaires = null, $donneesStructureId = null, $donneesStructureEtatIndexation = null, $statePublication = null, $donneesStructureHome = null)
     {
-        if($this->action == 'gestion_pages_modification')
-        {
-            $val=self::gestionPagesAdmin();
-            
+        if ($this->action == 'gestion_pages_modification') {
+            $val = self::gestionPagesAdmin();
+
             $fichiersFormulaires = $val['fichiers'];
             $urlFormulaires = $val['url'];
             $ancienneUrl = $val['ancienne_url'];
@@ -356,53 +326,47 @@ class PagesAdmin extends Pages
             $donneesStructureEtatIndexation = $val['indexationStatus'];
             $publicationStatus = $val['publicationStatus'];
             $donneesStructureHome = $val['donnees_structure_home'];
-            if($this->donneesStructureId == '')
-            {
+            if ($this->donneesStructureId == '') {
                 $donneesStructureId = $val['donnees_structure_id'];
-            }
-            else
-            {
+            } else {
                 $donneesStructureId = $this->donneesStructureId;
             }
 
-            $donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="'.$donneesStructureId.'" class="valeur_action"/>';
-            $id = '<input type="hidden" name="pagesId" value="'.$this->pagesId.'" class="valeur_action"/>';
-            
-            return self::formulairePagesAdminModification($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureId,$id,$donneesStructureEtatIndexation,$ancienneUrl,$publicationStatus,$donneesStructureHome);
-        }
-        else
-        {
+            $donneesStructureId = '<input type="hidden" name="donnees_structure_id" value="' . $donneesStructureId . '" class="valeur_action"/>';
+            $id = '<input type="hidden" name="pagesId" value="' . $this->pagesId . '" class="valeur_action"/>';
+
+            return self::formulairePagesAdminModification($fichiersFormulaires, $urlFormulaires, $titreMetaFormulaires, $descriptionMetaFormulaires, $titrePageFormulaires, $messageFormulaires, $donneesStructureId, $id, $donneesStructureEtatIndexation, $ancienneUrl, $publicationStatus, $donneesStructureHome);
+        } else {
             return self::formulairePagesAdminModification();
         }
-        
     }
-    
+
     private function formulairePagesAdminSubmitAjout()
     {
-        $retour ='<input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
+        $retour = '<input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Créer" />
         <input type="reset" value="Réinitialiser">';
         //$retour .='<div class="affichage_message"></div>';
         return $retour;
     }
-    
-    public function formulairePagesAdminAjout($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
+
+    public function formulairePagesAdminAjout($fichiersFormulaires = null, $urlFormulaires = null, $titreMetaFormulaires = null, $descriptionMetaFormulaires = null, $titrePageFormulaires = null, $messageFormulaires = null, $donneesStructureEtatIndexation = null, $publicationStatus = null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        '.self::formMetaDatasFiles($fichiersFormulaires).'
-        '.self::formMetaDatasMetaUrl($urlFormulaires).'
-        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
-        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
-        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
-        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
-        $retour.='</fieldset>
+        ' . self::formMetaDatasFiles($fichiersFormulaires) . '
+        ' . self::formMetaDatasMetaUrl($urlFormulaires) . '
+        ' . self::formMetaDatasMetaTitle($titreMetaFormulaires) . '
+        ' . self::formMetaDatasMetaDescription($descriptionMetaFormulaires) . '
+        ' . self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation) . '
+        ' . self::formMetaDatasPublicationStatus($publicationStatus) . '';
+        $retour .= '</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        '.self::formBodyPageTitle($titrePageFormulaires).'
-        '.self::formBodyMessage($messageFormulaires).'
+        ' . self::formBodyPageTitle($titrePageFormulaires) . '
+        ' . self::formBodyMessage($messageFormulaires) . '
         </fieldset>';
         $retour .= self::formulairePagesAdminSubmitAjout();
         $retour .= '</form>';
@@ -411,10 +375,9 @@ class PagesAdmin extends Pages
 
     public function formulairePagesAdminAlimentationAjout()
     {
-        if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
-        {
-            $val=self::gestionPagesAdmin();
-            
+        if (!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour') {
+            $val = self::gestionPagesAdmin();
+
             $fichiersFormulaires = $val['fichiers'];
             $urlFormulaires = $val['url'];
             $titreMetaFormulaires = $val['titre_meta'];
@@ -424,82 +387,72 @@ class PagesAdmin extends Pages
             $donneesStructureEtatIndexation = $val['indexationStatus'];
             $publicationStatus = $val['publicationStatus'];
 
-            return self::formulairePagesAdminAjout($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$publicationStatus);
-        }
-        else
-        {
+            return self::formulairePagesAdminAjout($fichiersFormulaires, $urlFormulaires, $titreMetaFormulaires, $descriptionMetaFormulaires, $titrePageFormulaires, $messageFormulaires, $donneesStructureEtatIndexation, $publicationStatus);
+        } else {
             return self::formulairePagesAdminAjout();
         }
-        
     }
-    
+
     private function formulairePagesAdminSubmitTraduction()
     {
-        $retour ='<input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
+        $retour = '<input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
         <input type="hidden" name="sous_action" value="gestion_pages_traduction3" class="valeur_action"/>
-        <input type="hidden" name="plugin_id" value="'.$this->pluginId.'" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="'.$this->langageCountryAbbreviated.'" class="valeur_action"/>
-        <input type="hidden" name="pagesId" value="'.$this->pagesId.'" class="valeur_action"/>
-        <input type="hidden" name="group" value="'.$this->group.'" class="valeur_action"/>
+        <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
+        <input type="hidden" name="pagesId" value="' . $this->pagesId . '" class="valeur_action"/>
+        <input type="hidden" name="group" value="' . $this->group . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Traduire" />
         <input type="reset" value="Réinitialiser">';
         return $retour;
     }
-    
-    public function formulairePagesAdminTraductionOrigine($fichiersFormulairesDb=null,$urlFormulairesDb=null,$titreMetaFormulairesDb=null,$descriptionMetaFormulairesDb=null,$titrePageFormulairesDb=null,$messageFormulairesDb=null,$donneesStructureEtatIndexationDb=null,$blogPublicationDb=null)
+
+    public function formulairePagesAdminTraductionOrigine($fichiersFormulairesDb = null, $urlFormulairesDb = null, $titreMetaFormulairesDb = null, $descriptionMetaFormulairesDb = null, $titrePageFormulairesDb = null, $messageFormulairesDb = null, $donneesStructureEtatIndexationDb = null, $blogPublicationDb = null)
     {
-        if(empty($fichiersFormulairesDb))
-        {
+        if (empty($fichiersFormulairesDb)) {
             $fichiersFormulairesDb = 'Aucun';
         }
         $retour = '<fieldset><legend>Meta données</legend>
-        <p><span class="formulaire_blog_traduction">Fichier spécifique à inclure</span> : '.$fichiersFormulairesDb.'</p>
-        <p><span class="formulaire_blog_traduction">Url</span> : '.$urlFormulairesDb.'</p>
+        <p><span class="formulaire_blog_traduction">Fichier spécifique à inclure</span> : ' . $fichiersFormulairesDb . '</p>
+        <p><span class="formulaire_blog_traduction">Url</span> : ' . $urlFormulairesDb . '</p>
         <p><span class="formulaire_blog_traduction">Méta titre *</span> :<br/>
-        '.$titreMetaFormulairesDb.'</p>
+        ' . $titreMetaFormulairesDb . '</p>
         <p><span class="formulaire_blog_traduction">Meta description *</span> :<br/>
-        '.$descriptionMetaFormulairesDb.'</p>
+        ' . $descriptionMetaFormulairesDb . '</p>
         <p><span class="formulaire_blog_traduction">Indexation</span> :';
-        if($donneesStructureEtatIndexationDb == 1)
-        {
-            $retour.='Oui</p>';
+        if ($donneesStructureEtatIndexationDb == 1) {
+            $retour .= 'Oui</p>';
+        } elseif ($donneesStructureEtatIndexationDb == 2) {
+            $retour .= 'Non</p>';
         }
-        elseif($donneesStructureEtatIndexationDb == 2)
-        {
-            $retour.='Non</p>';
+        $retour .= '<p><span class="formulaire_blog_traduction">Visible</span> :';
+        if ($blogPublicationDb == 2) {
+            $retour .= 'Oui</p>';
+        } elseif ($blogPublicationDb == 3) {
+            $retour .= 'Non</p>';
         }
-        $retour.='<p><span class="formulaire_blog_traduction">Visible</span> :';
-        if($blogPublicationDb == 2)
-        {
-            $retour.='Oui</p>';
-        }
-        elseif($blogPublicationDb == 3)
-        {
-            $retour.='Non</p>';
-        }
-        $retour.='</fieldset>
+        $retour .= '</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br/>'.$titrePageFormulairesDb.'</p>
-        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>'.self::bbcode($messageFormulairesDb).'</p></fieldset>';
+        <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br/>' . $titrePageFormulairesDb . '</p>
+        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>' . self::bbcode($messageFormulairesDb) . '</p></fieldset>';
         return $retour;
     }
-    
-    public function formulairePagesAdminTraduction($fichiersFormulaires=null,$urlFormulaires=null,$titreMetaFormulaires=null,$descriptionMetaFormulaires=null,$titrePageFormulaires=null,$messageFormulaires=null,$donneesStructureEtatIndexation=null,$publicationStatus=null)
+
+    public function formulairePagesAdminTraduction($fichiersFormulaires = null, $urlFormulaires = null, $titreMetaFormulaires = null, $descriptionMetaFormulaires = null, $titrePageFormulaires = null, $messageFormulaires = null, $donneesStructureEtatIndexation = null, $publicationStatus = null)
     {
         $retour = '<form name="formulaire_gestion_blog" method="post" action="" class="formulaire_gestion_blog" id="formulaire_gestion_blog">';
         $retour .= '<fieldset><legend>Meta données</legend>
-        '.self::formMetaDatasFiles($fichiersFormulaires).'
-        '.self::formMetaDatasMetaUrl($urlFormulaires).'
-        '.self::formMetaDatasMetaTitle($titreMetaFormulaires).'
-        '.self::formMetaDatasMetaDescription($descriptionMetaFormulaires).'
-        '.self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation).'
-        '.self::formMetaDatasPublicationStatus($publicationStatus).'';
-        $retour.='</fieldset>
+        ' . self::formMetaDatasFiles($fichiersFormulaires) . '
+        ' . self::formMetaDatasMetaUrl($urlFormulaires) . '
+        ' . self::formMetaDatasMetaTitle($titreMetaFormulaires) . '
+        ' . self::formMetaDatasMetaDescription($descriptionMetaFormulaires) . '
+        ' . self::formMetaDatasIndexationStatus($donneesStructureEtatIndexation) . '
+        ' . self::formMetaDatasPublicationStatus($publicationStatus) . '';
+        $retour .= '</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        '.self::formBodyPageTitle($titrePageFormulaires).'
-        '.self::formBodyMessage($messageFormulaires).'</fieldset>';
+        ' . self::formBodyPageTitle($titrePageFormulaires) . '
+        ' . self::formBodyMessage($messageFormulaires) . '</fieldset>';
         $retour .= self::formulairePagesAdminSubmitTraduction();
         $retour .= '</form>';
         return $retour;
@@ -507,7 +460,7 @@ class PagesAdmin extends Pages
 
     public function formulairePagesAdminAlimentationTraduction()
     {
-        $val=self::gestionPagesAdminTraduction();
+        $val = self::gestionPagesAdminTraduction();
 
         $fichiersFormulairesDb = $val['filesDb'];
         $urlFormulairesDb = $val['urlDb'];
@@ -518,8 +471,7 @@ class PagesAdmin extends Pages
         $donneesStructureEtatIndexationDb = $val['indexationStatusDb'];
         $blogPublicationDb = $val['publicationStatusDb'];
 
-        if(!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour')
-        {
+        if (!empty($this->sousAction) && $this->sousAction == 'gestion_blog_retour') {
             $fichiersFormulaires = $val['files'];
             $urlFormulaires = $val['url'];
             $titreMetaFormulaires = $val['metaTitle'];
@@ -528,13 +480,11 @@ class PagesAdmin extends Pages
             $messageFormulaires = $val['message'];
             $donneesStructureEtatIndexation = $val['IndexationStatus'];
             $blogPublication = $val['publicationStatus'];
-            $retour = self::formulairePagesAdminTraductionOrigine($fichiersFormulairesDb,$urlFormulairesDb,$titreMetaFormulairesDb,$descriptionMetaFormulairesDb,$titrePageFormulairesDb,$messageFormulairesDb,$donneesStructureEtatIndexationDb,$blogPublicationDb);
-            $retour .= self::formulairePagesAdminTraduction($fichiersFormulaires,$urlFormulaires,$titreMetaFormulaires,$descriptionMetaFormulaires,$titrePageFormulaires,$messageFormulaires,$donneesStructureEtatIndexation,$blogPublication);
+            $retour = self::formulairePagesAdminTraductionOrigine($fichiersFormulairesDb, $urlFormulairesDb, $titreMetaFormulairesDb, $descriptionMetaFormulairesDb, $titrePageFormulairesDb, $messageFormulairesDb, $donneesStructureEtatIndexationDb, $blogPublicationDb);
+            $retour .= self::formulairePagesAdminTraduction($fichiersFormulaires, $urlFormulaires, $titreMetaFormulaires, $descriptionMetaFormulaires, $titrePageFormulaires, $messageFormulaires, $donneesStructureEtatIndexation, $blogPublication);
             return $retour;
-        }
-        else
-        {
-            $retour = self::formulairePagesAdminTraductionOrigine($fichiersFormulairesDb,$urlFormulairesDb,$titreMetaFormulairesDb,$descriptionMetaFormulairesDb,$titrePageFormulairesDb,$messageFormulairesDb,$donneesStructureEtatIndexationDb,$blogPublicationDb);
+        } else {
+            $retour = self::formulairePagesAdminTraductionOrigine($fichiersFormulairesDb, $urlFormulairesDb, $titreMetaFormulairesDb, $descriptionMetaFormulairesDb, $titrePageFormulairesDb, $messageFormulairesDb, $donneesStructureEtatIndexationDb, $blogPublicationDb);
             $retour .= self::formulairePagesAdminTraduction();
             return $retour;
         }

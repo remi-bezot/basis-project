@@ -10,17 +10,17 @@ use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class CommentsManager implements CommentsManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait,NumberingManagementTrait;
+    use DataBaseRequestsPDOTrait;
+    use CountryLanguageTrait;
+    use NumberingManagementTrait;
 
     private int $status = 1;
     private int $statusStructuralDatas = 2;
     private $numberShow = 2;
-
     private $username;
     private $message;
     private $urlTitle;
     private $currentPage;
-
     private static $affichageCommentairesManagePrepare;
     private static $insertCommentsManagerPrepare;
 
@@ -116,7 +116,6 @@ class CommentsManager implements CommentsManagerInterface
     {
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $insertCommentsManagerPrepare=self::insertCommentsManagerPrepare();
-//$this->urlTitle = 'mod';
         $attributes =
         array
             (

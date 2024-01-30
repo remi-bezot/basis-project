@@ -5,7 +5,6 @@ namespace Plugins\blog\publics\src\model\classes ;
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\publics\src\model\interfaces\BlogInterface
 {
     private $BlogManager;
-    
     private $updateDate_ok;
     private $numberPages = 0;
     private $returnDatas="";
@@ -21,43 +20,37 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         $this->BlogManager=$BlogManager;
         return $this->BlogManager;
     }
-
     private function blogManagerAllocation()
     {
         return self::blogManager(new \Plugins\blog\publics\src\modelManager\classes\BlogManager);
     }
-
     private function setExtraitArticlesAccueil()
     {
         $blog=self::blogManagerAllocation();
         return $blog->extraitArticlesAccueilManager();
     }
-
     private function setExtraitArticlesBlog()
     {
         $blog=self::blogManagerAllocation();
         return $blog->extraitArticlesBlogManager();
     }
-
     private function setArticlesBlogCommentaires()
     {
         $blog=self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogCommentairesManager();
     }
-
     private function setArticlesBlog()
     {
         $blog=self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogManager();
     }
-
     public function showHomePagesBlog()
     {
         $affichage_blog_menu=self::setExtraitArticlesAccueil();
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-
+        $return='';
         foreach($affichage_blog_menu as $affichage_blog_menu_d)
         {
             $creationDate = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
@@ -67,7 +60,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
                 $this->updateDate_ok = ''.self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.$updateDate.'<br/>';
             }
             $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->blog_messages_message);
-
             $return .='<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$creationDate.'<br/>
             '.$this->updateDate_ok.'
             '.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])).' :';
@@ -76,41 +68,32 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         }
         return $return;
     }
-
     public function afficherExtraitArticlesBlog()
     {
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $affichage_blog_menu_ctx=self::setExtraitArticlesBlog();
-
         $begin = self::valueBegin($this->numberShow,$this->currentPage);
         $end = self::valueEnd($this->numberShow,$this->currentPage);
-
         foreach($affichage_blog_menu_ctx as $affichage_blog_menu_d_2)
         {
             $nb_total_mess=$affichage_blog_menu_d_2->nb_ct;
-
             if(empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id]))
             {
                 $this->numberPages++;
-
                 if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
                 {
                     $this->return .= $partie1[$this->numberPages-1] .= $tableau_categories[$this->numberPages-1] .= $partie2[$this->numberPages-1];
-
                     unset($partie1[$this->numberPages-1]);
                     unset($tableau_categories[$this->numberPages-1]);
                     unset($partie2[$this->numberPages-1]);
                 }
                 $category = '';
-
                 if(!empty($affichage_blog_menu_d_2->blog_messages_mise_jour))
                 {
                     $this->updateDate_ok = ''.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.self::showDate($affichage_blog_menu_d_2->blog_messages_creation).'<br/>';
                 }
-
                 $partie1[$this->numberPages] = '<section class = "blog_section">'.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.self::showDate($affichage_blog_menu_d_2->blog_messages_creation).'<br/>
                 '.$this->updateDate_ok.'';
-
                 if(!empty($affichage_blog_menu_d_2->blog_messages_message))
                 {
                     $affichage_message = parent::bbcode($affichage_blog_menu_d_2->blog_messages_message);
@@ -121,7 +104,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
                 }
                 $partie2[$this->numberPages] ='<h2 class="blog_h2"><a href="'.$countryLanguageAbbreviated.'/'.$affichage_blog_menu_d_2->donnees_structure_url.'/">'.$affichage_blog_menu_d_2->blog_messages_page_title.'</a></h2>
                 <p>'.self::mb_substr($affichage_message,0,300,'UTF-8').'</p></section>';
-
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
             if(empty($tableau_categories[$this->numberPages]))
@@ -140,13 +122,10 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             }
             $this->loop++;
         }
-
             $numberPages_afficher=self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
             $this->return .= parent::numberPages($numberPages_afficher);
-
         return $this->return;
     }
-
     public function afficherArticlesBlogCommentaires()
     {
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
@@ -158,14 +137,11 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
         $maxi = self::maxi($this->currentPage);
         //$countryLangageAbbreviated=self::langueAbrege();
         $affichage_blog_menu=self::setArticlesBlogCommentaires();
-
         $commentaires = '';
-        
         foreach($affichage_blog_menu as $affichage_blog_menu_d)
         {
             $nb_total_mess=$affichage_blog_menu_d->nb_ct;
             $creationDate = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
-
             if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
             {
                 $updateDate = parent::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
@@ -175,9 +151,7 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             {
                 $updateDateOk = '';
             }
-
             $metaDatasTitle = $affichage_blog_menu_d->blog_messages_page_title;
-            
             $metaDatasMessage = $affichage_blog_menu_d->blog_messages_message;
             if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))
             {
@@ -193,14 +167,11 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
                 if($this->numberEntries2 >= $begin && $this->numberEntries2 <= $end)
                 {
                     //$date_creation_com = new Datetime($affichage_blog_menu_d->blog_messages_commentaires_date);
-
                     $commentaires .= '<section class = "blog_section_commentaire">'.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.$creationDate.'<br/>';
-
                     $showMessage = parent::bbcode($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
                     $commentaires .='<h2 class="blog_h2">'.$affichage_blog_menu_d->blog_messages_commentaires_pseudo.'</a></h2>
                     <p>'.$showMessage.'</p></section>';
                 }
-
                 if($this->numberEntriesok == $this->numberShow OR $nb_total_mess == $this->loop)
                 {
                     if($this->numberEntries3 == $previous && $previous != 0)
@@ -258,19 +229,15 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             }
             $this->loop++;
         }
-
         return $this->returnDatas;
     }
-
     public function afficherArticlesBlog()
     {
         $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
         $setArticlesBlog=self::setArticlesBlog();
-
         foreach($setArticlesBlog as $affichage_blog_menu_d)
         {
             $date_creation = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
-
             if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
             {
                 $updateDate = parent::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
@@ -280,7 +247,6 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
             {
                 $updateDateOk = '';
             }
-
             $titre_page = $affichage_blog_menu_d->blog_messages_page_title;
             $message_page = $affichage_blog_menu_d->blog_messages_message;
             if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))

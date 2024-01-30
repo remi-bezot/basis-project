@@ -1,80 +1,71 @@
 <script>
-    
-var languageCountryAbbreviated = <?php echo json_encode($langageCountryAbbreviated); ?>;
-var languageCountryId = <?php echo json_encode($langageCountryId); ?>;
-var urlTitle = <?php echo json_encode($urlTitle); ?>;
+    var countryLanguageAbbreviated = <?php echo json_encode($countryLanguageAbbreviated); ?>;
+    var countryLanguageId = <?php echo json_encode($countryLanguageId); ?>;
+    var urlTitle = <?php echo json_encode($urlTitle); ?>;
 
-function registerSubmit(url,submit,form,view)
-{
-    
-    $(submit).on('click',function(e){
-e.preventDefault();
-    //var action = $('#inscription').val();
-    var post = $(form).serialize();
-    //alert(post);
-    $.ajax({
-	type: 'POST',
-		url: url,
-		dataType: 'json', // JSON
-		//data: 'langue_pays_abrege='+langue_pays_abrege+'&langue_pays_id='+langue_pays_id+'&titre_url='+titre_url+'&action='+action+'&post='+post,
-                data: post+'&langue_pays_abrege='+languageCountryAbbreviated+'&langue_pays_id='+languageCountryId+'&titre_url='+urlTitle,
+    function registerSubmit(url, submit, form, view)
+    {
+        $(submit).on('click', function (e) {
+            e.preventDefault();
 
-}).done(function( arg ) {
+            var post = $(form).serialize();
 
-$(view).html(arg); // affichage des résultats dans le bloc
-//$('#adresse2_lab').val($('#adresse1_lab').val());
-returnForm(url,submit,form,view);
-//registerSubmit();
-});
-//window.location.replace(racine+'/'+langue_pays_abrege+'/'+racine_titre);
-});
+            $.ajax({
+                type: 'POST',
+                url: url,
+                dataType: 'json', // JSON
+                data: post + '&langue_pays_abrege=' + countryLanguageAbbreviated + '&langue_pays_id=' + countryLanguageId + '&titre_url=' + urlTitle,
 
-}
+            }).done(function (arg) {
 
-function returnForm(url,submit,form,view)
-{
-    $('.returnForm').on('click',function(e){
-e.preventDefault();
-var post = $('form.returnForm').serialize();
-    //alert(post);
-    $.ajax({
-	type: 'POST',
-		url: url,
-		dataType: 'json', // JSON
-		//data: 'langue_pays_abrege='+langue_pays_abrege+'&langue_pays_id='+langue_pays_id+'&titre_url='+titre_url+'&action='+action+'&post='+post,
-                data: post+'&langue_pays_abrege='+languageCountryAbbreviated+'&langue_pays_id='+languageCountryId+'&titre_url='+urlTitle,
+                $(view).html(arg);
 
-}).done(function( arg ) {
+                returnForm(url, submit, form, view);
 
-$(view).html(arg); // affichage des résultats dans le bloc
+            });
 
-registerSubmit(url,submit,form,view);
-});
-    });
-}
+        });
 
-//$('#registerSubmit').on('click',function(e){
-//e.preventDefault();
+    }
 
-//});
+    function returnForm(url, submit, form, view)
+    {
+        $('.returnForm').on('click', function (e) {
+            e.preventDefault();
+            var post = $('form.returnForm').serialize();
 
-function authentication(url,submit,form,view)
-{
-    $(document).ready(function (e) {
+            $.ajax({
+                type: 'POST',
+                url: url,
+                dataType: 'json', // JSON
+                data: post + '&langue_pays_abrege=' + countryLanguageAbbreviated + '&langue_pays_id=' + countryLanguageId + '&titre_url=' + urlTitle,
 
-$.ajax({
-	type: 'POST',
-		url: url,
-		dataType: 'json', // JSON
-		data: 'langue_pays_abrege='+languageCountryAbbreviated+'&langue_pays_id='+languageCountryId+'&titre_url='+urlTitle,
+            }).done(function (arg) {
 
-}).done(function( arg ) {
+                $(view).html(arg);
 
-$(view).html(arg); // affichage des résultats dans le bloc
-$('#adresse2_lab').val($('#adresse1_lab').val());
-registerSubmit(url,submit,form,view);
-});
-});
-}
+                registerSubmit(url, submit, form, view);
+            });
+        });
+    }
+
+    function authentication(url, submit, form, view)
+    {
+        $(document).ready(function (e) {
+
+            $.ajax({
+                type: 'POST',
+                url: url,
+                dataType: 'json', // JSON
+                data: 'langue_pays_abrege=' + countryLanguageAbbreviated + '&langue_pays_id=' + countryLanguageId + '&titre_url=' + urlTitle,
+
+            }).done(function (arg) {
+
+                $(view).html(arg);
+                $('#adresse2_lab').val($('#adresse1_lab').val());
+                registerSubmit(url, submit, form, view);
+            });
+        });
+    }
 
 </script>

@@ -1,185 +1,151 @@
 <?php
-declare(strict_types=1);
-namespace Core\hybrid\src\modelManager\classes ;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Core\hybrid\src\model\interfaces\GestionUrlTitreInterface ;
-use \Core\hybrid\src\model\classes\GestionUrlTitre ;
-use \Core\hybrid\src\modelManager\interfaces\PluginsManagerInterface ;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+declare(strict_types=1);
+
+namespace Core\hybrid\src\modelManager\classes;
+
+use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+use \Core\hybrid\src\model\interfaces\ManagementUrlTitleInterface;
+use \Core\hybrid\src\model\classes\ManagementUrlTitle;
+use \Core\hybrid\src\modelManager\interfaces\PluginsManagerInterface;
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait;
 
 class PluginsManager implements PluginsManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
+    use DataBaseRequestsPDOTrait;
+    use CountryLanguageTrait;
 
-    private $gestion_url_titre;
-
+    private $ManagementUrlTitle;
     private int $status = 1;
     private int $default = 1;
     public int $affichage_multiple = 0;
+    private static $plugindefaultManagerPrepare;
+    private static $checkPluginsManagerPrepare;
 
-    private static $plugins_defaut;
-    private static $plugins_verif;
-
-    private function setGestionUrlTitre(GestionUrlTitreInterface $gestion_url_titre)
+    private function managementUrlTitleInterface(ManagementUrlTitleInterface $ManagementUrlTitle)
     {
-        $this->gestion_url_titre=$gestion_url_titre;
-        return $this->gestion_url_titre;
+        $this->ManagementUrlTitle = $ManagementUrlTitle;
+        return $this->ManagementUrlTitle;
     }
 
-    protected function getGestionUrlTitre()
+    protected function managementurlTitleAssignment()
     {
-        return self::setGestionUrlTitre(new GestionUrlTitre);
+        return self::managementUrlTitleInterface(new ManagementUrlTitle);
     }
 
-    public function getExplodeTitre()
+    public function explodeTitle()
     {
-        return self::getGestionUrlTitre()->explodeTitre2();
+        return self::managementurlTitleAssignment()->explodeTitle2();
     }
 
-    public function getPartieTitre()
+    public function titlePart()
     {
-        return self::getGestionUrlTitre()->partieTitre();
+        return self::managementurlTitleAssignment()->titlePart();
     }
 
-    private function pluginParDefautPrepare()
+    private function plugindefaultManagerPrepare()
     {
-        if(empty(self::$plugins_defaut))
-        {
-            self::$plugins_defaut = self::getDbInstance()->prepare('SELECT plugins_id
+        if (empty(self::$plugindefaultManagerPrepare)) {
+            self::$plugindefaultManagerPrepare = self::getDbInstance()->prepare('SELECT plugins_id
                 FROM plugins
             WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut');
         }
-        return self::$plugins_defaut;
+        return self::$plugindefaultManagerPrepare;
     }
 
-    protected function pluginParDefaut()
+    protected function plugindefaultManager()
     {
-        $plugins_defaut_prepare=self::pluginParDefautPrepare();
-
+        $plugindefaultManagerPrepare = self::plugindefaultManagerPrepare();
         $attributes = array(
-            'plugins_etat'=>$this->status,
-            'plugins_defaut'=>$this->default
-            );
-
-        $plugins_default = self::execute($plugins_defaut_prepare,$attributes);
-
-        return $plugins_default;
+            'plugins_etat' => $this->status,
+            'plugins_defaut' => $this->default
+        );
+        $plugindefaultManager = self::execute($plugindefaultManagerPrepare, $attributes);
+        return $plugindefaultManager;
     }
 
-    protected function getPluginDefault()
+    protected function pluginDefault()
     {
-        $plugins_default = self::pluginParDefaut();
-        foreach($plugins_default as $plugins)
-        {
+        $pluginsDefault = self::plugindefaultManager();
+        foreach ($pluginsDefault as $plugins) {
             return $plugins->plugins_id;
         }
     }
 
-    private function verificationPluginsPrepare()
+    private function checkPluginsManagerPrepare()
     {
-        if(empty(self::$plugins_verif))
-        {        
-            self::$plugins_verif = self::getDbInstance()->prepare('SELECT plugins_id
+        if (empty(self::$checkPluginsManagerPrepare)) {
+            self::$checkPluginsManagerPrepare = self::getDbInstance()->prepare('SELECT plugins_id
             FROM plugins
             LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
             LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
             WHERE plugins_etat = :plugins_etat AND plugins_traduction_url=:plugins_traduction_url AND
             pays_langues_abrege = :pays_langues_abrege');
         }
-        return self::$plugins_verif;
+        return self::$checkPluginsManagerPrepare;
     }
 
-    public function verificationPluginsManager()
+    public function checkPluginsManager()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $plugins_verif_prepare = self::verificationPluginsPrepare();
-        $titre_explode=self::getExplodeTitre();
-
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $checkPluginsManagerPrepare = self::checkPluginsManagerPrepare();
+        $explodeTitle = self::explodeTitle();
         $ii = 0;
-
-        if(is_array($titre_explode))
-        {
-            foreach($titre_explode as $titre_explode_result)
-            {
+        if (is_array($explodeTitle)) {
+            foreach ($explodeTitle as $explodeTitleData) {
                 $attributes = array(
-                'plugins_etat'=>$this->status,
-                'plugins_traduction_url'=>$titre_explode_result,
-                'pays_langues_abrege'=>$countryLanguageAbbreviated
+                    'plugins_etat' => $this->status,
+                    'plugins_traduction_url' => $explodeTitleData,
+                    'pays_langues_abrege' => $countryLanguageAbbreviated
                 );
-                $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
-
-                unset($titre_explode_result);
-
-                $nb_total_plugins = self::rowCount($plugins_verif_prepare,$attributes);
-
-                if($nb_total_plugins >= 1)
-                {
+                $checkPluginsManager = self::execute($checkPluginsManagerPrepare, $attributes);
+                unset($explodeTitleData);
+                $checkPluginsManagerCount = self::rowCount($checkPluginsManagerPrepare, $attributes);
+                if ($checkPluginsManagerCount >= 1) {
                     $ii = 1;
-
-                    foreach($plugins_verif as $plugins_verif_d)
-                    {
-                        $tableau1[]=$plugins_verif_d->plugins_id;
+                    foreach ($checkPluginsManager as $checkPluginsManagerData) {
+                        $pluginsIdArray[] = $checkPluginsManagerData->plugins_id;
                     }
                 }
             }
-            if(!empty($tableau1))
-            {
-            $plugin_id = end($tableau1);
+            if (!empty($pluginsIdArray)) {
+                $pluginId = end($pluginsIdArray);
             }
-        }
-        else
-        {
+        } else {
             $attributes = array(
-                'plugins_etat'=>$this->status,
-                'plugins_traduction_url'=>$titre_explode,
-                'pays_langues_abrege'=>$countryLanguageAbbreviated
-                );
-
-            $plugins_verif=self::execute($plugins_verif_prepare,$attributes);
-
-            $nb_total_plugins = self::rowCount($plugins_verif_prepare,$attributes);
+                'plugins_etat' => $this->status,
+                'plugins_traduction_url' => $explodeTitle,
+                'pays_langues_abrege' => $countryLanguageAbbreviated
+            );
+            $checkPluginsManager = self::execute($checkPluginsManagerPrepare, $attributes);
+            $checkPluginsManagerCount = self::rowCount($checkPluginsManagerPrepare, $attributes);
         }
-        unset($titre_explode);
+        unset($explodeTitle);
         unset($countryLanguageAbbreviated);
-        if($ii != 1)
-        {
-            if($nb_total_plugins != 0)
-            {
-                $i=0;
-
-                foreach($plugins_verif as $plugins_verif_d)
-                {
-                    if($nb_total_plugins > 1)
-                    {
-                        if(empty($tableau_plugins[$plugins_verif_d->plugins_id]))
-                        {
-                            if($i==0)
-                            {
-                                $plugin_id = $plugins_verif_d->plugins_id;
+        if ($ii != 1) {
+            if ($checkPluginsManagerCount != 0) {
+                $i = 0;
+                foreach ($checkPluginsManager as $checkPluginsManagerData) {
+                    if ($checkPluginsManagerCount > 1) {
+                        if (empty($pluginsIdArray[$checkPluginsManagerData->plugins_id])) {
+                            if ($i == 0) {
+                                $pluginId = $checkPluginsManagerData->plugins_id;
+                            } else {
+                                $pluginId .= ',' . $checkPluginsManagerData->plugins_id . '';
                             }
-                            else
-                            {
-                                $plugin_id .= ','.$plugins_verif_d->plugins_id.'';
-                            }
-                            $tableau_plugins[$plugins_verif_d->plugins_id] = 1;
+                            $pluginsIdArray[$checkPluginsManagerData->plugins_id] = 1;
                             $i++;
                         }
-                    }
-                    else
-                    {
-                        $plugin_id = $plugins_verif_d->plugins_id;
+                    } else {
+                        $pluginId = $checkPluginsManagerData->plugins_id;
                     }
                 }
-            }
-            else
-            {
-                $plugin_id=self::getPluginDefault();
+            } else {
+                $pluginId = self::pluginDefault();
             }
         }
-        unset($tableau_plugins);
+        unset($pluginsIdArray);
         unset($ii);
-
-        return[$nb_total_plugins,$plugin_id];
+        return[$checkPluginsManagerCount, $pluginId];
     }
 }

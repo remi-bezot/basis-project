@@ -1,104 +1,115 @@
 <?php
+
 declare(strict_types=1);
-namespace Core\publics\src\model\classes ;
 
-use \Core\publics\src\modelManager\interfaces\MetaDataManagerInterface ;
-use \Core\publics\src\modelManager\classes\MetaDataManager ;
+namespace Core\publics\src\model\classes;
 
-class MetaData
+use \Core\publics\src\modelManager\interfaces\MetaDataManagerInterface;
+use \Core\publics\src\modelManager\classes\MetaDataManager;
+
+class MetaData implements \Core\publics\src\model\interfaces\MetaDataInterface
 {
-    private $meta_data_manager;
-
-    private string $urlTitle;
+    private $MetaDataManager;
+    private $urlTitle;
     private $queryParams;
     private $url;
+    private $metaTitle = '';
+    private $description = '';
+    private $includes = '';
+    private $bots = '';
+    private $canonical = '';
+    private $redirect = '';
+    private $count;
 
     public function __construct()
     {
+        
     }
+
     //setter modifications et controle
-    
-    public function setTitreUrl($urlTitle)
+    public function setTitleUrl($urlTitle)
     {
-        $this->urlTitle=$urlTitle;
+        $this->urlTitle = $urlTitle;
     }
-    
+
     public function setQueryParams($queryParams)
     {
-        $this->queryParams=$queryParams;
+        $this->queryParams = $queryParams;
     }
-    
+
     public function setUrl($url)
     {
-        $this->url=$url;
+        $this->url = $url;
     }
 
-    private function setMetaDataManager(MetaDataManagerInterface $meta_data_manager)
+    private function description($description)
     {
-        $this->meta_data_manager=$meta_data_manager;
-        return $this->meta_data_manager;
+        return $this->description = $description;
     }
 
-    private function getMetaDataManager()
+    private function metaDataManagerInterface(MetaDataManagerInterface $MetaDataManager)
     {
-        return self::setMetaDataManager(new MetaDataManager);
+        $this->MetaDataManager = $MetaDataManager;
+        return $this->MetaDataManager;
     }
-    
+
+    private function metaDataManagerAssignment()
+    {
+        return self::metaDataManagerInterface(new MetaDataManager);
+    }
+
     private function MetaDataDisplayExecute()
     {
-        $meta=$this->getMetaDataManager();
-        $meta->setTitreUrl($this->urlTitle);
+        $meta = $this->metaDataManagerAssignment();
+        $meta->setUrlTitle($this->urlTitle);
         return $meta->MetaDataDisplayExecute();
     }
 
     public function MetaDataDisplay()
     {
-        $metaTitle = '';
-        $description = '';
-        $includes = '';
-        $robots = '';
-        $canonical = '';
         $metaData = self::MetaDataDisplayExecute();
+        if (!empty($metaData)) {
 
-        if(!empty($metaData))
-        {
-            foreach($metaData as $meta_data_display_data)
-            {
-                $metaTitle = $meta_data_display_data->donnees_structure_titre_meta;
-                $description = $meta_data_display_data->donnees_structure_description_meta;
-                $includes = $meta_data_display_data->donnees_structure_fichier;
-                $url = $meta_data_display_data->donnees_structure_url;
-
-                if($meta_data_display_data->donnees_structure_etat_indexation == 2 OR (empty($this->queryParams)))
-                {
-                    $robots = '<meta name="robots" content="noindex" />';
+            foreach ($metaData as $metaDataDisplayData) {
+                $this->metaTitle = $metaDataDisplayData->donnees_structure_titre_meta;
+                $this->description = self::description($metaDataDisplayData->donnees_structure_description_meta);
+                $this->includes = $metaDataDisplayData->donnees_structure_fichier;
+                $this->url = $metaDataDisplayData->donnees_structure_url;
+                if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($this->queryParams))) {
+                    $this->bots = '<meta name="robots" content="noindex" />';
                 }
-                if(!empty($meta_data_display_data->canonical_nouveau_url) && ($this->url != $meta_data_display_data->canonical_nouveau_url))
-                {
-                    $canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
+                if (!empty($metaDataDisplayData->canonical_nouveau_url) && ($this->url != $metaDataDisplayData->canonical_nouveau_url)) {
+                    $this->canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
                 }
-                if($meta_data_display_data->donnees_structure_etat == 2)
-                {
-                    $urlActivate = $url;
+                if ($metaDataDisplayData->donnees_structure_etat == 2) {
+                    $urlActivate = $this->url;
                 }
-                if(($this->urlTitle == $url) && ($meta_data_display_data->donnees_structure_etat == 1 OR $meta_data_display_data->donnees_structure_etat == 3 OR $meta_data_display_data->donnees_structure_etat == 4))
-                {
-                    $currentUrl = $url;
+                if (($this->urlTitle == $this->url) && ($metaDataDisplayData->donnees_structure_etat == 1 OR $metaDataDisplayData->donnees_structure_etat == 3 OR $metaDataDisplayData->donnees_structure_etat == 4)) {
+                    $currentUrl = $this->url;
                 }
             }
         }
-        if(!empty($currentUrl))
-        {
-            $redirect = header("Status: 301 Moved Permanently", false, 301);
-            $redirect .= header("Location: http://jeuv1/fr-FR/$urlActivate");
-//$ok .= exit();
+        if (!empty($currentUrl)) {
+            $this->redirect = header("Status: 301 Moved Permanently", false, 301);
+            $this->redirect .= header("Location: http://jeuv1/fr-FR/$urlActivate");
+        } else {
+            $this->redirect = '';
         }
-        else
-        {
-            $redirect = '';
-        }
-        $count = '';
 
-        return [$count,$metaTitle,$description,$robots,$canonical,$includes,$redirect];
+        return [$this->count, $this->metaTitle, $this->description, $this->bots, $this->canonical, $this->includes, $this->redirect];
+    }
+
+    public function metaTitle()
+    {
+        [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay();
+
+        return $metaTitle;
+    }
+    
+    public function metaDescription()
+    {
+        [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay();
+
+        return $description;
     }
 }

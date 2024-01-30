@@ -1,31 +1,26 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Core\hybrid\src\model\traits ;
+namespace Core\hybrid\src\model\traits;
 
 trait ValuesTrait
 {
     private function automateValues($values)
     {
-        foreach($values as $key1=>$value1)
-        {
+        foreach ($values as $key1 => $value1) {
             $varName = $value1[0];
             $varValue = $value1[1];
-            $valuesArray=$varName;
+            $valuesArray = $varName;
 
-            if(!empty($this->$varName))
-            {
+            if (!empty($this->$varName)) {
                 $$varName = $this->$varName;
-            }
-            elseif(!empty($varValue))
-            {
+            } elseif (!empty($varValue)) {
                 $$varName = $varValue;
-            }
-            else
-            {
+            } else {
                 $$varName = null;
             }
-            $array[$valuesArray]=$$varName;
+            $array[$valuesArray] = $$varName;
         }
         return $array;
     }

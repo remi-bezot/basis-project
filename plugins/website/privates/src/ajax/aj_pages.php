@@ -8,7 +8,7 @@ $pageStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/
 
 $pluginId=$_POST['plugin_id'];
 
-$langageCountryAbbreviated=$_POST['langue_pays_abrege'];
+$countryLanguageAbbreviated=$_POST['langue_pays_abrege'];
 
 $currentPage = 1;
 
@@ -20,7 +20,7 @@ if(!empty($_POST['page_courante']))
 
     use \Plugins\website\privates\src\model\classes\PagesAdmin ;
     $gestionPages=new PagesAdmin;
-    $gestionPages->setCountryLanguageAbbreviated($langageCountryAbbreviated);
+    $gestionPages->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
     $gestionPages->setCurrentPage($currentPage);
     $gestionPages->setTraductionStatiquePages($pageStaticTranslation);
     $gestionPages->setPluginId($pluginId);

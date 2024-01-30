@@ -3,14 +3,12 @@ declare(strict_types=1);
 namespace Plugins\blog\hybrid\src\model\classes ;
 
 use \Plugins\blog\hybrid\src\model\interfaces\BlogInterface ;
-use \Plugins\blog\hybrid\src\modelManager\interfaces\BlogManagerInterface ;
-use \Plugins\blog\hybrid\src\modelManager\classes\BlogManager ;
 use \Core\hybrid\src\model\interfaces\FilterInterface ;
 use \Core\hybrid\src\model\classes\Filter ;
-use \Core\publics\src\model\interfaces\FormatageTextesInterface ;
-use \Core\publics\src\model\classes\FormatageTextes ;
-use \Core\hybrid\src\model\interfaces\GestionBbCodeInterface ;
-use \Core\hybrid\src\model\classes\GestionBbCode ;
+use \Core\publics\src\model\interfaces\FormatingTextInterface ;
+use \Core\publics\src\model\classes\FormatingText ;
+use \Core\hybrid\src\model\interfaces\ManagementBbCodeInterface ;
+use \Core\hybrid\src\model\classes\ManagementBbCode ;
 use \Core\hybrid\src\model\interfaces\DateClassInterface ;
 use \Core\hybrid\src\model\classes\DateClass ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
@@ -20,30 +18,25 @@ use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 
 class Blog implements BlogInterface
 {
-    use CountryLanguageTrait,NumberingManagementTrait;
+    use CountryLanguageTrait;
+    use NumberingManagementTrait;
 
-    private $BlogManager;
     private $FilterInterface;
-    private $textFormatting;
-    private $GestionBbCode;
+    private $FormatingText;
+    private $ManagementBbCode;
     private $DateClassInterface;
     private $arrays;
-
     protected static $GetGestionBbCode;
-
     protected $numberShow = 2;
     protected $currentLevel = 1;
     protected $nextLink='';
     protected $previousLink='';
-
     protected $langageCountryAbbreviated;
     protected $NumberingManagement;
-
     protected $return="";
     protected $return2='';
     protected $categoryOk='';
     protected $currentPageCategory='';
-
     protected $traductionStatiqueBlog;
     protected $currentPage;
     protected $urlTitle;
@@ -52,138 +45,103 @@ class Blog implements BlogInterface
     public function __construct()
     {
     }
-    
-    public function setCategorie($category)
+    public function setCategory($category)
     {
         $this->category=$category;
     }
-
     public function setCurrentPage($currentPage)
     {
         $this->currentPage=$currentPage;
     }
-
     public function setUrlTitle($urlTitle)
     {
         $this->urlTitle=$urlTitle;
     }
-
     public function getTitreUrl()
     {
-        //return self::getGestionUrlTitre()->titreUrl();
         return $this->titleUrl;
     }
-
     public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
     {
         $this->langageCountryAbbreviated=$langageCountryAbbreviated;
     }
-
     public function getLanguePaysAbrege()
     {
         return $this->countryLanguageAbbreviated;
     }
-
-    private function setBlogManager(BlogManagerInterface $BlogManager)
-    {
-        $this->BlogManager=$BlogManager;
-        return $this->BlogManager;
-    }
-
-    private function getBlogManager()
-    {
-        return self::setBlogManager(new BlogManager);
-    }
-    
     private function setFilter(FilterInterface $FilterInterface)
     {
         $this->FilterInterface=$FilterInterface;
         return $this->FilterInterface;
     }
-
-    private function getFilter()
+    private function filterAssignment()
     {
         return self::setFilter(new Filter);
     }
-
     protected function mb_substr($string,$start,$lenght,$encode)
     {
-        return $this->getFilter()->mb_substr($string,$start,$lenght,$encode);
+        return $this->filterAssignment()->mb_substr($string,$start,$lenght,$encode);
     }
-
-    private function setFormatageTextes(FormatageTextesInterface $textFormatting)
+    private function formatingText(FormatingTextInterface $FormatingText)
     {
-        $this->textFormatting=$textFormatting;
-        return $this->textFormatting;
+        $this->FormatingText=$FormatingText;
+        return $this->FormatingText;
     }
-
-    private function getFormatageTextes()
+    public function formatingTextAssignment()
     {
-        return $this->setFormatageTextes(new FormatageTextes);
+        return $this->formatingText(new FormatingText);
     }
-
     protected function ajoutCode($texte)
     {
-        return $this->getFormatageTextes()->traitementAjoutCode($texte);
+        return $this->formatingTextAssignment()->traitementAjoutCode($texte);
     }
-
-    private function setGestionBbCode(GestionBbCodeInterface $GestionBbCode)
+    public function managementBbCodeInterface(ManagementBbCodeInterface $ManagementBbCode)
     {
-        $this->GestionBbCode=$GestionBbCode;
-        return $this->GestionBbCode;
+        $this->ManagementBbCode=$ManagementBbCode;
+        return $this->ManagementBbCode;
     }
-
-    private function getGestionBbCode()
+    public function managementBbCodeAssignment()
     {
         if(empty(self::$GetGestionBbCode))
         {
-            self::$GetGestionBbCode=$this->setGestionBbCode(new GestionBbCode);
+            self::$GetGestionBbCode=$this->managementBbCodeInterface(new ManagementBbCode);
         }
         return self::$GetGestionBbCode;
     }
-
     protected function bbcode($texte)
     {
-        return $this->getGestionBbCode()->code($texte);
+        return $this->managementBbCodeAssignment()->code($texte);
     }
-    
     private function setDateClass(DateClassInterface $DateClassInterface)
     {
         $this->DateClassInterface=$DateClassInterface;
         return $this->DateClassInterface;
     }
-
     private function getDateClass()
     {
         return self::setDateClass(new DateClass);
     }
-    
     protected function showDate($date)
     {
         return self::getDateClass()->showDate($date);
     }
-    
     private function arraysInterface(ArraysInterface $arrays)
     {
         $this->arrays=$arrays;
         return $this->arrays;
     }
-
-    private function arrays()
+    private function arraysAssignment()
     {
         return self::arraysInterface(new Arrays);
     }
-    
     protected function filetotab($array)
     {
-        return self::arrays()->filetotab($array);
+        return self::arraysAssignment()->filetotab($array);
     }
-
     public function setTraductionStatiqueBlog($traductionStatiqueBlog)
     {
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
-    
     protected function numberPages($numberPagesShow)
     {
         $previous = self::previous($this->currentPage);

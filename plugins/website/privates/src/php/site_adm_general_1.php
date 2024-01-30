@@ -91,13 +91,13 @@ $etat = 1;
 $retour = '';
 $retour2 = '';
 echo'<form method="post" action="" name="formulaire_p1">';
-$retour .= '<label for="pays">'.$tableau[$langue_pays_abrege][1].' : </label>
+$retour .= '<label for="pays">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
 <select name = "pays" id="pays">
-    <option value="">--'.$tableau[$langue_pays_abrege][2].'--</option>';
+    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
 
-$retour2 .= '<label for="langues">'.$tableau[$langue_pays_abrege][1].' : </label>
+$retour2 .= '<label for="langues">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
 <select name = "langues" id="langues">
-    <option value="">--'.$tableau[$langue_pays_abrege][2].'--</option>';
+    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
 
 $requete = $db->prepare('SELECT pays_abrege,pays_nom,langues_abrege,langues_nom,pays_langues_pays FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -642,10 +642,10 @@ $query->execute();
 
 //echo'<form method="post" action="" name="formulaire_p1">';
 echo'<form method="post" action="" name="formulaire_p1" class = "formulaire_gestion_general">';
-echo'<fieldset><legend>'.ucfirst($admin_traduction[$langue_pays_abrege][5]).'</legend><label for="type_element">'.ucfirst($admin_traduction[$langue_pays_abrege][6]).' : </label>
+echo'<fieldset><legend>'.ucfirst($admin_traduction[$countryLanguageAbbreviated][5]).'</legend><label for="type_element">'.ucfirst($admin_traduction[$countryLanguageAbbreviated][6]).' : </label>
 
 <select name ="type_element"  id="type_element">
-    <option value="">--'.ucfirst($admin_traduction[$langue_pays_abrege][3]).'--</option>';
+    <option value="">--'.ucfirst($admin_traduction[$countryLanguageAbbreviated][3]).'--</option>';
 
 while($requete_un = $query->fetch(PDO::FETCH_ASSOC))
 {
@@ -669,13 +669,13 @@ echo "<option value='$requete_un[pages_type_id]'>$requete_un[pages_type_traducti
 echo'</select><br/>';
 $retour = '';
 $retour2 = '';
-$retour .= '<label for="pays">'.$tableau[$langue_pays_abrege][1].' : </label>
+$retour .= '<label for="pays">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
 <select id="pays">
-    <option value="">--'.$tableau[$langue_pays_abrege][2].'--</option>';
+    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
 
-$retour2 .= '<label for="langues2">'.$tableau[$langue_pays_abrege][3].' : </label>
+$retour2 .= '<label for="langues2">'.$tableau[$countryLanguageAbbreviated][3].' : </label>
 <select id="langues2">
-    <option value="">--'.$tableau[$langue_pays_abrege][4].'--</option>';
+    <option value="">--'.$tableau[$countryLanguageAbbreviated][4].'--</option>';
 
 $requete = $db->prepare('SELECT pays_abrege,pays_nom,pays_langues_langue,pays_langues_pays,langues_abrege,langues_nom FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -751,7 +751,7 @@ echo'</fieldset>';
 echo'<input type="submit" class="bouton_suivant" name="suivant" value="Page 1/3"/>
 <input type="hidden" name="action" class="valeur_action" value="gestion_pages_modifier_2" />
 <input type="hidden" name="envoi" value="2"/>
-<input type="hidden" name="langue_pays" value="'.$langue_pays_abrege.'"/>
+<input type="hidden" name="langue_pays" value="'.$countryLanguageAbbreviated.'"/>
 <input type="hidden" name="plugin_id" value="'.$plugin_id.'" class="valeur_action"/></form>';
 
 echo'<form method="post" action="" name="formulaire_gerer_page">

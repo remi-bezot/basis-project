@@ -1,357 +1,353 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <title>Ajout de couleur</title>
-</head>
-<body>
-<script>
-var clic=false; 
-//Cette variable nous indique si l'utilisateur clique sur la barre.
- 
-var clic2=false;
-//Cette variable nous indique si l'utilisateur clique sur le carré.
- 
-var r=255,g=0,b=0;
-//Variables qui stockeront la couleur en rgb.
- 
-var r_1=255,g_1=0,b_1=0;
-// Variables secondaires rgb.
- 
-var blanc=0,noir=1;
-// Le pourcentage de noir et de blanc entre 0 et 1 appliqué à la couleur (ici, pour le noir, 1 signifie qu'il n'y en aura pas, et 0 totalement : c'est l'inverse)
- 
-var x=360,y=20;
-//position initiale de curseur2 (dans le carré).
-
-function clique(objet)
-{
- 
-	if(objet=="barre") // si l'utilisateur clique sur la barre ...
-	{	
-		clic=true; // ...alors on met true (vrai) à clic
-	}
-	else // sinon l'utilisateur clique sur le carré ...
-	{ 
-		clic2=true; // ...alors on met true (vrai) à clic2
-	}
- 
-}
-
-function position(axe,event)
-{
-	// event contient les évènements de la page (on s'en sert pour la position du curseur)
- 
-	var e = event || window.event; 
-	// on copie les évènements dans e : il y a des manières différentes de récupérer les événements selon le navigateur
- 
-		if(axe=="x") //si on demande x
-		{
-			var rep=e.clientX; // position x de la souris.
-		}
-		else // sinon y 
-		{
-			var rep=e.clientY; // position y de la souris.
-		}
-
-	return rep;
-	// on renvoie la valeur de rep.
-
-}
-
-document.onmousemove=calcul; 
-// lorsque la souris bouge n'importe où dans le document, on appelle la fonction calcul.
-
-document.onmousedown=calcul; 
-// lorsque la souris clique n'importe où dans le document, on appelle la fonction calcul.
- 
-document.onmouseup=function() { clic=false;clic2=false; }
-// si l'utilisateur relâche le bouton de la souris, alors les variables clic et clic2 redeviennent fausses (false).
-
-function calcul(event) // event contient les événements de la page (on s'en sert pour la position du curseur).
-{
- 
-	if(clic && position('y',event)<=320 && position('y',event)>=20) // on appelle position() pour connaître la position de la souris.
-	{
-		document.getElementById("curseur1").style.top=position('y',event)-7;
-//on change la position du curseur (top) en même temps que la souris.
-
-
-// c'est à partir d'ici qu'on regarde sur quel sixième la souris se trouve.
-
-if((position('y',event)-20)<=50) // 1/6 (50px)
-{
-
-	r=255;
-	g=0;
-	b=Math.round((position('y',event)-20)*255/50);
- 
-}
-else if((position('y',event)-20)<=100) // 2/6 (100px)
-{
-
-	r=Math.round(255-((position('y',event)-70)*255/50));
-	g=0;
-	b=255;
-
-}
-else if((position('y',event)-20)<=150) // 3/6 (150px)
-{
-
-	r=0;
-	g=Math.round((position('y',event)-120)*255/50);
-	b=255;
-
-}
-else if((position('y',event)-20)<=200) // 4/6 (200px)
-{
-
-	r=0;
-	g=255;
-	b=Math.round(255-((position('y',event)-170)*255/50));
-
-}
-else if((position('y',event)-20)<=250) // 5/6 (250px)
-{
-
-	r=Math.round((position('y',event)-220)*255/50);
-	g=255;
-	b=0;
-
-}
-else if((position('y',event)-20)<=300) // 6/6 (300px)
-{
-
-	r=255;
-	g=Math.round(255-((position('y',event)-270)*255/50));
-	b=0;
-
-}
-
-document.getElementById("carre").style.backgroundColor="rgb("+r+","+g+","+b+")";
-// On change la couleur du carré. On voit après (grâce à degrade n-b.png) le dégradé de la couleur vers le blanc et le noir.
-
-		afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
-	}
-
-	if(clic2) // si l'utilisateur clique sur le carré...
-	{
-	
-		if(position('y',event)>20 && position('y',event)<320)
-		{ 
-			document.getElementById("curseur2").style.top=(position('y',event)-10)+"px";
-// on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
- 
-y=position('y',event);
-// on enregistre la position y de la souris dans la variable 'y' pour que la fonction afficher() puisse faire ces calculs.
-		}
-
-		if(position('x',event)>60 && position('x',event)<360)
-		{
-			document.getElementById("curseur2").style.left=(position('x',event)-10)+"px";
-// on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
- 
-x=position('x',event);
-// on enregistre la position x de la souris dans la variable 'x' pour que la fonction afficher() puisse faire ces calculs.
-		}
-
-		afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
-	}
-
-}
-
-
-
-function afficher() // ici on gère l'affichage de la couleur
-{
-	noir=Math.round( (x-60)*100/300)/100; 
-	blanc=Math.round((y-20)*100/300)/100; 
-
-	r_1=Math.round((255-r)*blanc)+r;
-	g_1=Math.round((255-g)*blanc)+g;
-	b_1=Math.round((255-b)*blanc)+b;
- 
-	r_1=Math.round(r_1*noir);
-	g_1=Math.round(g_1*noir);
-	b_1=Math.round(b_1*noir);
-
-	// --modification--
-
-	r_hexa = hexadecimal( Math.floor(r_1 /16) ) + hexadecimal( r_1 % 16 );
-	g_hexa = hexadecimal( Math.floor(g_1 /16) ) + hexadecimal( g_1 % 16 );
-	b_hexa = hexadecimal( Math.floor(b_1 /16) ) + hexadecimal( b_1 % 16 );
- 
-	document.getElementById("resultat").value = "#" + r_hexa + g_hexa + b_hexa;
-
-	// --fin modification--
- 
-	document.getElementById('resultat').style.backgroundColor="rgb("+r_1+","+g_1+","+b_1+")";
-	
-}
-
-
-
-// Et une nouvelle fonction
-
-function hexadecimal(nombre)
-{
-
-	if(nombre < 10)
-	{
-		return nombre.toString(); // le nombre en chaîne de caractères.
-	}
-	else
-	{
-	
-		switch (nombre)
-		{
-			case 10:
-			return "A";
-			break;
-			case 11:
-			return "B";
-			break;
-			case 12:
-			return "C";
-			break;
-			case 13:
-			return "D";
-			break;
-			case 14:
-			return "E";
-			break;
-			case 15:
-			return "F";
-			break;
-		}
-	}
-
-}
-
-function valider()
-{
-	//on fait appel à une fonction dans la page principale pour transmettre le contenu de resultat.
-	window.opener.valid_couleur(document.getElementById("resultat").value);
- 
-	window.close();
-	//on ferme la palette
-}
-
-// on initialise 2 variables qui nous permettront d'envoyer la couleur dans le bon champ.
-
-champ="";
-formulaire="";
-
-function ouvrir_palette(formulaire_recupere,champ_recupere)
-{
-
-	//formulaire=formulaire_recupere;
-	//champ=champ_recupere;
- 
-	ma_palette=window.open("palette.htm","Palette_de_couleur","height=380,width=400,status=0, scrollbars=0,,menubar=0");
-	// on ouvre la palette
-
-}
- 
-function valid_couleur(couleur) //fonction appelée lorsqu'on valide la palette. On récupère la couleur.
-{
-
-	document.forms[formulaire].elements[champ].value=couleur;
-
-}
-
-</script>
-
-<style type="text/css">
-
-
-.skin_barre  /* on reprend le nom qu'on a mis dans 'class=' */
-{
-
-	width:30px;
-	height:300px;
-	/* on définit la taille du div (celle de l'image) */
-
-	top:20px;
-	left:23px;
-	/* et sa position initiale */
-
-	position:absolute;
-	/* le div n'est plus fixe mais libre */
-
-	background-image:url('../../../../images/degrade.jpg');
-	/* on définit ici l'image à afficher dans le div */
-
-	cursor:s-resize;
-	/* et enfin on définit le curseur à afficher lorsque la souris passe sur ce div */
-}
-
-/* =====  de même pour les autres  ===== */
-
-.skin_curseur1
-{
-	width:45px;
-	height:15px;
-	position:absolute;
-	top:12px;
-	left:15px;
-	cursor:s-resize;
-	background-image:url('../../../../images/curseur1.png');
-}
-
-.skin_carre
-{
-	width:300px;
-	height:300px;
-	position:absolute;
-	top:20px;left:60px;
-	cursor:move;
-	background-color:red;  /* on définit la couleur initiale du carré */
-	background-image:url('../../../../images/degrade_n_b.png');
-}
-
-.skin_curseur2
-{
-	width:20px;
-	height:20px;
-	position:absolute;
-	top:10px;
-	left:350px;
-	cursor:move;
-	background-image:url('../../../../images/curseur2.png');
-}
-
-.skin_resultat
-{
-	position:absolute;
-	top:330px;
-	left:60px;
-	border:1px solid black; /* dessine un cadre noir autour du 'input' et d'un pixel d'épaisseur */
-	background-color:red;
-	text-align:center;  /* on aligne le texte au centre */
-}
-
-
-.skin_bouton_OK
-{
-	position:absolute;
-	top:330px;
-	left:220px;
-}
-
-</style>
-
-
-	<div id="barre"    class="skin_barre"    onmousedown="clique('barre')"> </div>
-	<div id="curseur1" class="skin_curseur1" onmousedown="clique('barre')"> </div>
-	<div id="carre"    class="skin_carre"    onmousedown="clique('carre')"> </div>
-	<div id="curseur2" class="skin_curseur2" onmousedown="clique('carre')"> </div>
-
-	<form>
- 		<input type="text" id="resultat" class="skin_resultat" size="20" name="affichage_couleur" value="255,0,0" />
- 
-		<!-- on ajoute un bouton pour valider la couleur -->
-		<input type="button" value="OK" onclick="valider()" class="skin_bouton_OK" />
-	</form>
-</body>
+    <head>
+        <meta charset="utf-8">
+        <title>Ajout de couleur</title>
+    </head>
+    <body>
+        <script>
+            var clic = false;
+        //Cette variable nous indique si l'utilisateur clique sur la barre.
+
+            var clic2 = false;
+        //Cette variable nous indique si l'utilisateur clique sur le carré.
+
+            var r = 255, g = 0, b = 0;
+        //Variables qui stockeront la couleur en rgb.
+
+            var r_1 = 255, g_1 = 0, b_1 = 0;
+        // Variables secondaires rgb.
+
+            var blanc = 0, noir = 1;
+        // Le pourcentage de noir et de blanc entre 0 et 1 appliqué à la couleur (ici, pour le noir, 1 signifie qu'il n'y en aura pas, et 0 totalement : c'est l'inverse)
+
+            var x = 360, y = 20;
+        //position initiale de curseur2 (dans le carré).
+
+            function clique(objet)
+            {
+
+                if (objet == "barre") // si l'utilisateur clique sur la barre ...
+                {
+                    clic = true; // ...alors on met true (vrai) à clic
+                } else // sinon l'utilisateur clique sur le carré ...
+                {
+                    clic2 = true; // ...alors on met true (vrai) à clic2
+                }
+
+            }
+
+            function position(axe, event)
+            {
+                // event contient les évènements de la page (on s'en sert pour la position du curseur)
+
+                var e = event || window.event;
+                // on copie les évènements dans e : il y a des manières différentes de récupérer les événements selon le navigateur
+
+                if (axe == "x") //si on demande x
+                {
+                    var rep = e.clientX; // position x de la souris.
+                } else // sinon y 
+                {
+                    var rep = e.clientY; // position y de la souris.
+                }
+
+                return rep;
+                // on renvoie la valeur de rep.
+
+            }
+
+            document.onmousemove = calcul;
+        // lorsque la souris bouge n'importe où dans le document, on appelle la fonction calcul.
+
+            document.onmousedown = calcul;
+        // lorsque la souris clique n'importe où dans le document, on appelle la fonction calcul.
+
+            document.onmouseup = function () {
+                clic = false;
+                clic2 = false;
+            }
+        // si l'utilisateur relâche le bouton de la souris, alors les variables clic et clic2 redeviennent fausses (false).
+
+            function calcul(event) // event contient les événements de la page (on s'en sert pour la position du curseur).
+            {
+
+                if (clic && position('y', event) <= 320 && position('y', event) >= 20) // on appelle position() pour connaître la position de la souris.
+                {
+                    document.getElementById("curseur1").style.top = position('y', event) - 7;
+        //on change la position du curseur (top) en même temps que la souris.
+
+
+        // c'est à partir d'ici qu'on regarde sur quel sixième la souris se trouve.
+
+                    if ((position('y', event) - 20) <= 50) // 1/6 (50px)
+                    {
+
+                        r = 255;
+                        g = 0;
+                        b = Math.round((position('y', event) - 20) * 255 / 50);
+
+                    } else if ((position('y', event) - 20) <= 100) // 2/6 (100px)
+                    {
+
+                        r = Math.round(255 - ((position('y', event) - 70) * 255 / 50));
+                        g = 0;
+                        b = 255;
+
+                    } else if ((position('y', event) - 20) <= 150) // 3/6 (150px)
+                    {
+
+                        r = 0;
+                        g = Math.round((position('y', event) - 120) * 255 / 50);
+                        b = 255;
+
+                    } else if ((position('y', event) - 20) <= 200) // 4/6 (200px)
+                    {
+
+                        r = 0;
+                        g = 255;
+                        b = Math.round(255 - ((position('y', event) - 170) * 255 / 50));
+
+                    } else if ((position('y', event) - 20) <= 250) // 5/6 (250px)
+                    {
+
+                        r = Math.round((position('y', event) - 220) * 255 / 50);
+                        g = 255;
+                        b = 0;
+
+                    } else if ((position('y', event) - 20) <= 300) // 6/6 (300px)
+                    {
+
+                        r = 255;
+                        g = Math.round(255 - ((position('y', event) - 270) * 255 / 50));
+                        b = 0;
+
+                    }
+
+                    document.getElementById("carre").style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")";
+        // On change la couleur du carré. On voit après (grâce à degrade n-b.png) le dégradé de la couleur vers le blanc et le noir.
+
+                    afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
+                }
+
+                if (clic2) // si l'utilisateur clique sur le carré...
+                {
+
+                    if (position('y', event) > 20 && position('y', event) < 320)
+                    {
+                        document.getElementById("curseur2").style.top = (position('y', event) - 10) + "px";
+        // on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
+
+                        y = position('y', event);
+        // on enregistre la position y de la souris dans la variable 'y' pour que la fonction afficher() puisse faire ces calculs.
+                    }
+
+                    if (position('x', event) > 60 && position('x', event) < 360)
+                    {
+                        document.getElementById("curseur2").style.left = (position('x', event) - 10) + "px";
+        // on déplace curseur2 et on lui retire son milieu (comme pour curseur 1)
+
+                        x = position('x', event);
+        // on enregistre la position x de la souris dans la variable 'x' pour que la fonction afficher() puisse faire ces calculs.
+                    }
+
+                    afficher(); // fonction permettant d'afficher la couleur courante dans le rectangle (input text) 'resultat'.
+                }
+
+            }
+
+
+
+            function afficher() // ici on gère l'affichage de la couleur
+            {
+                noir = Math.round((x - 60) * 100 / 300) / 100;
+                blanc = Math.round((y - 20) * 100 / 300) / 100;
+
+                r_1 = Math.round((255 - r) * blanc) + r;
+                g_1 = Math.round((255 - g) * blanc) + g;
+                b_1 = Math.round((255 - b) * blanc) + b;
+
+                r_1 = Math.round(r_1 * noir);
+                g_1 = Math.round(g_1 * noir);
+                b_1 = Math.round(b_1 * noir);
+
+                // --modification--
+
+                r_hexa = hexadecimal(Math.floor(r_1 / 16)) + hexadecimal(r_1 % 16);
+                g_hexa = hexadecimal(Math.floor(g_1 / 16)) + hexadecimal(g_1 % 16);
+                b_hexa = hexadecimal(Math.floor(b_1 / 16)) + hexadecimal(b_1 % 16);
+
+                document.getElementById("resultat").value = "#" + r_hexa + g_hexa + b_hexa;
+
+                // --fin modification--
+
+                document.getElementById('resultat').style.backgroundColor = "rgb(" + r_1 + "," + g_1 + "," + b_1 + ")";
+
+            }
+
+
+
+        // Et une nouvelle fonction
+
+            function hexadecimal(nombre)
+            {
+
+                if (nombre < 10)
+                {
+                    return nombre.toString(); // le nombre en chaîne de caractères.
+                } else
+                {
+
+                    switch (nombre)
+                    {
+                        case 10:
+                            return "A";
+                            break;
+                        case 11:
+                            return "B";
+                            break;
+                        case 12:
+                            return "C";
+                            break;
+                        case 13:
+                            return "D";
+                            break;
+                        case 14:
+                            return "E";
+                            break;
+                        case 15:
+                            return "F";
+                            break;
+                    }
+                }
+
+            }
+
+            function valider()
+            {
+                //on fait appel à une fonction dans la page principale pour transmettre le contenu de resultat.
+                window.opener.valid_couleur(document.getElementById("resultat").value);
+
+                window.close();
+                //on ferme la palette
+            }
+
+        // on initialise 2 variables qui nous permettront d'envoyer la couleur dans le bon champ.
+
+            champ = "";
+            formulaire = "";
+
+            function ouvrir_palette(formulaire_recupere, champ_recupere)
+            {
+
+                //formulaire=formulaire_recupere;
+                //champ=champ_recupere;
+
+                ma_palette = window.open("palette.htm", "Palette_de_couleur", "height=380,width=400,status=0, scrollbars=0,,menubar=0");
+                // on ouvre la palette
+
+            }
+
+            function valid_couleur(couleur) //fonction appelée lorsqu'on valide la palette. On récupère la couleur.
+            {
+
+                document.forms[formulaire].elements[champ].value = couleur;
+
+            }
+
+        </script>
+
+        <style type="text/css">
+
+
+            .skin_barre  /* on reprend le nom qu'on a mis dans 'class=' */
+            {
+
+                width:30px;
+                height:300px;
+                /* on définit la taille du div (celle de l'image) */
+
+                top:20px;
+                left:23px;
+                /* et sa position initiale */
+
+                position:absolute;
+                /* le div n'est plus fixe mais libre */
+
+                background-image:url('../../../../images/degrade.jpg');
+                /* on définit ici l'image à afficher dans le div */
+
+                cursor:s-resize;
+                /* et enfin on définit le curseur à afficher lorsque la souris passe sur ce div */
+            }
+
+            /* =====  de même pour les autres  ===== */
+
+            .skin_curseur1
+            {
+                width:45px;
+                height:15px;
+                position:absolute;
+                top:12px;
+                left:15px;
+                cursor:s-resize;
+                background-image:url('../../../../images/curseur1.png');
+            }
+
+            .skin_carre
+            {
+                width:300px;
+                height:300px;
+                position:absolute;
+                top:20px;
+                left:60px;
+                cursor:move;
+                background-color:red;  /* on définit la couleur initiale du carré */
+                background-image:url('../../../../images/degrade_n_b.png');
+            }
+
+            .skin_curseur2
+            {
+                width:20px;
+                height:20px;
+                position:absolute;
+                top:10px;
+                left:350px;
+                cursor:move;
+                background-image:url('../../../../images/curseur2.png');
+            }
+
+            .skin_resultat
+            {
+                position:absolute;
+                top:330px;
+                left:60px;
+                border:1px solid black; /* dessine un cadre noir autour du 'input' et d'un pixel d'épaisseur */
+                background-color:red;
+                text-align:center;  /* on aligne le texte au centre */
+            }
+
+
+            .skin_bouton_OK
+            {
+                position:absolute;
+                top:330px;
+                left:220px;
+            }
+
+        </style>
+
+
+        <div id="barre"    class="skin_barre"    onmousedown="clique('barre')"> </div>
+        <div id="curseur1" class="skin_curseur1" onmousedown="clique('barre')"> </div>
+        <div id="carre"    class="skin_carre"    onmousedown="clique('carre')"> </div>
+        <div id="curseur2" class="skin_curseur2" onmousedown="clique('carre')"> </div>
+
+        <form>
+            <input type="text" id="resultat" class="skin_resultat" size="20" name="affichage_couleur" value="255,0,0" />
+
+            <!-- on ajoute un bouton pour valider la couleur -->
+            <input type="button" value="OK" onclick="valider()" class="skin_bouton_OK" />
+        </form>
+    </body>
 </html>

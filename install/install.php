@@ -1,6 +1,6 @@
 <?php
-if(empty($_POST['submit_envoyer']))
-{
+
+if (empty($_POST['submit_envoyer'])) {
     echo '<h1>Installation</h1>
     <form method="post" action="" enctype="multipart/form-data">
     <fieldset><legend>Identifiants du serveur</legend>
@@ -26,63 +26,57 @@ if(empty($_POST['submit_envoyer']))
     <label for="generalTitle">Nom d\'utilisateur</label><input name="generalTitle" type="text" id="generalTitle" /><br />
     </fieldset>
     <p><input type="submit" value="Installation" name="submit_envoyer" /></p></form>';
-}
-else
-{
+} else {
     $dz = fopen("../config.php", "w");
-    $utilisateur_w = 'define(\'SQL_USERNAME\', \''.$_POST['utilisateur'].'\');';
-    $sql_w = 'define(\'SQL_DSN\',      \'mysql:dbname='.$_POST['bdd'].';host='.$_POST['serveur'].'\');';
-    $pass_w = 'define(\'SQL_PASSWORD\', \''.$_POST['password'].'\');';
-    $prefix_w = 'define(\'PREFIX\', \''.$_POST['prefix'].'\');';
+    $utilisateur_w = 'define(\'SQL_USERNAME\', \'' . $_POST['utilisateur'] . '\');';
+    $sql_w = 'define(\'SQL_DSN\',      \'mysql:dbname=' . $_POST['bdd'] . ';host=' . $_POST['serveur'] . '\');';
+    $pass_w = 'define(\'SQL_PASSWORD\', \'' . $_POST['password'] . '\');';
+    $prefix_w = 'define(\'PREFIX\', \'' . $_POST['prefix'] . '\');';
     fwrite($dz, "<?php\n");
-    fwrite($dz, ''.$sql_w.'');
-    fwrite($dz, ''.$utilisateur_w.'');
-    fwrite($dz, ''.$pass_w.'');
-    fwrite($dz, ''.$prefix_w.'');
+    fwrite($dz, '' . $sql_w . '');
+    fwrite($dz, '' . $utilisateur_w . '');
+    fwrite($dz, '' . $pass_w . '');
+    fwrite($dz, '' . $prefix_w . '');
     fclose($dz);
     include_once '../config.php';
     include_once '../libs/pdo2.php';
-			
+
     $db = PDO2::getInstance();
     $prefix = PREFIX;
-    
+
     $generalTitle = $_POST['generalTitle'];
-    
+
     include 'includes/create_table.php';
     include 'includes/table_feed.php';
 
-    switch($choiceCreated)
-    {
+    switch ($choiceCreated) {
         //only website
         case'1':
-            
+
             include '../plugins/website_part/install/includes/create_table.php';
-            
-        break;
-    
+
+            break;
+
         //only blog
         case'2':
-            
+
             include '../plugins/blog_part/install/includes/create_table.php';
             include '../plugins/blog_part/install/includes/table_feed.php';
-            
-        break;
-    
+
+            break;
+
         //first site + blog
         case'3':
-            
-        break;
-    
+
+            break;
+
         //first blog + site
         case'4':
-            
-        break;
+
+            break;
     }
     //si page uniquement include pages
-    
     //si blog uniquement include blog
-    
     //si page prio + blog include page+blog
-    
     //si blog prio + site include blog+page
 }

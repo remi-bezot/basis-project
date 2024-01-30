@@ -1,6 +1,8 @@
 <?php
-namespace Core\publics\src\modelManager\interfaces ;
+
+namespace Core\publics\src\modelManager\interfaces;
 
 interface MetaDataManagerInterface
 {
+    
 }

@@ -1,20 +1,22 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\website\publics\src\model\classes ;
 
-use \Plugins\website\hybrid\src\model\classes\Pages ;
-use \Plugins\website\publics\src\modelManager\interfaces\PagesManagerInterface ;
-use \Plugins\website\publics\src\modelManager\classes\PagesPublicManager ;
-use \Plugins\website\publics\src\model\interfaces\PagesInterface ;
+declare(strict_types=1);
+
+namespace Plugins\website\publics\src\model\classes;
+
+use \Plugins\website\hybrid\src\model\classes\Pages;
+use \Plugins\website\publics\src\modelManager\interfaces\PagesManagerInterface;
+use \Plugins\website\publics\src\modelManager\classes\PagesPublicManager;
+use \Plugins\website\publics\src\model\interfaces\PagesInterface;
 
 class PagesPublic extends Pages implements PagesInterface
 {
-    private $pagesPublicManager;
+    private $PagesPublicManager;
 
-    private function pagesPublicManagerInterface(PagesManagerInterface $pagesPublicManager)
+    private function pagesPublicManagerInterface(PagesManagerInterface $PagesPublicManager)
     {
-        $this->pagesPublicManager=$pagesPublicManager;
-        return $this->pagesPublicManager;
+        $this->PagesPublicManager = $PagesPublicManager;
+        return $this->PagesPublicManager;
     }
 
     private function pagesPublicManager()
@@ -24,59 +26,39 @@ class PagesPublic extends Pages implements PagesInterface
 
     private function setExtraitArticlesAccueil()
     {
-        $blog=self::pagesPublicManager();
+        $blog = self::pagesPublicManager();
         return $blog->extraitArticlesAccueilManager();
-    }
-
-    private function setExtraitArticlesBlog()
-    {
-        $blog=self::pagesPublicManager();
-        //$blog->setCategorie($this->category);
-        return $blog->extraitArticlesBlogManager();
-    }
-
-    private function setArticlesBlogCommentaires()
-    {
-        $blog=self::pagesPublicManager();
-        $blog->setTitreUrl($this->urlTitle);
-        return $blog->articlesBlogCommentairesManager();
     }
 
     private function articlesPagesManager()
     {
-        $blog=self::pagesPublicManager();
+        $blog = self::pagesPublicManager();
         return $blog->articlesPagesManager();
     }
 
     public function showHomePagesBlog()
     {
-        $affichage_blog_menu=self::setExtraitArticlesAccueil();
-
+        $affichage_blog_menu = self::setExtraitArticlesAccueil();
         $return = '';
-
-        foreach($affichage_blog_menu as $affichage_blog_menu_d)
-        {
+        foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
             $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->pages_message);
-
             $return .= "<h2 class = 'titre2'>$affichage_blog_menu_d->pages_title</h2>";
             $return .= "<div class='texte'>$message_page_formate</div>";
         }
+        unset($message_page_formate);
         return $return;
     }
-    
+
     public function pages()
     {
-        $affichage_blog_menu=self::articlesPagesManager();
-
+        $affichage_blog_menu = self::articlesPagesManager();
         $return = '';
-
-        foreach($affichage_blog_menu as $affichage_blog_menu_d)
-        {
+        foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
             $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->pages_message);
-
             $return .= "<h2 class = 'titre2'>$affichage_blog_menu_d->pages_title</h2>";
             $return .= "<div class='texte'>$message_page_formate</div>";
         }
+        unset($message_page_formate);
         return $return;
     }
 }

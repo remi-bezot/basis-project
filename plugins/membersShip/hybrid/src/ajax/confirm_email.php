@@ -1,58 +1,49 @@
 <?php
-use \Core\hybrid\src\model\classes\Arrays ;
-use \Plugins\membersShip\hybrid\src\model\classes\Authentification ;
-use \Plugins\membersShip\hybrid\views\AuthentificationView ;
 
-include $_SERVER['DOCUMENT_ROOT'].'/core/publics/src/php/includes_generales.php';
+use \Core\hybrid\src\model\classes\Arrays;
+use \Plugins\membersShip\hybrid\src\model\classes\Authentification;
+use \Plugins\membersShip\hybrid\views\AuthentificationView;
+
+include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 
 $arrays = new Arrays;
 
-$action =(isset($_POST['action']))?htmlspecialchars($_POST['action']):'';
-$sousAction =(isset($_POST['sousAction']))?htmlspecialchars($_POST['sousAction']):'';
+$action = (isset($_POST['action'])) ? htmlspecialchars($_POST['action']) : '';
+$sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousAction']) : '';
 
-$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT']."plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
-$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/tableau_configuration_blog.txt");
+$traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
+$tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
 $return = '';
 
 //$titre_url = $_POST['titre_url'];
 //$explode_url = explode(',',$titre_url);
 
-/*
-$langue_pays_abrege=$_POST['langue_pays_abrege'];
+$countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
 $key = $_POST['key'];
 $nickname = $_POST['nickname'];
- */
-$langue_pays_abrege='fr-FR';
-$key = '2147483647';
-$nickname = 'remi13';
-$action = 'mailConfirm';
 
 //$authentificationView=new AuthentificationView;
 
-switch($action) //1er switch
-{
+switch ($action) { //1er switch
     case "mailConfirm":
-       
+
         $authentification = new Authentification;
         $authentification->setKey($key);
         $authentification->setNickname($nickname);
 
-        if($authentification->nbErrorsValidationEmail() == 0)
-        {
+        if ($authentification->nbErrorsValidationEmail() == 0) {
             $authentificationView = new AuthentificationView;
             $authentificationView->setNickname($nickname);
             $return = $authentificationView->mailConfirmTrue();
-        }
-        else
-        {
+        } else {
             $authentificationView = new AuthentificationView;
             $authentificationView->setKey($key);
             $authentificationView->setNickname($nickname);
-    
+
             $return = $authentificationView->showErrorsmailConfirm();
         }
-    break;
+        break;
 }
 
 echo json_encode($return); // il n'y a plus qu'à convertir en JSON

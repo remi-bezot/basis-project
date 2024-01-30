@@ -124,14 +124,12 @@ function clic_mot_categorie(titre_url)
 
 function formulaire_commentaires(titre_url)
 {
-	var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
-	var langue_pays_id = <?php echo json_encode($langageCountryId); ?>;
+	var langue_pays_id = <?php echo json_encode($countryLanguageId); ?>;
 	var titre_url = <?php echo json_encode($urlTitle); ?>;
 	var nb_titre = <?php echo json_encode($numberTitle); ?>;
 
 	$(document).ready(function (e)
 	{
-
 		$('.soumission_formulaire_commentaire').on("click", function (e)
 		{
 			e.preventDefault();
@@ -198,8 +196,8 @@ function afficherCommentaires(titre_url)
 }
 
 	$(document).ready(function (e) {
-var langue_pays_abrege = <?php echo json_encode($langageCountryAbbreviated); ?>;
-var langue_pays_id = <?php echo json_encode($langageCountryId); ?>;
+var langue_pays_abrege = <?php echo json_encode($countryLanguageAbbreviated); ?>;
+var langue_pays_id = <?php echo json_encode($countryLanguageId); ?>;
 var titre_url = <?php echo json_encode($urlTitle); ?>;
 var racine = <?php echo json_encode($root); ?>;
 var racine_titre = <?php echo json_encode($rootTitle); ?>;

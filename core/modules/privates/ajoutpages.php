@@ -1,28 +1,29 @@
 <?php
+
 /*
-$valeur = 0;
+  $valeur = 0;
 
-$post = '2';
+  $post = '2';
 
-//1 non membre
+  //1 non membre
 
-if($post == 1)
-{
-$signe = '=';
-}
+  if($post == 1)
+  {
+  $signe = '=';
+  }
 
-//2 membre
-if($post == 2)
-{
-$signe = '>';
-}
+  //2 membre
+  if($post == 2)
+  {
+  $signe = '>';
+  }
 
-//3 tous
-if($post == 3)
-{
-$signe = '>=';
-}
-*/
+  //3 tous
+  if($post == 3)
+  {
+  $signe = '>=';
+  }
+ */
 $message = 'Vous êtes sur le site internet officiel du parti politique Union Universelle Citoyenne (UUC) où vous pouvez retrouver toutes les informations sur ce parti.
 
 Vous pouvez prendre connaissance de notre programme.
@@ -44,19 +45,17 @@ echo $message;
 $query_up = $db->prepare('UPDATE pages_menu
 		SET pages_menu_message_page = :pages_menu_message_page
         WHERE pages_menu_id = :pages_menu_id');
-		
-        $query_up->bindParam(':pages_menu_message_page',$message,PDO::PARAM_STR);
-		$query_up->bindParam(':pages_menu_id',$cle1,PDO::PARAM_INT);
-		
-		$query_up->execute();
-		
-		print_r($query_up->errorInfo());
- 
+
+$query_up->bindParam(':pages_menu_message_page', $message, PDO::PARAM_STR);
+$query_up->bindParam(':pages_menu_id', $cle1, PDO::PARAM_INT);
+
+$query_up->execute();
+
+print_r($query_up->errorInfo());
+
 var_dump($query_up);
-		
-		$query_up->CloseCursor();
 
-
+$query_up->CloseCursor();
 
 /*
 

@@ -1,7 +1,8 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\website\privates\src\modelManager\classes ;
+namespace Plugins\website\privates\src\modelManager\classes;
 
 class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes\PagesManager implements \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface
 {
@@ -16,74 +17,71 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
     private $indexationStatus;
     private $oldUrl;
     private $publicationStatus;
-
     private static $pagesManagerAdminPrepare;
     private static $pagesAdminManagerPrepare;
     private static $gestionPagesAdminManagerPrepare;
     private static $gestionTraductionPagesAdminManagerPrepare;
     private static $pagesUpdateSimplePrepare;
-
     private int $canonical = 1;
-    
+
     public function setDonneesStructureId($structuralDatasId)
     {
-        $this->structuralDatasId=$structuralDatasId;
+        $this->structuralDatasId = $structuralDatasId;
     }
-    
+
     public function setPagesId($pagesId)
     {
-        $this->pagesId=$pagesId;
+        $this->pagesId = $pagesId;
     }
-    
+
     public function setFichiers($files)
     {
-        $this->files=$files;
+        $this->files = $files;
     }
-    
+
     public function setMetaUrl($metaUrl)
     {
-        $this->metaUrl=$metaUrl;
+        $this->metaUrl = $metaUrl;
     }
-    
+
     public function setMetaTitle($metaTitle)
     {
-        $this->metaTitle=$metaTitle;
+        $this->metaTitle = $metaTitle;
     }
-    
+
     public function setMetaDescription($metaDescription)
     {
-        $this->metaDescription=$metaDescription;
+        $this->metaDescription = $metaDescription;
     }
-    
+
     public function setPageTitle($pageTitle)
     {
-        $this->pageTitle=$pageTitle;
+        $this->pageTitle = $pageTitle;
     }
-    
+
     public function setMessage($message)
     {
-        $this->message=$message;
+        $this->message = $message;
     }
-    
+
     public function setIndexationStatus($indexationStatus)
     {
-        $this->indexationStatus=$indexationStatus;
+        $this->indexationStatus = $indexationStatus;
     }
 
     public function setOldUrl($oldUrl)
     {
-        $this->oldUrl=$oldUrl;
+        $this->oldUrl = $oldUrl;
     }
 
     public function setPublicationStatus($publicationStatus)
     {
-        $this->publicationStatus=$publicationStatus;
+        $this->publicationStatus = $publicationStatus;
     }
 
     private function pagesManagerAdminPrepare()
     {
-        if(empty(self::$pagesManagerAdminPrepare))
-        {
+        if (empty(self::$pagesManagerAdminPrepare)) {
             self::$pagesManagerAdminPrepare = parent::getDbInstance()->prepare("SELECT
             pages_id,pages_title,pages_message,
             donnees_structure_titre_meta,donnees_structure_description_meta,
@@ -102,23 +100,22 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         return self::$pagesManagerAdminPrepare;
     }
 
-    public function pagesManagerAdmin($langue_pays_abrege,$pluginId)
+    public function pagesManagerAdmin($langue_pays_abrege, $pluginId)
     {
-        $pagesManagerAdminPrepare=self::pagesManagerAdminPrepare();
+        $pagesManagerAdminPrepare = self::pagesManagerAdminPrepare();
 
         $attributes = array(
-            'donnees_structure_plugin_id'=> $pluginId,
-            'pays_langues_abrege'=>$langue_pays_abrege
-            );
-        $pagesAdminManager = parent::execute($pagesManagerAdminPrepare,$attributes);
+            'donnees_structure_plugin_id' => $pluginId,
+            'pays_langues_abrege' => $langue_pays_abrege
+        );
+        $pagesAdminManager = parent::execute($pagesManagerAdminPrepare, $attributes);
 
         return $pagesAdminManager;
     }
 
     private function pagesAdminManagerPrepare()
     {
-        if(empty(self::$pagesAdminManagerPrepare))
-        {
+        if (empty(self::$pagesAdminManagerPrepare)) {
             self::$pagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT pages_id,pages_title,pages_message,
                 donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_groupe,
                 donnees_structure_langue_pays,donnees_structure_url,donnees_structure_etat,
@@ -134,20 +131,19 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function pagesAdminManager($langue_pays_abrege)
     {
-        $pagesAdminManagerPrepare=self::pagesAdminManagerPrepare();
+        $pagesAdminManagerPrepare = self::pagesAdminManagerPrepare();
 
         $attributes = array(
-            'pays_langues_abrege'=>$langue_pays_abrege
-            );
-        $articlesBlogCommentairesManager = parent::execute($pagesAdminManagerPrepare,$attributes);
+            'pays_langues_abrege' => $langue_pays_abrege
+        );
+        $articlesBlogCommentairesManager = parent::execute($pagesAdminManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }
 
     private function gestionPagesAdminManagerPrepare()
     {
-        if(empty(self::$gestionPagesAdminManagerPrepare))
-        {
+        if (empty(self::$gestionPagesAdminManagerPrepare)) {
             self::$gestionPagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT
                 pages_id,pages_url,pages_title,pages_message,
             donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
@@ -165,20 +161,19 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function gestionPagesAdminManager($pagesId)
     {
-        $gestionPagesAdminManagerPrepare=self::gestionPagesAdminManagerPrepare();
+        $gestionPagesAdminManagerPrepare = self::gestionPagesAdminManagerPrepare();
 
         $attributes = array(
-            'pages_id'=>$pagesId
-            );
-        $articlesBlogCommentairesManager = parent::execute($gestionPagesAdminManagerPrepare,$attributes);
+            'pages_id' => $pagesId
+        );
+        $articlesBlogCommentairesManager = parent::execute($gestionPagesAdminManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }
 
     private function gestionTraductionPagesAdminManagerPrepare()
     {
-        if(empty(self::$gestionTraductionPagesAdminManagerPrepare))
-        {
+        if (empty(self::$gestionTraductionPagesAdminManagerPrepare)) {
             self::$gestionTraductionPagesAdminManagerPrepare = parent::getDbInstance()->prepare('SELECT
             pages_id,pages_url,pages_title,pages_message,
             donnees_structure_titre_meta,donnees_structure_description_meta,donnees_structure_fichier,
@@ -196,20 +191,19 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function gestionTraductionPagesAdminManager($pagesId)
     {
-        $gestionTraductionPagesAdminManagerPrepare=self::gestionTraductionPagesAdminManagerPrepare();
+        $gestionTraductionPagesAdminManagerPrepare = self::gestionTraductionPagesAdminManagerPrepare();
 
         $attributes = array(
-            'pages_id'=>$pagesId
-            );
-        $articlesBlogCommentairesManager = parent::execute($gestionTraductionPagesAdminManagerPrepare,$attributes);
+            'pages_id' => $pagesId
+        );
+        $articlesBlogCommentairesManager = parent::execute($gestionTraductionPagesAdminManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }
 
     private function checkHomePageManagerPrepare()
     {
-        if(empty(self::$checkHomePageManagerPrepare))
-        {
+        if (empty(self::$checkHomePageManagerPrepare)) {
             self::$checkHomePageManagerPrepare = parent::getDbInstance()->prepare('SELECT donnees_structure_home
             FROM donnees_structure
             WHERE donnees_structure_id = :donnees_structure_id');
@@ -219,20 +213,19 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function checkHomePageManager()
     {
-        $checkHomePageManagerPrepare=self::checkHomePageManagerPrepare();
+        $checkHomePageManagerPrepare = self::checkHomePageManagerPrepare();
 
         $attributes = array(
-            'donnees_structure_id'=>$this->structuralDatasId
-            );
-        $articlesBlogCommentairesManager = parent::execute($checkHomePageManagerPrepare,$attributes);
+            'donnees_structure_id' => $this->structuralDatasId
+        );
+        $articlesBlogCommentairesManager = parent::execute($checkHomePageManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }
-    
+
     private function pagesUpdateSimplePrepare()
     {
-        if(empty(self::$pagesUpdateSimplePrepare))
-        {
+        if (empty(self::$pagesUpdateSimplePrepare)) {
             $pagesUpdateSimplePrepare = parent::getDbInstance()->prepare('UPDATE pages,donnees_structure
             SET donnees_structure_fichier=:donnees_structure_fichier,donnees_structure_url=:donnees_structure_url,
             donnees_structure_titre_meta=:donnees_structure_titre_meta,donnees_structure_description_meta=:donnees_structure_description_meta,
@@ -245,21 +238,21 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function pagesUpdateSimple()
     {
-        
+
         $pagesUpdateSimplePrepare = self::pagesUpdateSimplePrepare();
 
         $attributes = array(
-            'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->metaUrl,
-            'donnees_structure_id'=>$this->structuralDatasId,
-            'pages_id'=>$this->pagesId,
-            'donnees_structure_titre_meta'=>$this->metaTitle,
-            'donnees_structure_description_meta'=>$this->metaDescription,
-            'pages_title'=>$this->pageTitle,
-            'pages_message'=>$this->message,
-            'donnees_structure_etat_indexation'=>$this->indexationStatus,
-            'etat'=>$this->publicationStatus
-            );
+            'donnees_structure_fichier' => $this->files,
+            'donnees_structure_url' => $this->metaUrl,
+            'donnees_structure_id' => $this->structuralDatasId,
+            'pages_id' => $this->pagesId,
+            'donnees_structure_titre_meta' => $this->metaTitle,
+            'donnees_structure_description_meta' => $this->metaDescription,
+            'pages_title' => $this->pageTitle,
+            'pages_message' => $this->message,
+            'donnees_structure_etat_indexation' => $this->indexationStatus,
+            'etat' => $this->publicationStatus
+        );
         //parent::execute($pagesUpdateSimplePrepare,$attributes);
     }
 
@@ -280,14 +273,14 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         (SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_url = :donnees_structure_url_old)');
 
         $attributes = array(
-            'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->metaUrl,
-            'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->publicationStatus,
-            'donnees_structure_titre_meta'=>$this->metaTitle,
-            'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_url_old'=>$this->oldUrl
-            );
+            'donnees_structure_fichier' => $this->files,
+            'donnees_structure_url' => $this->metaUrl,
+            'donnees_structure_canonical' => $this->canonical,
+            'donnees_structure_etat' => $this->publicationStatus,
+            'donnees_structure_titre_meta' => $this->metaTitle,
+            'donnees_structure_description_meta' => $this->metaDescription,
+            'donnees_structure_url_old' => $this->oldUrl
+        );
         //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
@@ -300,12 +293,12 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
         :pages_titre,:pages_message
         ');
-        
+
         $attributes = array(
-            'pages_url'=>$this->metaUrl,
-            'pages_title'=>$this->pageTitle,
-            'pages_message'=>$this->message
-            );
+            'pages_url' => $this->metaUrl,
+            'pages_title' => $this->pageTitle,
+            'pages_message' => $this->message
+        );
         //parent::execute($insertPages,$attributes);
 
         unset($attributes);
@@ -319,13 +312,13 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
         donnees_structure_canonical=:canonical
         WHERE donnees_structure_url=:donnees_structure_url');
-        
+
         $attributes = array(
-            'donnees_structure_url'=>$this->oldUrl,
-            'etat_indexation'=>$indexationState,
-            'etat'=>$state,
-            'canonical'=>$canonicalState
-            );
+            'donnees_structure_url' => $this->oldUrl,
+            'etat_indexation' => $indexationState,
+            'etat' => $state,
+            'canonical' => $canonicalState
+        );
         //parent::execute($updateOldUrl,$attributes);
 
         unset($attributes);
@@ -344,16 +337,16 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         :donnees_structure_etat_indexation,:donnees_structure_canonical,:donnees_structure_etat,
         (SELECT MAX(donnees_structure_groupe)+1 FROM donnees_structure),
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
-        
+
         $attributes = array(
-            'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->metaUrl,
-            'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->publicationStatus,
-            'donnees_structure_titre_meta'=>$this->metaTitle,
-            'donnees_structure_description_meta'=>$this->metaDescription,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated
-            );
+            'donnees_structure_fichier' => $this->files,
+            'donnees_structure_url' => $this->metaUrl,
+            'donnees_structure_canonical' => $this->canonical,
+            'donnees_structure_etat' => $this->publicationStatus,
+            'donnees_structure_titre_meta' => $this->metaTitle,
+            'donnees_structure_description_meta' => $this->metaDescription,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
+        );
         //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
@@ -366,12 +359,12 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
         :pages_titre,:pages_message
         ');
-        
+
         $attributes = array(
-            'pages_url'=>$this->metaUrl,
-            'pages_title'=>$this->pageTitle,
-            'pages_message'=>$this->message
-            );
+            'pages_url' => $this->metaUrl,
+            'pages_title' => $this->pageTitle,
+            'pages_message' => $this->message
+        );
         //parent::execute($insertPages,$attributes);
 
         unset($attributes);
@@ -383,10 +376,10 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         $deletePages = parent::getDbInstance()->prepare('DELETE FROM pages
         WHERE pages_url = :pages_url
         ');
-        
+
         $attributes = array(
-            'pages_url'=>$this->metaUrl
-            );
+            'pages_url' => $this->metaUrl
+        );
         //parent::execute($deletePages,$attributes);
 
         unset($attributes);
@@ -401,13 +394,13 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
         donnees_structure_canonical=:canonical
         WHERE donnees_structure_url=:donnees_structure_url');
-        
+
         $attributes = array(
-            'donnees_structure_url'=>$this->metaUrl,
-            'etat'=>$etat,
-            'etat_indexation'=>$etatIndexation,
-            'canonical'=>$canonicalState
-            );
+            'donnees_structure_url' => $this->metaUrl,
+            'etat' => $etat,
+            'etat_indexation' => $etatIndexation,
+            'canonical' => $canonicalState
+        );
         //parent::execute($updateDonneesStructure,$attributes);
 
         unset($attributes);
@@ -422,12 +415,12 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         $desactivatePages = parent::getDbInstance()->prepare('UPDATE pages,donnees_structure
 	SET donnees_structure_etat_indexation=:statusIndexation,donnees_structure_etat=:etat
         WHERE pages_url=:pages_url');
-        
+
         $attributes = array(
-            'pages_url'=>$this->metaUrl,
-            'statusIndexation'=>$statusIndexation,
-            'etat'=>$desactivation
-            );
+            'pages_url' => $this->metaUrl,
+            'statusIndexation' => $statusIndexation,
+            'etat' => $desactivation
+        );
         //parent::execute($desactivatePages,$attributes);
 
         unset($attributes);
@@ -446,18 +439,18 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         (SELECT donnees_structure_groupe FROM donnees_structure LEFT JOIN pages ON pages_donnees_structure = donnees_structure_id
         WHERE pages_id = :pages_id),
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege)');
-        
+
         $attributes = array(
-            'donnees_structure_fichier'=>$this->files,
-            'donnees_structure_url'=>$this->metaUrl,
-            'donnees_structure_canonical'=>$this->canonical,
-            'donnees_structure_etat'=>$this->publicationStatus,
-            'donnees_structure_titre_meta'=>$this->metaTitle,
-            'donnees_structure_description_meta'=>$this->metaDescription,
-            'donnees_structure_etat_indexation'=>$this->indexationStatus,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
-            'pages_id'=>$this->pagesId
-            );
+            'donnees_structure_fichier' => $this->files,
+            'donnees_structure_url' => $this->metaUrl,
+            'donnees_structure_canonical' => $this->canonical,
+            'donnees_structure_etat' => $this->publicationStatus,
+            'donnees_structure_titre_meta' => $this->metaTitle,
+            'donnees_structure_description_meta' => $this->metaDescription,
+            'donnees_structure_etat_indexation' => $this->indexationStatus,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
+            'pages_id' => $this->pagesId
+        );
         //parent::execute($insertStructuralDatas,$attributes);
 
         unset($attributes);
@@ -470,13 +463,13 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         (SELECT donnees_structure_id FROM donnees_structure WHERE donnees_structure_url = :pages_url),
         (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_abrege = :pays_langues_abrege),
         :pages_titre,:pages_message');
-        
+
         $attributes = array(
-            'pages_url'=>$this->metaUrl,
-            'pays_langues_abrege'=>$this->countryLanguageAbbreviated,
-            'pages_title'=>$this->pageTitle,
-            'pages_message'=>$this->message
-            );
+            'pages_url' => $this->metaUrl,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
+            'pages_title' => $this->pageTitle,
+            'pages_message' => $this->message
+        );
         //parent::execute($insertPages,$attributes);
 
         unset($attributes);
