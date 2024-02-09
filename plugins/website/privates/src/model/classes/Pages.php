@@ -4,57 +4,104 @@ declare(strict_types=1);
 
 namespace Plugins\website\privates\src\model\classes;
 
-use \Plugins\website\hybrid\src\model\classes\Pages;
-use \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface;
-use \Plugins\website\privates\src\modelManager\classes\PagesManagerAdmin;
-
-class PagesAdmin extends Pages
+class Pages
 {
     use \Core\privates\src\model\traits\FormManagementContent;
 
-    private $pagesManager;
+    private $PagesManagerInterface;
     private $retour_d = '';
-    private int $boucle = 1;
+    private int $loop = 1;
     private $retour2 = '';
     private $page_courante_categorie = '';
+    protected $numberShow = 2;
+    protected $numberPages;
+    protected $suivant_lien = '';
+    protected $previousLink = '';
     private $donneesStructureId;
     private $group;
     private $traduction_statique_pages;
+    protected $pagesId;
+    protected $pluginId;
+    protected $currentPage;
+    protected $countryLanguageAbbreviated;
+    protected $post;
+    protected $action;
+    protected $sousAction;
 
-    public function setPagesManagerPrivate(PagesManagerAdminInterface $pagesManager)
+    public function setPagesId($pagesId)
     {
-        $this->pagesManager = $pagesManager;
-        return $this->pagesManager;
+        $this->pagesId = $pagesId;
     }
 
-    public function getPagesManager()
+    public function setPluginId($pluginId)
     {
-        return self::setPagesManagerPrivate(new PagesManagerAdmin);
+        $this->pluginId = $pluginId;
+    }
+
+    public function setCurrentPage($currentPage)
+    {
+        $this->currentPage = $currentPage;
+    }
+
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    {
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
+    }
+
+    public function setPost($post)
+    {
+        $this->post = $post;
+    }
+
+    public function setAction($action)
+    {
+        $this->action = $action;
+    }
+
+    public function setSousAction($sousAction)
+    {
+        $this->sousAction = $sousAction;
+    }
+
+    public function setGroup($group)
+    {
+        $this->group = $group;
+    }
+
+    public function pagesManagerInterface(\Plugins\website\privates\src\modelManager\interfaces\PagesManagerInterface $PagesManagerInterface)
+    {
+        $this->PagesManagerInterface = $PagesManagerInterface;
+        return $this->PagesManagerInterface;
+    }
+
+    public function pagesManagerAssignment()
+    {
+        return self::pagesManagerInterface(new \Plugins\website\privates\src\modelManager\classes\PagesManager);
     }
 
     public function setPagesAdmin()
     {
-        return $this->getPagesManager()->pagesManagerAdmin($this->langageCountryAbbreviated, $this->pluginId);
+        return $this->pagesManagerAssignment()->pagesManagerAdmin($this->countryLanguageAbbreviated, $this->pluginId);
     }
 
     public function setGestionPagesAdmin()
     {
-        return $this->getPagesManager()->gestionPagesAdminManager($this->pagesId);
+        return $this->pagesManagerAssignment()->gestionPagesAdminManager($this->pagesId);
     }
 
     public function setGestionArticlesTraductionBlogAdmin()
     {
-        return $this->getPagesManager()->gestionTraductionPagesAdminManager($this->pagesId);
+        return $this->pagesManagerAssignment()->gestionTraductionPagesAdminManager($this->pagesId);
     }
 
-    public function setTraductionStatiquePages($traduction_statique_pages)
+    public function setPageStaticTranslation($traduction_statique_pages)
     {
         $this->traduction_statique_pages = $traduction_statique_pages;
     }
 
     private function traductionStatiquePagesLangue()
     {
-        $traductionStatique = $this->traduction_statique_pages[$this->langageCountryAbbreviated];
+        $traductionStatique = $this->traduction_statique_pages[$this->countryLanguageAbbreviated];
         $this->traductionStatique = $traductionStatique;
     }
 
@@ -81,7 +128,7 @@ class PagesAdmin extends Pages
                     unset($partie2[$nb_moins1]);
                 }
 
-                $partie1[$this->numberPages] = '<section class = "pages_section"><br/>';
+                $partie1[$this->numberPages] = '<section class = "pages_section"><br>';
 
                 $partie2[$this->numberPages] = '<h2 class="pages_h2">' . $pagesAdminDatas->pages_title . '</h2>
                 <form method="post" action="" name="formulaire_gestion_pages" class="formulaire_gestion_pages">
@@ -126,11 +173,11 @@ class PagesAdmin extends Pages
                 $tableau_mess_id[$pagesAdminDatas->pages_id] = $pagesAdminDatas->pages_id;
             }
 
-            if ($this->boucle == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
+            if ($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
                 $this->retour_d .= $partie1[$this->numberPages] .= $partie2[$this->numberPages];
             }
 
-            if ($this->numberPages >= $end + 1 OR $nb_total_mess == $this->boucle) {
+            if ($this->numberPages >= $end + 1 OR $nb_total_mess == $this->loop) {
                 $numberPagesShow = ceil($nb_total_mess / $this->numberShow);
 
                 for ($i = 1; $i <= $numberPagesShow; $i++) {
@@ -159,14 +206,14 @@ class PagesAdmin extends Pages
                         </form>';
                     }
                     if ($i == $numberPagesShow) {
-                        $this->retour_d .= '<div id = "numeros_de_page">' . $this->precedent_lien . '' . $this->retour2 . '' . $this->suivant_lien . '</div>';
+                        $this->retour_d .= '<div id = "numeros_de_page">' . $this->previousLink . '' . $this->retour2 . '' . $this->suivant_lien . '</div>';
                     }
                 }
 
                 break;
             }
 
-            $this->boucle++;
+            $this->loop++;
         }
 
         return $this->retour_d;
@@ -260,7 +307,7 @@ class PagesAdmin extends Pages
 
     private function formBodyPageTitle($titrePageFormulaires)
     {
-        $return = '<p><label for="titre_page">Titre de la page (Maximum 100 caractères) * :</label><br/>
+        $return = '<p><label for="titre_page">Titre de la page (Maximum 100 caractères) * :</label><br>
                 <textarea id="titre_page" name="titre_page" rows="2" cols="50" maxlength ="100">' . $titrePageFormulaires . '</textarea>
                 </p>';
         return $return;
@@ -268,7 +315,7 @@ class PagesAdmin extends Pages
 
     private function formBodyMessage($messageFormulaires)
     {
-        $return = '<p><label for="message">Message de la page * :</label><br/>
+        $return = '<p><label for="message">Message de la page * :</label><br>
                 <textarea id="message" name="message" rows="20" cols="80">' . $messageFormulaires . '</textarea></p>';
         return $return;
     }
@@ -277,7 +324,7 @@ class PagesAdmin extends Pages
     {
         $retour = '<input type="hidden" name="action" value="gestion_pages_modification" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->countryLanguageAbbreviated . '" class="valeur_action"/>
         <input type="hidden" name="ancienne_url" value="' . $ancienneUrl . '" class="valeur_action"/>
         <input type="hidden" name="donnees_structure_home" value="' . $donneesStructureHome . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Modifier" />
@@ -345,7 +392,7 @@ class PagesAdmin extends Pages
     {
         $retour = '<input type="hidden" name="action" value="gestion_pages_creation" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->countryLanguageAbbreviated . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Créer" />
         <input type="reset" value="Réinitialiser">';
         //$retour .='<div class="affichage_message"></div>';
@@ -398,7 +445,7 @@ class PagesAdmin extends Pages
         $retour = '<input type="hidden" name="action" value="gestion_pages_traduction" class="valeur_action"/>
         <input type="hidden" name="sous_action" value="gestion_pages_traduction3" class="valeur_action"/>
         <input type="hidden" name="plugin_id" value="' . $this->pluginId . '" class="valeur_action"/>
-        <input type="hidden" name="langue_pays_abrege" value="' . $this->langageCountryAbbreviated . '" class="valeur_action"/>
+        <input type="hidden" name="langue_pays_abrege" value="' . $this->countryLanguageAbbreviated . '" class="valeur_action"/>
         <input type="hidden" name="pagesId" value="' . $this->pagesId . '" class="valeur_action"/>
         <input type="hidden" name="group" value="' . $this->group . '" class="valeur_action"/>
         <input type="submit" name="gestion_pages_transmission" value="Traduire" />
@@ -414,9 +461,9 @@ class PagesAdmin extends Pages
         $retour = '<fieldset><legend>Meta données</legend>
         <p><span class="formulaire_blog_traduction">Fichier spécifique à inclure</span> : ' . $fichiersFormulairesDb . '</p>
         <p><span class="formulaire_blog_traduction">Url</span> : ' . $urlFormulairesDb . '</p>
-        <p><span class="formulaire_blog_traduction">Méta titre *</span> :<br/>
+        <p><span class="formulaire_blog_traduction">Méta titre *</span> :<br>
         ' . $titreMetaFormulairesDb . '</p>
-        <p><span class="formulaire_blog_traduction">Meta description *</span> :<br/>
+        <p><span class="formulaire_blog_traduction">Meta description *</span> :<br>
         ' . $descriptionMetaFormulairesDb . '</p>
         <p><span class="formulaire_blog_traduction">Indexation</span> :';
         if ($donneesStructureEtatIndexationDb == 1) {
@@ -433,8 +480,8 @@ class PagesAdmin extends Pages
         $retour .= '</fieldset>
         <fieldset>
         <legend>Corps de la page</legend>
-        <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br/>' . $titrePageFormulairesDb . '</p>
-        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br/>' . self::bbcode($messageFormulairesDb) . '</p></fieldset>';
+        <p><span class="formulaire_blog_traduction">Titre de la page</span> :<br>' . $titrePageFormulairesDb . '</p>
+        <p><span class="formulaire_blog_traduction">Message de la page</span> :<br>' . self::bbcode($messageFormulairesDb) . '</p></fieldset>';
         return $retour;
     }
 

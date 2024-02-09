@@ -6,7 +6,6 @@ namespace Core\publics\src\model\classes;
 
 class Masques
 {
-
     public function explodeAuto($separator, $string)
     {
         if (!empty($string)) {

@@ -16,7 +16,7 @@ class ViewValidatorUser
     private $userManager;
     private $validatorUser;
     private $authentificationManager;
-    private $langue_pays_abrege;
+    private $countryLanguageAbbreviated;
     private $group;
     private $firstName;
     private $lastName;
@@ -28,11 +28,7 @@ class ViewValidatorUser
     private $adress2;
     private $adress3;
     private $key;
-
-    public function __construct()
-    {
-        
-    }
+    private $root;
 
     //debut setters
 
@@ -41,9 +37,9 @@ class ViewValidatorUser
         $this->post = $post;
     }
 
-    public function setCountryLanguageAbbreviated($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langue_pays_abrege = $langue_pays_abrege;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setPluginId($pluginId)
@@ -61,9 +57,9 @@ class ViewValidatorUser
         $this->sousAction = $sousAction;
     }
 
-    public function setRacine($racine)
+    public function setRacine($root)
     {
-        $this->racine = $racine;
+        $this->root = $root;
     }
 
     public function setGroup($group)
@@ -162,7 +158,7 @@ class ViewValidatorUser
 
     private function mailConfirm()
     {
-        return self::validatorUserAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->langue_pays_abrege);
+        return self::validatorUserAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->countryLanguageAbbreviated);
     }
 
     private function nbErrorsValidationEmail()
@@ -251,7 +247,7 @@ class ViewValidatorUser
     public function loginTrue()
     {
         $return = 'Connexion réalisée avec succès, accéder à
-                <a href="' . $this->langue_pays_abrege . '/espace-membres">l\'espace membre</a>';
+                <a href="' . $this->countryLanguageAbbreviated . '/espace-membres">l\'espace membre</a>';
 
         return $return;
     }

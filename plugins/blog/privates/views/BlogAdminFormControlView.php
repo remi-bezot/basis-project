@@ -1,15 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\blog\privates\views ;
+namespace Plugins\blog\privates\views;
 
-use \Plugins\blog\privates\src\model\interfaces\BlogAdminFormControlInterface ;
-use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl ;
+use \Plugins\blog\privates\src\model\interfaces\BlogAdminFormControlInterface;
+use \Plugins\blog\privates\src\model\classes\BlogAdminFormControl;
 
 class BlogAdminFormControlView
 {
     private $blogAdminFormControl;
-
     private $metaUrl;
     private $metaTitle;
     private $metaDescription;
@@ -20,70 +20,71 @@ class BlogAdminFormControlView
     private $publicationStatus;
     private $group;
     private $langageCountryId;
-        
+
     protected function blogAdminFormControl(BlogAdminFormControlInterface $blogAdminFormControl)
     {
-        $this->blogAdminFormControl=$blogAdminFormControl;
+        $this->blogAdminFormControl = $blogAdminFormControl;
         return $this->blogAdminFormControl;
     }
 
     protected function blogAdminFormControlAffectation()
     {
-       return self::blogAdminFormControl(new BlogAdminFormControl);
+        return self::blogAdminFormControl(new BlogAdminFormControl);
     }
-    
+
     //begin setters
     public function setMetaTitle($metaTitle)
     {
-	$this->metaTitle=$metaTitle;
+        $this->metaTitle = $metaTitle;
     }
 
     public function setMetaDescription($metaDescription)
     {
-	$this->metaDescription=$metaDescription;
+        $this->metaDescription = $metaDescription;
     }
-    
+
     public function setMetaUrl($metaUrl)
     {
-        $this->metaUrl=$metaUrl;
+        $this->metaUrl = $metaUrl;
     }
-    
+
     public function setOldUrl($oldUrl)
     {
-        $this->oldUrl=$oldUrl;
+        $this->oldUrl = $oldUrl;
     }
-    
+
     public function setPageTitle($pageTitle)
     {
-        $this->pageTitle=$pageTitle;
+        $this->pageTitle = $pageTitle;
     }
-    
+
     public function setPageMessage($pageMessage)
     {
-        $this->pageMessage=$pageMessage;
+        $this->pageMessage = $pageMessage;
     }
-    
+
     public function setIndexationStatus($indexationStatus)
     {
-        $this->indexationStatus=$indexationStatus;
+        $this->indexationStatus = $indexationStatus;
     }
-    
+
     public function setPublicationStatus($publicationStatus)
     {
-        $this->publicationStatus=$publicationStatus;
+        $this->publicationStatus = $publicationStatus;
     }
-    
+
     public function setGroup($group)
     {
-        $this->group=$group;
+        $this->group = $group;
     }
-    
+
     public function setLanguesPaysId($langageCountryId)
     {
-        $this->langageCountryId=$langageCountryId;
+        $this->langageCountryId = $langageCountryId;
     }
+
     //end setters
-    
+
     private function nbErrorsNew()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
@@ -111,7 +112,7 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setPublicationStatus($this->publicationStatus);
         return $blogAdminFormControlAffectation->errorsListingNew();
     }
-    
+
     private function nbErrorsUpdate()
     {
         $blogAdminFormControlAffectation = self::blogAdminFormControlAffectation();
@@ -171,7 +172,7 @@ class BlogAdminFormControlView
         $blogAdminFormControlAffectation->setLanguesPaysId($this->langageCountryId);
         return $blogAdminFormControlAffectation->checkHomePageShowDesactivate();
     }
-    
+
     private function errorsListingDesactivate()
     {
         return self::blogAdminFormControlAffectation()->errorsListingDesactivate();
@@ -180,44 +181,41 @@ class BlogAdminFormControlView
     //begin part add
     public function showErrorsNew()
     {
-        echo '<p>Il existe '.self::nbErrorsNew().' erreurs';
-        foreach(self::errorsListingNew() as $errorsEcho)
-        {
+        echo '<p>Il existe ' . self::nbErrorsNew() . ' erreurs';
+        foreach (self::errorsListingNew() as $errorsEcho) {
             echo "<p>$errorsEcho</p>";
         }
     }
+
     //end part add
-    
+
     public function showErrorsUpdate()
     {
-        echo '<p>Il existe '.self::nbErrorsUpdate().' erreurs';
-        foreach(self::errorsListingUpdate() as $errorsEcho)
-        {
+        echo '<p>Il existe ' . self::nbErrorsUpdate() . ' erreurs';
+        foreach (self::errorsListingUpdate() as $errorsEcho) {
             echo "<p>$errorsEcho</p>";
         }
     }
 
     //begin part delete
     public function showErrorsDelete()
-    {        
-        echo '<p>Il existe '.self::checkHomePageErrors().' erreurs';
-        
-        foreach(self::errorsListingDelete() as $errorsEcho)
-        {
+    {
+        echo '<p>Il existe ' . self::checkHomePageErrors() . ' erreurs';
+
+        foreach (self::errorsListingDelete() as $errorsEcho) {
             echo "<p>$errorsEcho</p>";
         }
     }
-    //end part delete
 
     //begin part desactivation
     public function showErrorsDesactivate()
-    {        
-        echo '<p>Il existe '.self::checkHomePageErrorsDesactivate().' erreurs';
-        
-        foreach(self::errorsListingDesactivate() as $errorsEcho)
-        {
+    {
+        echo '<p>Il existe ' . self::checkHomePageErrorsDesactivate() . ' erreurs';
+
+        foreach (self::errorsListingDesactivate() as $errorsEcho) {
             echo "<p>$errorsEcho</p>";
         }
     }
+
     //end part desactivation
 }

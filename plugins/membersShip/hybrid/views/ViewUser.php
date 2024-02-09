@@ -17,7 +17,7 @@ class ViewUser
     private $userManager;
     private $authentification;
     private $authentificationManager;
-    private $langue_pays_abrege;
+    private $countryLanguageAbbreviated;
     private $group;
     private $firstName;
     private $lastName;
@@ -27,12 +27,13 @@ class ViewUser
     private $adress2;
     private $adress3;
     private $key;
+    private $root;
 
     //debut setters
 
-    public function setCountryLanguageAbbreviated($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langue_pays_abrege = $langue_pays_abrege;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setPluginId($pluginId)
@@ -55,9 +56,9 @@ class ViewUser
         $this->post = $post;
     }
 
-    public function setRacine($racine)
+    public function setRacine($root)
     {
-        $this->racine = $racine;
+        $this->root = $root;
     }
 
     public function setGroup($group)
@@ -162,7 +163,7 @@ class ViewUser
 
     private function mailConfirm()
     {
-        return self::authentificationAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->langue_pays_abrege);
+        return self::authentificationAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->countryLanguageAbbreviated);
     }
 
     private function nbErrorsValidationEmail()
@@ -185,15 +186,15 @@ class ViewUser
     public function loginTrue()
     {
         $return = 'Connexion réalisée avec succès, accéder à
-                <a href="' . $this->langue_pays_abrege . '/espace-membres">l\'espace membre</a>';
+                <a href="' . $this->countryLanguageAbbreviated . '/espace-membres">l\'espace membre</a>';
 
         return $return;
     }
 
     public function registrerTrue()
     {
-        $return = 'Inscription réalisée avec succès<br/>
-            <a href="' . $this->langue_pays_abrege . '/espace-membres/authentification/connexion">connexion</a><br/>
+        $return = 'Inscription réalisée avec succès<br>
+            <a href="' . $this->countryLanguageAbbreviated . '/espace-membres/authentification/connexion">connexion</a><br>
                 Vous devez confirmer votre adresse email pour utiliser votre compte';
         return $return;
     }
@@ -201,7 +202,7 @@ class ViewUser
     public function logoutTrue()
     {
         $languageSelected = self::languageCountryAbbreviated();
-        $return = 'Déconnexion réalisée avec succès<br/>
+        $return = 'Déconnexion réalisée avec succès<br>
             <a href="' . $languageSelected . '">Accueil</a>';
         return $return;
     }

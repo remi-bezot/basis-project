@@ -5,7 +5,7 @@ header('content-type: text/html; charset=utf-8');
 include '../../includes_generales.php';
 $db = PDO2::getInstance();
 
-$tableau = filetotab("../../fichier.txt");
+$array = filetotab("../../fichier.txt");
 
 $etat = 1;
 

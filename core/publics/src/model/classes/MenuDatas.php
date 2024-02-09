@@ -8,20 +8,9 @@ use \Core\publics\src\modelManager\interfaces\MenuManagerInterface;
 use \Core\publics\src\modelManager\classes\MenuManager;
 use \Core\publics\src\model\interfaces\MenuInterface;
 
-class Menu implements MenuInterface
+class MenuDatas implements MenuInterface
 {
     private $MenuManager;
-    private $menuDisposition;
-
-    public function __construct()
-    {
-        
-    }
-
-    public function setMenuDisposition($menuDisposition)
-    {
-        $this->menuDisposition = $menuDisposition;
-    }
 
     private function menuManagerInterface(MenuManagerInterface $MenuManager)
     {
@@ -34,15 +23,14 @@ class Menu implements MenuInterface
         return self::menuManagerInterface(new MenuManager);
     }
 
-    private function menuExecute()
+    private function menuExecute($menuDisposition)
     {
         $menuManagerAffectation = self::menuManagerAssignment();
-        $menuManagerAffectation->setMenuDisposition($this->menuDisposition);
-        return $menuManagerAffectation->menuExecute();
+        return $menuManagerAffectation->menuExecute($menuDisposition);
     }
 
-    public function menuDatas()
+    public function menuDatas($menuDisposition)
     {
-        return self::menuExecute();
+        return self::menuExecute($menuDisposition);
     }
 }

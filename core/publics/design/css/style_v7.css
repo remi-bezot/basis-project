@@ -1,75 +1,75 @@
 @charset "utf-8";
 body
 {
-font-family: 'Trebuchet MS', Arial, sans-serif;
-margin:0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    margin:0;
 }
 
 a
 {
-text-decoration: none;
-color: #800000;
+    text-decoration: none;
+    color: #800000;
 }
 
 header
 {
-background-color:#D2B48C;
+    background-color:#D2B48C;
 }
 
 header h1
 {
-font-family: 'BallparkWeiner', serif;
-font-size: 2.5em;
-font-weight: normal;
-margin: 0 0 0 10px;
+    font-family: 'BallparkWeiner', serif;
+    font-size: 2.5em;
+    font-weight: normal;
+    margin: 0 0 0 10px;
 }
 
 header h2
 {
-font-family: Dayrom, serif;
-font-size: 1.1em;
-margin-top: 0px;
-font-weight: normal;
+    font-family: Dayrom, serif;
+    font-size: 1.1em;
+    margin-top: 0px;
+    font-weight: normal;
 }
 
 .pays_langues
 {
-text-align:right;
+    text-align:right;
 }
 
 .pays_langues label
 {
-text-align:right;
-float:none;
+    text-align:right;
+    float:none;
 }
 
 #logo_titre
 {
-display: flex;
+    display: flex;
 }
 
 .logo img
 {
-width:250px;
-height:auto;
+    width:250px;
+    height:auto;
 }
 
 .logo a:hover
 {
-border:none;
+    border:none;
 }
 
 .titre_general
 {
-flex-direction: row;
-align-items: baseline;
-text-transform: uppercase;
+    flex-direction: row;
+    align-items: baseline;
+    text-transform: uppercase;
 }
 
 .logo1 img
 {
-width:50%;
-height:auto;
+    width:50%;
+    height:auto;
 }
 
 nav#menuTest ul
@@ -84,42 +84,42 @@ nav#menuTest ul
 
 nav#menuTest ul li ul li a
 {
-text-align:center;
+    text-align:center;
 }
 
 nav#menuTest li a
 {
-display:block;
-text-shadow:0px 1px 0px #fff;
-font-weight:bold;
-color:#555;
-border:1px solid #aaa;
+    display:block;
+    text-shadow:0px 1px 0px #fff;
+    font-weight:bold;
+    color:#555;
+    border:1px solid #aaa;
 }
 
 ul#menuTest
 {
-background:#FFA500;
+    background:#FFA500;
 }
 
 .toggleSubMenu a
 {
-background:#D3D3D3;
+    background:#D3D3D3;
 }
 
 .toggleSubMenu5 a
 {
-background:#dedede;
+    background:#dedede;
 }
 
 .toggleSubMenu5 li
 {
-background:#B0C4DE;
+    background:#B0C4DE;
 }
 
 .subMenu li
 {
-display:block;
-background: #B0C4DE;
+    display:block;
+    background: #B0C4DE;
 }
 
 #center
@@ -135,68 +135,68 @@ background: #B0C4DE;
 
 article
 {
-width:100%;
+    width:100%;
 }
 
 article, aside
 {
-text-align: justify;
+    text-align: justify;
 }
 
 .bbcodeleft
 {
-text-align:left;
+    text-align:left;
 }
 
 p.bbcodeleft
 {
-display:block;
+    display:block;
 }
 
 .bbcodecenter
 {
-text-align:center;
+    text-align:center;
 }
 
 .bbcoderight span
 {
-text-align:right;
+    text-align:right;
 }
 
 .texte ul
 {
-margin:0;
+    margin:0;
 }
 
 .texte li
 {
-color: #181818;
-margin:0;
+    color: #181818;
+    margin:0;
 }
 
 .titre_general
 {
-margin:auto;
+    margin:auto;
 }
 
 .gauche a
 {
-color:black;
+    color:black;
 }
 
 footer {
     background-color: #ADD8E6;
 }
 
-    footer h1 {
-        font-size: 1.1em;
-    }
+footer h1 {
+    font-size: 1.1em;
+}
 
 #menu_footer {
     width: 100%;
     display: inline-block;
 }
 
-    #menu_footer ul {
-        display: inline-block;
-    }
+#menu_footer ul {
+    display: inline-block;
+}

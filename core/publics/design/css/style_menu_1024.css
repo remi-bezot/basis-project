@@ -1,61 +1,59 @@
 @charset "utf-8";
 @media all and (min-width: 1024px)
 {
-.liClassMenu1
-{
-width:19%;
-}
+    .liClassMenu1
+    {
+        width:19%;
+    }
 
-.liClassSubmenu1
-{
-width:19%;
-}
+    .liClassSubmenu1
+    {
+        width:19%;
+    }
 
-.liClassSubmenu1 li
-{
-width:100%;
-margin:0;
-}
+    .liClassSubmenu1 li
+    {
+        width:100%;
+        margin:0;
+    }
 
-nav#navDiv1 ul
-{
-width:100%;
-display:flex;
-}
+    nav#navDiv1 ul
+    {
+        width:100%;
+        display:flex;
+    }
 
-nav#navDiv1 li a
-{
-padding-top:3px;
-padding-bottom:3px;
-}
+    nav#navDiv1 li a
+    {
+        padding-top:3px;
+        padding-bottom:3px;
+    }
 
+    .liClassMenu4
+    {
+        width:19%;
+    }
 
-.liClassMenu4
-{
-width:19%;
-}
+    .liClassSubmenu4
+    {
+        width:19%;
+    }
 
-.liClassSubmenu4
-{
-width:19%;
-}
+    .liClassSubmenu4 li
+    {
+        width:100%;
+        margin:0;
+    }
 
-.liClassSubmenu4 li
-{
-width:100%;
-margin:0;
-}
+    nav#navDiv4 ul
+    {
+        width:100%;
+        display:flex;
+    }
 
-nav#navDiv4 ul
-{
-width:100%;
-display:flex;
-}
-
-nav#navDiv4 li a
-{
-padding-top:3px;
-padding-bottom:3px;
-}
-
+    nav#navDiv4 li a
+    {
+        padding-top:3px;
+        padding-bottom:3px;
+    }
 }

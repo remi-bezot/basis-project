@@ -23,11 +23,6 @@ class CountryLanguageManager implements \Plugins\multiLanguage\hybrid\src\modelM
     private static $countrySelectedFormTransalationManagerPrepare;
     private static $languageSelectedNbPrepare;
 
-    public function __construct()
-    {
-        
-    }
-
     private function urlManagementLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
     {
         $this->UrlManagementLanguage = $UrlManagementLanguage;

@@ -11,41 +11,15 @@ class MetaData implements \Core\publics\src\model\interfaces\MetaDataInterface
 {
     private $MetaDataManager;
     private $urlTitle;
-    private $queryParams;
     private $url;
     private $metaTitle = '';
     private $description = '';
     private $includes = '';
-    private $bots = '';
+    private $bots = false;
     private $canonical = '';
     private $redirect = '';
-    private $count;
-
-    public function __construct()
-    {
-        
-    }
 
     //setter modifications et controle
-    public function setTitleUrl($urlTitle)
-    {
-        $this->urlTitle = $urlTitle;
-    }
-
-    public function setQueryParams($queryParams)
-    {
-        $this->queryParams = $queryParams;
-    }
-
-    public function setUrl($url)
-    {
-        $this->url = $url;
-    }
-
-    private function description($description)
-    {
-        return $this->description = $description;
-    }
 
     private function metaDataManagerInterface(MetaDataManagerInterface $MetaDataManager)
     {
@@ -58,25 +32,25 @@ class MetaData implements \Core\publics\src\model\interfaces\MetaDataInterface
         return self::metaDataManagerInterface(new MetaDataManager);
     }
 
-    private function MetaDataDisplayExecute()
+    private function MetaDataDisplayExecute($urlTitle, $countryLanguageAbbreviated)
     {
         $meta = $this->metaDataManagerAssignment();
-        $meta->setUrlTitle($this->urlTitle);
-        return $meta->MetaDataDisplayExecute();
+        return $meta->MetaDataDisplayExecute($urlTitle, $countryLanguageAbbreviated);
     }
 
-    public function MetaDataDisplay()
+    private function MetaDataDisplay($urlTitle, $countryLanguageAbbreviated, $queryParams)
     {
-        $metaData = self::MetaDataDisplayExecute();
+        $metaData = self::MetaDataDisplayExecute($urlTitle, $countryLanguageAbbreviated);
         if (!empty($metaData)) {
 
             foreach ($metaData as $metaDataDisplayData) {
                 $this->metaTitle = $metaDataDisplayData->donnees_structure_titre_meta;
-                $this->description = self::description($metaDataDisplayData->donnees_structure_description_meta);
+                $this->description = $metaDataDisplayData->donnees_structure_description_meta;
                 $this->includes = $metaDataDisplayData->donnees_structure_fichier;
                 $this->url = $metaDataDisplayData->donnees_structure_url;
-                if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($this->queryParams))) {
-                    $this->bots = '<meta name="robots" content="noindex" />';
+                if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($queryParams))) {
+                    //$this->bots = '<meta name="robots" content="noindex" />';
+                    $this->bots = true;
                 }
                 if (!empty($metaDataDisplayData->canonical_nouveau_url) && ($this->url != $metaDataDisplayData->canonical_nouveau_url)) {
                     $this->canonical = '<link rel="canonical" href="$meta_data_display_data->canonical_nouveau_url"/>';
@@ -96,20 +70,27 @@ class MetaData implements \Core\publics\src\model\interfaces\MetaDataInterface
             $this->redirect = '';
         }
 
-        return [$this->count, $this->metaTitle, $this->description, $this->bots, $this->canonical, $this->includes, $this->redirect];
+        return [$this->metaTitle, $this->description, $this->bots, $this->canonical, $this->includes, $this->redirect];
     }
 
-    public function metaTitle()
+    public function metaTitle($urlTitle, $countryLanguageAbbreviated, $queryParams)
     {
-        [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay();
+        [$metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay($urlTitle, $countryLanguageAbbreviated, $queryParams);
 
         return $metaTitle;
     }
-    
-    public function metaDescription()
+
+    public function metaDescription($urlTitle, $countryLanguageAbbreviated, $queryParams)
     {
-        [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay();
+        [$metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay($urlTitle, $countryLanguageAbbreviated, $queryParams);
 
         return $description;
+    }
+
+    public function metaBots($urlTitle, $countryLanguageAbbreviated, $queryParams)
+    {
+        [$metaTitle, $description, $bots, $canonical, $includes, $redirect] = self::MetaDataDisplay($urlTitle, $countryLanguageAbbreviated, $queryParams);
+
+        return $bots;
     }
 }

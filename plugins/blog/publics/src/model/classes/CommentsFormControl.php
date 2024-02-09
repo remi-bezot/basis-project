@@ -61,12 +61,12 @@ class CommentsFormControl extends \Plugins\blog\hybrid\src\model\classes\Comment
             }
             if (empty($username)) {
                 $errorsUsername++;
-                $showErrorUsername = 'Pseudo vide<br/>';
+                $showErrorUsername = 'Pseudo vide<br>';
             } else {
                 $lengthUsername = strlen($username);
                 if (($lengthUsername < 3) OR ($lengthUsername > 100)) {
                     $errorsUsername++;
-                    $showErrorUsername = 'Taille du pseudo incorrecte<br/>';
+                    $showErrorUsername = 'Taille du pseudo incorrecte<br>';
                 }
             }
             self::$errorsUsername = $errorsUsername;
@@ -103,12 +103,12 @@ class CommentsFormControl extends \Plugins\blog\hybrid\src\model\classes\Comment
             }
             if (empty($message)) {
                 $errorsMessage++;
-                $showErrorMessage = 'Message vide<br/>';
+                $showErrorMessage = 'Message vide<br>';
             } else {
                 $lengthMessage = strlen($message);
                 if ($lengthMessage > 300) {
                     $errorsMessage++;
-                    $showErrorMessage = 'Taille du message incorrecte<br/>';
+                    $showErrorMessage = 'Taille du message incorrecte<br>';
                 }
             }
             self::$errorsMessage = $errorsMessage;
@@ -159,7 +159,7 @@ class CommentsFormControl extends \Plugins\blog\hybrid\src\model\classes\Comment
             }
             if ($adresse1 != $adresse2 OR !empty($adresse3)) {
                 $errorsSecurity++;
-                $showErrorsSecurity = 'Erreur de sécurité<br/>';
+                $showErrorsSecurity = 'Erreur de sécurité<br>';
             }
             self::$errorsSecurity = $errorsSecurity;
             self::$showErrorsSecurity = $showErrorsSecurity;

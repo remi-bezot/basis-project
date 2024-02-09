@@ -11,9 +11,9 @@ $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/al
 
 //$postCountryLangage = $_POST['url_c'];
 
-$LangueSelectionnee=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
-$LangueSelectionnee->setTableau($array);
+$countryLanguage=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
+$countryLanguage->setArray($array);
 //$LangueSelectionnee->setPostUrl($postCountryLangage);
-$return=$LangueSelectionnee->languagesTranslationInterface();
+$return=$countryLanguage->languagesTranslationInterface();
 
 echo json_encode($return);

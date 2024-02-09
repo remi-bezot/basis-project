@@ -24,10 +24,6 @@ class CommentsManager implements CommentsManagerInterface
     private static $affichageCommentairesManagePrepare;
     private static $insertCommentsManagerPrepare;
 
-    public function __construct()
-    {
-    }
-    
     public function setUsername($username)
     {
 	$this->username=$username;

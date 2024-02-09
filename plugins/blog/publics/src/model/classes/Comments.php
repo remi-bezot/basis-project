@@ -42,11 +42,6 @@ class Comments implements CommentsInterface
     private string $return = '';
     private string $return2 = '';
 
-    public function __construct()
-    {
-        
-    }
-
     public function setUrlTitle($urlTitle)
     {
         $this->urlTitle = $urlTitle;
@@ -196,7 +191,7 @@ class Comments implements CommentsInterface
 
             foreach ($showComments as $affichage_blog_menu_d) {
                 $date_creation_com = self::showDate($affichage_blog_menu_d->blog_messages_commentaires_date);
-                $this->return .= '<section class = "blog_section_commentaire">' . self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . $date_creation_com . '<br/>';
+                $this->return .= '<section class = "blog_section_commentaire">' . self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . $date_creation_com . '<br>';
                 $affichage_message = self::code_apercu($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
                 $this->return .= '<h2 class="blog_h2">' . $affichage_blog_menu_d->blog_messages_commentaires_pseudo . '</a></h2>
                 <p>' . $affichage_message . '</p></section>';

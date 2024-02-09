@@ -76,13 +76,13 @@ class PluginsIncludeFilesCss extends PluginsIncludeFiles
             foreach ($plugins_elements_totaux_fichiers_css[0][$this->structuralDivision] as $key => $value) {
                 foreach ($value as $key2 => $value2) {
                     if ($plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] != '' && $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] != '') {
-                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] . ' and ' . $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] . '"/>';
+                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] . ' and ' . $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] . '">';
                     } elseif ($plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] != '' && $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] == '') {
-                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] . '"/>';
+                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] . '">';
                     } elseif ($plugins_elements_totaux_fichiers_css[2][$this->structuralDivision][$key][$key2] == '' && $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] != '') {
-                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] . '"/>';
+                        echo '<link rel="stylesheet" href="' . $value2 . '" media="' . $plugins_elements_totaux_fichiers_css[3][$this->structuralDivision][$key][$key2] . '">';
                     } else {
-                        echo '<link rel="stylesheet" href="' . $value2 . '"/>';
+                        echo '<link rel="stylesheet" href="' . $value2 . '">';
                     }
                 }
             }

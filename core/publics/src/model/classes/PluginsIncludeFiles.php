@@ -9,12 +9,10 @@ use \Core\publics\src\modelManager\classes\PluginsIncludeFilesManager;
 use \Core\hybrid\src\model\interfaces\PluginsInterface;
 use \Core\hybrid\src\model\classes\Plugins;
 use \Core\hybrid\src\model\traits\ManagementArrayTrait;
-use \Core\hybrid\src\model\traits\FilterTrait;
 
 class PluginsIncludeFiles
 {
     use ManagementArrayTrait;
-    use FilterTrait;
 
     private $PluginsIncludeFilesManager;
     private $Plugins;
@@ -27,11 +25,6 @@ class PluginsIncludeFiles
     private $typesExtensionArray = [];
     private $loadArray = NULL;
 
-    public function __construct()
-    {
-        
-    }
-
     public function setUrl($url)
     {
         $this->url = $url;
@@ -39,8 +32,7 @@ class PluginsIncludeFiles
 
     public function setSitePart($sitePart)
     {
-
-        $this->sitePart = $sitePart.',3';
+        $this->sitePart = $sitePart . ',3';
     }
 
     public function setStructuralDivision($structuralDivision)
@@ -252,7 +244,7 @@ class PluginsIncludeFiles
                     }
                 }
             }
-            
+
             unset($pluginsTotalElementsFiles, $value2, $key, $key2, $value);
         }
 

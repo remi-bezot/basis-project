@@ -8,11 +8,6 @@ use \Core\hybrid\src\model\interfaces\ArraysInterface;
 
 class Arrays implements ArraysInterface
 {
-    public function __construct()
-    {
-        
-    }
-
     function tabtostring($array)
     {
         if (!is_array($array)) {

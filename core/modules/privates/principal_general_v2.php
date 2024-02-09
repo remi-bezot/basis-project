@@ -526,16 +526,16 @@ LEFT JOIN pages_type_traduction ON pages_type_traduction_id = pages_type_id
                 }
             }
 
-            echo'</select><br/>';
+            echo'</select><br>';
             $retour = '';
             $retour2 = '';
-            $retour .= '<label for="pays">' . $tableau[$langue_pays][1] . ' : </label>
+            $retour .= '<label for="pays">' . $array[$langue_pays][1] . ' : </label>
 <select name = "pays" id="pays">
-    <option value="0">--' . $tableau[$langue_pays][2] . '--</option>';
+    <option value="0">--' . $array[$langue_pays][2] . '--</option>';
 
-            $retour2 .= '<label for="langues2">' . $tableau[$langue_pays][3] . ' : </label>
+            $retour2 .= '<label for="langues2">' . $array[$langue_pays][3] . ' : </label>
 <select name = "langues2" id="langues2">
-    <option value="0">--' . $tableau[$langue_pays][4] . '--</option>';
+    <option value="0">--' . $array[$langue_pays][4] . '--</option>';
 
             $requete = $db->prepare('SELECT pays_abrege,pays_nom,pays_langues_langue,pays_langues_pays,langues_abrege,langues_nom, langues_id,pays_id FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -630,12 +630,12 @@ WHERE pays_langues_langue = :pays_langues_langue AND pays_langues_pays = :pays_l
 //bbcode_include($langue_pays);
 
                 echo'<fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value = "' . $donnees['pages_menu_url'] . '"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value = "' . $donnees['pages_menu_titre_meta'] . '"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value = "' . $donnees['pages_menu_url'] . '"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value = "' . $donnees['pages_menu_titre_meta'] . '"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta">' . $donnees['pages_menu_description_meta'] . '</textarea> (Max 300 caractères)
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value = "' . $donnees['pages_menu_titre_page'] . '">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value = "' . $donnees['pages_menu_titre_page'] . '">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message">' . $donnees['pages_menu_message1_page'] . '</textarea>
 </fieldset>';
             } elseif ($extraction[1] == 2) {
@@ -658,12 +658,12 @@ WHERE blog_messages_id = :blog_messages_id
 //bbcode_include($langue_pays);
 
                 echo'<fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="' . $donnees['blog_messages_url'] . '"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="' . $donnees['blog_messages_titre_meta'] . '"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="' . $donnees['blog_messages_url'] . '"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="' . $donnees['blog_messages_titre_meta'] . '"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta">' . $donnees['blog_messages_description_meta'] . '</textarea> (Max 300 caractères)</fieldset>
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="' . $donnees['blog_messages_titre_page'] . '">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="' . $donnees['blog_messages_titre_page'] . '">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message">' . $donnees['blog_messages_message1_page'] . '</textarea>
 </fieldset>';
                 $affichage_blog_menu_ctx->CloseCursor();
@@ -742,25 +742,25 @@ LEFT JOIN pages_type_traduction ON pages_type_traduction_id = pages_type_id
             $query->execute();
 
             echo'<form method="post" action="" name="formulaire_p1">
-<fieldset><legend>' . $tableau[$langue_pays][3] . '</legend><label for="type_element">' . $tableau[$langue_pays][6] . ' : </label>
+<fieldset><legend>' . $array[$langue_pays][3] . '</legend><label for="type_element">' . $array[$langue_pays][6] . ' : </label>
 
 <select id="type_element">
-    <option value="">--' . $tableau[$langue_pays][3] . '--</option>';
+    <option value="">--' . $array[$langue_pays][3] . '--</option>';
 
             while ($requete_un = $query->fetch(PDO::FETCH_ASSOC)) {
                 echo '<option value="' . $requete_un['pages_type_id'] . '">' . $requete_un['pages_type_traduction_mot'] . '</option>';
             }
 
-            echo'</select><br/>';
+            echo'</select><br>';
             $retour = '';
             $retour2 = '';
-            $retour .= '<label for="pays">' . $tableau[$langue_pays][1] . ' : </label>
+            $retour .= '<label for="pays">' . $array[$langue_pays][1] . ' : </label>
 <select id="pays">
-    <option value="">--' . $tableau[$langue_pays][2] . '--</option>';
+    <option value="">--' . $array[$langue_pays][2] . '--</option>';
 
-            $retour2 .= '<label for="pays">' . $tableau[$langue_pays][1] . ' : </label>
+            $retour2 .= '<label for="pays">' . $array[$langue_pays][1] . ' : </label>
 <select id="pays">
-    <option value="">--' . $tableau[$langue_pays][2] . '--</option>';
+    <option value="">--' . $array[$langue_pays][2] . '--</option>';
 
             $requete = $db->prepare('SELECT * FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -803,12 +803,12 @@ WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat'); // j'effectue
 <div class = "menu_ok"><label for="case_menu">S\'agit-il d\'un menu?</label><input type="checkbox" name="case_menu" id="case_menu" class="case_menu" value="1">(Cocher si c\'est un menu)</div>
 </fieldset>
 <fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta"></textarea> (Max 300 caractères)</fieldset>
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message"></textarea>
 </fieldset>
 <input type="submit" name="envoi" value="Page 2/3" />
@@ -1311,16 +1311,16 @@ LEFT JOIN pages_type_traduction ON pages_type_traduction_id = pages_type_id
                 }
             }
 
-            echo'</select><br/>';
+            echo'</select><br>';
             $retour = '';
             $retour2 = '';
-            $retour .= '<label for="pays">' . $tableau[$langue_pays][1] . ' : </label>
+            $retour .= '<label for="pays">' . $array[$langue_pays][1] . ' : </label>
 <select id="pays">
-    <option value="">--' . $tableau[$langue_pays][2] . '--</option>';
+    <option value="">--' . $array[$langue_pays][2] . '--</option>';
 
-            $retour2 .= '<label for="langues2">' . $tableau[$langue_pays][3] . ' : </label>
+            $retour2 .= '<label for="langues2">' . $array[$langue_pays][3] . ' : </label>
 <select id="langues2">
-    <option value="">--' . $tableau[$langue_pays][4] . '--</option>';
+    <option value="">--' . $array[$langue_pays][4] . '--</option>';
 
             $requete = $db->prepare('SELECT pays_abrege,pays_nom,pays_langues_langue,pays_langues_pays,langues_abrege,langues_nom FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -1414,12 +1414,12 @@ WHERE pages_menu_id = :pages_menu_id
 //bbcode_include($langue_pays);
 
                 echo'<fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value = "' . $donnees['pages_menu_url'] . '"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value = "' . $donnees['pages_menu_titre_meta'] . '"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value = "' . $donnees['pages_menu_url'] . '"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value = "' . $donnees['pages_menu_titre_meta'] . '"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta">' . $donnees['pages_menu_description_meta'] . '</textarea> (Max 300 caractères)
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value = "' . $donnees['pages_menu_titre_page'] . '">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value = "' . $donnees['pages_menu_titre_page'] . '">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message">' . $donnees['pages_menu_message1_page'] . '</textarea>
 </fieldset>';
             } elseif ($extraction[1] == 2) {
@@ -1442,12 +1442,12 @@ WHERE blog_messages_id = :blog_messages_id
 //bbcode_include($langue_pays);
 
                 echo'<fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="' . $donnees['blog_messages_url'] . '"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="' . $donnees['blog_messages_titre_meta'] . '"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="' . $donnees['blog_messages_url'] . '"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="' . $donnees['blog_messages_titre_meta'] . '"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta">' . $donnees['blog_messages_description_meta'] . '</textarea> (Max 300 caractères)</fieldset>
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="' . $donnees['blog_messages_titre_page'] . '">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="' . $donnees['blog_messages_titre_page'] . '">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message">' . $donnees['blog_messages_message1_page'] . '</textarea>
 </fieldset>';
                 $affichage_blog_menu_ctx->CloseCursor();

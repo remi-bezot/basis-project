@@ -1,19 +1,19 @@
 <script>
-function gestion_pages()
-{
-    $(document).ready(function(e)
+    function gestion_pages()
     {
-        var variable2 = <?php echo json_encode($_POST);?>;
-	$.ajax({
-            type: 'POST',
-            url: "plugins/partie_blog/prive/php/recherche_menu.php",
-            dataType: 'json',
-            data: variable2,
-        }).done(function(arg)
+        $(document).ready(function (e)
         {
-            $('.affichage_administration_pages').html(arg);
+            var variable2 = <?php echo json_encode($_POST); ?>;
+            $.ajax({
+                type: 'POST',
+                url: "plugins/partie_blog/prive/php/recherche_menu.php",
+                dataType: 'json',
+                data: variable2,
+            }).done(function (arg)
+            {
+                $('.affichage_administration_pages').html(arg);
+            });
         });
-    });
-}
-gestion_pages();
+    }
+    gestion_pages();
 </script>

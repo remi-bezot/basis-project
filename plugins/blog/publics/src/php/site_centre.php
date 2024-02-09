@@ -1,11 +1,9 @@
 <?php
-if(!empty($pageTitle))
-{
+
+if (!empty($pageTitle)) {
     $formattedPageTitle = $textFormatting->traitementAjoutCode($pageTitle);
-}
-else
-{
-    $formattedPageTitle='';
+} else {
+    $formattedPageTitle = '';
 }
 echo"<div id = 'corps_page_blog'>
                 <article>

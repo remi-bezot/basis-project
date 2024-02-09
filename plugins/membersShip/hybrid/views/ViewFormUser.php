@@ -6,7 +6,7 @@ namespace Plugins\membersShip\hybrid\views;
 
 class ViewFormUser
 {
-    private $langue_pays_abrege;
+    private $countryLanguageAbbreviated;
     private $group;
     private $firstName;
     private $lastName;
@@ -16,6 +16,7 @@ class ViewFormUser
     private $adress2;
     private $adress3;
     private $key;
+    private $root;
 
     public function __construct()
     {
@@ -24,9 +25,9 @@ class ViewFormUser
 
     //debut setters
 
-    public function setCountryLanguageAbbreviated($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langue_pays_abrege = $langue_pays_abrege;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setPluginId($pluginId)
@@ -49,9 +50,9 @@ class ViewFormUser
         $this->post = $post;
     }
 
-    public function setRacine($racine)
+    public function setRacine($root)
     {
-        $this->racine = $racine;
+        $this->root = $root;
     }
 
     public function setGroup($group)
@@ -115,26 +116,26 @@ class ViewFormUser
         }
         $form = '<form id="register" class="register" name="register" method="post" action="">
                 <fieldset><legend>Etat civil</legend>
-                <p><label for="firstName">Prénom * : </label><br/>
+                <p><label for="firstName">Prénom * : </label><br>
                 <input type="text" name ="firstName" id = "firstName" value="' . $this->firstName . '"></p>
-                <p><label for="lastName">Nom de famille * : </label><br/>
+                <p><label for="lastName">Nom de famille * : </label><br>
                 <input type="text" name="lastName" id = "lastName" value="' . $this->lastName . '"></p></fieldset>
                 <fieldset><legend>Coordonnées</legend>
-                <p><label for="email">E-mail * : </label><br/>
+                <p><label for="email">E-mail * : </label><br>
                 <input type="email" name="email" id = "email" value="' . $this->email . '"></p>
-                <p id = "adresse1"><label for="adresse1_lab">Adresse 1 *</label><br/>
+                <p id = "adresse1"><label for="adresse1_lab">Adresse 1 *</label><br>
                 <input type="text" id="adresse1_lab" name="adresse1" maxlength="50" value="' . $adress1 . '" tabindex="7"></p>
-                <p id = "adresse2"><label for="adresse2_lab">Adresse 2 *</label><br/>
+                <p id = "adresse2"><label for="adresse2_lab">Adresse 2 *</label><br>
                 <input type="text" id="adresse2_lab" name="adresse2" maxlength="50" value="' . $this->adress2 . '" tabindex="8"></p>
-                <p id = "adresse3"><label for="adresse3_lab">Adresse 3 *</label><br/>
+                <p id = "adresse3"><label for="adresse3_lab">Adresse 3 *</label><br>
                 <input type="text" id="adresse3_lab" name="adresse3" maxlength="50" value="' . $this->adress3 . '" tabindex="9"></p>
                 </fieldset>
                 <fieldset><legend>Identifiants de connexion</legend>
-                <p><label for="nickname">Pseudo * : </label><br/>
+                <p><label for="nickname">Pseudo * : </label><br>
                 <input type="nickname" name="nickname" id = "nickname" value="' . $this->nickname . '"></p>
-                <p><label for="password">Mot de passe * : </label><br/>
+                <p><label for="password">Mot de passe * : </label><br>
                 <input type="password" name ="password" id = "password" autocomplete="off"></p>
-                <p><label for="passwordConfirm">Confirmez le mot de passe * : </label><br/>
+                <p><label for="passwordConfirm">Confirmez le mot de passe * : </label><br>
                 <input type="password" name ="passwordConfirm" id = "passwordConfirm" autocomplete="off"></p>
                 </fieldset>
                 <input type="hidden" name="action" value="inscription_transmission" id ="inscription" class="valeur_action"/>
@@ -148,15 +149,15 @@ class ViewFormUser
     {
         $form = '<form id="login" class="login" name="login" method="post" action="">
                 <fieldset><legend>Identifiants de connexion</legend>
-                <p><label for="nickname">Pseudo * : </label><br/>
+                <p><label for="nickname">Pseudo * : </label><br>
                 <input type="nickname" name="nickname" id = "nickname" value="' . $this->nickname . '"></p>
-                <p><label for="password">Mot de passe * : </label><br/>
+                <p><label for="password">Mot de passe * : </label><br>
                 <input type="password" name ="password" id = "password" autocomplete="off"></p>
                 </fieldset>
                 <p><input type="checkbox" id="memory" name="memory">
                 <label for="memory">Se souvenir de moi ?</label></p>
                 <input type="hidden" name="action" value="login_transmission" id ="login" class="valeur_action"/>
-                <input type="hidden" name="langue_pays_abrege" value="' . $this->langue_pays_abrege . '" id ="login" class="valeur_action"/>
+                <input type="hidden" name="langue_pays_abrege" value="' . $this->countryLanguageAbbreviated . '" id ="login" class="valeur_action"/>
                 <input type="submit" name="loginSubmit" value="Envoyer" class="desactivate" id="loginSubmit"/>
                 </form>';
 

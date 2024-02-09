@@ -4,17 +4,17 @@ header('content-type: text/html; charset=utf-8');
 include '../../../../includes_generales.php';
 $db = PDO2::getInstance();
 
-$tableau = filetotab("../../../../fichier.txt");
+$array = filetotab("../../../../fichier.txt");
 
 $explode_url2 = explode('/',$_POST['titre_url']); 
 
 $etat = 1;
 $retour = '';
 
-$nb_titre = $_POST['nb_titre'];
+$numberTitle = $_POST['nb_titre'];
 $categ_retour = '';
 
-if($nb_titre == 1)
+if($numberTitle == 1)
 {
 
 if(!empty($_POST['page_courante_categorie']))

@@ -8,10 +8,10 @@ $arrays = new Arrays;
 
 $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/fichier.txt");
 
-use \Plugins\multiLanguage\publics\src\model\classes\LangueSelectionneePublic ;
+use \Plugins\multiLanguage\publics\src\model\classes\CountryLanguage ;
 
-$LangueSelectionnee=new LangueSelectionneePublic;
-$LangueSelectionnee->setTableau($array);
-$return=$LangueSelectionnee->paysSelectionneeTraductionPublic();
+$countryLanguage=new CountryLanguage;
+$countryLanguage->setArray($array);
+$return=$countryLanguage->paysSelectionneeTraductionPublic();
 
 echo json_encode($return);

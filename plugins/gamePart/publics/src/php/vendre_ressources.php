@@ -229,7 +229,7 @@ $sql = 'SELECT * FROM ressources_liste
 	         $query6->execute();
 
 
-echo'Ressource actuelle : '.$ressource_nom.'<br/>';
+echo'Ressource actuelle : '.$ressource_nom.'<br>';
 
 while($pb2 = $query6->fetch(PDO::FETCH_ASSOC))
 {
@@ -307,12 +307,12 @@ $nb_vente_plus=1;
 
 foreach($_POST['ressource'] as $post2)
 {
-echo 'nb vente plus '.$nb_vente_plus.' nb vente '.$nb_vente.'<br/>';
+echo 'nb vente plus '.$nb_vente_plus.' nb vente '.$nb_vente.'<br>';
 if($nb_vente_plus == $nb_vente)
 {
 
 echo ''.$post.' // ';
-echo ''.$post2.' -- <br/>';
+echo ''.$post2.' -- <br>';
 $nb_vente_plus=0;
 }
 $nb_vente_plus++;

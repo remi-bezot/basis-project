@@ -12,7 +12,7 @@ use \Core\hybrid\src\model\classes\Arrays;
 class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLanguageInterface
 {
     private $ArraysFiles;
-    private string $langageCountry = '';
+    private string $countryLanguage = '';
 
     private function arraysInterface(ArraysInterface $ArraysFiles)
     {
@@ -35,10 +35,10 @@ class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLangua
         if (!empty(parent::$queryParams['langue_pays'])) {
             $arrayCountryLangage = self::filetotab("langues_pays.txt");
             if (!empty($arrayCountryLangage[parent::$queryParams['langue_pays']])) {
-                $this->langageCountry = parent::$queryParams['langue_pays'];
+                $this->countryLanguage = parent::$queryParams['langue_pays'];
             }
         }
         unset($arrayCountryLangage);
-        return $this->langageCountry;
+        return $this->countryLanguage;
     }
 }

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Plugins\website\privates\src\model\classes;
 
 use \Plugins\website\privates\src\model\interfaces\PagesAdminFormControlInterface;
-use \Core\hybrid\src\model\interfaces\MetaDataMixteInterface;
+use \Core\hybrid\src\model\interfaces\MetaDataInterface;
 use \Core\hybrid\src\model\classes\MetaDataMixte;
 use \Core\hybrid\src\modelManager\interfaces\MetaDataManagerMixteInterface;
-use \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte;
+use \Core\hybrid\src\modelManager\classes\MetaDataManager;
 use \Core\hybrid\src\model\traits\ValuesTrait;
 
 class PagesAdminFormControl implements PagesAdminFormControlInterface
@@ -28,7 +28,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
     private $publicationStatus;
     private $traductionUrl;
     private $group;
-    private $languesPaysId;
+    private $countryLanguageId;
     private static $nbErrors;
     private static $showError;
     private static $errorsTitle;
@@ -105,14 +105,14 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         $this->group = $group;
     }
 
-    public function setLanguesPaysId($languesPaysId)
+    public function setCountryLanguageId($countryLanguageId)
     {
-        $this->languesPaysId = $languesPaysId;
+        $this->countryLanguageId = $countryLanguageId;
     }
 
     //fin setters
 
-    protected function metaDataMixte(MetaDataMixteInterface $metaDataMixte)
+    protected function metaDataMixte(MetaDataInterface $metaDataMixte)
     {
         $this->metaDataMixte = $metaDataMixte;
         return $this->metaDataMixte;
@@ -145,7 +145,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
     protected function metaDataMixteManagerAffectation()
     {
-        return self::metaDataManagerMixte(new MetaDataManagerMixte);
+        return self::metaDataManagerMixte(new MetaDataManager);
     }
 
     private function valueGroup($group)
@@ -168,12 +168,12 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return $array;
     }
 
-    private function checkHomePage($group = null, $languesPaysId = null)
+    private function checkHomePage($group = null, $countryLanguageId = null)
     {
         $group = self::valueGroup($group);
-        $languesPaysId = self::valueLanguesPaysId($languesPaysId);
+        $countryLanguageId = self::valueLanguesPaysId($countryLanguageId);
 
-        $datas = self::metaDataMixteManagerAffectation()->checkHomePageExecute($group, $languesPaysId);
+        $datas = self::metaDataMixteManagerAffectation()->checkHomePageExecute($group, $countryLanguageId);
 
         return $datas;
     }
@@ -202,7 +202,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($metaTitle)) {
                 $errorsTitle++;
-                $showErrorTitle = 'Meta Title Vide<br/>';
+                $showErrorTitle = 'Meta Title Vide<br>';
             }
             self::$errorsTitle = $errorsTitle;
             self::$showErrorTitle = $showErrorTitle;
@@ -248,7 +248,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($metaDescription)) {
                 $errorsDescription++;
-                $showErrorDescription = 'Meta metaDescription Vide<br/>';
+                $showErrorDescription = 'Meta metaDescription Vide<br>';
             }
             self::$errorsDescription = $errorsDescription;
             self::$showErrorDescription = $showErrorDescription;
@@ -293,11 +293,11 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
             }
             if (self::urlNbAdd() >= 1) {
                 $errorsUrl++;
-                $showErrorUrl = 'L\'url existe déjà<br/>';
+                $showErrorUrl = 'L\'url existe déjà<br>';
             }
             if ($metaUrl == '') {
                 $errorsUrl++;
-                $showErrorUrl .= 'L\'url est vide, vous devez la remplir<br/>';
+                $showErrorUrl .= 'L\'url est vide, vous devez la remplir<br>';
             }
 
             self::$errorsUrl = $errorsUrl;
@@ -335,11 +335,11 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
                 if ($this->oldUrl != $metaUrl) {
                     if (self::urlNb() >= 1) {
                         $errorsUrl++;
-                        $showErrorUrl = 'L\'url existe déjà<br/>';
+                        $showErrorUrl = 'L\'url existe déjà<br>';
                     }
                     if (($this->oldUrl != '' && $metaUrl == '')) {
                         $errorsUrl++;
-                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br/>';
+                        $showErrorUrl = 'L\'url est vide, vous devez la remplir<br>';
                     }
                 }
             }
@@ -387,7 +387,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($pageTitle)) {
                 $errorsPageTitle++;
-                $showErrorPageTitle = 'Titre de la page Vide<br/>';
+                $showErrorPageTitle = 'Titre de la page Vide<br>';
             }
             self::$errorsPageTitle = $errorsPageTitle;
             self::$showErrorPageTitle = $showErrorPageTitle;
@@ -433,7 +433,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($pageMessage)) {
                 $errorsPageMessage++;
-                $showErrorPageMessage = 'Texte de la page Vide<br/>';
+                $showErrorPageMessage = 'Texte de la page Vide<br>';
             }
             self::$errorsPageMessage = $errorsPageMessage;
             self::$showErrorPageMessage = $showErrorPageMessage;
@@ -479,7 +479,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($indexationStatus)) {
                 $errorsIndexationStatus++;
-                $showErrorIndexationStatus = 'Aucun choix pour l\'indexation<br/>';
+                $showErrorIndexationStatus = 'Aucun choix pour l\'indexation<br>';
             }
             self::$errorsIndexationStatus = $errorsIndexationStatus;
             self::$showErrorIndexationStatus = $showErrorIndexationStatus;
@@ -525,7 +525,7 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
 
             if (empty($publicationStatus)) {
                 $errorsPublicationStatus++;
-                $showErrorPublicationStatus = 'Aucun choix pour la publication<br/>';
+                $showErrorPublicationStatus = 'Aucun choix pour la publication<br>';
             }
             self::$errorsPublicationStatus = $errorsPublicationStatus;
             self::$showErrorPublicationStatus = $showErrorPublicationStatus;
@@ -572,20 +572,20 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return $errors;
     }
 
-    private function checkHomePageNbShow($group = null, $languesPaysId = null)
+    private function checkHomePageNbShow($group = null, $countryLanguageId = null)
     {
         if (empty(self::$nbErrorsDelete) && empty(self::$showErrorDelete)) {
-            $datas = self::CheckHomePage($group, $languesPaysId);
+            $datas = self::CheckHomePage($group, $countryLanguageId);
 
             $nbErrorsDelete = 0;
             $showErrorDelete = '';
             if ($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1) {
                 $nbErrorsDelete++;
-                $showErrorDelete = 'Vous ne pouvez pas supprimer la page d\'accueil quand il existe des pages dans la même langue<br/>';
+                $showErrorDelete = 'Vous ne pouvez pas supprimer la page d\'accueil quand il existe des pages dans la même langue<br>';
             }
             if ($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut == 1 && $datas[0]->count == 1) {
                 $nbErrorsDelete++;
-                $showErrorDelete = 'Vous ne pouvez pas supprimer la page d\'accueil de la langue par défaut<br/>';
+                $showErrorDelete = 'Vous ne pouvez pas supprimer la page d\'accueil de la langue par défaut<br>';
             }
             self::$nbErrorsDelete = $nbErrorsDelete;
             self::$showErrorDelete = $showErrorDelete;
@@ -593,16 +593,16 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return [self::$nbErrorsDelete, self::$showErrorDelete];
     }
 
-    public function checkHomePageErrors($group = null, $languesPaysId = null)
+    public function checkHomePageErrors($group = null, $countryLanguageId = null)
     {
-        [$errors, $showError] = self::checkHomePageNbShow($group, $languesPaysId);
+        [$errors, $showError] = self::checkHomePageNbShow($group, $countryLanguageId);
         unset($showError);
         return $errors;
     }
 
-    private function checkHomePageShow($group = null, $languesPaysId = null)
+    private function checkHomePageShow($group = null, $countryLanguageId = null)
     {
-        [$errors, $showError] = self::checkHomePageNbShow($group, $languesPaysId);
+        [$errors, $showError] = self::checkHomePageNbShow($group, $countryLanguageId);
         unset($errors);
         return $showError;
     }
@@ -652,9 +652,9 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
         return $errors;
     }
 
-    public function ErrorsListingDelete($group, $languesPaysId)
+    public function ErrorsListingDelete($group, $countryLanguageId)
     {
-        $errors[] = self::checkHomePageShow($group, $languesPaysId);
+        $errors[] = self::checkHomePageShow($group, $countryLanguageId);
         return $errors;
     }
 
@@ -686,11 +686,11 @@ class PagesAdminFormControl implements PagesAdminFormControlInterface
             $showError = '';
             if ($datas[0]->count > 1 && $datas[0]->donnees_structure_home == 1) {
                 $nbErrors++;
-                $showError = 'Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br/>';
+                $showError = 'Vous ne pouvez pas désactiver la page d\'accueil quand il existe des articles dans la même langue<br>';
             }
             if ($datas[0]->donnees_structure_home == 1 && $datas[0]->pays_langues_defaut == 1 && $datas[0]->count == 1) {
                 $nbErrors++;
-                $showError = 'Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br/>';
+                $showError = 'Vous ne pouvez pas désactiver la page d\'accueil de la langue par défaut<br>';
             }
             self::$nbErrors = $nbErrors;
             self::$showError = $showError;

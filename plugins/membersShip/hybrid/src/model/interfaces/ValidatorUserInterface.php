@@ -1,6 +1,8 @@
 <?php
-namespace Plugins\membersShip\hybrid\src\model\interfaces ;
+
+namespace Plugins\membersShip\hybrid\src\model\interfaces;
 
 interface ValidatorUserInterface
 {
+    
 }

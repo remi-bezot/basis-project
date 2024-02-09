@@ -14,7 +14,7 @@ class AuthentificationView
     private $userManager;
     private $authentification;
     private $authentificationManager;
-    private $langue_pays_abrege;
+    private $countryLanguageAbbreviated;
     private $group;
     private $firstName;
     private $lastName;
@@ -27,9 +27,9 @@ class AuthentificationView
 
     //debut setters
 
-    public function setCountryLanguageAbbreviated($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langue_pays_abrege = $langue_pays_abrege;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setPluginId($pluginId)
@@ -138,7 +138,7 @@ class AuthentificationView
 
     private function mailConfirm()
     {
-        return self::authentificationAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->langue_pays_abrege);
+        return self::authentificationAffectation()->mailConfirm($this->email, $this->key, $this->nickname, $this->countryLanguageAbbreviated);
     }
 
     private function nbErrorsValidationEmail()
@@ -180,8 +180,8 @@ class AuthentificationView
             $key .= mt_rand(0, 9);
         }
         if (self::userManagerNewMember($key) == true) {
-            $return = 'Inscription réalisée avec succès<br/>
-            <a href="' . $this->langue_pays_abrege . '/espace-membres/authentification/connexion">connexion</a>';
+            $return = 'Inscription réalisée avec succès<br>
+            <a href="' . $this->countryLanguageAbbreviated . '/espace-membres/authentification/connexion">connexion</a>';
 
             if (self::mailConfirm() == true) {
                 $return .= 'Vous devez confirmer votre adresse email pour utiliser votre compte';
@@ -217,7 +217,7 @@ class AuthentificationView
     {
         if (self::loginUpdate() == true) {
             $return = 'Connexion réalisée avec succès, accéder à
-                <a href="' . $this->langue_pays_abrege . '/espace-membres">l\'espace membre</a>';
+                <a href="' . $this->countryLanguageAbbreviated . '/espace-membres">l\'espace membre</a>';
         } else {
             $return = 'Une erreur s\'est produite';
         }

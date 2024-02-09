@@ -1,6 +1,8 @@
 <?php
-namespace Plugins\website\publics\src\modelManager\interfaces ;
+
+namespace Plugins\website\publics\src\modelManager\interfaces;
 
 interface PagesManagerInterface
 {
+    
 }

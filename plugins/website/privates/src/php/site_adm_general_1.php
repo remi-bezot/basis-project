@@ -54,12 +54,12 @@ echo'<fieldset><legend>Eléments techniques de la page</legend>
 <div class = "menu_ok"><label for="case_menu">S\'agit-il d\'un menu?</label><input type="checkbox" name="case_menu" id="case_menu" class="case_menu" value="1">(Cocher si c\'est un menu)</div>
 </fieldset>
 <fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta"></textarea> (Max 300 caractères)</fieldset>
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message"></textarea>
 </fieldset>
 <input type="submit" name="envoi" value="Page 2/3" />
@@ -91,13 +91,13 @@ $etat = 1;
 $retour = '';
 $retour2 = '';
 echo'<form method="post" action="" name="formulaire_p1">';
-$retour .= '<label for="pays">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
+$retour .= '<label for="pays">'.$array[$countryLanguageAbbreviated][1].' : </label>
 <select name = "pays" id="pays">
-    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
+    <option value="">--'.$array[$countryLanguageAbbreviated][2].'--</option>';
 
-$retour2 .= '<label for="langues">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
+$retour2 .= '<label for="langues">'.$array[$countryLanguageAbbreviated][1].' : </label>
 <select name = "langues" id="langues">
-    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
+    <option value="">--'.$array[$countryLanguageAbbreviated][2].'--</option>';
 
 $requete = $db->prepare('SELECT pays_abrege,pays_nom,langues_abrege,langues_nom,pays_langues_pays FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -159,7 +159,7 @@ $count = $affichage_page->rowCount();
 
 while($affichage_page_d = $affichage_page->fetch(PDO::FETCH_ASSOC))
 {
-echo ''.$affichage_page_d['pages_titre_page'].'<br/>';
+echo ''.$affichage_page_d['pages_titre_page'].'<br>';
 }
 
 break;
@@ -666,16 +666,16 @@ echo "<option value='$requete_un[pages_type_id]'>$requete_un[pages_type_traducti
 }
 }
 
-echo'</select><br/>';
+echo'</select><br>';
 $retour = '';
 $retour2 = '';
-$retour .= '<label for="pays">'.$tableau[$countryLanguageAbbreviated][1].' : </label>
+$retour .= '<label for="pays">'.$array[$countryLanguageAbbreviated][1].' : </label>
 <select id="pays">
-    <option value="">--'.$tableau[$countryLanguageAbbreviated][2].'--</option>';
+    <option value="">--'.$array[$countryLanguageAbbreviated][2].'--</option>';
 
-$retour2 .= '<label for="langues2">'.$tableau[$countryLanguageAbbreviated][3].' : </label>
+$retour2 .= '<label for="langues2">'.$array[$countryLanguageAbbreviated][3].' : </label>
 <select id="langues2">
-    <option value="">--'.$tableau[$countryLanguageAbbreviated][4].'--</option>';
+    <option value="">--'.$array[$countryLanguageAbbreviated][4].'--</option>';
 
 $requete = $db->prepare('SELECT pays_abrege,pays_nom,pays_langues_langue,pays_langues_pays,langues_abrege,langues_nom FROM pays_langues
 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -791,12 +791,12 @@ echo'<form method="post" action="" name="formulaire" id="formulaire">';
 //bbcode_include($langue_pays_abrege);
 
 echo'<fieldset><legend>Métas données</legend>
-<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="'.$donnees['blog_messages_url'].'"> (Max 100 caractères)<br/>
-<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="'.$donnees['blog_messages_titre_meta'].'"> (Max 55 caractères)<br/>
+<label for="pages_menu_url">Pages menu url</label><input type="text" size = "100" maxlenght="100" id="pages_menu_url" name="pages_menu_url" value="'.$donnees['blog_messages_url'].'"> (Max 100 caractères)<br>
+<label for="pages_titre_meta">Titre métas</label><input type="text" size = "55" maxlenght="55" id="pages_titre_meta" name="pages_titre_meta" value="'.$donnees['blog_messages_titre_meta'].'"> (Max 55 caractères)<br>
 <label for="description_meta">Description métas</label><textarea cols="80" rows="3" id="description_meta" maxlenght="300" name="description_meta">'.$donnees['blog_messages_description_meta'].'</textarea> (Max 300 caractères)</fieldset>
 </fieldset>
 <fieldset><legend>Corps de la page</legend>
-<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="'.$donnees['blog_messages_titre_page'].'">(Max 55 caractères)<br/>
+<label for="titre">Titre de la page</label><input type="text" size = "55" maxlenght="55" id="titre" name="titre" value="'.$donnees['blog_messages_titre_page'].'">(Max 55 caractères)<br>
 <label for="message">Message de la page</label><textarea cols="80" rows="8" id="message" name="message">'.$donnees['blog_messages_message1_page'].'</textarea>
 </fieldset>';
 $affichage_blog_menu_ctx->CloseCursor();

@@ -60,9 +60,9 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
         return self::pluginsAssignment()->pluginsId();
     }
 
-    public function pluginsNb()
+    public function pluginsNumber()
     {
-        return self::pluginsAssignment()->pluginsNb();
+        return self::pluginsAssignment()->pluginsNumber();
     }
 
     private function elementsTotauxPrepare()
@@ -107,11 +107,11 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
     {
         if (empty(self::$plugins_elements_adapte)) {
             $pluginId = self::pluginsId();
-            $nb_titre = self::nbTtitle();
-            if ($nb_titre == 1 && $structuralDivision == 15 && $this->types_sous_extension == 1) {
+            $numberTitle = self::nbTtitle();
+            if ($numberTitle == 1 && $structuralDivision == 15 && $this->types_sous_extension == 1) {
                 $pluginId = self::getPluginDefault();
             }
-            $nb_total_plugins = self::pluginsNb();
+            $nb_total_plugins = self::pluginsNumber();
             if ($nb_total_plugins == 1) {
                 $variable_requete = 'plugins_elements_plugin = :plugins_elements_plugin AND';
             } elseif ($nb_total_plugins > 1) {
@@ -139,7 +139,7 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
     {
         $plugins_elements_prepare_manager = self::elementsPluginAdaptePrepare($structuralDivision);
         $pluginId = self::pluginsId();
-        $nb_total_plugins = self::pluginsNb();
+        $nb_total_plugins = self::pluginsNumber();
         $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
         $attributes['plugins_elements_site'] = $sitePart;
         $attributes['plugins_elements_decoupage_structurel'] = $structuralDivision;

@@ -1,212 +1,192 @@
 <?php
+
 declare(strict_types=1);
-namespace Plugins\blog\publics\src\model\classes ;
+
+namespace Plugins\blog\publics\src\model\classes;
 
 class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugins\blog\publics\src\model\interfaces\BlogInterface
 {
     private $BlogManager;
     private $updateDate_ok;
     private $numberPages = 0;
-    private $returnDatas="";
+    private $returnDatas = "";
     private int $numberEntries = 0;
     private int $numberEntries2 = 1;
     private int $numberEntries3 = 1;
     private int $numberEntriesok = 1;
     private int $loop = 1;
-    private $returnPages="";
+    private $returnPages = "";
 
     private function blogManager(\Plugins\blog\publics\src\modelManager\interfaces\BlogManagerInterface $BlogManager)
     {
-        $this->BlogManager=$BlogManager;
+        $this->BlogManager = $BlogManager;
         return $this->BlogManager;
     }
+
     private function blogManagerAllocation()
     {
         return self::blogManager(new \Plugins\blog\publics\src\modelManager\classes\BlogManager);
     }
+
     private function setExtraitArticlesAccueil()
     {
-        $blog=self::blogManagerAllocation();
+        $blog = self::blogManagerAllocation();
         return $blog->extraitArticlesAccueilManager();
     }
+
     private function setExtraitArticlesBlog()
     {
-        $blog=self::blogManagerAllocation();
+        $blog = self::blogManagerAllocation();
         return $blog->extraitArticlesBlogManager();
     }
+
     private function setArticlesBlogCommentaires()
     {
-        $blog=self::blogManagerAllocation();
+        $blog = self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogCommentairesManager();
     }
+
     private function setArticlesBlog()
     {
-        $blog=self::blogManagerAllocation();
+        $blog = self::blogManagerAllocation();
         $blog->setUrlTitle($this->urlTitle);
         return $blog->articlesBlogManager();
     }
+
     public function showHomePagesBlog()
     {
-        $affichage_blog_menu=self::setExtraitArticlesAccueil();
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $return='';
-        foreach($affichage_blog_menu as $affichage_blog_menu_d)
-        {
+        $affichage_blog_menu = self::setExtraitArticlesAccueil();
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $return = '';
+        foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
             $creationDate = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
-            if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
-            {
+            if (!empty($affichage_blog_menu_d->blog_messages_mise_jour)) {
                 $updateDate = self::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
-                $this->updateDate_ok = ''.self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.$updateDate.'<br/>';
+                $this->updateDate_ok = '' . self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
             }
             $message_page_formate = parent::ajoutCode($affichage_blog_menu_d->blog_messages_message);
-            $return .='<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$creationDate.'<br/>
-            '.$this->updateDate_ok.'
-            '.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])).' :';
-            $return .= ' <div class="blog_categorie">'.ucfirst($affichage_blog_menu_d->blog_categories_nom).'</div>
-            <h2 class = "blog_h2">'.parent::bbcode('<a href="'.$affichage_blog_menu_d->pays_langues_abrege.'/'.$affichage_blog_menu_d->donnees_structure_url.'">'.$affichage_blog_menu_d->blog_messages_page_title.'</a>').'</h2><div class="texte">'.self::bbcode($message_page_formate).'</div></section>';
+            $return .= '<section class = "blog_section">' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])) . ' : ' . $creationDate . '<br>
+            ' . $this->updateDate_ok . '
+            ' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])) . ' :';
+            $return .= ' <div class="blog_categorie">' . ucfirst($affichage_blog_menu_d->blog_categories_nom) . '</div>
+            <h2 class = "blog_h2">' . parent::bbcode('<a href="' . $affichage_blog_menu_d->pays_langues_abrege . '/' . $affichage_blog_menu_d->donnees_structure_url . '">' . $affichage_blog_menu_d->blog_messages_page_title . '</a>') . '</h2><div class="texte">' . self::bbcode($message_page_formate) . '</div></section>';
         }
         return $return;
     }
+
     public function afficherExtraitArticlesBlog()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $affichage_blog_menu_ctx=self::setExtraitArticlesBlog();
-        $begin = self::valueBegin($this->numberShow,$this->currentPage);
-        $end = self::valueEnd($this->numberShow,$this->currentPage);
-        foreach($affichage_blog_menu_ctx as $affichage_blog_menu_d_2)
-        {
-            $nb_total_mess=$affichage_blog_menu_d_2->nb_ct;
-            if(empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id]))
-            {
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $affichage_blog_menu_ctx = self::setExtraitArticlesBlog();
+        $begin = self::valueBegin($this->numberShow, $this->currentPage);
+        $end = self::valueEnd($this->numberShow, $this->currentPage);
+        foreach ($affichage_blog_menu_ctx as $affichage_blog_menu_d_2) {
+            $nb_total_mess = $affichage_blog_menu_d_2->nb_ct;
+            if (empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id])) {
                 $this->numberPages++;
-                if(!empty($partie1[$this->numberPages-1]) && ($this->numberPages-1 >= $begin && $this->numberPages-1 <= $end))
-                {
-                    $this->return .= $partie1[$this->numberPages-1] .= $tableau_categories[$this->numberPages-1] .= $partie2[$this->numberPages-1];
-                    unset($partie1[$this->numberPages-1]);
-                    unset($tableau_categories[$this->numberPages-1]);
-                    unset($partie2[$this->numberPages-1]);
+                if (!empty($partie1[$this->numberPages - 1]) && ($this->numberPages - 1 >= $begin && $this->numberPages - 1 <= $end)) {
+                    $this->return .= $partie1[$this->numberPages - 1] .= $tableau_categories[$this->numberPages - 1] .= $partie2[$this->numberPages - 1];
+                    unset($partie1[$this->numberPages - 1]);
+                    unset($tableau_categories[$this->numberPages - 1]);
+                    unset($partie2[$this->numberPages - 1]);
                 }
                 $category = '';
-                if(!empty($affichage_blog_menu_d_2->blog_messages_mise_jour))
-                {
-                    $this->updateDate_ok = ''.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.self::showDate($affichage_blog_menu_d_2->blog_messages_creation).'<br/>';
+                if (!empty($affichage_blog_menu_d_2->blog_messages_mise_jour)) {
+                    $this->updateDate_ok = '' . parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>';
                 }
-                $partie1[$this->numberPages] = '<section class = "blog_section">'.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.self::showDate($affichage_blog_menu_d_2->blog_messages_creation).'<br/>
-                '.$this->updateDate_ok.'';
-                if(!empty($affichage_blog_menu_d_2->blog_messages_message))
-                {
+                $partie1[$this->numberPages] = '<section class = "blog_section">' . parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>
+                ' . $this->updateDate_ok . '';
+                if (!empty($affichage_blog_menu_d_2->blog_messages_message)) {
                     $affichage_message = parent::bbcode($affichage_blog_menu_d_2->blog_messages_message);
+                } else {
+                    $affichage_message = '';
                 }
-                else
-                {
-                    $affichage_message='';
-                }
-                $partie2[$this->numberPages] ='<h2 class="blog_h2"><a href="'.$countryLanguageAbbreviated.'/'.$affichage_blog_menu_d_2->donnees_structure_url.'/">'.$affichage_blog_menu_d_2->blog_messages_page_title.'</a></h2>
-                <p>'.self::mb_substr($affichage_message,0,300,'UTF-8').'</p></section>';
+                $partie2[$this->numberPages] = '<h2 class="blog_h2"><a href="' . $countryLanguageAbbreviated . '/' . $affichage_blog_menu_d_2->donnees_structure_url . '/">' . $affichage_blog_menu_d_2->blog_messages_page_title . '</a></h2>
+                <p>' . self::mb_substr($affichage_message, 0, 300, 'UTF-8') . '</p></section>';
                 $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
             }
-            if(empty($tableau_categories[$this->numberPages]))
-            {
+            if (empty($tableau_categories[$this->numberPages])) {
                 $category .= $affichage_blog_menu_d_2->blog_categories_nom;
                 $tableau_categories[$this->numberPages] = $category;
-            }
-            else
-            {
-                $category .= ' '.$affichage_blog_menu_d_2->blog_categories_nom.'';
+            } else {
+                $category .= ' ' . $affichage_blog_menu_d_2->blog_categories_nom . '';
                 $tableau_categories[$this->numberPages] = $category;
             }
-            if($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end))
-            {
-                $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages]; 
+            if ($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
+                $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages];
             }
             $this->loop++;
         }
-            $numberPages_afficher=self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
-            $this->return .= parent::numberPages($numberPages_afficher);
+        $numberPages_afficher = self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
+        $this->return .= parent::numberPages($numberPages_afficher);
         return $this->return;
     }
+
     public function afficherArticlesBlogCommentaires()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $begin = self::valueBegin($this->numberShow,$this->currentPage);
-        $end = self::valueEnd($this->numberShow,$this->currentPage);
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $begin = self::valueBegin($this->numberShow, $this->currentPage);
+        $end = self::valueEnd($this->numberShow, $this->currentPage);
         $previous = self::previous($this->currentPage);
         $next = self::next($this->currentPage);
         $mini = self::mini($this->currentPage);
         $maxi = self::maxi($this->currentPage);
         //$countryLangageAbbreviated=self::langueAbrege();
-        $affichage_blog_menu=self::setArticlesBlogCommentaires();
+        $affichage_blog_menu = self::setArticlesBlogCommentaires();
         $commentaires = '';
-        foreach($affichage_blog_menu as $affichage_blog_menu_d)
-        {
-            $nb_total_mess=$affichage_blog_menu_d->nb_ct;
+        foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
+            $nb_total_mess = $affichage_blog_menu_d->nb_ct;
             $creationDate = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
-            if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
-            {
+            if (!empty($affichage_blog_menu_d->blog_messages_mise_jour)) {
                 $updateDate = parent::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
-                $updateDateOk = ''.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.$updateDate.'<br/>';
-            }
-            else
-            {
+                $updateDateOk = '' . parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
+            } else {
                 $updateDateOk = '';
             }
             $metaDatasTitle = $affichage_blog_menu_d->blog_messages_page_title;
             $metaDatasMessage = $affichage_blog_menu_d->blog_messages_message;
-            if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))
-            {
-                $this->returnDatas .= '<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$creationDate.'<br/>
-                '.$updateDateOk.'
-                '.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])).' :';
-                $this->returnDatas .= ' <div class="blog_categorie">'.ucfirst($affichage_blog_menu_d->blog_categories_nom).'</div>
-                <h2 class = "titre2">'.parent::bbcode($metaDatasTitle).'</h2><div class="texte">'.parent::bbcode($metaDatasMessage).'</div></section>';
+            if (empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id])) {
+                $this->returnDatas .= '<section class = "blog_section">' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])) . ' : ' . $creationDate . '<br>
+                ' . $updateDateOk . '
+                ' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])) . ' :';
+                $this->returnDatas .= ' <div class="blog_categorie">' . ucfirst($affichage_blog_menu_d->blog_categories_nom) . '</div>
+                <h2 class = "titre2">' . parent::bbcode($metaDatasTitle) . '</h2><div class="texte">' . parent::bbcode($metaDatasMessage) . '</div></section>';
                 $tableau_blog[$affichage_blog_menu_d->blog_messages_id] = 1;
             }
-            if((empty($tabli[$affichage_blog_menu_d->blog_messages_commentaires_id]) OR ($nb_total_mess == 1)) && $affichage_blog_menu_d->nb_ct > 1)
-            {
-                if($this->numberEntries2 >= $begin && $this->numberEntries2 <= $end)
-                {
+            if ((empty($tabli[$affichage_blog_menu_d->blog_messages_commentaires_id]) OR ($nb_total_mess == 1)) && $affichage_blog_menu_d->nb_ct > 1) {
+                if ($this->numberEntries2 >= $begin && $this->numberEntries2 <= $end) {
                     //$date_creation_com = new Datetime($affichage_blog_menu_d->blog_messages_commentaires_date);
-                    $commentaires .= '<section class = "blog_section_commentaire">'.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]).' : '.$creationDate.'<br/>';
+                    $commentaires .= '<section class = "blog_section_commentaire">' . parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . $creationDate . '<br>';
                     $showMessage = parent::bbcode($affichage_blog_menu_d->blog_messages_commentaires_commentaire);
-                    $commentaires .='<h2 class="blog_h2">'.$affichage_blog_menu_d->blog_messages_commentaires_pseudo.'</a></h2>
-                    <p>'.$showMessage.'</p></section>';
+                    $commentaires .= '<h2 class="blog_h2">' . $affichage_blog_menu_d->blog_messages_commentaires_pseudo . '</a></h2>
+                    <p>' . $showMessage . '</p></section>';
                 }
-                if($this->numberEntriesok == $this->numberShow OR $nb_total_mess == $this->loop)
-                {
-                    if($this->numberEntries3 == $previous && $previous != 0)
-                    {
+                if ($this->numberEntriesok == $this->numberShow OR $nb_total_mess == $this->loop) {
+                    if ($this->numberEntries3 == $previous && $previous != 0) {
                         $this->previousLink = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$this->numberEntries3.','.$affichage_blog_menu_d->blog_messages_id.'">
-                        '.parent::submitPrevious().'
+                        <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "' . $this->numberEntries3 . ',' . $affichage_blog_menu_d->blog_messages_id . '">
+                        ' . parent::submitPrevious() . '
                         </form>';
                     }
-                    if($this->numberEntries3 == $next && $next != 0)
-                    {
+                    if ($this->numberEntries3 == $next && $next != 0) {
                         $this->nextLink = '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                        <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$this->numberEntries3.','.$affichage_blog_menu_d->blog_messages_id.'">
-                        '.parent::submitNext().'
+                        <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "' . $this->numberEntries3 . ',' . $affichage_blog_menu_d->blog_messages_id . '">
+                        ' . parent::submitNext() . '
                         </form>';
                     }
-                    if(($this->numberEntries >= $mini && $this->numberEntries <= $maxi) OR ($this->loop == $nb_total_mess) OR ($this->numberEntries == 1))
-                    {
-                        if($this->currentPage != $this->numberEntries3)
-                        {
+                    if (($this->numberEntries >= $mini && $this->numberEntries <= $maxi) OR ($this->loop == $nb_total_mess) OR ($this->numberEntries == 1)) {
+                        if ($this->currentPage != $this->numberEntries3) {
                             $this->return2 .= '<form class = "form_numeros_page_commentaire" name = "form_numeros_page" action = "" method = "POST">
-                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "'.$this->numberEntries3.','.$affichage_blog_menu_d->blog_messages_id.'">
-                            <input type="submit" value="'.$this->numberEntries3.' ">
+                            <input type = "hidden" class = "page_courante_commentaire" name = "page_courante" value = "' . $this->numberEntries3 . ',' . $affichage_blog_menu_d->blog_messages_id . '">
+                            <input type="submit" value="' . $this->numberEntries3 . ' ">
                             </form>';
-                        }
-                        else
-                        {
-                            $this->return2 .= ''.$this->numberEntries3.' ';
+                        } else {
+                            $this->return2 .= '' . $this->numberEntries3 . ' ';
                         }
                         $this->numberEntries = 0;
-                    }
-                    else
-                    {
-                        if(empty($tab_num[0]))
-                        {
+                    } else {
+                        if (empty($tab_num[0])) {
                             $this->return2 .= '... ';
                         }
                         $tab_num[0] = 1;
@@ -214,48 +194,41 @@ class Blog extends \Plugins\blog\hybrid\src\model\classes\Blog implements \Plugi
 
                     $this->numberEntriesok = 1;
                     $this->numberEntries3++;
-                }
-                else
-                {
+                } else {
                     $this->numberEntriesok++;
                 }
                 $this->numberEntries++;
                 $tabli[$affichage_blog_menu_d->blog_messages_commentaires_id] = 1;
                 $this->numberEntries2++;
             }
-            if(($this->loop == $nb_total_mess && $this->numberEntries3 > 1) && $affichage_blog_menu_d->nb_ct > 1)
-            {
-                $this->returnPages = '<div id = "numeros_de_page">'.$this->previousLink.''.$this->return2.''.$this->nextLink.'</div>';
+            if (($this->loop == $nb_total_mess && $this->numberEntries3 > 1) && $affichage_blog_menu_d->nb_ct > 1) {
+                $this->returnPages = '<div id = "numeros_de_page">' . $this->previousLink . '' . $this->return2 . '' . $this->nextLink . '</div>';
             }
             $this->loop++;
         }
         return $this->returnDatas;
     }
+
     public function afficherArticlesBlog()
     {
-        $countryLanguageAbbreviated=self::countryLanguageAbbreviated();
-        $setArticlesBlog=self::setArticlesBlog();
-        foreach($setArticlesBlog as $affichage_blog_menu_d)
-        {
+        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $setArticlesBlog = self::setArticlesBlog();
+        foreach ($setArticlesBlog as $affichage_blog_menu_d) {
             $date_creation = parent::showDate($affichage_blog_menu_d->blog_messages_creation);
-            if(!empty($affichage_blog_menu_d->blog_messages_mise_jour))
-            {
+            if (!empty($affichage_blog_menu_d->blog_messages_mise_jour)) {
                 $updateDate = parent::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
-                $updateDateOk = ''.parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]).' : '.$updateDate.'<br/>';
-            }
-            else
-            {
+                $updateDateOk = '' . parent::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
+            } else {
                 $updateDateOk = '';
             }
             $titre_page = $affichage_blog_menu_d->blog_messages_page_title;
             $message_page = $affichage_blog_menu_d->blog_messages_message;
-            if(empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id]))
-            {
-                $this->returnDatas .= '<section class = "blog_section">'.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])).' : '.$date_creation.'<br/>
-                '.$updateDateOk.'
-                '.parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])).' :';
-                $this->returnDatas .= ' <div class="blog_categorie">'.ucfirst($affichage_blog_menu_d->blog_categories_nom).'</div>
-                <h2 class = "titre2">'.parent::bbcode($titre_page).'</h2><div class="texte">'.parent::bbcode($message_page).'</div></section>';
+            if (empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id])) {
+                $this->returnDatas .= '<section class = "blog_section">' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])) . ' : ' . $date_creation . '<br>
+                ' . $updateDateOk . '
+                ' . parent::bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])) . ' :';
+                $this->returnDatas .= ' <div class="blog_categorie">' . ucfirst($affichage_blog_menu_d->blog_categories_nom) . '</div>
+                <h2 class = "titre2">' . parent::bbcode($titre_page) . '</h2><div class="texte">' . parent::bbcode($message_page) . '</div></section>';
                 $tableau_blog[$affichage_blog_menu_d->blog_messages_id] = 1;
             }
         }

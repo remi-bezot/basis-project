@@ -5,52 +5,52 @@ body
 
 #bloc_page
 {
-min-height:600px;
-background-color:Lavender;
+    min-height:600px;
+    background-color:Lavender;
 }
 
 .affichage_message input
 {
-cursor: pointer;
-border:none;
-background : none;
+    cursor: pointer;
+    border:none;
+    background : none;
 }
 
 form.form_titre_admin
 {
-display:inline;
+    display:inline;
 }
 
 .form_titre_admin input
 {
-color:Brown;
+    color:Brown;
 }
 
 .form_titre_admin :hover
 {
-color:Plum;
-text-decoration: underline;
+    color:Plum;
+    text-decoration: underline;
 }
 
 #numeros_de_page form
 {
-display:inline-block;
+    display:inline-block;
 }
 
 #numeros_de_page input
 {
-display:inline-block;
-color:limeGreen;
+    display:inline-block;
+    color:limeGreen;
 }
 
 #numeros_de_page :hover
 {
-display:inline-block;
-color:FireBrick;
-text-decoration: underline;
+    display:inline-block;
+    color:FireBrick;
+    text-decoration: underline;
 }
 
 .bloc_liens
 {
-/*display:inline;*/
+    /*display:inline;*/
 }

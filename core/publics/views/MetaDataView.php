@@ -4,90 +4,25 @@ declare(strict_types=1);
 
 namespace Core\publics\views;
 
-use \Core\publics\src\model\interfaces\MetaDataInterface;
-use \Core\publics\src\model\classes\MetaData;
-
-class MetaDataView
+class MetaDataView implements interfaces\MetaDataViewInterface
 {
-    private $MetaDataInterface;
-    private string $urlTitle;
-    private $queryParams;
-    private $url;
-
-    public function __construct()
+    public function htmlLang($countryLanguageAbbreviated)
     {
-        
+        return '<html lang="' . $countryLanguageAbbreviated . '">';
     }
 
-    public function setTitleUrl($urlTitle)
+    public function metaTitle($metaTitle)
     {
-        $this->urlTitle = $urlTitle;
+        return '<title>' . $metaTitle . '</title>';
     }
 
-    public function setQueryParams($queryParams)
+    public function metaDescription($metaDescription)
     {
-        $this->queryParams = $queryParams;
+        return '<meta name="description" content="' . $metaDescription . '">';
     }
 
-    public function setUrl($url)
+    public function metaBots()
     {
-        $this->url = $url;
-    }
-
-    private function metaDataInterface(MetaDataInterface $MetaDataInterface)
-    {
-        $this->MetaDataInterface = $MetaDataInterface;
-        return $this->MetaDataInterface;
-    }
-
-    private function metaDataAssignment()
-    {
-        return self::metaDataInterface(new MetaData);
-    }
-
-    public function metaData()
-    {
-        $metaDataAssignment = self::metaDataAssignment();
-        $metaDataAssignment->setTitleUrl($this->urlTitle);
-        $metaDataAssignment->setQueryParams($this->queryParams);
-        $metaDataAssignment->setUrl($this->url);
-        return [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = $metaDataAssignment->MetaDataDisplay();
-    }
-    
-    public function metaTitleData()
-    {
-        $metaDataAssignment = self::metaDataAssignment();
-        $metaDataAssignment->setTitleUrl($this->urlTitle);
-        $metaDataAssignment->setQueryParams($this->queryParams);
-        $metaDataAssignment->setUrl($this->url);
-        return $metaDataAssignment->metaTitle();
-    }
-    
-    public function metaTitle()
-    {
-        $metaTitle = self::metaTitleData();
-        return $metaTitle = '<title>'.$metaTitle.'</title>';
-    }
-    
-    public function metaDescriptionData()
-    {
-        $metaDataAssignment = self::metaDataAssignment();
-        $metaDataAssignment->setTitleUrl($this->urlTitle);
-        $metaDataAssignment->setQueryParams($this->queryParams);
-        $metaDataAssignment->setUrl($this->url);
-        return $metaDataAssignment->metaTitle();
-    }
-    
-    public function metaTitle()
-    {
-        $metaTitle = self::metaTitleData();
-        return $metaTitle = '<title>'.$metaTitle.'</title>';
-    }
-
-    public function metaDataView()
-    {
-        $metaDataView = self::metaData();
-        
-        return [$count, $metaTitle, $description, $bots, $canonical, $includes, $redirect] = $metaDataView;
+        return $metaBots = '<meta name="robots" content="noindex">';
     }
 }

@@ -12,46 +12,43 @@ nav#navDiv1 ul
 
 nav#navDiv1 ul li ul li a
 {
-text-align:center;
+    text-align:center;
 }
 
 nav#navDiv1 li a
 {
-display:block;
-text-shadow:0px 1px 0px #fff;
-font-weight:bold;
-color:black;
-border:1px solid #aaa;
+    display:block;
+    text-shadow:0px 1px 0px #fff;
+    font-weight:bold;
+    color:black;
+    border:1px solid #aaa;
 }
 
 ul#navDiv1
 {
-background:#FFA500;
+    background:#FFA500;
 }
 
 .liClassSubmenu1 a
 {
-background:#D3D3D3;
+    background:#D3D3D3;
 }
 
 .liClassMenu1 a
 {
-background:#5F9EA0;
+    background:#5F9EA0;
 }
 
 .liClassMenu1 li
 {
-background:#5F9EA0;
+    background:#5F9EA0;
 }
 
 .ulClassMenu1 li
 {
-display:block;
-background: #B0C4DE;
+    display:block;
+    background: #B0C4DE;
 }
-
-
-
 
 nav#navDiv4 ul
 {
@@ -65,45 +62,43 @@ nav#navDiv4 ul
 
 nav#navDiv4 ul li ul li a
 {
-text-align:center;
+    text-align:center;
 }
 
 nav#navDiv4 li a
 {
-display:block;
-text-shadow:0px 1px 0px #fff;
-font-weight:bold;
-color:black;
-border:1px solid #aaa;
+    display:block;
+    text-shadow:0px 1px 0px #fff;
+    font-weight:bold;
+    color:black;
+    border:1px solid #aaa;
 }
 
 ul#navDiv4
 {
-background:#FFA500;
+    background:#FFA500;
 }
 
 .liClassSubmenu4 a
 {
-background:#D3D3D3;
+    background:#D3D3D3;
 }
 
 .liClassMenu4 a
 {
-background:#5F9EA0;
+    background:#5F9EA0;
 }
 
 .liClassMenu4 li
 {
-background:#5F9EA0;
+    background:#5F9EA0;
 }
 
 .ulClassMenu4 li
 {
-display:block;
-background: #B0C4DE;
+    display:block;
+    background: #B0C4DE;
 }
-
-
 
 nav#menuTest ul
 {
@@ -117,42 +112,42 @@ nav#menuTest ul
 
 nav#menuTest ul li ul li a
 {
-text-align:center;
+    text-align:center;
 }
 
 nav#menuTest li a
 {
-display:block;
-text-shadow:0px 1px 0px #fff;
-font-weight:bold;
-color:#555;
-border:1px solid #aaa;
+    display:block;
+    text-shadow:0px 1px 0px #fff;
+    font-weight:bold;
+    color:#555;
+    border:1px solid #aaa;
 }
 
 ul#menuTest
 {
-background:#FFA500;
+    background:#FFA500;
 }
 
 .toggleSubMenu a
 {
-background:#D3D3D3;
+    background:#D3D3D3;
 }
 
 .toggleSubMenu5 a
 {
-background:#dedede;
+    background:#dedede;
 }
 
 .toggleSubMenu5 li
 {
-background:#B0C4DE;
+    background:#B0C4DE;
 }
 
 .subMenu li
 {
-display:block;
-background: #B0C4DE;
+    display:block;
+    background: #B0C4DE;
 }
 
 #menu_footer {
@@ -160,6 +155,6 @@ background: #B0C4DE;
     display: inline-block;
 }
 
-    #menu_footer ul {
-        display: inline-block;
-    }
+#menu_footer ul {
+    display: inline-block;
+}

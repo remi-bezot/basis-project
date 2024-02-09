@@ -1,15 +1,16 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\blog\privates\views ;
 
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+declare(strict_types=1);
+
+namespace Plugins\blog\privates\views;
+
+use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait;
 
 class CommentsManagementView
 {
     use CountryLanguageTrait;
 
     private $CommentsManagement;
-    
     protected $traductionStatiqueBlog;
     protected $category;
     protected $currentPage;
@@ -20,27 +21,27 @@ class CommentsManagementView
 
     public function setCurrentPage($currentPage)
     {
-        $this->currentPage=$currentPage;
+        $this->currentPage = $currentPage;
     }
 
     public function setTraductionStatiqueBlog($traductionStatiqueBlog)
     {
         $this->traductionStatiqueBlog = $traductionStatiqueBlog;
     }
-    
+
     public function setCommentStatus($commentStatus)
     {
         $this->commentStatus = $commentStatus;
     }
-    
+
     public function setCommentId($commentId)
     {
-        $this->commentId=$commentId;
+        $this->commentId = $commentId;
     }
 
     private function commentsManagement(\Plugins\blog\privates\src\model\interfaces\CommentsManagementInterface $CommentsManagement)
     {
-        $this->CommentsManagement=$CommentsManagement;
+        $this->CommentsManagement = $CommentsManagement;
         return $this->CommentsManagement;
     }
 
@@ -48,40 +49,37 @@ class CommentsManagementView
     {
         return self::commentsManagement(new \Plugins\blog\privates\src\model\classes\CommentsManagement);
     }
-    
+
     private function commentsManagementDatas()
     {
-        $commentsManagementAllocation=self::commentsManagementAllocation();
+        $commentsManagementAllocation = self::commentsManagementAllocation();
         $commentsManagementAllocation->setCurrentPage($this->currentPage);
         $commentsManagementAllocation->setCommentStatus($this->commentStatus);
         return $commentsManagementAllocation->commentsManagementDatas();
     }
-    
+
     public function showCommentsManagement()
     {
-        $commentsManagementDatas=self::commentsManagementDatas();
+        $commentsManagementDatas = self::commentsManagementDatas();
 
-            return $commentsManagementDatas;
+        return $commentsManagementDatas;
     }
-    
+
     private function commentsManagementUpdate()
     {
-        $commentsManagementAllocation=self::commentsManagementAllocation();
+        $commentsManagementAllocation = self::commentsManagementAllocation();
         $commentsManagementAllocation->setCommentId($this->commentId);
         $commentsManagementAllocation->setCommentStatus($this->commentStatus);
         return $commentsManagementAllocation->commentsManagementUpdate();
     }
-    
+
     public function showCommentsManagementUpdate()
     {
-        $count=self::commentsManagementUpdate();
-        if($count>=1)
-        {
-            $return="Mise à jour effectuée avec succès";
-        }
-        else
-        {
-            $return="Echec de la mise à jour";
+        $count = self::commentsManagementUpdate();
+        if ($count >= 1) {
+            $return = "Mise à jour effectuée avec succès";
+        } else {
+            $return = "Echec de la mise à jour";
         }
         return $return;
     }

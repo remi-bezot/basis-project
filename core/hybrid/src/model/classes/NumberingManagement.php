@@ -8,11 +8,6 @@ use Core\hybrid\src\model\interfaces\NumberingManagementInterface;
 
 class NumberingManagement implements NumberingManagementInterface
 {
-    public function __construct()
-    {
-        
-    }
-
     public function setCurrentPage($currentPage)
     {
         $this->currentPage = $currentPage;

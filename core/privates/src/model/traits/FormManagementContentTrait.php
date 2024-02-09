@@ -9,7 +9,7 @@ trait FormManagementContentTrait
 
     protected function formMetaDatasFiles($formFiles)
     {
-        $return = '<p><label for="files">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br/>
+        $return = '<p><label for="files">Fichier spécifique à inclure (Maximum 200 caractères) : </label><br>
                   <textarea id="files" name="files" rows="1" cols="30" maxlength="200">' . $formFiles . '</textarea></p>';
         return $return;
     }
@@ -20,21 +20,21 @@ trait FormManagementContentTrait
         if ($structuralDatasHome == 1) {
             $readonly = 'readonly';
         }
-        $return = '<p><label for="url">Url (Maximum 250 caractères) * (sauf accueil) : </label><br/>
+        $return = '<p><label for="url">Url (Maximum 250 caractères) * (sauf accueil) : </label><br>
                     <textarea id="url" name="url" rows="4" cols="50" maxlength="250" ' . $readonly . '>' . $formUrl . '</textarea></p>';
         return $return;
     }
 
     protected function formMetaDatasMetaTitle($formMetaTitle)
     {
-        $return = '<p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères, maximum 80 caractères) : </label><br/>
+        $return = '<p><label for="metaTitle">Méta titre * (recommandation maximum 70 caractères, maximum 80 caractères) : </label><br>
                 <textarea id="metaTitle" name="metaTitle" rows="1" cols="50" maxlength="70" required>' . $formMetaTitle . '</textarea></p>';
         return $return;
     }
 
     protected function formMetaDatasMetaDescription($formMetaDescription)
     {
-        $return = '<p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractèresn maximum 300 caractères) : </label><br/>
+        $return = '<p><label for="metaDescription">Meta description * (recommandation entre 70 et 155 caractèresn maximum 300 caractères) : </label><br>
                 <textarea id="metaDescription" name="metaDescription" rows="4" cols="50" maxlength="300" required>' . $formMetaDescription . '</textarea></p>';
         return $return;
     }

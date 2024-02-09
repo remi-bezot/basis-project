@@ -5,14 +5,14 @@ header('content-type: text/html; charset=utf-8');
 include '../../includes_generales.php';
 $db = PDO2::getInstance();
 
-$tableau = filetotab("../../fichier.txt");
+$array = filetotab("../../fichier.txt");
 
 $etat = 1;
 
-$retour = '<label for="type_element">' . $tableau[$_POST['url_c']][36] . ' : </label>
+$retour = '<label for="type_element">' . $array[$_POST['url_c']][36] . ' : </label>
 
 <select id="type_element">
-    <option value="">--' . $tableau[$_POST['url_c']][37] . '--</option>';
+    <option value="">--' . $array[$_POST['url_c']][37] . '--</option>';
 
 $requete = $db->prepare('SELECT * FROM blog_categories
 LEFT JOIN pages_type_traduction ON pages_type_traduction_type_id = pages_type_id

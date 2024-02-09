@@ -23,7 +23,7 @@ class Plugins implements PluginsInterface
         return self::pluginsManagerInterface(new PluginsManager);
     }
 
-    public function pluginsIdNb()
+    public function pluginsIdNumber()
     {
         [$nb_total_plugins, $pluginId] = self::pluginsManagerAssignment()->checkPluginsManager();
         return[$nb_total_plugins, $pluginId];
@@ -31,7 +31,7 @@ class Plugins implements PluginsInterface
 
     public function pluginsId()
     {
-        [$nb_total_plugins, $pluginId] = self::pluginsIdNb();
+        [$nb_total_plugins, $pluginId] = self::pluginsIdNumber();
         unset($nb_total_plugins);
         if (!is_string($pluginId)) {
             $pluginId = strval($pluginId);
@@ -39,11 +39,10 @@ class Plugins implements PluginsInterface
         return $pluginId;
     }
 
-    public function pluginsNb()
+    public function pluginsNumber()
     {
-        [$nb_total_plugins, $pluginId] = self::pluginsIdNb();
+        [$nb_total_plugins, $pluginId] = self::pluginsIdNumber();
         unset($pluginId);
         return $nb_total_plugins;
     }
-
 }

@@ -2,7 +2,7 @@
 
 namespace Core\hybrid\src\model\interfaces;
 
-interface MetaDataMixteInterface
+interface MetaDataInterface
 {
     
 }

@@ -4,35 +4,34 @@ declare(strict_types=1);
 
 namespace Plugins\website\publics\views;
 
-use \Plugins\website\hybrid\views\PagesViews;
 use \Plugins\website\publics\src\model\interfaces\PagesInterface;
-use \Plugins\website\publics\src\model\classes\PagesPublic;
+use \Plugins\website\publics\src\model\classes\Pages;
 
-class PagesViewsPublic extends PagesViews
+class PagesView
 {
-    private $pagesPublic;
+    private $PagesInterface;
 
-    public function PagesPublicInterface(PagesInterface $pagesPublic)
+    public function PagesInterface(PagesInterface $PagesInterface)
     {
-        $this->pagesPublic = $pagesPublic;
-        return $this->pagesPublic;
+        $this->PagesInterface = $PagesInterface;
+        return $this->PagesInterface;
     }
 
-    public function PagesPublic()
+    public function PagesAssignment()
     {
-        return self::PagesPublicInterface(new PagesPublic);
+        return self::PagesInterface(new Pages);
     }
 
     public function showHomePagesPages()
     {
-        $blog = self::PagesPublic();
+        $blog = self::PagesAssignment();
         //$blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->showHomePagesBlog();
     }
 
     public function pages()
     {
-        $blog = self::PagesPublic();
+        $blog = self::PagesAssignment();
         //$blog->setTraductionStatiqueBlog($this->traductionStatiqueBlog);
         return $blog->pages();
     }

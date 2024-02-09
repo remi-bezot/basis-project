@@ -10,9 +10,9 @@ $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/al
 
 //$postUrl = $_POST['url_c'];
 
-$LangueSelectionnee=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
-$LangueSelectionnee->setTableau($array);
+$countryLanguage=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
+$countryLanguage->setArray($array);
 //$LangueSelectionnee->setPostUrl($postUrl);
-$return=$LangueSelectionnee->countriesTranslationInterface();
+$return=$countryLanguage->countriesTranslationInterface();
 
 echo json_encode($return);

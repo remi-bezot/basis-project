@@ -1,130 +1,130 @@
 @charset "utf-8";
 @media all and (max-width: 480px)
 {
-.titre_general
-{
-font-size: 180%;
-}
+    .titre_general
+    {
+        font-size: 180%;
+    }
 
-#logo img
-{
-width:150px;
-height:auto;
-}
+    #logo img
+    {
+        width:150px;
+        height:auto;
+    }
 
-#logo a:hover
-{
-border:none;
-}
+    #logo a:hover
+    {
+        border:none;
+    }
 
-.logo1 img
-{
-width:50%;
-height:auto;
-}
+    .logo1 img
+    {
+        width:50%;
+        height:auto;
+    }
 
-#corps_page
-{
-flex-direction: column;
-margin:0;
-padding:0;
-}
+    #corps_page
+    {
+        flex-direction: column;
+        margin:0;
+        padding:0;
+    }
 
-aside
-{
-display:none;
-}
-	
-article
-{
-padding:0;
-}
-    
-aside p:last-child
-{
-text-align: center;
-}
-	
-nav#menuTest
-{
-display: block;
-text-align: right;
-background:#FFA500;
-margin:0;
-padding: 0;
-}
+    aside
+    {
+        display:none;
+    }
 
-nav#menuTest li a
-{
-padding-top:2%;
-padding-bottom:2%;
-}
+    article
+    {
+        padding:0;
+    }
 
-.texte
-{
-margin:0;
-padding:0;
-}
+    aside p:last-child
+    {
+        text-align: center;
+    }
 
-.mail
-{
-display:none;
-}
+    nav#menuTest
+    {
+        display: block;
+        text-align: right;
+        background:#FFA500;
+        margin:0;
+        padding: 0;
+    }
 
-.titre
-{
-text-align:center;
-}
+    nav#menuTest li a
+    {
+        padding-top:2%;
+        padding-bottom:2%;
+    }
 
-.titre2
-{
-text-align:center;
-}
+    .texte
+    {
+        margin:0;
+        padding:0;
+    }
 
-.n0
-{
-text-align:center;
-}
+    .mail
+    {
+        display:none;
+    }
 
-	#menu_footer {
-		text-align: center;
-	}
+    .titre
+    {
+        text-align:center;
+    }
 
-	#menu_bas_gauche ul {
-		padding: 0;
-		width: 100%;
-		display: block;
-	}
+    .titre2
+    {
+        text-align:center;
+    }
 
-	#menu_bas_droite ul {
-		padding: 0;
-		width: 100%;
-		display: block;
-	}
+    .n0
+    {
+        text-align:center;
+    }
 
-	#menu_bas_gauche li {
-		padding-top: 2%;
-		padding-bottom: 2%;
-	}
+    #menu_footer {
+        text-align: center;
+    }
 
-	#menu_bas_droite li {
-		padding-top: 2%;
-		padding-bottom: 2%;
-	}
+    #menu_bas_gauche ul {
+        padding: 0;
+        width: 100%;
+        display: block;
+    }
 
-	.titre_gauche {
-		font-size: 1.5em;
-	}
+    #menu_bas_droite ul {
+        padding: 0;
+        width: 100%;
+        display: block;
+    }
 
-	.gauche {
-		font-size: 1.2em;
-	}
+    #menu_bas_gauche li {
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
 
-	.titre_droite {
-		font-size: 1.5em;
-	}
+    #menu_bas_droite li {
+        padding-top: 2%;
+        padding-bottom: 2%;
+    }
 
-	.droite {
-		font-size: 1.2em;
-	}
+    .titre_gauche {
+        font-size: 1.5em;
+    }
+
+    .gauche {
+        font-size: 1.2em;
+    }
+
+    .titre_droite {
+        font-size: 1.5em;
+    }
+
+    .droite {
+        font-size: 1.2em;
+    }
 }

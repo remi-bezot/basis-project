@@ -1,8 +1,8 @@
 <?php
 
-if ($nb_titre == 0) {
+if ($numberTitle == 0) {
     echo'ok 0';
-} elseif ($nb_titre > 0) {
+} elseif ($numberTitle > 0) {
     echo'ok > 1';
 }
 

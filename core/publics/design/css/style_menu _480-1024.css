@@ -1,34 +1,31 @@
 @charset "utf-8";
-/*debut media*/
 @media all and (min-width: 480px) and (max-width: 1024px)
 {
     nav#navDiv1
     {
-	display: block;
-	text-align: right;
-	margin: 0;
-	padding: 0;
+        display: block;
+        text-align: right;
+        margin: 0;
+        padding: 0;
     }
 
     nav#navDiv1 li a
     {
-	padding-top: 3px;
-	padding-bottom: 3px;
+        padding-top: 3px;
+        padding-bottom: 3px;
     }
 
     nav#navDiv4
     {
-	display: block;
-	text-align: right;
-	margin: 0;
-	padding: 0;
+        display: block;
+        text-align: right;
+        margin: 0;
+        padding: 0;
     }
 
     nav#navDiv4 li a
     {
-	padding-top: 3px;
-	padding-bottom: 3px;
+        padding-top: 3px;
+        padding-bottom: 3px;
     }
-
 }
-/*fin media*/

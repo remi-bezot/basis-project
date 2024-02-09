@@ -16,10 +16,10 @@ $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/t
 
 $return = '';
 
-  $urlTitle = $_POST['titre_url'];
-  $explode_url = explode(',',$urlTitle);
-  $countryLanguageAbbreviated=$_POST['langue_pays_abrege'];
- 
+$urlTitle = $_POST['titre_url'];
+$explode_url = explode(',', $urlTitle);
+$countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
+
 //$authentificationView=new AuthentificationView;
 
 switch ($action) { //1er switch

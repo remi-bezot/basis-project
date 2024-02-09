@@ -7,17 +7,11 @@ namespace Core\publics\src\modelManager\classes;
 use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 use \Core\publics\src\modelManager\interfaces\MetaDataManagerInterface;
 
-class MetaDataManager extends \Core\hybrid\src\modelManager\classes\MetaDataManagerMixte implements MetaDataManagerInterface
+class MetaDataManager implements MetaDataManagerInterface
 {
     use DataBaseRequestsPDOTrait;
 
-    private $urlTitle;
     private static $metaDataPrepare;
-
-    public function setUrlTitle($urlTitle)
-    {
-        $this->urlTitle = $urlTitle;
-    }
 
     private function metaDisplayPrepare()
     {
@@ -35,13 +29,12 @@ class MetaDataManager extends \Core\hybrid\src\modelManager\classes\MetaDataMana
         return self::$metaDataPrepare;
     }
 
-    public function MetaDataDisplayExecute()
+    public function MetaDataDisplayExecute($urlTitle, $countryLanguageAbbreviated)
     {
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
         $metaDataPrepare = self::metaDisplayPrepare();
 
         $attributes = array(
-            'donnees_structure_url' => $this->urlTitle,
+            'donnees_structure_url' => $urlTitle,
             'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $metaDataDisplay = self::execute($metaDataPrepare, $attributes);

@@ -18,11 +18,6 @@ class UserRights implements UserRightsInterface
     private static $isAdmin;
     private $loggedUser;
 
-    public function __construct()
-    {
-        
-    }
-
     public function setLoggedUser($loggedUser)
     {
         $this->loggedUser = $loggedUser;
@@ -49,13 +44,6 @@ class UserRights implements UserRightsInterface
     {
         return self::userDatas(new UserDatas);
     }
-
-    /*
-      private function userId()
-      {
-      return self::userDatasAffectation()->userId($this->loggedUser);
-      }
-     */
 
     private function userType($loggedUser)
     {

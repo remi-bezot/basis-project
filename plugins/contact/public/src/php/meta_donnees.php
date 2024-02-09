@@ -35,7 +35,7 @@ if($count2 > 0)
 $affichage_ancienne_page_d = $affichage_ancienne_page->fetch(PDO::FETCH_ASSOC);
 
 $titre_meta = $affichage_ancienne_page_d['anciennes_url_titre_meta'];
-$description = $affichage_ancienne_page_d['anciennes_url_description_meta'];
+$metaDescription = $affichage_ancienne_page_d['anciennes_url_description_meta'];
 $titre_page = $affichage_ancienne_page_d['anciennes_url_titre_page'];
 $message_page = $affichage_ancienne_page_d['anciennes_url_message1_page'];
 $robots = '<meta name="robots" content="noindex"/>
@@ -66,7 +66,7 @@ $affichage_page->execute();
 $affichage_page_d = $affichage_page->fetch(PDO::FETCH_ASSOC);
 
 $titre_meta = $affichage_page_d['contact_menu_titre_meta'];
-$description = $affichage_page_d['contact_menu_description_meta'];
+$metaDescription = $affichage_page_d['contact_menu_description_meta'];
 $titre_page = $affichage_page_d['contact_menu_titre_page'];
 $message_page = $affichage_page_d['contact_menu_message1_page'];
 $affichage_page->closeCursor();
@@ -77,7 +77,7 @@ else
 $affichage_page_d = $affichage_page->fetch(PDO::FETCH_ASSOC);
 
 $titre_meta = $affichage_page_d['contact_menu_titre_meta'];
-$description = $affichage_page_d['contact_menu_description_meta'];
+$metaDescription = $affichage_page_d['contact_menu_description_meta'];
 $titre_page = $affichage_page_d['contact_menu_titre_page'];
 $message_page = $affichage_page_d['contact_menu_message1_page'];
 

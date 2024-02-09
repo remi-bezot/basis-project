@@ -1,4 +1,6 @@
 <?php
-use Plugins\website\publics\views\PagesViewsPublic ;
-$blogViews = new PagesViewsPublic;
-echo $affichage_blog_menu=$blogViews->showPages();
+
+use Plugins\website\publics\views\PagesView;
+
+$blogView = new PagesView;
+echo $blogView->showPages();

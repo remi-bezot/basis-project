@@ -48,8 +48,8 @@ $envoiok =(isset($_POST['envoiok']))? htmlspecialchars($_POST['envoiok']):'';
 	
 	$retour .= '
     <form action = "" id="contact" method="post" >
-    <p>** '.$traduction_statique_contact[$_POST['url_c']][14].'<br/>
-    * '.$traduction_statique_contact[$_POST['url_c']][15].'<br/>
+    <p>** '.$traduction_statique_contact[$_POST['url_c']][14].'<br>
+    * '.$traduction_statique_contact[$_POST['url_c']][15].'<br>
     *** '.$traduction_statique_contact[$_POST['url_c']][16].'</p>
     <fieldset><legend>'.$traduction_statique_contact[$_POST['url_c']][1].'</legend>
 	<p id = "prenom"><label for="prenom_lab">'.$traduction_statique_contact[$_POST['url_c']][3].' * </label><input type="text" id="prenom_lab" name="prenom" tabindex="1" maxlength="50" value = "'.$prenom.'"/> ('.$traduction_statique_contact[$_POST['url_c']][10].')</p>

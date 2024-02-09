@@ -8,7 +8,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
 {
     public int $menu_disposition;
     private int $etatStructuralDatas = 2;
-    private int $etat = 1;
+    private int $status = 1;
     private int $mise_avant = 1;
     private static $extraitArticlesAccueilManagerPrepare;
     private static $extraitArticlesBlogManagerPrepare;
@@ -91,7 +91,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
 
         $attributes = array(
             'donnees_structure_etat' => $this->etatStructuralDatas,
-            'blog_categories_etat' => $this->etat,
+            'blog_categories_etat' => $this->status,
             'pays_langues_abrege' => $countryLanguageAbbreviated,
             'blog_categories_id' => $categorie
         );
@@ -136,7 +136,7 @@ class BlogManager extends \Plugins\blog\hybrid\src\modelManager\classes\BlogMana
         $attributes = array(
             'blog_messages_url' => $this->urlTitle,
             'pays_langues_abrege' => $countryLanguageAbbreviated,
-            'blog_messages_commentaires_etat' => $this->etat
+            'blog_messages_commentaires_etat' => $this->status
         );
 
         $articlesBlogCommentairesManager = self::execute($articlesBlogCommentairesManagerPrepare, $attributes);

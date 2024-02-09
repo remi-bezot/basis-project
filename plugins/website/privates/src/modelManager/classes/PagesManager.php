@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace Plugins\website\privates\src\modelManager\classes;
 
-class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes\PagesManager implements \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface
+use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+
+class PagesManager implements \Plugins\website\privates\src\modelManager\interfaces\PagesManagerAdminInterface
 {
+    use DataBaseRequestsPDOTrait;
+
     private $structuralDatasId;
     private $pagesId;
     private $files;
@@ -34,7 +38,7 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         $this->pagesId = $pagesId;
     }
 
-    public function setFichiers($files)
+    public function setFiles($files)
     {
         $this->files = $files;
     }
@@ -100,13 +104,13 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         return self::$pagesManagerAdminPrepare;
     }
 
-    public function pagesManagerAdmin($langue_pays_abrege, $pluginId)
+    public function pagesManagerAdmin($countryLanguageAbbreviated, $pluginId)
     {
         $pagesManagerAdminPrepare = self::pagesManagerAdminPrepare();
 
         $attributes = array(
             'donnees_structure_plugin_id' => $pluginId,
-            'pays_langues_abrege' => $langue_pays_abrege
+            'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $pagesAdminManager = parent::execute($pagesManagerAdminPrepare, $attributes);
 
@@ -129,12 +133,12 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         return self::$pagesAdminManagerPrepare;
     }
 
-    public function pagesAdminManager($langue_pays_abrege)
+    public function pagesAdminManager($countryLanguageAbbreviated)
     {
         $pagesAdminManagerPrepare = self::pagesAdminManagerPrepare();
 
         $attributes = array(
-            'pays_langues_abrege' => $langue_pays_abrege
+            'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $articlesBlogCommentairesManager = parent::execute($pagesAdminManagerPrepare, $attributes);
 
@@ -325,7 +329,7 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         unset($updateOldUrl);
     }
 
-    public function pagesAjout()
+    public function addPages()
     {
         $insertStructuralDatas = parent::getDbInstance()->prepare('INSERT INTO
         donnees_structure
@@ -387,8 +391,8 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
         //supprimé
         $etat = 4;
-        $etatIndexation = 2;
-        $canonicalState = '';
+        $indexationStatus = 2;
+        $canonicalStatus = '';
 
         $updateDonneesStructure = parent::getDbInstance()->prepare('UPDATE donnees_structure
 	SET donnees_structure_etat_indexation=:etat_indexation,donnees_structure_etat=:etat,
@@ -398,8 +402,8 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         $attributes = array(
             'donnees_structure_url' => $this->metaUrl,
             'etat' => $etat,
-            'etat_indexation' => $etatIndexation,
-            'canonical' => $canonicalState
+            'etat_indexation' => $indexationStatus,
+            'canonical' => $canonicalStatus
         );
         //parent::execute($updateDonneesStructure,$attributes);
 
@@ -409,7 +413,7 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
 
     public function desactivatePages()
     {
-        $desactivation = 2;
+        $desactivate = 2;
         $statusIndexation = 3;
 
         $desactivatePages = parent::getDbInstance()->prepare('UPDATE pages,donnees_structure
@@ -419,7 +423,7 @@ class PagesManagerAdmin extends \Plugins\website\hybrid\src\modelManager\classes
         $attributes = array(
             'pages_url' => $this->metaUrl,
             'statusIndexation' => $statusIndexation,
-            'etat' => $desactivation
+            'etat' => $desactivate
         );
         //parent::execute($desactivatePages,$attributes);
 

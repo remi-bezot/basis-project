@@ -11,11 +11,6 @@ class DataBaseConnexion implements DataBaseConnexionInterface
 {
     private $pdo;
 
-    public function __construct()
-    {
-        
-    }
-
     public function getInstanceDb()
     {
         try {

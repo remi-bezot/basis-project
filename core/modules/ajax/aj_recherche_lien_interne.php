@@ -9,7 +9,7 @@ $db = PDO2::getInstance();
 
 //$term = $_POST['search'];
 
-$tableau = filetotab("../../fichier.txt");
+$array = filetotab("../../fichier.txt");
 
 /* veillez bien à vous connecter à votre base de données */
 
@@ -69,7 +69,7 @@ LIMIT ' . $debut . ',' . $nb_afficher . ''); // j'effectue ma requête SQL grâc
     while ($donnee = $requete->fetch(PDO::FETCH_ASSOC)) { // on effectue une boucle pour obtenir les données
         //  array_push($array, $donnee['nom_commune']); // et on ajoute celles-ci à notre tableau
         if ($_POST['type_element'] == 1) {
-            $retour .= '<a class="lien" href="' . $_POST['racine'] . '/' . $donnee['pays_langues_abrege'] . '/' . $donnee['pages_menu_url'] . '">' . $donnee['pages_menu_titre_page'] . '</a><br/>';
+            $retour .= '<a class="lien" href="' . $_POST['racine'] . '/' . $donnee['pays_langues_abrege'] . '/' . $donnee['pages_menu_url'] . '">' . $donnee['pages_menu_titre_page'] . '</a><br>';
         }
     }
 
@@ -255,7 +255,7 @@ ORDER BY blog_messages_creation DESC,blog_categories_id
 //categorie et sous categorie
             if (!empty($_POST['page_courante_categorie']) OR (!empty($explode_url[1])) OR (!empty($_POST['page_courante']) && !empty($extraction[3]))) {
                 if (empty($tableau_sous_categories[$affichage_blog_menu_categ_d['blog_sous_categories_id']])) {
-                    $liste_sous_categorie .= '<a href ="" class = "liste_categorie">' . $affichage_blog_menu_categ_d['blog_sous_categories_nom'] . '</a><br/>';
+                    $liste_sous_categorie .= '<a href ="" class = "liste_categorie">' . $affichage_blog_menu_categ_d['blog_sous_categories_nom'] . '</a><br>';
                 }
                 if ($vi == 0) {
                     if (empty($tableau_sous_categories[$affichage_blog_menu_categ_d['blog_sous_categories_id']])) {
@@ -272,7 +272,7 @@ ORDER BY blog_messages_creation DESC,blog_categories_id
             } elseif ($script1 == 1) {
 
                 if (empty($tableau_sous_categories[$affichage_blog_menu_categ_d['blog_categories_id']])) {
-//$liste_sous_categorie .= '<a href ="" class = "liste_categorie">'.$affichage_blog_menu_categ_d['blog_sous_categories_nom'].'</a><br/>';
+//$liste_sous_categorie .= '<a href ="" class = "liste_categorie">'.$affichage_blog_menu_categ_d['blog_sous_categories_nom'].'</a><br>';
                 }
                 if ($vi == 0) {
                     $variableok .= '' . $affichage_blog_menu_categ_d['blog_categories_messages_mess'] . '';
@@ -324,7 +324,7 @@ ORDER BY blog_messages_creation DESC,blog_categories_id
         $boucle2++;
 
         if (empty($tabl[$affichage_blog_menu_d_2['blog_messages_id']]) OR ($nb_total_mess == $boucle2)) {
-//$retour.= ''.$entree.' '.$boucle.' '.$boucle2.'<br/>';
+//$retour.= ''.$entree.' '.$boucle.' '.$boucle2.'<br>';
             if ($entree == $nb_afficher && ($nb_total_mess != $boucle)) {
                 $moinsun = $entree2 - 1;
                 $plusun = $entree2 + 1;
@@ -432,13 +432,13 @@ ORDER BY blog_messages_creation DESC,blog_categories_id ' . $limitation . '
 
             if (!empty($affichage_blog_menu_d['blog_messages_mise_jour'])) {
                 $date_mj = new Datetime($affichage_blog_menu_d['blog_messages_mise_jour']);
-                $date_mj_ok = '' . code($tableau[$langue_pays][33]) . ' : ' . $date_mj->format('d-m-Y') . '<br/>';
+                $date_mj_ok = '' . code($array[$langue_pays][33]) . ' : ' . $date_mj->format('d-m-Y') . '<br>';
             }
 //if($nb_val == 1)
 //{
-            $retour .= '<section class = "blog_section">' . code($tableau[$langue_pays][31]) . ' : ' . $date_creation->format('d-m-Y') . '<br/>
+            $retour .= '<section class = "blog_section">' . code($array[$langue_pays][31]) . ' : ' . $date_creation->format('d-m-Y') . '<br>
 ' . $date_mj_ok . '
-' . code(ucfirst($tableau[$langue_pays][32])) . ' :';
+' . code(ucfirst($array[$langue_pays][32])) . ' :';
 //}
             $tableau_mess[$affichage_blog_menu_d['blog_messages_id']] = $affichage_blog_menu_d['blog_messages_id'];
         }

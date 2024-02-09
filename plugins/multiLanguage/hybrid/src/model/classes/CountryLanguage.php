@@ -7,23 +7,23 @@ namespace Plugins\multiLanguage\hybrid\src\model\classes;
 use \Core\hybrid\src\model\interfaces\ManagementUrlLanguageInterface;
 use \Core\hybrid\src\model\classes\ManagementUrlLanguage;
 
-//use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-
 class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfaces\CountryLanguageInterface
 {
     private $UrlManagementLanguage;
     private $CountryLanguageManager;
     private static $countryLanguageIdDatas;
     private static $langageCountryAbbreviatedDatas;
-    private static $langageCountryCountDatas;
+    private static $countryLanguageCountDatas;
+    private static $countryLanguageId;
+    private static $countryLanguageAbbreviated;
+    private static $countryLanguageCount;
     protected $array;
     protected $postLanguageCountry;
     protected $post;
     protected $group;
-    private $countryLanguageAbbreviated;
     private $arrays;
 
-    public function setTableau($array)
+    public function setArray($array)
     {
         if (!is_array($array)) {
             $array = array();
@@ -44,11 +44,6 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
     public function setGroup($group)
     {
         $this->group = $group;
-    }
-
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
-    {
-        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     private function managementUrlLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
@@ -120,54 +115,63 @@ class CountryLanguage implements \Plugins\multiLanguage\hybrid\src\model\interfa
 
     private function countryLanguage()
     {
-        if ((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$langageCountryCountDatas))) {
+        if ((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$countryLanguageCountDatas))) {
             if (!empty(self::countryLanguagePart())) {
                 $datas = self::languageSelectedUser();
                 if ($datas->count == 1) {
                     self::$countryLanguageIdDatas = $datas->pays_langues_id;
                     self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                    self::$langageCountryCountDatas = $datas->count;
+                    self::$countryLanguageCountDatas = $datas->count;
                     unset($datas);
                 } else {
                     $datas = self::languageSelectedDefault();
                     self::$countryLanguageIdDatas = $datas->pays_langues_id;
                     self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                    self::$langageCountryCountDatas = $datas->count;
+                    self::$countryLanguageCountDatas = $datas->count;
                     unset($datas);
                 }
             } else {
                 $datas = self::languageSelectedDefault();
                 self::$countryLanguageIdDatas = $datas->pays_langues_id;
                 self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                self::$langageCountryCountDatas = $datas->count;
+                self::$countryLanguageCountDatas = $datas->count;
                 unset($datas);
             }
         }
-        return[self::$countryLanguageIdDatas, self::$langageCountryAbbreviatedDatas, self::$langageCountryCountDatas];
+        return[self::$countryLanguageIdDatas, self::$langageCountryAbbreviatedDatas, self::$countryLanguageCountDatas];
     }
 
     public function countryLanguageId()
     {
-        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
-        unset($countryLanguageAbbreviatedDatas);
-        unset($countryLanguageCountDatas);
-        return $countryLanguageIdDatas;
+        if (empty(self::$countryLanguageId)) {
+            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
+            self::$countryLanguageId = $countryLanguageIdDatas;
+            unset($countryLanguageAbbreviatedDatas);
+            unset($countryLanguageCountDatas);
+        }
+        return self::$countryLanguageId;
     }
 
     public function countryLanguageAbbreviated()
     {
-        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
-        unset($countryLanguageIdDatas);
-        unset($countryLanguageCountDatas);
-        return $countryLanguageAbbreviatedDatas;
+        if (empty(self::$countryLanguageAbbreviated)) {
+            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
+            self::$countryLanguageAbbreviated = $countryLanguageAbbreviatedDatas;
+            unset($countryLanguageIdDatas);
+            unset($countryLanguageCountDatas);
+        }
+        return self::$countryLanguageAbbreviated;
     }
 
     public function countryLanguageCount()
     {
-        [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
-        unset($countryLanguageIdDatas);
-        unset($countryLanguageAbbreviatedDatas);
-        return $countryLanguageCountDatas;
+        if (empty(self::$countryLanguageCount)) {
+            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = self::countryLanguage();
+            self::$countryLanguageCount = $countryLanguageCountDatas;
+            unset($countryLanguageIdDatas);
+            unset($countryLanguageAbbreviatedDatas);
+        }
+        return self::$countryLanguageCount;
     }
 
     protected function constructArray($wordArray)

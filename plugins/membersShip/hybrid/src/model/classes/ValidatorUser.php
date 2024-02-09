@@ -20,6 +20,7 @@ class ValidatorUser implements ValidatorUserInterface
     private $password;
     private $passwordConfirm;
     private $nickname;
+    private $countryLanguageAbbreviated;
     private static $errorsEmail;
     private static $showErrorsEmail;
     private static $errorsPseudo;
@@ -88,9 +89,9 @@ class ValidatorUser implements ValidatorUserInterface
         $this->key = $key;
     }
 
-    public function setCountryLanguageAbbreviated($countryLangage)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->countryLangage = $countryLangage;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     //fin setters
@@ -163,7 +164,7 @@ class ValidatorUser implements ValidatorUserInterface
             }
             if (empty($email)) {
                 $errorsEmail++;
-                $showErrorsEmail = 'E-mail vide<br/>';
+                $showErrorsEmail = 'E-mail vide<br>';
             }
             self::$errorsEmail = $errorsEmail;
             self::$showErrorsEmail = $showErrorsEmail;
@@ -199,10 +200,10 @@ class ValidatorUser implements ValidatorUserInterface
             }
             if (empty($nickname)) {
                 $errorsPseudo++;
-                $showErrorsPseudo = 'Pseudo Vide<br/>';
+                $showErrorsPseudo = 'Pseudo Vide<br>';
             } elseif (self::pseudoCount() > 0) {
                 $errorsPseudo++;
-                $showErrorsPseudo .= 'Pseudo déjà utilisé<br/>';
+                $showErrorsPseudo .= 'Pseudo déjà utilisé<br>';
             }
             self::$errorsPseudo = $errorsPseudo;
             self::$showErrorsPseudo = $showErrorsPseudo;
@@ -237,7 +238,7 @@ class ValidatorUser implements ValidatorUserInterface
             }
             if (empty($firstName)) {
                 $errorsFirstName++;
-                $showErrorsFirstName = 'Prénom Vide<br/>';
+                $showErrorsFirstName = 'Prénom Vide<br>';
             }
 
             self::$errorsFirstName = $errorsFirstName;
@@ -274,7 +275,7 @@ class ValidatorUser implements ValidatorUserInterface
 
             if (empty($lastName)) {
                 $errorsLastName++;
-                $showErrorsLastName = 'Nom Vide<br/>';
+                $showErrorsLastName = 'Nom Vide<br>';
             }
 
             self::$errorsLastName = $errorsLastName;
@@ -319,14 +320,14 @@ class ValidatorUser implements ValidatorUserInterface
 
             if (empty($password)) {
                 $errorsPassword++;
-                $showErrorsPassword = 'Mot de passe Vide<br/>';
+                $showErrorsPassword = 'Mot de passe Vide<br>';
             } elseif (empty($passwordConfirm)) {
                 $errorsPassword++;
-                $showErrorsPassword = 'Confirmation du mot de passe Vide<br/>';
+                $showErrorsPassword = 'Confirmation du mot de passe Vide<br>';
             } else {
                 if ($password != $passwordConfirm) {
                     $errorsPassword++;
-                    $showErrorsPassword = 'Les deux mots de passe ne correspondent pas<br/>';
+                    $showErrorsPassword = 'Les deux mots de passe ne correspondent pas<br>';
                 }
             }
 
@@ -380,7 +381,7 @@ class ValidatorUser implements ValidatorUserInterface
 
             if ($adresse1 != $adresse2 OR !empty($adresse3)) {
                 $errorsSecurity++;
-                $showErrorsSecurity = 'Erreur de sécurité<br/>';
+                $showErrorsSecurity = 'Erreur de sécurité<br>';
             }
 
             self::$errorsSecurity = $errorsSecurity;
@@ -475,20 +476,20 @@ class ValidatorUser implements ValidatorUserInterface
 
             if (empty($nickname)) {
                 $errorsValidationEmail++;
-                $showErrorsValidationEmail = 'Pseudo vide<br/>';
+                $showErrorsValidationEmail = 'Pseudo vide<br>';
             } elseif (empty($key)) {
                 $errorsValidationEmail++;
-                $showErrorsValidationEmail = 'Pas de clé de confirmation<br/>';
+                $showErrorsValidationEmail = 'Pas de clé de confirmation<br>';
             } else {
                 $confirmEmail = self::confirmEmailExecute();
 
                 foreach ($confirmEmail as $datas) {
                     if ($datas->members_state_email == 2) {
                         $errorsValidationEmail++;
-                        $showErrorsValidationEmail = 'L\'adresse email a déjà été confirmée<br/>';
+                        $showErrorsValidationEmail = 'L\'adresse email a déjà été confirmée<br>';
                     } elseif (($datas->count == 0) OR ($datas->members_username != $nickname && $datas->members_confirm_key != $key)) {
                         $errorsValidationEmail++;
-                        $showErrorsValidationEmail = 'Aucune correspondance<br/>';
+                        $showErrorsValidationEmail = 'Aucune correspondance<br>';
                     }
                 }
             }
@@ -526,7 +527,6 @@ class ValidatorUser implements ValidatorUserInterface
 
     private function checkPseudoLogin($nickname, $password)
     {
-
         if (empty(self::$errorsPseudoLogin) && empty(self::$showErrorsPseudoLogin)) {
             $showErrorsPseudoLogin = '';
             $errorsPseudoLogin = 0;
@@ -549,15 +549,15 @@ class ValidatorUser implements ValidatorUserInterface
 
             if (empty($nickname)) {
                 $errorsPseudoLogin++;
-                $showErrorsPseudoLogin = 'Pseudo Vide<br/>';
+                $showErrorsPseudoLogin = 'Pseudo Vide<br>';
             } elseif (empty($password)) {
                 $errorsPseudoLogin++;
-                $showErrorsPseudoLogin = 'Mot de passe Vide<br/>';
+                $showErrorsPseudoLogin = 'Mot de passe Vide<br>';
             } else {
                 foreach (self::checkLoginExecute() as $datas) {
                     if (($datas->count == 0) OR (password_verify($password, $datas->members_pass) == false)) {
                         $errorsPseudoLogin++;
-                        $showErrorsPseudoLogin = 'Aucune correspondance<br/>';
+                        $showErrorsPseudoLogin = 'Aucune correspondance<br>';
                     }
                 }
             }

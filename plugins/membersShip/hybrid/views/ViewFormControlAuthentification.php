@@ -10,7 +10,7 @@ use \Plugins\membersShip\hybrid\src\model\Authentification;
 class ViewFormControlAuthentification
 {
     private $authentification;
-    private $langue_pays_abrege;
+    private $countryLanguageAbbreviated;
     private $group;
     private $firstName;
     private $lastName;
@@ -20,12 +20,13 @@ class ViewFormControlAuthentification
     private $adress1;
     private $adress2;
     private $adress3;
+    private $root;
 
     //debut setters
 
-    public function setCountryLanguageAbbreviated($langue_pays_abrege)
+    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->langue_pays_abrege = $langue_pays_abrege;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
     public function setPluginId($pluginId)
@@ -48,9 +49,9 @@ class ViewFormControlAuthentification
         $this->post = $post;
     }
 
-    public function setRacine($racine)
+    public function setRacine($root)
     {
-        $this->racine = $racine;
+        $this->root = $root;
     }
 
     public function setGroup($group)

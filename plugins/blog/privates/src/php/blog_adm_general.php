@@ -241,8 +241,8 @@ switch($action)
             if($blogAdminFormControl->noErrorsValidationNew()===true)
             {
                 $blogManagerAdminAjout=new BlogManagerAdmin;
-                $blogManagerAdminAjout->setFichiers($_POST['files']);
-                $blogManagerAdminAjout->setMetaUrl($_POST['url']);
+                $blogManagerAdminAjout->setFiles($_POST['files']);
+                $blogManagerAdminAjout->setCurrentUrl($_POST['url']);
                 $blogManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
                 $blogManagerAdminAjout->setMetaDescription($_POST['metaDescription']);
                 $blogManagerAdminAjout->setPageTitle($_POST['pageTitle']);

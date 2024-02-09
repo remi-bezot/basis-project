@@ -10,18 +10,6 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\model\classes\Filter;
-
-$filter = new Filter;
-
-use \Core\hybrid\src\modelManager\classes\DataBaseConnexion;
-
-$dataBaseConnexion = new DataBaseConnexion;
-
-use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO;
-
-$dataBaseRequestsPdo = new DataBaseRequestsPDO($dataBaseConnexion);
-
 use \Core\hybrid\src\model\classes\ManagementUrl;
 
 $urlManagement = new ManagementUrl;
@@ -40,10 +28,6 @@ use \Core\publics\src\model\classes\FormatingText;
 
 $textFormatting = new FormatingText;
 
-use \Core\hybrid\src\model\classes\ManagementBbCode;
-
-$bbcodeManagement = new ManagementBbCode;
-
 use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
 
 $languageSelected = new CountryLanguage;
@@ -54,11 +38,6 @@ use \Core\hybrid\src\model\classes\UserRights;
 
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
-
-use \Core\publics\views\MenuView;
-
-$menuView = new MenuView;
-$menuView->setLoggedUser($loggedUser);
 
 use \Core\publics\src\model\classes\PluginsIncludeFiles;
 use \Core\hybrid\src\model\classes\Arrays;
@@ -98,20 +77,27 @@ use Core\hybrid\src\model\classes\Plugins;
 
 $plugins = new Plugins;
 $pluginId = $plugins->pluginsId();
-$menuView->setMenuDisposition(5);
-$menuView->setPluginId($pluginId);
-echo $menuView->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
+
+use Core\publics\controller\MenuController;
+
+$menu = new MenuController();
+$menu->setLoggedUser($loggedUser);
+$menu->setMenuDisposition(5);
+$menu->setPluginId($pluginId);
+//echo $menu->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
+echo $menu->menuShow();
+unset($menu);
 if (empty($valeur_index)) {
     if ($titleUrlManagement->nbTitle() == 0) {
-        $includeFilesSystemPlugins = new PluginsIncludeFiles;
-        $includeFilesSystemPlugins->setSitePart(1);
-        $includeFilesSystemPlugins->setStructuralDivision(9);
-        $includeFilesSystemPlugins->setTypesExtension(3);
-        $includeFilesSystemPlugins->setUrl($urlTitle);
+        $pluginsIncludeFiles = new PluginsIncludeFiles;
+        $pluginsIncludeFiles->setSitePart(1);
+        $pluginsIncludeFiles->setStructuralDivision(9);
+        $pluginsIncludeFiles->setTypesExtension(3);
+        $pluginsIncludeFiles->setUrl($urlTitle);
         if (!empty($_POST['plugin_id'])) {
-            $includeFilesSystemPlugins->setPluginId($pluginPostId);
+            $pluginsIncludeFiles->setPluginId($pluginPostId);
         }
-        [$finalValue, $typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
+        [$finalValue, $typeExtension] = $pluginsIncludeFiles->elementsPlugin();
 
         if (!empty($finalValue)) {
             foreach ($finalValue as $key => $value) {
@@ -131,15 +117,15 @@ if (empty($valeur_index)) {
             include'' . ($includes) . '';
         }
     } else {
-        $includeFilesSystemPlugins = new PluginsIncludeFiles;
-        $includeFilesSystemPlugins->setSitePart(1);
-        $includeFilesSystemPlugins->setStructuralDivision(4);
-        $includeFilesSystemPlugins->setTypesExtension(3);
-        $includeFilesSystemPlugins->setUrl($urlTitle);
+        $pluginsIncludeFiles = new PluginsIncludeFiles;
+        $pluginsIncludeFiles->setSitePart(1);
+        $pluginsIncludeFiles->setStructuralDivision(4);
+        $pluginsIncludeFiles->setTypesExtension(3);
+        $pluginsIncludeFiles->setUrl($urlTitle);
         if (!empty($_POST['plugin_id'])) {
-            $includeFilesSystemPlugins->setPluginId($pluginPostId);
+            $pluginsIncludeFiles->setPluginId($pluginPostId);
         }
-        [$finalValue, $typeExtension] = $includeFilesSystemPlugins->elementsPlugin();
+        [$finalValue, $typeExtension] = $pluginsIncludeFiles->elementsPlugin();
         if (!empty($finalValue)) {
             foreach ($finalValue as $key => $value) {
                 if ($typeExtension[$key] == 3) {

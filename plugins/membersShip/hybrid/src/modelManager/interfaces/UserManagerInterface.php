@@ -1,6 +1,8 @@
 <?php
-namespace Plugins\membersShip\hybrid\src\modelManager\interfaces ;
+
+namespace Plugins\membersShip\hybrid\src\modelManager\interfaces;
 
 interface UserManagerInterface
-{   
+{
+    
 }

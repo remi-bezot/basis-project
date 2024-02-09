@@ -16,14 +16,9 @@ $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/t
 
 $return = '';
 
-//$titre_url = $_POST['titre_url'];
-//$explode_url = explode(',',$titre_url);
-
 $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
 $key = $_POST['key'];
 $nickname = $_POST['nickname'];
-
-//$authentificationView=new AuthentificationView;
 
 switch ($action) { //1er switch
     case "mailConfirm":

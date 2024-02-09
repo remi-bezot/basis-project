@@ -1,19 +1,19 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Plugins\blog\privates\src\model\classes ;
+namespace Plugins\blog\privates\src\model\classes;
 
-use \Core\privates\src\model\traits\FormManagementContentTrait ;
-use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
-
+use \Core\privates\src\model\traits\FormManagementContentTrait;
+use \Core\hybrid\src\model\traits\NumberingManagementTrait;
 
 class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\CommentsManagementInterface
 {
-    use FormManagementContentTrait,NumberingManagementTrait;
+    use FormManagementContentTrait;
+    use NumberingManagementTrait;
 
     private $CommentsManager;
     private $FormatageTextes;
-
     private $blogId;
     private $donneesStructureId;
     private $pluginId;
@@ -26,79 +26,74 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
     private $currentPage;
     private $commentStatus;
     private $commentId;
-    
-    private $numberShow=2;
+    private $numberShow = 2;
 
     //debut setters
     public function setBlogId($blogId)
     {
-        $this->blogId=$blogId;
+        $this->blogId = $blogId;
     }
 
     public function setDonneesStructureId($donneesStructureId)
     {
-        $this->donneesStructureId=$donneesStructureId;
+        $this->donneesStructureId = $donneesStructureId;
     }
 
     public function setPluginId($pluginId)
     {
-        $this->pluginId=$pluginId;
+        $this->pluginId = $pluginId;
     }
 
     public function setAction($action)
     {
-        $this->action=$action;
+        $this->action = $action;
     }
 
     public function setSousAction($sousAction)
     {
-        $this->sousAction=$sousAction;
+        $this->sousAction = $sousAction;
     }
 
     public function setPost($post)
     {
-        $this->post=$post;
+        $this->post = $post;
     }
-    
+
     public function setGroup($group)
     {
-        $this->group=$group;
+        $this->group = $group;
     }
-    
+
     public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
+        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
-    
-    public function setRacine($root)
+
+    public function setRoot($root)
     {
-        $this->root=$root;
+        $this->root = $root;
     }
-    
+
     public function setCurrentPage($currentPage)
     {
-        $this->currentPage=$currentPage;
+        $this->currentPage = $currentPage;
     }
-    
+
     public function setCommentStatus($commentStatus)
     {
-        $this->commentStatus=$commentStatus;
+        $this->commentStatus = $commentStatus;
     }
-    
+
     public function setCommentId($commentId)
     {
-        $this->commentId=$commentId;
+        $this->commentId = $commentId;
     }
-    //fin setters
 
-    public function getLanguePaysAbrege()
-    {
-        return $this->countryLanguageAbbreviated;
-    }
+    //fin setters
 
     public function commentsManager(\Plugins\blog\privates\src\modelManager\interfaces\CommentsManagerInterface $CommentsManager)
     {
-        $this->CommentsManager=$CommentsManager;
+        $this->CommentsManager = $CommentsManager;
         return $this->CommentsManager;
     }
 
@@ -109,15 +104,15 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
 
     public function commentsManagementManager()
     {
-        $commentsManagerAllocation=self::commentsManagerAllocation();
+        $commentsManagerAllocation = self::commentsManagerAllocation();
         $commentsManagerAllocation->setCurrentPage($this->currentPage);
         $commentsManagerAllocation->setCommentStatus($this->commentStatus);
         return $commentsManagerAllocation->commentsManagementManager($this->numberShow);
     }
-    
+
     public function commentsManagementManagerUpdate()
     {
-        $commentsManagementManagerUpdate=self::commentsManagerAllocation();
+        $commentsManagementManagerUpdate = self::commentsManagerAllocation();
         $commentsManagementManagerUpdate->setCommentId($this->commentId);
         $commentsManagementManagerUpdate->setCommentStatus($this->commentStatus);
         return $commentsManagementManagerUpdate->commentsManagementManagerUpdate();
@@ -125,93 +120,89 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
 
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
     {
-        $this->FormatageTextes=$FormatageTextes;
+        $this->FormatageTextes = $FormatageTextes;
         return $this->FormatageTextes;
     }
-    
+
     private function buttonCommentsManagementPublish($commentsId)
     {
-        $button='<form method="post" name="publish" class="publish formDesign">
+        $button = '<form method="post" name="publish" class="publish formDesign">
                       <input type="submit" value="Publier" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="commentId" name="commentId" value=' . $commentsId . '>
                       <input type="hidden" class="action" name="action" value="publish">
-                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
+                      <input type="hidden" class="currentPage" name="currentPage" value="' . $this->currentPage . '">
                       </form>';
         return $button;
     }
-    
+
     private function buttonCommentsManagementDelete($commentsId)
     {
-        $button='<form method="post" name="delete" class="delete formDesign">
+        $button = '<form method="post" name="delete" class="delete formDesign">
                       <input type="submit" value="Supprimer" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="commentId" name="commentId" value=' . $commentsId . '>
                       <input type="hidden" class="action" name="action" value="delete">
-                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
+                      <input type="hidden" class="currentPage" name="currentPage" value="' . $this->currentPage . '">
                       </form>';
         return $button;
     }
-    
+
     private function buttonCommentsManagementReport($commentsId)
     {
-        $button='<form method="post" name="report" class="report formDesign">
+        $button = '<form method="post" name="report" class="report formDesign">
                       <input type="submit" value="Signaler" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="commentId" name="commentId" value=' . $commentsId . '>
                       <input type="hidden" class="action" name="action" value="report">
-                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
+                      <input type="hidden" class="currentPage" name="currentPage" value="' . $this->currentPage . '">
                       </form>';
         return $button;
     }
-    
+
     private function buttonCommentsManagementDisable($commentsId)
     {
-        $button='<form method="post" name="disable" class="disable formDesign">
+        $button = '<form method="post" name="disable" class="disable formDesign">
                       <input type="submit" value="Désactiver" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="commentId" name="commentId" value=' . $commentsId . '>
                       <input type="hidden" class="action" name="action" value="disable">
-                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
+                      <input type="hidden" class="currentPage" name="currentPage" value="' . $this->currentPage . '">
                       </form>';
         return $button;
     }
-    
+
     private function buttonCommentsManagementReactivate($commentsId)
     {
-        $button='<form method="post" name="reactivate" class="reactivate formDesign">
+        $button = '<form method="post" name="reactivate" class="reactivate formDesign">
                       <input type="submit" value="Réactiver" class="inputDesign">
-                      <input type="hidden" class="commentId" name="commentId" value='.$commentsId.'>
+                      <input type="hidden" class="commentId" name="commentId" value=' . $commentsId . '>
                       <input type="hidden" class="action" name="action" value="reactivate">
-                      <input type="hidden" class="currentPage" name="currentPage" value="'.$this->currentPage.'">
+                      <input type="hidden" class="currentPage" name="currentPage" value="' . $this->currentPage . '">
                       </form>';
         return $button;
     }
-    
+
     private function buttonCommentsManagement($commentsId)
     {
         //en attente
-        if($this->commentStatus == 1)
-        {
-            $return = ''.self::buttonCommentsManagementPublish($commentsId).'
-                      '.self::buttonCommentsManagementDelete($commentsId).'
-                      '.self::buttonCommentsManagementReport($commentsId).'';
+        if ($this->commentStatus == 1) {
+            $return = '' . self::buttonCommentsManagementPublish($commentsId) . '
+                      ' . self::buttonCommentsManagementDelete($commentsId) . '
+                      ' . self::buttonCommentsManagementReport($commentsId) . '';
         }
         //validé
-        elseif($this->commentStatus == 2)
-        {
-            $return = ''.self::buttonCommentsManagementDisable($commentsId).'
-                      '.self::buttonCommentsManagementDelete($commentsId).'
-                      '.self::buttonCommentsManagementReport($commentsId).'';
+        elseif ($this->commentStatus == 2) {
+            $return = '' . self::buttonCommentsManagementDisable($commentsId) . '
+                      ' . self::buttonCommentsManagementDelete($commentsId) . '
+                      ' . self::buttonCommentsManagementReport($commentsId) . '';
         }
         //désactivé
-        elseif($this->commentStatus == 3)
-        {
-            $return = ''.self::buttonCommentsManagementReactivate($commentsId).'
-                      '.self::buttonCommentsManagementDelete($commentsId).'
-                      '.self::buttonCommentsManagementReport($commentsId).'';
+        elseif ($this->commentStatus == 3) {
+            $return = '' . self::buttonCommentsManagementReactivate($commentsId) . '
+                      ' . self::buttonCommentsManagementDelete($commentsId) . '
+                      ' . self::buttonCommentsManagementReport($commentsId) . '';
         }
         //signalé
-        elseif($this->commentStatus == 4)
-        {
-            $return = ''.self::buttonCommentsManagementPublish($commentsId).'
-                      '.self::buttonCommentsManagementDelete($commentsId).'';
+        elseif ($this->commentStatus == 4) {
+            $return = '' . self::buttonCommentsManagementPublish($commentsId) . '
+                      ' . self::buttonCommentsManagementDelete($commentsId) . '';
         }
         return $return;
     }
@@ -219,21 +210,20 @@ class CommentsManagement implements \Plugins\blog\privates\src\model\interfaces\
     public function commentsManagementDatas()
     {
         $commentsManagementManager = self::commentsManagementManager();
-        $return='';
-        $nb=0;
-        
-        foreach($commentsManagementManager as $datas)
-        {
-            $nb=$datas->nb_ct;
+        $return = '';
+        $nb = 0;
+
+        foreach ($commentsManagementManager as $datas) {
+            $nb = $datas->nb_ct;
             $button = self::buttonCommentsManagement($datas->blog_messages_commentaires_id);
 
-            $return.="<div class=commentsContent>$button <br/><span class=commentsNicknameTitle>Pseudo</span> :<br/> <span class=commentsNickname>$datas->blog_messages_commentaires_pseudo</span> <p class=commentsMessage>Commentaire :<br/>$datas->blog_messages_commentaires_commentaire</p></div>";
+            $return .= "<div class=commentsContent>$button <br><span class=commentsNicknameTitle>Pseudo</span> :<br> <span class=commentsNickname>$datas->blog_messages_commentaires_pseudo</span> <p class=commentsMessage>Commentaire :<br>$datas->blog_messages_commentaires_commentaire</p></div>";
         }
 
-        $return .= self::numberPages($this->currentPage,$nb);
+        $return .= self::numberPages($this->currentPage, $nb);
         return $return;
     }
-    
+
     public function commentsManagementUpdate()
     {
         $count = self::commentsManagementManagerUpdate();

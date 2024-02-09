@@ -1,6 +1,8 @@
 <?php
-namespace Plugins\messaging\publics\src\modelManager\interfaces ;
+
+namespace Plugins\messaging\publics\src\modelManager\interfaces;
 
 interface InterfaceManagerMessaging
 {
+    
 }

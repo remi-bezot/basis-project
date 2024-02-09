@@ -39,7 +39,7 @@ $rootTitle = $titleUrlManagement->explodeTitleRoot();
 
 use Core\hybrid\src\model\classes\ManagementBbCode;
 
-$gestionbbcode = new ManagementBbCode;
+$managementBbCode = new ManagementBbCode;
 
 use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
 
@@ -49,12 +49,12 @@ $countryLanguageId = $langageSelected->countryLanguageId();
 
 use \Core\privates\src\model\classes\PluginsIncludeFiles;
 
-$inclusionfichierssystemeplugins = new PluginsIncludeFiles;
+$pluginsIncludeFiles = new PluginsIncludeFiles;
 
 use \Core\hybrid\src\model\classes\Arrays;
 
 $arrays = new Arrays;
-$tableau = $arrays->filetotab("fichier.txt");
+$array = $arrays->filetotab("fichier.txt");
 $tableau_config = $arrays->filetotab("fichier1.txt");
 $tableau_pays_langue = $arrays->filetotab("langues_pays.txt");
 $admin_traduction = $arrays->filetotab("admin_traduction.txt");

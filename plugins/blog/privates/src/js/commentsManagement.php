@@ -38,7 +38,7 @@
             });
         });
     }
-    
+
     function clicReport()
     {
         $('.report').on("click", function (e)
@@ -58,7 +58,7 @@
             });
         });
     }
-    
+
     function clicDisable()
     {
         $('.disable').on("click", function (e)
@@ -78,7 +78,7 @@
             });
         });
     }
-    
+
     function clicReactivate()
     {
         $('.reactivate').on("click", function (e)
@@ -109,16 +109,16 @@
         clic_lien_num("plugins/blog/privates/src/ajax/commentsManagement.php");
     }
 
-$(document).ready(function (e)
-{
-    $.ajax({
+    $(document).ready(function (e)
+    {
+        $.ajax({
             type: 'POST',
             url: "plugins/blog/privates/src/ajax/commentsManagement.php",
             dataType: 'json', // JSON
-	}).done(function (arg)
-	{
+        }).done(function (arg)
+        {
             $('.comments').html(arg); // affichage des résultats dans le bloc
             functionscallBack();
-	});
-});
+        });
+    });
 </script>

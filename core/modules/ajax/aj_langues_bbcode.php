@@ -9,7 +9,7 @@ $db = PDO2::getInstance();
 
 //$term = $_POST['search'];
 
-$tableau = filetotab("../../fichier.txt");
+$array = filetotab("../../fichier.txt");
 
 /* veillez bien à vous connecter à votre base de données */
 
@@ -17,10 +17,10 @@ $tableau = filetotab("../../fichier.txt");
 
 $etat = 1;
 
-$retour = '<label for="langues">' . $tableau[$_POST['url_c']][3] . ' :</label>
+$retour = '<label for="langues">' . $array[$_POST['url_c']][3] . ' :</label>
 
 <select id="langues">
-    <option value="">--' . $tableau[$_POST['url_c']][4] . '--</option>';
+    <option value="">--' . $array[$_POST['url_c']][4] . '--</option>';
 
 $requete = $db->prepare('SELECT * FROM langues WHERE langues_etat = :langues_etat'); // j'effectue ma requête SQL grâce au mot-clé LIKE
 

@@ -8,9 +8,9 @@ $admin_traduction = filetotab("../../../../admin_traduction.txt");
 
 $postUrl = $_POST['url_c'];
 
-$LangueSelectionnee = new LangueSelectionnee;
-$LangueSelectionnee->setTableau($tableau);
-$LangueSelectionnee->setPostUrl($postUrl);
-$retour = $LangueSelectionnee->langueSelectionneeTraduction();
+$countryLanguage = new LangueSelectionnee;
+$countryLanguage->setArray($array);
+$countryLanguage->setPostUrl($postUrl);
+$retour = $countryLanguage->langueSelectionneeTraduction();
 
 echo json_encode($retour); // il n'y a plus qu'à convertir en JSON

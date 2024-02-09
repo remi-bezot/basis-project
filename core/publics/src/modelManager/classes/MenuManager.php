@@ -13,14 +13,8 @@ class MenuManager implements MenuManagerInterface
     use DataBaseRequestsPDOTrait;
     use CountryLanguageTrait;
 
-    public $menuDisposition;
     private int $status = 1;
     private static $menuPrepare;
-
-    public function setMenuDisposition($menuDisposition)
-    {
-        $this->menuDisposition = $menuDisposition;
-    }
 
     private function menuPrepare()
     {
@@ -32,18 +26,19 @@ class MenuManager implements MenuManagerInterface
             FROM menu
             LEFT JOIN pays_langues ON pays_langues_id = menu_pays_langues
             WHERE pays_langues_abrege = :pays_langues_abrege AND menu_disposition = :menu_disposition AND menu_etat = :menu_etat
-            ORDER BY menu_groupe,menu_parent,menu_ordre');
+            ORDER BY menu_groupe,menu_niveau,menu_ordre');
         }
         return self::$menuPrepare;
     }
 
-    public function menuExecute()
+    public function menuExecute($menuDisposition)
     {
         $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+
         $menuPrepare = self::menuPrepare();
         $attributes = array(
             'pays_langues_abrege' => $countryLanguageAbbreviated,
-            'menu_disposition' => $this->menuDisposition,
+            'menu_disposition' => $menuDisposition,
             'menu_etat' => $this->status
         );
         $menuExecute = self::execute($menuPrepare, $attributes);

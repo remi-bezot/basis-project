@@ -238,8 +238,8 @@
             <div class="langues"></div>
             <div class="pays"></div>
             <div class="type_element"></div>
-            <input type="button" value="Rechercher lien" class="recherche_lien" /><br/>
-            Texte du Lien <input type="text" id="texte_lien" class="texte_lien" size="20" name="texte_lien" value="" /><br/>
+            <input type="button" value="Rechercher lien" class="recherche_lien" /><br>
+            Texte du Lien <input type="text" id="texte_lien" class="texte_lien" size="20" name="texte_lien" value="" /><br>
             URL du lien <input type="text" id="resultat" class="skin_resultat" size="20" name="affichage_couleur" value="" />
             <input type="button" value="TERMINER" onclick="valider()" class="skin_bouton_OK" />
             <div class = "affichage_message"></div>
