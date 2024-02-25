@@ -1,6 +1,6 @@
 <?php
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 $arrayConfiguration = $arrays->filetotab("pages_config.txt");

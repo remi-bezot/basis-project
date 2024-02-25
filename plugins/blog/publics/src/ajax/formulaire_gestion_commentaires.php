@@ -2,11 +2,11 @@
 
 header('content-type: text/html; charset=utf-8');
 
-use \Core\hybrid\src\model\classes\Arrays;
-use \Plugins\blog\publics\views\CommentsManagerView;
-use \Plugins\blog\publics\views\CommentsFormView;
-use \Plugins\blog\publics\src\model\classes\CommentsFormControl;
-use \Plugins\blog\publics\views\CommentsFormControlView;
+use Core\model\modelSendDatasController\classes\Arrays;
+use Plugins\blog\views\classes\CommentsManagerView;
+use \Plugins\blog\views\classes\CommentsFormView;
+use Plugins\blog\model\modelSendDatasController\classes\CommentsFormControl;
+use \Plugins\blog\views\classes\CommentsFormControlView;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 

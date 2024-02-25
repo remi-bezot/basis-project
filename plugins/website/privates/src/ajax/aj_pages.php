@@ -4,7 +4,7 @@ header('content-type: text/html; charset=utf-8');
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/privates/src/php/includes_generales_prive.php';
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 $pageStaticTranslation = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/plugins/multiLanguage/allFiles/translation/traduction_statique_site.txt");

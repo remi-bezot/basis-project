@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <?php
 
-use \Core\publics\controller\MetaData;
+use Core\dic\classes\DicMetaData;
 
-$metaData = new MetaData();
-$metaData->setTitleUrl($urlTitle);
-$metaData->setCurrentUrl($currentUrl);
-$metaData->setQueryParams($queryParams);
+$metaData = new DicMetaData();
+
 echo $metaData->htmlLang();
 ?>
 <head>
@@ -18,7 +16,7 @@ echo $metaData->htmlLang();
     include 'core/libs/jquery/jqueryuimin.php';
     echo'<link rel="stylesheet" href="core/libs/jquery/jquery-ui.min.css">';
 
-    use \Core\publics\src\model\classes\PluginsIncludeFiles;
+    use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
 $pluginsIncludeFiles = new PluginsIncludeFiles();
     $pluginsIncludeFiles->setSitePart(1);
@@ -60,10 +58,10 @@ $pluginsIncludeFiles = new PluginsIncludeFiles();
 
     unset($pluginsIncludeFiles);
 
-    echo $metaData->metaTitleShow();
-    echo $metaData->metaDescriptionShow();
+    echo $metaData->metaTitle();
+    echo $metaData->metaDescription();
 
-    use \Core\publics\src\model\classes\PluginsIncludeFilesCss;
+    use Core\model\modelSendDatasController\classes\PluginsIncludeFilesCss;
 
 $inclusionFilesSystemPluginsCss = new PluginsIncludeFilesCss();
     $inclusionFilesSystemPluginsCss->setSitePart(1);
@@ -97,9 +95,9 @@ $inclusionFilesSystemPluginsCss = new PluginsIncludeFilesCss();
 
     unset($pluginsIncludeFiles);
 
-    if (!empty($canonical)) {
-        echo $canonical;
-        unset($canonical);
+    if (!empty($metaData->metaCanonical())) {
+        echo $metaData->metaCanonical();
+        //unset($canonical);
     }
     if (!empty($hreflang_lang)) {
         echo $hreflang_lang;

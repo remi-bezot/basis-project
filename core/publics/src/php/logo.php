@@ -1,6 +1,6 @@
 <?php
 
-use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
+use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
 
 $countryLanguage = new CountryLanguage();
 $countryLanguageAbbreviated = $countryLanguage->countryLanguageAbbreviated();

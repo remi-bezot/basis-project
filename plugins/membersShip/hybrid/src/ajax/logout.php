@@ -2,7 +2,7 @@
 
 use \Plugins\membersShip\hybrid\src\model\classes\User;
 use \Plugins\membersShip\views\ViewUser;
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 

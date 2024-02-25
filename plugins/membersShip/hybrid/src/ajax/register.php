@@ -5,7 +5,7 @@ use \Plugins\membersShip\hybrid\src\modelManager\classes\UserManager;
 use \Plugins\membersShip\hybrid\views\ViewUser;
 use \Plugins\membersShip\hybrid\views\ViewFormUser;
 use \Plugins\membersShip\hybrid\views\ViewValidatorUser;
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 $arrays = new Arrays;

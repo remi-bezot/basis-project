@@ -9,49 +9,49 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\modelManager\classes\DataBaseConnexion;
+use Core\model\modelManager\classes\DataBaseConnexion;
 
 $dataBaseConnexion = new DataBaseConnexion;
 
-use \Core\hybrid\src\modelManager\classes\DataBaseRequestsPDO;
+use Core\model\modelManager\classes\DataBaseRequestsPDO;
 
 $dataBaseRequestspdo = new DataBaseRequestsPDO($dataBaseConnexion);
 
-use \Core\hybrid\src\model\classes\UserRights;
+use Core\model\modelSendDatasController\classes\UserRights;
 
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-use \Core\hybrid\src\model\classes\ManagementUrl;
+use Core\model\modelSendDatasController\classes\ManagementUrl;
 
 $urlManagement = new ManagementUrl;
 $root = $urlManagement->urlRoot();
 $currentUrl = $urlManagement->currentUrl();
-$queryParams = $urlManagement->decompositionUrlServerConcatenation();
+$queryParams = $urlManagement->returnQueryParams();
 
-use \Core\hybrid\src\model\classes\ManagementUrlTitle;
+use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 $titleUrlManagement = new ManagementUrlTitle;
 $urlTitle = $titleUrlManagement->titleUrl();
 //$explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
 $numberTitle = $titleUrlManagement->nbTitle();
-$rootTitle = $titleUrlManagement->explodeTitleRoot();
+$rootTitle = $titleUrlManagement->firstTitle();
 
-use Core\hybrid\src\model\classes\ManagementBbCode;
+use Core\model\modelSendDatasController\classes\ManagementBbCode;
 
 $managementBbCode = new ManagementBbCode;
 
-use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
+use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
 
 $langageSelected = new CountryLanguage;
 $countryLanguageAbbreviated = $langageSelected->countryLanguageAbbreviated();
 $countryLanguageId = $langageSelected->countryLanguageId();
 
-use \Core\privates\src\model\classes\PluginsIncludeFiles;
+use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
 $pluginsIncludeFiles = new PluginsIncludeFiles;
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 $array = $arrays->filetotab("fichier.txt");

@@ -1,6 +1,4 @@
 <?php
 
-use Plugins\website\publics\views\PagesView;
-
-$blogView = new PagesView;
-echo $blogView->showHomePages();
+$pagesT = new \Plugins\website\publics\src\dependancesInjection\PagesDependancesInjection;
+echo $pagesT->showHomePages();

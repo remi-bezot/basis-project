@@ -3,7 +3,7 @@
 header('content-type: text/html; charset=utf-8');
 
 use \Plugins\blog\privates\views\BlogView;
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/privates/src/php/includes_generales_prive.php';
 

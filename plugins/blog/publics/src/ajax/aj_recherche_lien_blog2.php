@@ -2,8 +2,8 @@
 
 header('content-type: text/html; charset=utf-8');
 
-use \Plugins\blog\publics\views\BlogView;
-use \Core\hybrid\src\model\classes\Arrays;
+use Plugins\blog\views\classes\BlogView;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 $arrays = new Arrays;

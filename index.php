@@ -10,37 +10,37 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
     $loggedUser = null;
 }
 
-use \Core\hybrid\src\model\classes\ManagementUrl;
+use Core\model\modelSendDatasController\classes\ManagementUrl;
 
 $urlManagement = new ManagementUrl;
 $root = $urlManagement->urlRoot();
 $currentUrl = $urlManagement->currentUrl();
-$queryParams = $urlManagement->decompositionUrlServerConcatenation();
+$queryParams = $urlManagement->returnQueryParams();
 
-use \Core\hybrid\src\model\classes\ManagementUrlTitle;
+use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 $titleUrlManagement = new ManagementUrlTitle;
 $urlTitle = $titleUrlManagement->urlTitle();
 $numberTitle = $titleUrlManagement->nbTitle();
-$rootTitle = $titleUrlManagement->explodeTitleRoot();
+$rootTitle = $titleUrlManagement->firstTitle();
 
-use \Core\publics\src\model\classes\FormatingText;
+use Core\model\modelSendDatasController\classes\FormatingText;
 
 $textFormatting = new FormatingText;
 
-use \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage;
+use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
 
 $languageSelected = new CountryLanguage;
 $countryLanguageAbbreviated = $languageSelected->countryLanguageAbbreviated();
 $countryLanguageId = $languageSelected->countryLanguageId();
 
-use \Core\hybrid\src\model\classes\UserRights;
+use Core\model\modelSendDatasController\classes\UserRights;
 
 $userRights = new UserRights;
 $userRights->setLoggedUser($loggedUser);
 
-use \Core\publics\src\model\classes\PluginsIncludeFiles;
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 $array = $arrays->filetotab("fichier.txt");
@@ -73,12 +73,12 @@ include 'core/publics/src/includes/head.php';
 include 'core/publics/src/includes/header.php';
 echo"<div id = 'center'>";
 
-use Core\hybrid\src\model\classes\Plugins;
+use Core\model\modelSendDatasController\classes\Plugins;
 
 $plugins = new Plugins;
 $pluginId = $plugins->pluginsId();
 
-use Core\publics\controller\MenuController;
+use Core\controller\classes\MenuController;
 
 $menu = new MenuController();
 $menu->setLoggedUser($loggedUser);

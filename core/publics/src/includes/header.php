@@ -3,7 +3,7 @@
         <header>
             <?php
 
-            use Core\publics\controller\MenuController;
+            use Core\controller\classes\MenuController;
 
 $menu = new MenuController();
             $menu->setLoggedUser($loggedUser);
@@ -12,7 +12,7 @@ $menu = new MenuController();
             echo $menu->menuShow();
             unset($menu);
 
-            use \Core\publics\src\model\classes\PluginsIncludeFiles;
+            use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
 $pluginsIncludeFiles = new PluginsIncludeFiles();
             $pluginsIncludeFiles->setSitePart(1);
@@ -39,10 +39,10 @@ $pluginsIncludeFiles = new PluginsIncludeFiles();
             unset($menu);
             ?>
         </header>
-        <?php
-        $menu = new MenuController();
-        $menu->setLoggedUser($loggedUser);
-        $menu->setMenuDisposition(4);
-        echo $menu->menuShow();
-        unset($menu);
-        
+            <?php
+            $menu = new MenuController();
+            $menu->setLoggedUser($loggedUser);
+            $menu->setMenuDisposition(4);
+            echo $menu->menuShow();
+            unset($menu);
+            

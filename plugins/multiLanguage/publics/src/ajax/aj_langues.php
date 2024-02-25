@@ -4,7 +4,7 @@ header('content-type: text/html; charset=utf-8');
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 

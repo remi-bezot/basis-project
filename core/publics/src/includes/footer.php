@@ -1,7 +1,7 @@
 <footer>
     <?php
 
-    use Core\publics\controller\MenuController;
+    use Core\controller\classes\MenuController;
 
 $menu = new MenuController();
     $menu->setLoggedUser($loggedUser);

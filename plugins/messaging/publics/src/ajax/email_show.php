@@ -13,7 +13,7 @@ if (!empty($_POST['action'])) {
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/public/src/php/includes_generales.php';
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
 

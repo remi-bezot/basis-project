@@ -11,7 +11,7 @@ use \Core\hybrid\src\model\classes\GestionBbCode ;
 use \Core\hybrid\src\model\interfaces\DateClassInterface ;
 use \Core\hybrid\src\model\classes\DateClass ;
 use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
-use \Core\hybrid\src\model\interfaces\ArraysInterface ;
+use Core\model\modelSendDatasController\interfaces\ArraysInterface;
 use \Core\hybrid\src\model\classes\Arrays ;
 use \Core\hybrid\src\model\traits\NumberingManagementTrait ;
 

@@ -101,7 +101,7 @@ switch($action)
                 $blog->setSousAction($subAction);
                 $blog->setPost($_POST);
             }
-            $blog->setRacine($root);
+            $blog->setRoot($root);
             echo $blog->formulaireBlogAdminAlimentationModification();
             echo'<script>
                     var textarea = document.getElementById(\'message\');
@@ -215,7 +215,7 @@ switch($action)
                 $blog->setSousAction($subAction);
                 $blog->setPost($_POST);
             }
-            $blog->setRacine($root);
+            $blog->setRoot($root);
             echo $blog->formulaireBlogAdminAlimentationAjout();
             echo'<script>
             var textarea = document.getElementById(\'message\');
@@ -393,7 +393,7 @@ switch($action)
             $blog->setAction($action);
             $blog->setSousAction($subAction);
             $blog->setblogId($blogMessagesId);
-            $blog->setRacine($root);
+            $blog->setRoot($root);
             echo $blog->formulaireBlogAdminAlimentationTraduction();
             echo'<script>
             var textarea = document.getElementById(\'message\');

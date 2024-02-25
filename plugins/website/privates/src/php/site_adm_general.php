@@ -1,10 +1,10 @@
 <?php
 
-use \Plugins\website\privates\src\model\classes\Pages;
-use \Plugins\website\privates\src\model\classes\PagesAdminFormControl;
-use \Plugins\website\privates\views\PagesAdminFormControlView;
-use \Plugins\website\privates\src\modelManager\classes\PagesManager;
-use \Core\hybrid\src\model\classes\FormatagePost;
+use Plugins\website\model\modelSendDatasControllerclasses\Pages;
+use Plugins\website\model\modelSendDatasController\classes\PagesAdminFormControl;
+use \Plugins\website\views\classes\PagesAdminFormControlView;
+use Plugins\website\model\modelManager\classes\PagesManagerAdmin;
+use Core\model\modelSendDatasController\classes\FormatagePost;
 
 $formatagePost = new FormatagePost;
 
@@ -32,7 +32,7 @@ switch ($action) { //1er switch
     case"gestion_pages_p1":
 
         $scriptjs = [
-                    ["7", "3", "plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php", "3"]
+            ["7", "3", "plugins/multiLanguage/privates/src/js/menuCountriesLanguagesTranslation.php", "3"]
         ];
         echo'<p>Gestion des pages :</p>
         <p>Veuillez sélectionner la langue et le pays des pages à afficher</p>
@@ -47,7 +47,7 @@ switch ($action) { //1er switch
 
     case"gestion_pages_p2":
 
-        $langageCountrySelected = new \Plugins\multiLanguage\hybrid\src\model\classes\CountryLanguage();
+        $langageCountrySelected = new \Plugins\multiLanguage\model\modelSendDatasControllerclasses\classes\CountryLanguage();
         $langageCountrySelected->setPost($_POST);
         $countryLanguageAbbreviated = $langageSelected->countryLanguageAbbreviated();
 
@@ -110,7 +110,7 @@ switch ($action) { //1er switch
             $pagesAdminFormControl->setPublicationStatus($formatagePost->postEmpty($_POST['indexationStatus']));
 
             if ($pagesAdminFormControl->noErrorsValidation() == true) {
-                $pagesManagerAdminUpdate = new PagesManager;
+                $pagesManagerAdminUpdate = new PagesManagerAdmin;
                 $pagesManagerAdminUpdate->setDonneesStructureId($_POST['donnees_structure_id']);
                 $pagesManagerAdminUpdate->setPagesId($_POST['pagesId']);
                 $pagesManagerAdminUpdate->setFiles($_POST['fichiers']);
@@ -209,7 +209,7 @@ switch ($action) { //1er switch
             $pagesAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
             if ($pagesAdminFormControl->noErrorsValidation() === true) {
-                $pagesManagerAdminAjout = new PagesManager;
+                $pagesManagerAdminAjout = new PagesManagerAdmin;
                 $pagesManagerAdminAjout->setFiles($_POST['fichiers']);
                 $pagesManagerAdminAjout->setUrl($_POST['url']);
                 $pagesManagerAdminAjout->setMetaTitle($_POST['metaTitle']);
@@ -286,7 +286,7 @@ switch ($action) { //1er switch
         $pagesAdminFormControl->setCountryLanguageId($_POST['langue_pays_id']);
 
         if ($pagesAdminFormControl->verificationDeleteTrue() === true) {
-            $pagesManagerAdmin = new PagesManager;
+            $pagesManagerAdmin = new PagesManagerAdmin;
             $pagesManagerAdmin->setUrl($_POST['url']);
             $pagesManagerAdmin->deletePages();
             echo'Suppression réalisée avec succès
@@ -312,7 +312,7 @@ switch ($action) { //1er switch
         $pagesAdminFormControl->setCountryLanguageId($_POST['langue_pays_id']);
 
         if ($pagesAdminFormControl->verificationDesactivateTrue() === true) {
-            $pagesManagerAdmin = new PagesManager;
+            $pagesManagerAdmin = new PagesManagerAdmin;
             $pagesManagerAdmin->setUrl($_POST['donnees_structure_url']);
             $pagesManagerAdmin->desactivatePages();
             echo'Désactivation réalisée avec succès
@@ -375,7 +375,7 @@ switch ($action) { //1er switch
             $pagesAdminFormControl->setPublicationStatus($_POST['publicationStatus']);
 
             if ($pagesAdminFormControl->noErrorsValidation() === true) {
-                $pagesManagerAdmin = new PagesManager;
+                $pagesManagerAdmin = new PagesManagerAdmin;
 
                 $pagesManagerAdmin->setFiles($_POST['files']);
                 $pagesManagerAdmin->setUrl($_POST['url']);

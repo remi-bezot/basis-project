@@ -1,6 +1,6 @@
 <?php
 
-use \Core\hybrid\src\model\classes\Arrays;
+use Core\model\modelSendDatasController\classes\Arrays;
 use \Plugins\membersShip\hybrid\src\model\classes\Authentification;
 use \Plugins\membersShip\hybrid\views\AuthentificationView;
 
