@@ -24,11 +24,7 @@ class ManagementUrl
 
     public function currentUrl()
     {
-        $currentUrlUri = $this->currentUrlUri();
-        $urlRoot = $this->urlRoot();
-        $currentUrl = '' . $urlRoot . '' . $currentUrlUri . '';
-        unset($currentUrlUri);
-        unset($urlRoot);
+        $currentUrl = '' . $this->urlRoot() . '' . $this->currentUrlUri() . '';
         return $currentUrl;
     }
 

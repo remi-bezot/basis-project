@@ -4,5 +4,5 @@ namespace Core\model\modelSendDatasController\interfaces;
 
 interface DateClassInterface
 {
-    function showDate($date);
+    public function showDate($date);
 }

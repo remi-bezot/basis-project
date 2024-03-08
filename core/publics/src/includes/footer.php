@@ -1,6 +1,14 @@
 <footer>
     <?php
-
+    use Core\dic\classes\DicMenu;
+    $menu = new DicMenu();
+            echo $menu->render();
+            unset($menu);
+            
+            $menu = new DicMenu();
+            echo $menu->render();
+            unset($menu);
+/*
     use Core\controller\classes\MenuController;
 
 $menu = new MenuController();
@@ -14,5 +22,6 @@ $menu = new MenuController();
     $menu->setMenuDisposition(9);
     echo $menu->menuShow();
     unset($menu);
+    */
     ?>
 </footer>

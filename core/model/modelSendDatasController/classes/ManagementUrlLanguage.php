@@ -14,6 +14,12 @@ class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLangua
     private $ArraysFiles;
     private string $countryLanguage = '';
 
+    /*
+      public function __construct(ArraysInterface $ArraysFiles)
+      {
+      return $this->ArraysFiles = $ArraysFiles;
+      }
+     */
     private function arraysInterface(ArraysInterface $ArraysFiles)
     {
         return $this->ArraysFiles = $ArraysFiles;

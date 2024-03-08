@@ -27,6 +27,12 @@ class PluginsManager implements PluginsManagerInterface
     private static $findPluginIdHomePageManagerPrepare;
     private static $pluginEverywhereManagerPrepare;
 
+    /*
+      public function __construct(ManagementUrlTitleInterface $ManagementUrlTitle)
+      {
+      $this->ManagementUrlTitle = $ManagementUrlTitle;
+      }
+     */
     private function managementUrlTitleInterface(ManagementUrlTitleInterface $ManagementUrlTitle)
     {
         return $this->ManagementUrlTitle = $ManagementUrlTitle;

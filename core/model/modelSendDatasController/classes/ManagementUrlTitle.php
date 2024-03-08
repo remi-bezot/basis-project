@@ -10,6 +10,7 @@ use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInterface
 {
     private int $i = 1;
+    private $urlTitle = '';
 
     private function hasQueryParamsUrlTitle()
     {
@@ -56,7 +57,6 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
     public function explodeTitle2()
     {
         $titlePartWithoutEndSlash = $this->titlePartWithoutEndSlash();
-        //print_r($titlePartWithoutEndSlash);
         $finalExplodeTitle = $titlePartWithoutEndSlash;
         if ($this->isHomePage() === false) {
             $finalExplodeTitle = explode('/', $titlePartWithoutEndSlash);
@@ -82,24 +82,21 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
 
     public function urlTitle()
     {
-        $urlTitle = '';
-        $i = $this->i;
         $titlePart = $this->titlePartWithoutEndSlash();
         $explodeTitle = $this->explodeTitlePartWithoutEndSlash($titlePart);
         if (is_array($explodeTitle)) {
             foreach ($explodeTitle as $explodeTitleDatas) {
-                if ($explodeTitleDatas != '' && $i > 1) {
-                    $urlTitle .= '/' . $explodeTitleDatas . '';
+                if ($explodeTitleDatas != '' && $this->i > 1) {
+                    $this->urlTitle .= '/' . $explodeTitleDatas . '';
                 } else {
-                    $urlTitle .= '' . $explodeTitleDatas . '';
+                    $this->urlTitle .= '' . $explodeTitleDatas . '';
                 }
-                $i++;
+                $this->i++;
             }
         } else {
-            $urlTitle = str_replace("/", "", $explodeTitle);
+            $this->urlTitle = str_replace("/", "", $explodeTitle);
         }
-
-        return $urlTitle;
+        return $this->urlTitle;
     }
 
     public function firstTitle()

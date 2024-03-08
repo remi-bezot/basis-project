@@ -15,6 +15,74 @@ class MenuManager implements MenuManagerInterface
 
     private int $status = 1;
     private static $menuPrepare;
+    private int $menuDisposition;
+    private static $i = 0;
+    private $attributes;
+
+    public function __construct()
+    {
+        $menu = new \Core\model\modelManager\settersValues\MenuManagerInterfaceSettersValue();
+
+        //$this->setMenuDisposition($menu->returnArray());
+        $this->attributes = $menu->returnArray();
+    }
+    
+    public function hydrate(array $donnees) {
+  foreach ($donnees as $key => $value) {
+    // On récupère le nom du setter correspondant à l'attribut
+    $method = 'set'.ucfirst($key);
+        
+    // Si le setter correspondant existe.
+    if (method_exists($this, $method)) {
+      // On appelle le setter
+      $this->$method($value);
+    }
+  }
+}
+    
+    private function metod($string)
+    {
+        $t = new \ReflectionClass($this);
+        print_r($t->getMethod($string));
+        return get_class_methods($this);
+    }
+    
+    private function method()
+    {
+        $string = 'setMenuDisposition';
+        return $this->metod($string);
+        foreach($this->metod() as $data)
+        {
+            if(!empty($this->attributes[$data]))
+            {
+            //echo $data;
+                return $this->attributes[$data];
+            }
+            else
+            {
+                return "error";
+            }
+        }
+    }
+
+    public function __destruct()
+    {
+        self::$i++;
+    }
+
+    public function setMenuDisposition() :int
+    {
+        $tt = new \ReflectionClass($this);
+        var_dump($tt->getMethod());
+        return $this->method()[self::$i];
+        
+        //return $this->attributes['setMenuDisposition'][self::$i];
+    }
+    
+    public function setMenuDisposition2()
+    {
+        return $this->method()[self::$i];
+    }
 
     private function menuPrepare()
     {
@@ -31,17 +99,17 @@ class MenuManager implements MenuManagerInterface
         return self::$menuPrepare;
     }
 
-    public function menuExecute($menuDisposition)
+    public function menuExecute()
     {
+        $this->setMenuDisposition2();
         $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
 
-        $menuPrepare = self::menuPrepare();
+        $menuPrepare = $this->menuPrepare();
         $attributes = array(
             'pays_langues_abrege' => $countryLanguageAbbreviated,
-            'menu_disposition' => $menuDisposition,
+            'menu_disposition' => $this->setMenuDisposition(),
             'menu_etat' => $this->status
         );
-        $menuExecute = self::execute($menuPrepare, $attributes);
-        return $menuExecute;
+        return $this->execute($menuPrepare, $attributes);
     }
 }

@@ -10,10 +10,7 @@ class Filter implements FilterInterface
 {
     public function filterDatas($datas)
     {
-        $datas = trim($datas);
-        $datas = stripslashes($datas);
-        $datas = htmlspecialchars($datas);
-        return $datas;
+        return htmlspecialchars(stripslashes(trim($datas)));
     }
 
     public function filterArrayMerge($newArray)

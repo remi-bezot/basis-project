@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-class MetaDataManager implements \Core\model\modelManager\interfaces\testDataManagerInterface
+use \Core\model\modelManager\interfaces\DataBaseRequestsInterface;
+use \Core\model\modelManager\interfaces\MetaDataManagerInterface;
+
+class MetaDataManager implements MetaDataManagerInterface
 {
     private $db;
     private $countryLanguageAbbreviated;
@@ -12,7 +15,7 @@ class MetaDataManager implements \Core\model\modelManager\interfaces\testDataMan
     private static $metaDataPrepare;
     private static $metaDataExecute;
 
-    public function __construct($db, $countryLanguageAbbreviated, $urlTitle)
+    public function __construct(DataBaseRequestsInterface $db, $countryLanguageAbbreviated, $urlTitle)
     {
         $this->db = $db;
         $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;

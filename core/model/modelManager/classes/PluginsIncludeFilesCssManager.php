@@ -26,7 +26,13 @@ class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsInc
     public int $typeExtension;
     private static $allElementsCssManagerPrepare;
     private static $pluginsElementsCssManager;
-
+   /* 
+    public function __construct(ManagementUrlTitleInterface $ManagementUrlTitle,PluginsInterface $Plugins)
+    {
+        $this->ManagementUrlTitle = $ManagementUrlTitle;
+        $this->Plugins = $Plugins;
+    }
+*/
     private function managementUrlTitle(ManagementUrlTitleInterface $ManagementUrlTitle)
     {
         return $this->ManagementUrlTitle = $ManagementUrlTitle;

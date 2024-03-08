@@ -24,7 +24,12 @@ class PluginsIncludeFiles
     private $finalValueArray = [];
     private $typesExtensionArray = [];
     private $loadArray = NULL;
-
+  /*  
+    public function __construct(PluginsIncludeFilesManagerInterface $PluginsIncludeFilesManager)
+    {
+        $this->PluginsIncludeFilesManager = $PluginsIncludeFilesManager;
+    }
+*/
     public function setUrl($url)
     {
         $this->url = $url;

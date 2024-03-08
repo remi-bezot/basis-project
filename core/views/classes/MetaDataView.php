@@ -2,7 +2,9 @@
 
 namespace Core\views\classes;
 
-class MetaDataView implements \Core\views\interfaces\MetaDataViewInterface
+use \Core\views\interfaces\MetaDataViewInterface;
+
+class MetaDataView implements MetaDataViewInterface
 {
     public function htmlLang($countryLanguage)
     {

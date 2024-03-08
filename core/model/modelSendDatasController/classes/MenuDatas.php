@@ -4,38 +4,45 @@ declare(strict_types=1);
 
 namespace Core\model\modelSendDatasController\classes;
 
-use Core\model\modelManager\interfaces\MenuManagerInterface;
-use Core\model\modelManager\classes\MenuManager;
+use Core\model\modelCheckDatas\interfaces\MenuInterface as MenuCheckDatas;
 use Core\model\modelSendDatasController\interfaces\MenuInterface;
 
 class MenuDatas implements MenuInterface
 {
-    private $MenuManager;
+    private $Menu;
 
-    /*
-      public function __construct(MenuManagerInterface $MenuManager)
-      {
-      $this->MenuManager = $MenuManager;
-      }
-     */
-    private function menuManagerInterface(MenuManagerInterface $MenuManager)
+    public function __construct(MenuCheckDatas $Menu)
     {
-        return $this->MenuManager = $MenuManager;
+        $this->Menu = $Menu;
     }
 
-    private function menuManagerAssignment()
+    private function menuNameFirstCharacterCapitalized($text): string
     {
-        return $this->menuManagerInterface(new MenuManager);
+        if (is_string($text)) {
+            return ucfirst($text);
+        } else {
+            return "";
+        }
     }
 
-    private function menuExecute($menuDisposition)
+    private function checkMenuLevel($menuLevel)
     {
-        $menuManagerAffectation = $this->menuManagerAssignment();
-        return $menuManagerAffectation->menuExecute($menuDisposition);
+        if ($menuLevel > 0) {
+            return $menuLevel;
+        }
     }
 
-    public function menuDatas($menuDisposition)
+    public function menuDatas()
     {
-        return $this->menuExecute($menuDisposition);
+        foreach ($this->Menu->menuDatas() as $datas) {
+            $datas->menu_nom = $this->menuNameFirstCharacterCapitalized($datas->menu_nom);
+            $datas->menu_niveau = $this->checkMenuLevel($datas->menu_niveau);
+        }
+        return $this->Menu->menuDatas();
+    }
+
+    public function sendDatas()
+    {
+        return $this->menuDatas();
     }
 }

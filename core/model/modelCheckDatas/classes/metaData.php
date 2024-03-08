@@ -2,7 +2,9 @@
 
 namespace Core\model\modelCheckDatas\classes;
 
-class metaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterface
+use \Core\model\modelManager\interfaces\MetaDataManagerInterface;
+
+class MetaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterface
 {
     private $manager;
     private $managementUrl;
@@ -16,7 +18,7 @@ class metaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterfa
     private $canonical;
     private $countryLanguage;
 
-    public function __construct($manager, $managementUrl)
+    public function __construct(MetaDataManagerInterface $manager, $managementUrl)
     {
         $this->manager = $manager;
         $this->managementUrl = $managementUrl;
@@ -82,7 +84,7 @@ class metaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterfa
     {
         return $this->metaDataDisplay()[2];
     }
-    
+
     public function metaCanonical()
     {
         return $this->metaDataDisplay()[3];

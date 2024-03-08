@@ -66,7 +66,7 @@ class DicMetaData implements DicMetaDataInterface
 
     private function datas()
     {
-        return new \Core\model\modelCheckDatas\classes\metaData($this->datasManager(), $this->managementUrl());
+        return new \Core\model\modelCheckDatas\classes\MetaData($this->datasManager(), $this->managementUrl());
     }
 
     private function metaDataReceived($metaData)

@@ -2,11 +2,13 @@
 
 namespace Core\model\modelSendDatasController\classes;
 
+use \Core\model\modelCheckDatas\classes\MetaData;
+
 class metaDataReceived implements \Core\model\modelSendDatasController\interfaces\metaDataReceivedInterface
 {
     private $metaData;
 
-    public function __construct($metaData)
+    public function __construct(MetaData $metaData)
     {
         $this->metaData = $metaData;
     }

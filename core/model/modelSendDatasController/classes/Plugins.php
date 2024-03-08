@@ -16,9 +16,10 @@ class Plugins implements PluginsInterface
     private $ManagementUrlTitle;
 
     /*
-      public function __construct(PluginsManagerInterface $PluginsManager)
+      public function __construct(PluginsManagerInterface $PluginsManager,ManagementUrlTitleInterface $ManagementUrlTitle)
       {
       $this->PluginsManager = $PluginsManager;
+     $this->ManagementUrlTitle = $ManagementUrlTitle;
       }
      */
     protected function managementUrlTitleInterface(ManagementUrlTitleInterface $ManagementUrlTitle)

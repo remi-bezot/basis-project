@@ -16,6 +16,12 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
     private static $count;
     private static $attributesStatic;
 
+    /*
+      public function __construct(DataBaseConnexionInterface $DbConnexion)
+      {
+      $this->DbConnexion = $DbConnexion;
+      }
+     */
     private function dbConnexion(DataBaseConnexionInterface $DbConnexion)
     {
         return $this->DbConnexion = $DbConnexion;
@@ -55,7 +61,7 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         $count = $statement->rowCount();
         return [$datas, $count];
     }
-    
+
     public function executeRowCount($statement, $attributes = null, $countSimple = null)
     {
         if (empty(self::$datas) && empty(self::$count) OR self::$attributesStatic != $attributes) {

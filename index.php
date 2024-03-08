@@ -80,6 +80,7 @@ $pluginId = $plugins->pluginsId();
 
 use Core\controller\classes\MenuController;
 
+/*
 $menu = new MenuController();
 $menu->setLoggedUser($loggedUser);
 $menu->setMenuDisposition(5);
@@ -87,6 +88,11 @@ $menu->setPluginId($pluginId);
 //echo $menu->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
 echo $menu->menuShow();
 unset($menu);
+*/
+use Core\dic\classes\DicMenu;
+$menu = new DicMenu();
+            echo $menu->render();
+            unset($menu);
 if (empty($valeur_index)) {
     if ($titleUrlManagement->nbTitle() == 0) {
         $pluginsIncludeFiles = new PluginsIncludeFiles;

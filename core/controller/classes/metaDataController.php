@@ -2,12 +2,15 @@
 
 namespace Core\controller\classes;
 
+use \Core\views\interfaces\MetaDataViewInterface;
+use \Core\model\modelSendDatasController\interfaces\metaDataReceivedInterface;
+
 class metaDataController implements \Core\controller\interfaces\metaDataControllerInterface
 {
     private $metaDataView;
     private $metaDataReceived;
 
-    public function __construct(\Core\views\interfaces\MetaDataViewInterface $metaDataView, \Core\model\modelSendDatasController\interfaces\metaDataReceivedInterface $metaDataReceived)
+    public function __construct(MetaDataViewInterface $metaDataView, metaDataReceivedInterface $metaDataReceived)
     {
         $this->metaDataView = $metaDataView;
         $this->metaDataReceived = $metaDataReceived;

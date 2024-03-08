@@ -12,6 +12,13 @@ class PluginsIncludeFilesCss extends PluginsIncludeFiles
 {
     protected $sitePart;
     private $PluginsIncludeFilesCssManager;
+    
+    /*  
+    public function __construct(PluginsIncludeFilesCssManagerInterface $PluginsIncludeFilesCssManager)
+    {
+        $this->$PluginsIncludeFilesCssManager = $PluginsIncludeFilesCssManager;
+    }
+*/
 
     public function setSitePart($sitePart)
     {
