@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Plugins\blog\model\modelManager\classes;
 
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
+//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
+//use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
 use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface;
 use Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 
 class BlogManager implements BlogManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-    use CountryLanguageTrait;
+    //use DataBaseRequestsPDOTrait;
+    //use CountryLanguageTrait;
     use NumberingManagementTrait;
 
     private $ManagementUrlTitle;

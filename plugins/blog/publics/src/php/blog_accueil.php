@@ -1,7 +1,9 @@
 <?php
 
 $blogStaticTranslation = $_SERVER['DOCUMENT_ROOT'] . "/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
-
-$blogView = new \Plugins\blog\views\classes\BlogView;
+var_dump($blogStaticTranslation);
+$dependanceName = '\Plugins\blog\views\classes\BlogView';
+$dic = new Core\dic\classes\DIC();
+$blogView = $dic->resolveDependance($dependanceName);
 $blogView->setTraductionStatiqueBlog($blogStaticTranslation);
-echo $affichage_blog_menu = $blogView->showHomePages();
+echo $blogView->showHomePages();

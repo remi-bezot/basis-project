@@ -5,47 +5,32 @@ declare(strict_types=1);
 namespace Core\model\modelSendDatasController\classes;
 
 use Core\model\modelManager\interfaces\UserRightsManagerInterface;
-use Core\model\modelManager\classes\UserRightsManager;
 use Core\model\modelSendDatasController\interfaces\UserRightsInterface;
 use \Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface;
-use \Plugins\membersShip\hybrid\src\model\classes\UserDatas;
 
 class UserRights implements UserRightsInterface
 {
-    private $UserRightsManager;
-    private $UserDatas;
+    private $UserRightsManagerInterface;
+    private $UserDatasInterface;
     private static $isUser;
     private static $isAdmin;
     private $loggedUser;
+
+    public function __construct(UserRightsManagerInterface $UserRightsManagerInterface, UserDatasInterface $UserDatasInterface)
+    {
+        $this->UserRightsManagerInterface = $UserRightsManagerInterface;
+        $this->UserDatasInterface = $UserDatasInterface;
+    }
 
     public function setLoggedUser($loggedUser)
     {
         $this->loggedUser = $loggedUser;
     }
 
-    private function userRightsManager(UserRightsManagerInterface $UserRightsManager)
-    {
-        return $this->UserRightsManager = $UserRightsManager;
-    }
-
-    protected function userRightsManagerAssignment()
-    {
-        return self::userRightsManager(new UserRightsManager());
-    }
-
-    private function userDatas(UserDatasInterface $UserDatas)
-    {
-        return $this->UserDatas = $UserDatas;
-    }
-
-    protected function userDatasAssignment()
-    {
-        return self::userDatas(new UserDatas());
-    }
-
     private function userType($loggedUser)
     {
-        return self::userDatasAssignment()->userType($loggedUser);
+        //return $this->loggedUser->userType($loggedUser);
+        return null;
     }
 
     public function isAdmin($loggedUser = null)

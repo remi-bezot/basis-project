@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Plugins\multiLanguage\model\modelSendDatasController\classes;
 
 use Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
-use Core\model\modelSendDatasController\classes\ManagementUrlLanguage;
+use Plugins\multiLanguage\model\modelManager\interfaces\CountryLanguageManagerInterface;
+use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 
-class CountryLanguage implements \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface
+class CountryLanguage implements CountryLanguageInterface
 {
-    private $UrlManagementLanguage;
+    private $ManagementUrlLanguage;
     private $CountryLanguageManager;
     private static $countryLanguageIdDatas;
     private static $langageCountryAbbreviatedDatas;
@@ -22,6 +23,12 @@ class CountryLanguage implements \Plugins\multiLanguage\model\modelSendDatasCont
     protected $post;
     protected $group;
     private $arrays;
+
+    public function __construct(ManagementUrlLanguageInterface $ManagementUrlLanguage, CountryLanguageManagerInterface $CountryLanguageManager)
+    {
+        $this->ManagementUrlLanguage = $ManagementUrlLanguage;
+        $this->CountryLanguageManager = $CountryLanguageManager;
+    }
 
     public function setArray($array)
     {
@@ -46,69 +53,49 @@ class CountryLanguage implements \Plugins\multiLanguage\model\modelSendDatasCont
         $this->group = $group;
     }
 
-    private function managementUrlLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
-    {
-        return $this->UrlManagementLanguage = $UrlManagementLanguage;
-    }
-
-    protected function managementUrlLanguageAllocation()
-    {
-        return $this->managementUrlLanguageInterface(new ManagementUrlLanguage);
-    }
-
     protected function countryLanguagePart()
     {
-        return $this->managementUrlLanguageAllocation()->countryLanguagePart();
-    }
-
-    private function countryLanguageManagerInterface(\Plugins\multiLanguage\model\modelManager\interfaces\CountryLanguageManagerInterface $CountryLanguageManager)
-    {
-        return $this->CountryLanguageManager = $CountryLanguageManager;
-    }
-
-    protected function countryLanguageManagerAllocation()
-    {
-        return $this->countryLanguageManagerInterface(new \Plugins\multiLanguage\model\modelManager\classes\CountryLanguageManager);
+        return $this->ManagementUrlLanguage->countryLanguagePart();
     }
 
     public function countryLanguageAbbreviatedManager()
     {
-        return $this->countryLanguageManagerAllocation()->langueSelectionneePaysLanguesAbregeManager();
+        return $this->CountryLanguageManager->langueSelectionneePaysLanguesAbregeManager();
     }
 
     public function countryLanguageIdManager()
     {
-        return $this->countryLanguageManagerAllocation()->langueSelectionneePaysLanguesIdManager();
+        return $this->CountryLanguageManager->langueSelectionneePaysLanguesIdManager();
     }
 
     public function languageSelectedDefault()
     {
-        return $this->countryLanguageManagerAllocation()->languageSelectedDefault();
+        return $this->CountryLanguageManager->languageSelectedDefault();
     }
 
     public function setlangueSelectionneeFormulairesManager()
     {
-        return $this->countryLanguageManagerAllocation()->languageSelectedFormManager();
+        return $this->CountryLanguageManager->languageSelectedFormManager();
     }
 
     public function setpaysSelectionneeFormulairesManager()
     {
-        return $this->countryLanguageManagerAllocation()->countrySelectedFormManager();
+        return $this->CountryLanguageManager->countrySelectedFormManager();
     }
 
     protected function setpaysSelectionneeFormulairesTraductionManager()
     {
-        return $this->countryLanguageManagerAllocation()->paysSelectionneeFormulairesTraductionManager($this->group);
+        return $this->CountryLanguageManager->paysSelectionneeFormulairesTraductionManager($this->group);
     }
 
     protected function setlangueSelectionneeFormulairesTraductionManager()
     {
-        return $this->countryLanguageManagerAllocation()->langueSelectionneeFormulairesTraductionManager($this->group);
+        return $this->CountryLanguageManager->langueSelectionneeFormulairesTraductionManager($this->group);
     }
 
     protected function languageSelectedUser()
     {
-        return $this->countryLanguageManagerAllocation()->languageSelectedValueAffectedManager();
+        return $this->CountryLanguageManager->languageSelectedValueAffectedManager();
     }
 
     private function countryLanguage()
@@ -208,7 +195,7 @@ class CountryLanguage implements \Plugins\multiLanguage\model\modelSendDatasCont
         }
         return $countryLanguageAbbreviated;
     }
-    
+
     public function langueSelectionneeTraductionPublic()
     {
         $langageCountryAbbreviated = $this->countryLanguageAbbreviated();
@@ -258,7 +245,7 @@ class CountryLanguage implements \Plugins\multiLanguage\model\modelSendDatasCont
 
         return $return;
     }
-    
+
     public function languageSelectedFormAdmin()
     {
         $langueSelectionneeFormulairesManager = $this->setlangueSelectionneeFormulairesManager();

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Core\model\modelSendDatasController\classes;
 
-class ManagementUrl
+use \Core\model\modelSendDatasController\interfaces\ManagementUrlInterface;
+
+class ManagementUrl implements ManagementUrlInterface
 {
     private static $root;
     protected static $queryParams;
@@ -38,6 +40,7 @@ class ManagementUrl
                 self::$queryParams = '';
             }
         }
+        print_r(self::$queryParams);
         unset($serverQueryString);
         return self::$queryParams;
     }

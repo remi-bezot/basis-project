@@ -4,13 +4,22 @@ namespace Core\dic\classes;
 
 class DicTest
 {
-    private function reflection($reflexion)
+    private $sitePart;
+    private $test;
+
+    public function setTest($sitePart)
     {
-        return new \ReflectionClass($reflexion);
+        $this->sitePart = $sitePart . ',3';
     }
-    public function test()
+    
+    public function setTest1($test)
     {
-        $test = $this->reflection(new \Core\controller\classes\MenuController);
-        return $test->getFileName();
+        $this->test = $test;
+    }
+    
+    public function tt()
+    {
+        echo $this->sitePart;
+        echo $this->test;
     }
 }

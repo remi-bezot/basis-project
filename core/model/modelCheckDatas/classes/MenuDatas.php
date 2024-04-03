@@ -9,17 +9,16 @@ use Core\model\modelCheckDatas\interfaces\MenuInterface;
 
 class MenuDatas implements MenuInterface
 {
-    private $MenuManager;
+    private $MenuManagerInterface;
 
-    public function __construct(MenuManagerInterface $MenuManager)
+    public function __construct(MenuManagerInterface $MenuManagerInterface)
     {
-        $this->MenuManager = $MenuManager;
+        $this->MenuManagerInterface = $MenuManagerInterface;
     }
 
     private function menuExecute()
     {
-        $menuManagerAffectation = $this->MenuManager;
-        return $menuManagerAffectation->menuExecute();
+        return $this->MenuManagerInterface->menuExecute();
     }
 
     public function menuDatas()

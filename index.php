@@ -23,23 +23,27 @@ $titleUrlManagement = new ManagementUrlTitle;
 $urlTitle = $titleUrlManagement->urlTitle();
 $numberTitle = $titleUrlManagement->nbTitle();
 $rootTitle = $titleUrlManagement->firstTitle();
+$home = $titleUrlManagement->isHomePage();
 
-use Core\model\modelSendDatasController\classes\FormatingText;
+//use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
+//$languageSelected = new CountryLanguage;
 
-$textFormatting = new FormatingText;
+$key = '\Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage';
 
-use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
-
-$languageSelected = new CountryLanguage;
+$dic = new \Core\dic\classes\DIC();
+//$dic->setNewArrayInjection();
+$languageSelected = $dic->getInstance($key);
+//var_dump($languageSelected);
 $countryLanguageAbbreviated = $languageSelected->countryLanguageAbbreviated();
 $countryLanguageId = $languageSelected->countryLanguageId();
+/*
+  use Core\model\modelSendDatasController\classes\UserRights;
 
-use Core\model\modelSendDatasController\classes\UserRights;
+  $userRights = new UserRights;
+  $userRights->setLoggedUser($loggedUser);
+ */
 
-$userRights = new UserRights;
-$userRights->setLoggedUser($loggedUser);
-
-use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
+//use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
@@ -73,29 +77,32 @@ include 'core/publics/src/includes/head.php';
 include 'core/publics/src/includes/header.php';
 echo"<div id = 'center'>";
 
-use Core\model\modelSendDatasController\classes\Plugins;
-
-$plugins = new Plugins;
+//use Core\model\modelSendDatasController\classes\Plugins;
+$Plugins = 'Core\model\modelSendDatasController\classes\Plugins';
+//$plugins = new Plugins;
+$plugins = $dic->resolveDependance($Plugins);
 $pluginId = $plugins->pluginsId();
 
-use Core\controller\classes\MenuController;
+//use Core\controller\classes\MenuController;
 
 /*
-$menu = new MenuController();
-$menu->setLoggedUser($loggedUser);
-$menu->setMenuDisposition(5);
-$menu->setPluginId($pluginId);
-//echo $menu->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
-echo $menu->menuShow();
-unset($menu);
-*/
+  $menu = new MenuController();
+  $menu->setLoggedUser($loggedUser);
+  $menu->setMenuDisposition(5);
+  $menu->setPluginId($pluginId);
+  //echo $menu->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
+  echo $menu->menuShow();
+  unset($menu);
+ */
 use Core\dic\classes\DicMenu;
+
 $menu = new DicMenu();
-            echo $menu->render();
-            unset($menu);
-if (empty($valeur_index)) {
+echo $menu->render();
+unset($menu);
+if ($home === true) {
     if ($titleUrlManagement->nbTitle() == 0) {
-        $pluginsIncludeFiles = new PluginsIncludeFiles;
+        //$pluginsIncludeFiles = new PluginsIncludeFiles;
+        $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
         $pluginsIncludeFiles->setSitePart(1);
         $pluginsIncludeFiles->setStructuralDivision(9);
         $pluginsIncludeFiles->setTypesExtension(3);
@@ -103,9 +110,11 @@ if (empty($valeur_index)) {
         if (!empty($_POST['plugin_id'])) {
             $pluginsIncludeFiles->setPluginId($pluginPostId);
         }
+        
         [$finalValue, $typeExtension] = $pluginsIncludeFiles->elementsPlugin();
 
         if (!empty($finalValue)) {
+
             foreach ($finalValue as $key => $value) {
                 if ($typeExtension[$key] == 3) {
                     if (!empty($includes) && $includes == $value) {
@@ -123,7 +132,8 @@ if (empty($valeur_index)) {
             include'' . ($includes) . '';
         }
     } else {
-        $pluginsIncludeFiles = new PluginsIncludeFiles;
+        //$pluginsIncludeFiles = new PluginsIncludeFiles;
+        $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
         $pluginsIncludeFiles->setSitePart(1);
         $pluginsIncludeFiles->setStructuralDivision(4);
         $pluginsIncludeFiles->setTypesExtension(3);
@@ -131,13 +141,16 @@ if (empty($valeur_index)) {
         if (!empty($_POST['plugin_id'])) {
             $pluginsIncludeFiles->setPluginId($pluginPostId);
         }
+
         [$finalValue, $typeExtension] = $pluginsIncludeFiles->elementsPlugin();
         if (!empty($finalValue)) {
             foreach ($finalValue as $key => $value) {
+
                 if ($typeExtension[$key] == 3) {
                     if (!empty($includes) && $includes == $value) {
                         include'' . ($includes) . '';
                     } else {
+                        //vérifier ici car entraine un doublon de titre
                         include'' . ($value) . '';
                     }
                 }

@@ -13,14 +13,14 @@ use Core\model\modelSendDatasController\interfaces\ManagementBbCodeInterface;
 use Core\model\modelSendDatasController\classes\ManagementBbCode;
 use Core\model\modelSendDatasController\interfaces\DateClassInterface;
 use Core\model\modelSendDatasController\classes\DateClass;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
+//use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
 use Core\model\modelSendDatasController\interfaces\ArraysInterface;
 use Core\model\modelSendDatasController\classes\Arrays;
 use Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 
 class Blog implements BlogInterface
 {
-    use CountryLanguageTrait;
+    //use CountryLanguageTrait;
     use NumberingManagementTrait;
 
     private $FilterInterface;
@@ -44,8 +44,6 @@ class Blog implements BlogInterface
     protected $urlTitle;
     protected $category;
     private $FormatageTextes;
-    private $langueSelectionnee;
-    private static $GetLangueSelectionnee;
     private $retour_d = '';
     private int $boucle = 1;
     private $blogId;
@@ -67,6 +65,16 @@ class Blog implements BlogInterface
     private int $numberEntriesok = 1;
     private int $loop = 1;
     private $returnPages = "";
+    private $CountryLanguageInterface;
+    
+    public function __construct(
+            \Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager,
+            \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $CountryLanguageInterface
+    )
+    {
+        $this->BlogManager = $BlogManager;
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+    }
 
     public function setCategory($category)
     {
@@ -206,7 +214,9 @@ class Blog implements BlogInterface
 
     protected function filetotab($array)
     {
-        return self::arraysAssignment()->filetotab($array);
+        if (is_string($array)) {
+            return self::arraysAssignment()->filetotab($array);
+        }
     }
 
     public function setTraductionStatiqueBlog($traductionStatiqueBlog)
@@ -214,61 +224,41 @@ class Blog implements BlogInterface
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
 
-    private function blogManager(\Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager)
-    {
-        return $this->BlogManager = $BlogManager;
-    }
-
-    private function blogManagerAllocation()
-    {
-        return self::blogManager(new \Plugins\blog\model\modelManager\classes\BlogManager);
-    }
-
     private function setExtraitArticlesAccueil()
     {
-        $blog = self::blogManagerAllocation();
+        $blog = $this->BlogManager;
         return $blog->extraitArticlesAccueilManager();
     }
 
     private function setExtraitArticlesBlog()
     {
-        $blog = self::blogManagerAllocation();
+        $blog = $this->BlogManager;
         return $blog->extraitArticlesBlogManager();
-    }
-
-    public function blog(\Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager)
-    {
-        return $this->BlogManager = $BlogManager;
-    }
-
-    public function blogAllocation()
-    {
-        return self::blog(new \Plugins\blog\model\modelManager\classes\BlogManager);
     }
 
     public function setArticlesBlogCommentaires()
     {
-        return self::blogAllocation()->parent::articlesBlogCommentairesManager($this->urlTitle, $this->countryLanguageAbbreviated);
+        return $this->BlogManager->parent::articlesBlogCommentairesManager($this->urlTitle, $this->countryLanguageAbbreviated);
     }
 
     public function setArticlesBlog()
     {
-        return self::blogAllocation()->articlesBlogManager();
+        return $this->BlogManager->articlesBlogManager();
     }
 
     public function setArticlesBlogAdmin()
     {
-        return self::blogAllocation()->articlesBlogAdminManager($this->countryLanguageAbbreviated);
+        return $this->BlogManager->articlesBlogAdminManager($this->countryLanguageAbbreviated);
     }
 
     public function setGestionArticlesBlogAdmin()
     {
-        return self::blogAllocation()->gestionArticlesBlogAdminManager($this->blogId);
+        return $this->BlogManager->gestionArticlesBlogAdminManager($this->blogId);
     }
 
     public function setGestionArticlesTraductionBlogAdmin()
     {
-        return self::blogAllocation()->gestionArticlesTraductionBlogAdminManager($this->blogId);
+        return $this->BlogManager->gestionArticlesTraductionBlogAdminManager($this->blogId);
     }
 
     public function setFormatageTextes(FormatageTextesInterface $FormatageTextes)
@@ -276,23 +266,7 @@ class Blog implements BlogInterface
         return $this->FormatageTextes = $FormatageTextes;
     }
 
-    public function setLangueSelectionnee(\Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $langueSelectionnee)
-    {
-        return $this->langueSelectionnee = $langueSelectionnee;
-    }
 
-    public function getLangueSelectionnee()
-    {
-        if (empty(self::$GetLangueSelectionnee)) {
-            self::$GetLangueSelectionnee = $this->setLangueSelectionnee(new \Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage);
-        }
-        return self::$GetLangueSelectionnee;
-    }
-
-    public function langueAbrege()
-    {
-        return self::getLangueSelectionnee()->langueSelectionneePaysLanguesAbregeDisplay();
-    }
 
     protected function numberPages($numberPagesShow)
     {
@@ -331,7 +305,7 @@ class Blog implements BlogInterface
     public function showHomePagesBlog()
     {
         $affichage_blog_menu = self::setExtraitArticlesAccueil();
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $return = '';
         foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
             $creationDate = $this->showDate($affichage_blog_menu_d->blog_messages_creation);
@@ -351,7 +325,7 @@ class Blog implements BlogInterface
 
     public function afficherExtraitArticlesBlog()
     {
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $affichage_blog_menu_ctx = self::setExtraitArticlesBlog();
 
         $begin = self::valueBegin($this->numberShow, $this->currentPage);
@@ -401,7 +375,7 @@ class Blog implements BlogInterface
 
     public function afficherArticlesBlogCommentaires()
     {
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $begin = self::valueBegin($this->numberShow, $this->currentPage);
         $end = self::valueEnd($this->numberShow, $this->currentPage);
         $previous = self::previous($this->currentPage);
@@ -487,7 +461,7 @@ class Blog implements BlogInterface
 
     public function afficherArticlesBlog()
     {
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $setArticlesBlog = self::setArticlesBlog();
         foreach ($setArticlesBlog as $affichage_blog_menu_d) {
             $date_creation = $this->showDate($affichage_blog_menu_d->blog_messages_creation);

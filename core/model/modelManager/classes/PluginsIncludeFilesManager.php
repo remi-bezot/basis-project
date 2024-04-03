@@ -4,22 +4,18 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
-use Core\model\modelSendDatasController\classes\Plugins;
 use Core\model\modelManager\classes\PluginsManager;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
-use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 use Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
+use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PluginsIncludeFilesManager extends PluginsManager implements PluginsIncludeFilesManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-    use CountryLanguageTrait;
-
     private $ManagementUrlTitle;
     private $Plugins;
+    private $CountryLanguageInterface;
     private int $status = 1;
     private int $types_sous_extension = 0;
     private int $plugin = 0;
@@ -27,53 +23,40 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
     public int $affichage_multiple = 0;
     private static $plugins_elements_totaux;
     private static $plugins_elements_adapte;
+    private $db;
 
-    /*
-      public function __construct(ManagementUrlTitleInterface $ManagementUrlTitle, PluginsInterface $Plugins)
-      {
-      $this->ManagementUrlTitle = $ManagementUrlTitle;
-      $this->Plugins = $Plugins;
-      }
-     */
-    private function managementUrlTitle(ManagementUrlTitleInterface $ManagementUrlTitle)
+    public function __construct(
+            ManagementUrlTitleInterface $ManagementUrlTitle,
+            PluginsInterface $Plugins,
+            CountryLanguageInterface $CountryLanguageInterface,
+            DataBaseRequestsInterface $db
+    )
     {
-        return $this->ManagementUrlTitle = $ManagementUrlTitle;
-    }
-
-    protected function managementUrlTitleAssignment()
-    {
-        return $this->managementUrlTitle(new ManagementUrlTitle);
+        $this->ManagementUrlTitle = $ManagementUrlTitle;
+        $this->Plugins = $Plugins;
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->db = $db;
     }
 
     public function nbTtitle()
     {
-        return $this->managementUrlTitleAssignment()->nbTitle();
-    }
-
-    public function plugins(PluginsInterface $Plugins)
-    {
-        return $this->Plugins = $Plugins;
-    }
-
-    public function pluginsAssignment()
-    {
-        return $this->plugins(new Plugins);
+        return $this->ManagementUrlTitle->nbTitle();
     }
 
     public function pluginsId()
     {
-        return $this->pluginsAssignment()->pluginsId();
+        return $this->Plugins->pluginsId();
     }
 
     public function pluginsNumber()
     {
-        return $this->pluginsAssignment()->pluginsNumber();
+        return $this->Plugins->pluginsNumber();
     }
 
     private function elementsTotauxPrepare()
     {
         if (empty(self::$plugins_elements_totaux)) {
-            self::$plugins_elements_totaux = self::getDbInstance()->prepare('SELECT 
+            self::$plugins_elements_totaux = $this->db->prepare('SELECT 
                 plugins_elements_id,plugins_elements_decoupage_structurel,plugins_elements_sous_decoupage,
                 plugins_elements_chemin,plugins_elements_caracteristique,plugins_elements_types_extension,plugins_elements_ordre,
                 plugins_elements_sous_decoupage,plugins_elements_load,plugins_elements_url,
@@ -100,7 +83,7 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
             'plugins_elements_etat' => $this->status,
             'plugins_etat' => $this->status
         );
-        $plugins_elements_totaux = self::execute($this->elementsTotauxPrepare(), $attributes);
+        $plugins_elements_totaux = $this->db->execute($this->elementsTotauxPrepare(), $attributes);
         unset($structuralDivision);
         unset($sitePart);
         unset($extensionTypes);
@@ -110,10 +93,12 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
     private function requestPluginId($structuralDivision)
     {
         $pluginId = $this->pluginsId();
+
         $numberTitle = $this->nbTtitle();
         if ($numberTitle == 1 && $structuralDivision == 15 && $this->types_sous_extension == 1) {
             $pluginId = self::getPluginDefault();
         }
+
         return $pluginId;
     }
 
@@ -137,8 +122,9 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
         }
     }
 
-    private function constructRequestWithNumberPlugins($pluginId)
+    private function constructRequestWithNumberPlugins($structuralDivision)
     {
+        $pluginId = $this->requestPluginId($structuralDivision);
         if ($this->isMoreThanOnePlugins() === true) {
             return 'plugins_elements_plugin IN (' . $pluginId . ') AND';
         } else {
@@ -149,9 +135,9 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
     private function elementsPluginAdaptePrepare($structuralDivision)
     {
         if (empty(self::$plugins_elements_adapte)) {
-            $pluginId = $this->requestPluginId($structuralDivision);
-            $variable_requete = $this->constructRequestWithNumberPlugins($pluginId);
-            self::$plugins_elements_adapte = self::getDbInstance()->prepare('SELECT
+
+            $variable_requete = $this->constructRequestWithNumberPlugins($structuralDivision);
+            self::$plugins_elements_adapte = $this->db->prepare('SELECT
                 plugins_elements_id,plugins_elements_id,plugins_elements_chemin, plugins_elements_types_extension,
                 plugins_elements_decoupage_structurel,plugins_elements_caracteristique,plugins_elements_sous_decoupage,
                 plugins_elements_types_extension,plugins_elements_caracteristique,plugins_elements_ordre,
@@ -169,18 +155,20 @@ class PluginsIncludeFilesManager extends PluginsManager implements PluginsInclud
 
     public function elementsPluginsManager($sitePart, $structuralDivision, $extensionTypes)
     {
-        $pluginId = self::pluginsId();
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        //$pluginId = self::pluginsId();
+        $pluginId = $this->requestPluginId($structuralDivision);
+
         $attributes['plugins_elements_site'] = $sitePart;
         $attributes['plugins_elements_decoupage_structurel'] = $structuralDivision;
         $attributes['plugins_elements_types_extension'] = $extensionTypes;
-        $attributes['pays_langues_abrege'] = $countryLanguageAbbreviated;
+        $attributes['pays_langues_abrege'] = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $attributes['plugins_elements_etat'] = $this->status;
         $attributes['plugins_etat'] = $this->status;
         if ($this->hasLessTwoPlugins() === true) {
             $attributes['plugins_elements_plugin'] = $pluginId;
         }
-        $plugins_elements = self::execute($this->elementsPluginAdaptePrepare($structuralDivision), $attributes);
+        $plugins_elements = $this->db->execute($this->elementsPluginAdaptePrepare($structuralDivision), $attributes);
+        //var_dump($plugins_elements);
         unset($pluginId);
         return $plugins_elements;
     }

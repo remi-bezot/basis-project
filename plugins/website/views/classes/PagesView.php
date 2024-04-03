@@ -10,7 +10,7 @@ class PagesView
 
     private $controller;
 
-    public function __construct($controller)
+    public function __construct(\Plugins\website\controller\interfaces\PagesControllerInterface $controller)
     {
         $this->controller = $controller;
     }

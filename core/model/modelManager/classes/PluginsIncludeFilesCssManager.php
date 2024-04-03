@@ -4,74 +4,59 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
-use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 use Core\model\modelManager\classes\PluginsManager;
 use Core\model\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
-use Core\model\modelSendDatasController\classes\Plugins;
+use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsIncludeFilesCssManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-    use CountryLanguageTrait;
+    private $db;
 
     private $ManagementUrlTitle;
     private $Plugins;
+    private $CountryLanguageInterface;
     private int $status = 1;
     private int $plugin = 0;
     public int $sitePart;
     public int $typeExtension;
     private static $allElementsCssManagerPrepare;
     private static $pluginsElementsCssManager;
-   /* 
-    public function __construct(ManagementUrlTitleInterface $ManagementUrlTitle,PluginsInterface $Plugins)
+
+    public function __construct(
+            ManagementUrlTitleInterface $ManagementUrlTitle,
+            PluginsInterface $Plugins,
+            CountryLanguageInterface $CountryLanguageInterface,
+            DataBaseRequestsInterface $db
+    )
     {
         $this->ManagementUrlTitle = $ManagementUrlTitle;
         $this->Plugins = $Plugins;
-    }
-*/
-    private function managementUrlTitle(ManagementUrlTitleInterface $ManagementUrlTitle)
-    {
-        return $this->ManagementUrlTitle = $ManagementUrlTitle;
-    }
-
-    protected function managementUrlTitleAssignment()
-    {
-        return self::managementUrlTitle(new ManagementUrlTitle);
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->db = $db;
     }
 
     public function nbTitle()
     {
-        return self::managementUrlTitleAssignment()->nbTitle();
-    }
-
-    public function plugins(PluginsInterface $Plugins)
-    {
-        return $this->Plugins = $Plugins;
-    }
-
-    public function pluginsAssignment()
-    {
-        return $this->plugins(new Plugins);
+        return $this->ManagementUrlTitle->nbTitle();
     }
 
     public function pluginsId()
     {
-        return $this->pluginsAssignment()->pluginsId();
+        return $this->Plugins->pluginsId();
     }
 
     public function pluginsNumber()
     {
-        return $this->pluginsAssignment()->pluginsNumber();
+        return $this->Plugins->pluginsNumber();
     }
 
     private function allElementsCssManagerPrepare()
     {
         if (empty(self::$allElementsCssManagerPrepare)) {
-            self::$allElementsCssManagerPrepare = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
+            self::$allElementsCssManagerPrepare = $this->db->prepare('SELECT plugins_elements_css_id,plugins_elements_css_decoupage_structurel,
             plugins_elements_css_sous_decoupage,plugins_elements_css_chemin,plugins_elements_css_caracteristique,
             plugins_elements_css_types_extension,plugins_elements_css_ordre,plugins_elements_css_plugin,
             plugins_id,plugins_type,
@@ -102,7 +87,7 @@ class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsInc
             'plugins_elements_css_etat' => $this->status,
             'plugins_etat' => $this->status
         );
-        $cssTotalElementsPlugins = self::execute($allElementsCssManagerPrepare, $attributes);
+        $cssTotalElementsPlugins = $this->db->execute($allElementsCssManagerPrepare, $attributes);
         return $cssTotalElementsPlugins;
     }
 
@@ -169,7 +154,7 @@ class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsInc
             $pluginId = $this->requestPluginId($structuralDivision);
             $queryVariable = $this->constructRequestWithNumberPlugins($pluginId);
             $underQuery = $this->constructUnderQuery();
-            self::$pluginsElementsCssManager = self::getDbInstance()->prepare('SELECT plugins_elements_css_id,plugins_elements_css_chemin,
+            self::$pluginsElementsCssManager = $this->db->prepare('SELECT plugins_elements_css_id,plugins_elements_css_chemin,
         plugins_elements_css_types_extension,plugins_elements_css_decoupage_structurel,plugins_elements_css_caracteristique,
         plugins_elements_css_sous_decoupage,plugins_elements_css_types_extension,plugins_elements_css_ordre,media_nom,
         css_taille_variable,plugins_elements_css_plugin
@@ -188,18 +173,16 @@ class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsInc
 
     public function elementsCssManagerAdapted($sitePart, $structuralCutting, $typeExtension)
     {
-        $pluginId = $this->pluginsId();
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
         $attributes['plugins_elements_css_site'] = $sitePart;
         $attributes['plugins_elements_css_decoupage_structurel'] = $structuralCutting;
         $attributes['plugins_elements_css_types_extension'] = $typeExtension;
-        $attributes['pays_langues_abrege'] = $countryLanguageAbbreviated;
+        $attributes['pays_langues_abrege'] = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $attributes['plugins_elements_css_etat'] = $this->status;
         $attributes['plugins_etat'] = $this->status;
         if ($this->hasLessTwoPlugins() === true) {
-            $attributes['plugins_elements_css_plugin'] = $pluginId;
+            $attributes['plugins_elements_css_plugin'] = $this->pluginsId();
         }
-        $pluginsElements = self::execute($this->elementsPluginsCssPrepareManager($sitePart, $structuralCutting, $typeExtension), $attributes);
+        $pluginsElements = $this->db->execute($this->elementsPluginsCssPrepareManager($sitePart, $structuralCutting, $typeExtension), $attributes);
         return $pluginsElements;
     }
 }

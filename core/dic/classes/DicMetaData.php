@@ -4,101 +4,39 @@ declare(strict_types=1);
 
 namespace Core\dic\classes;
 
-use Core\dic\interfaces\DicMetaDataInterface;
-
-class DicMetaData implements DicMetaDataInterface
+class DicMetaData implements \Core\dic\interfaces\ContainerDic
 {
     use \Core\model\modelManager\traits\chooseTypeConnexion;
 
     private $db;
+    private $container;
+    private static $numberCall = 0;
+
     //private $services = [];
 
     public function __construct($db = null)
     {
         $this->db = $db;
-    }
-/*
-    public function getService(string $name): object
-    {
-        if (!isset($this->services[$name])) {
-            // getService('Database') appelle createDatabase()
-            $method = 'create' . $name;
-            $this->services[$name] = $this->$method();
-        }
-        return $this->services[$name];
-    }
-    
-    public function createView() : MetaDataViewInterface
-    {
-        return new \Core\views\classes\MetaDataView();
-    }
-*/
-    private function countryLanguage()
-    {
-        return new \Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
+        $this->container = new Container();
     }
 
-    private function countryLanguageAbbreviated()
+    public function __destruct()
     {
-        return $this->countryLanguage()->countryLanguageAbbreviated();
+        self::$numberCall++;
     }
 
-    private function managementUrl()
+    public function render()
     {
-        return new \Core\model\modelSendDatasController\classes\ManagementUrl();
-    }
-
-    private function managementUrlTitle()
-    {
-        return new \Core\model\modelSendDatasController\classes\ManagementUrlTitle();
-    }
-
-    private function db()
-    {
-        return $this->dbReturn($this->db);
-    }
-
-    private function datasManager()
-    {
-        return new \Core\model\modelManager\classes\MetaDataManager($this->db(), $this->countryLanguageAbbreviated(),
-                $this->managementUrlTitle());
-    }
-
-    private function datas()
-    {
-        return new \Core\model\modelCheckDatas\classes\MetaData($this->datasManager(), $this->managementUrl());
-    }
-
-    private function metaDataReceived($metaData)
-    {
-        $controlDatasEnter = new \Core\model\modelSendDatasController\classes\metaDataReceived($metaData);
-        return $controlDatasEnter;
-    }
-
-    private function view()
-    {
-        return new \Core\views\classes\MetaDataView();
-    }
-
-    private function datasFormate()
-    {
-        return $this->datas($this->datasManager());
-    }
-
-    private function metaDataReceivedFormate()
-    {
-        return $this->metaDataReceived($this->datasFormate());
-    }
-
-    private function controlDatas($metaDataView, $metaDataReceived)
-    {
-        $contratDatas = new \Core\controller\classes\metaDataController($metaDataView, $metaDataReceived);
-        return $contratDatas;
+        $key = '\Core\controller\classes\metaDataController';
+        $dic = new DIC();
+        //$dic->setNewArrayInjection();
+        //return $dic->getInstance($key);
+        return $dic->resolveDependance($key);
     }
 
     private function controlDatasFormate()
     {
-        return $this->controlDatas($this->view(), $this->metaDataReceivedFormate());
+        return $this->render();
     }
 
     public function htmlLang()

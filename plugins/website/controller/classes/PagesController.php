@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Plugins\website\controller\classes;
 
-class PagesController
+class PagesController implements \Plugins\website\controller\interfaces\PagesControllerInterface
 {
     private $PagesInterface;
     private static $pagesTitle;
     private static $pagesMessage;
 
-    public function __construct($PagesInterface)
+    public function __construct(\Plugins\website\model\modelSendDatasController\interfaces\PagesInterface $PagesInterface)
     {
         $this->PagesInterface = $PagesInterface;
     }

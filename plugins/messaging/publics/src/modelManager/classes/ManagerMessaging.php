@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Plugins\messaging\publics\src\modelManager\classes;
 
 use \Plugins\messaging\publics\src\modelManager\interfaces\InterfaceManagerMessaging;
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class ManagerMessaging implements InterfaceManagerMessaging
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private static $foldersUsersPrepare;
     private static $listingEmailPrepare;

@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Core\privates\src\modelManager\classes;
 
 use \Core\privates\src\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface;
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class PluginsIncludeFilesCssManager implements PluginsIncludeFilesCssManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private int $status = 1;
     public int $types_sous_extension = 0;

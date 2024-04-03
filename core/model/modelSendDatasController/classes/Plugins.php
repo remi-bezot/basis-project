@@ -5,68 +5,46 @@ declare(strict_types=1);
 namespace Core\model\modelSendDatasController\classes;
 
 use \Core\model\modelManager\interfaces\PluginsManagerInterface;
-use \Core\model\modelManager\classes\PluginsManager;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
-use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 class Plugins implements PluginsInterface
 {
-    private $PluginsManager;
-    private $ManagementUrlTitle;
+    private $PluginsManagerInterface;
+    private $ManagementUrlTitleInterface;
 
-    /*
-      public function __construct(PluginsManagerInterface $PluginsManager,ManagementUrlTitleInterface $ManagementUrlTitle)
-      {
-      $this->PluginsManager = $PluginsManager;
-     $this->ManagementUrlTitle = $ManagementUrlTitle;
-      }
-     */
-    protected function managementUrlTitleInterface(ManagementUrlTitleInterface $ManagementUrlTitle)
+    public function __construct(PluginsManagerInterface $PluginsManagerInterface, ManagementUrlTitleInterface $ManagementUrlTitleInterface)
     {
-        return $this->ManagementUrlTitle = $ManagementUrlTitle;
-    }
-
-    protected function managementUrlTitleAssignment()
-    {
-        return self::managementUrlTitleInterface(new ManagementUrlTitle());
+        $this->PluginsManagerInterface = $PluginsManagerInterface;
+        $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
     }
 
     private function isHomePage()
     {
-        return $this->managementUrlTitleAssignment()->isHomePage();
+        return $this->ManagementUrlTitleInterface->isHomePage();
     }
 
     public function explodeTitle()
     {
-        return $this->managementurlTitleAssignment()->explodeTitle2();
-    }
-
-    protected function pluginsManagerInterface(PluginsManagerInterface $PluginsManager)
-    {
-        return $this->PluginsManager = $PluginsManager;
-    }
-
-    protected function pluginsManagerAssignment()
-    {
-        return self::pluginsManagerInterface(new PluginsManager());
+        return $this->ManagementUrlTitleInterface->explodeTitle2();
     }
 
     private function pluginsIdNumber()
     {
-        [$nb_total_plugins, $pluginId] = self::pluginsManagerAssignment()->checkPluginsManager();
+        [$nb_total_plugins, $pluginId] = $this->PluginsManagerInterface->checkPluginsManager();
+
         return[$nb_total_plugins, $pluginId];
     }
 
     private function pluginEverywhereManager()
     {
-        $pluginsId = $this->pluginsManagerAssignment()->pluginEverywhereManager();
+        $pluginsId = $this->PluginsManagerInterface->pluginEverywhereManager();
         return $pluginsId;
     }
 
-    public function plugindefaultManager()
+    private function plugindefaultManager()
     {
-        foreach ($this->pluginsManagerAssignment()->plugindefaultManager() as $datas) {
+        foreach ($this->PluginsManagerInterface->plugindefaultManager() as $datas) {
             return $datas->plugins_id;
         }
     }
@@ -74,8 +52,7 @@ class Plugins implements PluginsInterface
     private function findPluginIdWithUrlExecute()
     {
         foreach ($this->explodeTitle() as $datas) {
-            //$findPluginIdWithUrlExecute[] = $this->pluginsManagerAssignment()->findPluginIdWithUrlExecute($datas);
-            $datas = $this->pluginsManagerAssignment()->findPluginIdWithUrlExecute($datas);
+            $datas = $this->PluginsManagerInterface->findPluginIdWithUrlExecute($datas);
             foreach ($datas as $return) {
                 $pluginsId[] = $return->plugins_id;
             }
@@ -87,7 +64,7 @@ class Plugins implements PluginsInterface
 
     private function findPluginIdHomePageManager()
     {
-        $pluginsId = $this->pluginsManagerAssignment()->findPluginIdHomePageManager();
+        $pluginsId = $this->PluginsManagerInterface->findPluginIdHomePageManager();
 
         return $pluginsId;
     }
@@ -101,6 +78,7 @@ class Plugins implements PluginsInterface
         foreach ($this->findPluginIdHomePageManager() as $return) {
             $newArray[] = $return->plugins_id;
         }
+        
         return $newArray;
     }
 
@@ -120,7 +98,6 @@ class Plugins implements PluginsInterface
         } else {
             $newArray[] = $this->plugindefaultManager();
         }
-        //print_r($newArray);
 
         return $newArray;
     }
@@ -130,7 +107,7 @@ class Plugins implements PluginsInterface
         return implode(",", $this->pluginsIdNotHomePageArray());
     }
 
-    public function pluginIdArray() :array
+    public function pluginIdArray(): array
     {
         if ($this->isHomePage() === true) {
             return $this->pluginsIdHomePageArray();
@@ -139,7 +116,7 @@ class Plugins implements PluginsInterface
         }
     }
 
-    public function pluginsId() :string
+    public function pluginsId(): string
     {
         if ($this->isHomePage() === true) {
             return $this->pluginsIdHomePage();

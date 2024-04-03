@@ -2,13 +2,14 @@
 declare(strict_types=1);
 namespace Plugins\blog\model\modelManager\classes ;
 
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait ;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait ;
+//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait ;
 use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface ;
+use Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class BlogManager implements BlogManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
+    //use DataBaseRequestsPDOTrait;
 
     protected $countryLanguageAbbreviated;
     protected $urlTitle;
@@ -20,6 +21,17 @@ class BlogManager implements BlogManagerInterface
     private static $extraitArticlesBlogManagerPrepare;
     private static $articlesBlogCommentairesManagerPrepare;
     private static $articlesBlogManagerPrepare;
+    private $db;
+    private $CountryLanguageInterface;
+    
+    public function __construct(
+            CountryLanguageInterface $CountryLanguageInterface,
+            DataBaseRequestsInterface $db
+            )
+    {
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->db = $db;
+    }
     
     public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
     {
@@ -30,11 +42,16 @@ class BlogManager implements BlogManagerInterface
     {
         $this->urlTitle=$urlTitle;
     }
+    
+    private function countryLanguageAbbreviated()
+    {
+        $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
+    }
 
     private function extraitArticlesAccueilManagerPrepare()
     {
         if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
-            self::$extraitArticlesAccueilManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$extraitArticlesAccueilManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,
                 blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
                 blog_messages_mise_jour,
@@ -52,14 +69,14 @@ class BlogManager implements BlogManagerInterface
 
     public function extraitArticlesAccueilManager()
     {
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare = $this->extraitArticlesAccueilManagerPrepare();
 
         $attributes = array(
             'blog_messages_mise_avant' => $this->mise_avant,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $affichageExtraitArticlesAccueilManager = $this->execute($extraitArticlesAccueilManagerPrepare, $attributes);
+        $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
 
         return $affichageExtraitArticlesAccueilManager;
     }
@@ -73,7 +90,7 @@ class BlogManager implements BlogManagerInterface
                 $requete = 'AND blog_categories_messages_categ <> :blog_categories_id';
             }
 
-            self::$extraitArticlesBlogManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$extraitArticlesBlogManagerPrepare = $this->db->prepare('SELECT
             donnees_structure_url,
                 blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
             blog_categories_niveau, blog_categories_nom,
@@ -99,7 +116,7 @@ class BlogManager implements BlogManagerInterface
 
     public function extraitArticlesBlogManager($categorie = null)
     {
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
         if ($categorie == null) {
             $categorie = 0;
         }
@@ -108,11 +125,11 @@ class BlogManager implements BlogManagerInterface
         $attributes = array(
             'donnees_structure_etat' => $this->etatStructuralDatas,
             'blog_categories_etat' => $this->status,
-            'pays_langues_abrege' => $countryLanguageAbbreviated,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
             'blog_categories_id' => $categorie
         );
 
-        $extraitArticlesBlogManager = $this->execute($extraitArticlesBlogManagerPrepare, $attributes);
+        $extraitArticlesBlogManager = $this->db->execute($extraitArticlesBlogManagerPrepare, $attributes);
 
         return $extraitArticlesBlogManager;
     }
@@ -120,7 +137,7 @@ class BlogManager implements BlogManagerInterface
     private function articlesBlogCommentairesManagerPrepare()
     {
         if (empty(self::$articlesBlogCommentairesManagerPrepare)) {
-            self::$articlesBlogCommentairesManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$articlesBlogCommentairesManagerPrepare = $$this->db->prepare('SELECT
                 donnees_structure_titre_meta,donnees_structure_description_meta,
                 blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,
                 blog_messages_message,
@@ -146,16 +163,16 @@ class BlogManager implements BlogManagerInterface
 
     public function articlesBlogCommentairesManager()
     {
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
         $articlesBlogCommentairesManagerPrepare = $this->articlesBlogCommentairesManagerPrepare();
 
         $attributes = array(
             'blog_messages_url' => $this->urlTitle,
-            'pays_langues_abrege' => $countryLanguageAbbreviated,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
             'blog_messages_commentaires_etat' => $this->status
         );
 
-        $articlesBlogCommentairesManager = $this->execute($articlesBlogCommentairesManagerPrepare, $attributes);
+        $articlesBlogCommentairesManager = $this->db->execute($articlesBlogCommentairesManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }
@@ -163,7 +180,7 @@ class BlogManager implements BlogManagerInterface
     private function articlesBlogManagerPrepare()
     {
         if (empty(self::$articlesBlogManagerPrepare)) {
-            self::$articlesBlogManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$articlesBlogManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_description_meta,
                 blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
             blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ
@@ -179,14 +196,14 @@ class BlogManager implements BlogManagerInterface
 
     public function articlesBlogManager()
     {
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
         $articlesBlogManagerPrepare = $this->articlesBlogManagerPrepare();
 
         $attributes = array(
             'blog_messages_url' => $this->urlTitle,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $articlesBlogCommentairesManager = $this->execute($articlesBlogManagerPrepare, $attributes);
+        $articlesBlogCommentairesManager = $this->db->execute($articlesBlogManagerPrepare, $attributes);
 
         return $articlesBlogCommentairesManager;
     }

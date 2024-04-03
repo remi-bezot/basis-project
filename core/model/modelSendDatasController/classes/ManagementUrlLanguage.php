@@ -7,32 +7,20 @@ namespace Core\model\modelSendDatasController\classes;
 use Core\model\modelSendDatasController\classes\ManagementUrl;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
 use Core\model\modelSendDatasController\interfaces\ArraysInterface;
-use Core\model\modelSendDatasController\classes\Arrays;
 
 class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLanguageInterface
 {
-    private $ArraysFiles;
+    private $ArraysInterface;
     private string $countryLanguage = '';
 
-    /*
-      public function __construct(ArraysInterface $ArraysFiles)
-      {
-      return $this->ArraysFiles = $ArraysFiles;
-      }
-     */
-    private function arraysInterface(ArraysInterface $ArraysFiles)
+    public function __construct(ArraysInterface $ArraysInterface)
     {
-        return $this->ArraysFiles = $ArraysFiles;
-    }
-
-    protected function arraysAssignment()
-    {
-        return $this->arraysInterface(new Arrays);
+        $this->ArraysInterface = $ArraysInterface;
     }
 
     protected function filetotab($data)
     {
-        return $this->arraysAssignment()->filetotab($data);
+        return $this->ArraysInterface->filetotab($data);
     }
 
     private function queryParamsCountryLanguage()

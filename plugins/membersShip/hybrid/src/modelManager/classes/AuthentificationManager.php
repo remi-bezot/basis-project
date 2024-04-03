@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Plugins\membersShip\hybrid\src\modelManager\classes;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class AuthentificationManager implements \Plugins\membersShip\hybrid\src\modelManager\interfaces\AuthentificationManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private $nickname;
     private static $confirmEmailPrepare;

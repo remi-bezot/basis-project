@@ -2,32 +2,46 @@
 
 namespace Core\dic\classes;
 
+use Core\dic\classes\SettersSystem;
+use Core\dic\classes\ReflectionMethod;
+use Core\dic\classes\Dependences;
+use Core\dic\classes\DefaultInjection;
+
 class DIC
 {
-    private $newArrayInjection;
-    /**
-     * @var $registry array - Tableau sauvegardant les dépendances
-     */
     public $registry = [];
-
-    /**
-     * @var $factories array - Tableau sauvegardant les dépendances (Factory)
-     */
     public $factories = [];
-
-    /**
-     * @var $instances array - Tableau sauvegardant les dépendances (Singleton)
-     */
     public $instances = [];
+    private $settersSystem;
+    private $reflectionMethod;
+    private $dependences;
+    private static $number = 0;
+    private $numberTurnSetters = 0;
+    private $defaultInjection;
 
-    /**
-     * Sauvegarde les dépendances dans le tableau $registry
-     * @param $key string Nom de la classe
-     * @param $resolver callable Fonction
-     */
+    public function __construct()
+    {
+        $this->reflectionMethod = new ReflectionMethod();
+        $this->dependences = new Dependences();
+    }
+
+    public function __destruct()
+    {
+        //self::$number++;
+    }
+
+    private function injectDefaultInjection()
+    {
+        $this->defaultInjection = new DefaultInjection();
+    }
+
+    private function settersSystem()
+    {
+        $this->settersSystem = new SettersSystem;
+    }
+
     public function set($key, Callable $resolver)
     {
-        echo 'oui';
         $this->registry[$key] = $resolver;
     }
 
@@ -50,89 +64,162 @@ class DIC
         $this->instances[$reflection->getName()] = $instance;
     }
 
-    //recupere tableau injection par défaut
-    private function defaultInjection()
-    {
-        $a = new DefaultInjection();
-        return $a->default();
-    }
-
-    //recupere tableau envoye dans le dic specifique
     public function setNewArrayInjection($newArrayInjection = null)
     {
-        return $this->newArrayInjection = $newArrayInjection;
+        
     }
 
-    //met a jour les dependances
-    private function correspondenceBetweenClassesAndInterfaces(): array
+    private function checkInstance($dependanceName)
     {
-        if ($this->newArrayInjection !== null) {
-            $newArray = array_merge($this->defaultInjection(),$this->newArrayInjection);
-            return $newArray;
-        }
-        return $this->defaultInjection();
+        $reflected_class = new \ReflectionClass($dependanceName);
+        return $reflected_class;
     }
 
-    //recupere les classes avec l\'interface fournie
-    private function createArrayWithInterfacesClasses($key)
+    private function realDependance($dependanceName)
     {
-        return $this->correspondenceBetweenClassesAndInterfaces()[$key];
-    }
+        $reflected_class = $this->checkInstance($dependanceName);
 
-    private function isInstantiable($key)
-    {
-        $reflected_class = new \ReflectionClass($key);
         if ($reflected_class->isInstantiable()) {
-            return true;
+            return $dependanceName;
+        } elseif ($reflected_class->isInterface()) {
+            $default = $this->defaultInjection->defaultDependancesInjection();
+            return $default[$dependanceName];
+        } else {
+            
         }
-        return false;
     }
 
-    private function callKey($key)
+    private function number()
     {
-        if ($this->isInstantiable($key) === true) {
-            return $key;
-        } else {
-            return $this->createArrayWithInterfacesClasses($key);
+        return self::$number++;
+    }
+
+    public function resolveDependance($dependanceName, $arraySetters = false)
+    {
+        
+        $this->injectDefaultInjection();
+        $this->settersSystem();
+
+        if (!empty($this->defaultInjection->defaultSetters()[$dependanceName])) {
+            $this->numberTurnSetters = $this->number();
+            $setterPath = $this->defaultInjection->defaultSetters()[$dependanceName];
+            $setterClass = new $setterPath;
+            $arraySetters = $setterClass->setters();
         }
+        $newDependanceName = $this->realDependance($dependanceName);
+        $reflected_class = $this->checkInstance($newDependanceName);
+//echo"$newDependanceName<br/>";
+        if (!isset($this->instances[$newDependanceName])) {
+
+            if ($reflected_class->isInstantiable()) {
+
+                $hasConstructor = $reflected_class->getConstructor();
+
+                if ($hasConstructor) {
+                    $parameters = $hasConstructor->getParameters();
+                    /*
+                    echo $dependanceName;
+                    echo'<pre>';
+                    print_r($parameters);
+                    echo'</pre>';
+                    */
+                    $arrayParametersConstructor = [];
+                    foreach ($parameters as $param) {
+                        if ($param->getType()) {
+                            $arrayParametersConstructor[] = $this->resolveDependance($param->getType()->getName(), $arraySetters);
+                        } else {
+                            $arrayParametersConstructor[] = $param->getName();
+                        }
+                    }
+                    $var = $reflected_class->newInstanceArgs($arrayParametersConstructor);
+                    $val = $this->settersSystem->settersNameValues($newDependanceName, $this->numberTurnSetters, $arraySetters);
+
+                    if ($val !== null) {
+                        foreach ($val as $key => $value) {
+                            $var->$key($value);
+                        }
+                    }
+                    $this->instances[$newDependanceName] = $var;
+                } else {
+                    $this->instances[$newDependanceName] = $reflected_class->newInstance();
+                }
+            } else {
+                
+            }
+        }
+        return $this->instances[$newDependanceName];
     }
 
     /**
      * Permet de récupérer les dépendances pour créer un singleton
      */
-    public function getInstance($key)
+    public function getInstance($dependanceName, $specificsDependances = null)
     {
-        $key = $this->callKey($key);
+        //echo self::$number;
+        //$this->test();
 
-        if (!isset($this->instances[$key])) {
-            if (isset($this->registry[$key])) {
-                $this->instances[$key] = $this->registry[$key]();
-            } else {
-                $reflected_class = new \ReflectionClass($key);
-                if ($reflected_class->isInstantiable()) {
-                    $constructor = $reflected_class->getConstructor();
-                    if ($constructor) {
-                        $parameters = $constructor->getParameters();
-                        $constructor_parameters = [];
-                        foreach ($parameters as $parameter) {
-                            if ($parameter->getType()) {
-                                $constructor_parameters[] = $this->getInstance($parameter->getType()->getName());
-                            } else {
-                                $constructor_parameters[] = $parameter->getName();
-                            }
-                        }
-                        $var = $reflected_class->newInstanceArgs($constructor_parameters);
-                        $this->instances[$key] = $var;
-                    } else {
-                        $this->instances[$key] = $reflected_class->newInstance();
-                    }
+        $key = $this->dependences->arrayDependancesName($dependanceName, $specificsDependances);
+
+//$key = $dependanceName;
+//echo $key;
+        //$key = $this->dependences->callDependanceName($dependanceName,$specificsDependances);
+
+        if (!empty($key)) {
+            if (!isset($this->instances[$key])) {
+                if (isset($this->registry[$key])) {
+                    $this->instances[$key] = $this->registry[$key]();
                 } else {
-                    $this->instances[$key] = $this->defaultInjection()[$key];
-                    //throw new \Exception('"' . $key . '" is not an instantiable class');
+                    $reflected_class = new \ReflectionClass($key);
+
+                    //$this->checkCorrespondName($dependanceName, $reflected_class);
+                    if ($reflected_class->isInstantiable()) {
+
+                        //$name = $this->settersSystem->settersName($key);
+                        //$class = $key;
+                        //$value = $this->settersSystem->settersValue($key);
+
+                        $constructor = $reflected_class->getConstructor();
+                        if ($constructor) {
+                            $parameters = $constructor->getParameters();
+
+                            $constructor_parameters = [];
+                            foreach ($parameters as $parameter) {
+
+                                if ($parameter->getType()) {
+                                    //$key = $this->dependences->arrayDependancesName($parameter->getType()->getName(), $specificsDependances);
+//var_dump($key);
+                                    $constructor_parameters[] = $this->getInstance($parameter->getType()->getName());
+
+                                    //var_dump($this->getInstance($key));
+                                    //$constructor_parameters[] = $this->getInstance($key);
+                                } else {
+                                    $constructor_parameters[] = $parameter->getName();
+                                }
+                            }
+
+                            $this->instances[$key] = $reflected_class->newInstanceArgs($constructor_parameters);
+
+                            /*
+                              if (!empty($array[$key])) {
+                              foreach ($array[$key] as $keySet => $arr) {
+
+                              $var->$keySet($arr[0]);
+                              }
+                              }
+                              $this->instances[$key] = $var;
+                             */
+                        } else {
+                            $this->instances[$key] = $reflected_class->newInstance();
+                        }
+                    } else {
+
+                        $this->instances[$key] = $this->defaultInjection()[$key];
+                        //throw new \Exception('"' . $key . '" is not an instantiable class');
+                    }
                 }
             }
+            return $this->instances[$key];
         }
-        return $this->instances[$key];
     }
 
     public function getFactory($key)

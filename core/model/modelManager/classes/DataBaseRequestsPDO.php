@@ -6,7 +6,6 @@ namespace Core\model\modelManager\classes;
 
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 use Core\model\modelManager\interfaces\DataBaseConnexionInterface;
-use Core\model\modelManager\classes\DataBaseConnexion;
 use \PDO;
 
 class DataBaseRequestsPDO implements DataBaseRequestsInterface
@@ -16,31 +15,20 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
     private static $count;
     private static $attributesStatic;
 
-    /*
-      public function __construct(DataBaseConnexionInterface $DbConnexion)
-      {
-      $this->DbConnexion = $DbConnexion;
-      }
-     */
-    private function dbConnexion(DataBaseConnexionInterface $DbConnexion)
+    public function __construct(DataBaseConnexionInterface $DbConnexion)
     {
-        return $this->DbConnexion = $DbConnexion;
-    }
-
-    public function getDbConnexion()
-    {
-        return self::dbConnexion(new DataBaseConnexion)->getInstanceDb();
+        $this->DbConnexion = $DbConnexion;
     }
 
     public function query($sql)
     {
-        $statement = self::getDbConnexion()->query($sql);
+        $statement = $this->DbConnexion->getInstanceDb()->query($sql);
         return $statement;
     }
 
     public function prepare($sql)
     {
-        $statement = self::getDbConnexion()->prepare($sql);
+        $statement = $this->DbConnexion->getInstanceDb()->prepare($sql);
         return $statement;
     }
 

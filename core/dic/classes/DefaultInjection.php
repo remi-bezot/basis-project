@@ -4,17 +4,48 @@ namespace Core\dic\classes;
 
 class DefaultInjection
 {
-    public function default()
-    {
-        $array = [
-            'Core\views\interfaces\MenuViewInterface' => '\Core\views\classes\MenuView',
+    public function defaultDependancesInjection()
+    {        
+        return [
             'Core\controller\interfaces\MenuControllerInterface' => '\Core\controller\classes\MenuController',
             'Core\model\modelSendDatasController\interfaces\MenuInterface' => '\Core\model\modelSendDatasController\classes\MenuDatas',
             'Core\model\modelSendDatasController\interfaces\UserRightsInterface' => '\Core\model\modelSendDatasController\classes\UserRights',
+            'Core\model\modelSendDatasController\interfaces\ManagementBbCodeInterface' => '\Core\model\modelSendDatasController\classes\ManagementBbCode',
+            'Core\model\modelSendDatasController\interfaces\ArraysInterface' => '\Core\model\modelSendDatasController\classes\Arrays',
+            'Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface' => '\Core\model\modelSendDatasController\classes\ManagementUrlTitle',
+            'Core\model\modelSendDatasController\interfaces\ManagementUrlInterface' => '\Core\model\modelSendDatasController\classes\ManagementUrl',
+            'Core\model\modelSendDatasController\interfaces\PluginsInterface' => '\Core\model\modelSendDatasController\classes\Plugins',
+            'Core\model\modelSendDatasController\interfaces\PluginsIncludesFilesInterface' => '\Core\model\modelSendDatasController\classes\PluginsIncludesFiles',
+            'Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface' => '\Core\model\modelSendDatasController\classes\ManagementUrlLanguage',
+            'Core\model\modelSendDatasController\interfaces\MetaDataReceivedInterface' => '\Core\model\modelSendDatasController\classes\MetaDataReceived',
             'Core\model\modelCheckDatas\interfaces\MenuInterface' => '\Core\model\modelCheckDatas\classes\MenuDatas',
-            'Core\model\modelManager\interfaces\MenuManagerInterface'=>'\Core\model\modelManager\classes\MenuManager'
-                ]
-        ;
-        return $array;
+            'Core\model\modelCheckDatas\interfaces\MetaDataInterface'=>'\Core\model\modelCheckDatas\classes\MetaData',
+            'Core\model\modelManager\interfaces\MetaDataManagerInterface' => '\Core\model\modelManager\classes\MetaDataManager',
+            'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO',
+            'Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesManager',
+            'Core\model\modelManager\interfaces\PluginsManagerInterface' => '\Core\model\modelManager\classes\PluginsManager',
+            'Core\model\modelManager\interfaces\MenuManagerInterface' => '\Core\model\modelManager\classes\MenuManager',
+            'Core\model\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesCssManager',
+            'Core\model\modelManager\interfaces\UserRightsManagerInterface' => '\Core\model\modelManager\classes\UserRightsManager',
+            'Core\model\modelManager\interfaces\DataBaseRequestsInterface'=>'\Core\model\modelManager\classes\DataBaseRequestsPDO',
+            'Core\model\modelManager\interfaces\DataBaseConnexionInterface'=>'\Core\model\modelManager\classes\DataBaseConnexion',
+            'Core\views\interfaces\MetaDataViewInterface' => '\Core\views\classes\MetaDataView',
+            'Core\views\interfaces\MenuViewInterface' => '\Core\views\classes\MenuView',
+            'Plugins\membersShip\hybrid\src\model\interfaces\UserDatasInterface' => '\Plugins\membersShip\hybrid\src\model\classes\UserDatas',
+            'Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface' => '\Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage',
+            'Plugins\multiLanguage\model\modelManager\interfaces\CountryLanguageManagerInterface' => '\Plugins\multiLanguage\model\modelManager\classes\CountryLanguageManager',
+            'Plugins\website\model\modelManager\interfaces\PagesManagerInterface'=>'\Plugins\website\model\modelManager\classes\PagesPDOManager',
+            'Plugins\website\controller\interfaces\PagesControllerInterface'=> '\Plugins\website\controller\classes\PagesController',
+            'Plugins\website\model\modelSendDatasController\interfaces\PagesInterface'=> '\Plugins\website\model\modelSendDatasController\classes\Pages',
+            'Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface'=> '\Plugins\blog\model\modelSendDatasController\classes\Blog',
+            'Plugins\blog\model\modelManager\interfaces\BlogManagerInterface'=> '\Plugins\blog\model\modelManager\classes\BlogManager'
+        ];
+    }
+
+    public function defaultSetters()
+    {
+        return [
+            'Core\model\modelManager\interfaces\MenuManagerInterface'=>'\Core\model\modelManager\configSetters\classes\MenuManagerSetters'
+        ];
     }
 }

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Plugins\website\model\modelSendDatasController\classes;
 
+use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
+
 class Pages implements \Plugins\website\model\modelSendDatasController\interfaces\PagesInterface
 {
     private $PagesManager;
 
-    public function __construct($PagesManager)
+    public function __construct(PagesManagerInterface $PagesManager)
     {
         $this->PagesManager = $PagesManager;
     }

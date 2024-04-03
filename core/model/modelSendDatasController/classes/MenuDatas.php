@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Core\model\modelSendDatasController\classes;
 
-use Core\model\modelCheckDatas\interfaces\MenuInterface as MenuCheckDatas;
+use Core\model\modelCheckDatas\interfaces\MenuInterface as MenuCheckDatasInterface;
 use Core\model\modelSendDatasController\interfaces\MenuInterface;
 
 class MenuDatas implements MenuInterface
 {
-    private $Menu;
+    private $MenuCheckDatasInterface;
 
-    public function __construct(MenuCheckDatas $Menu)
+    public function __construct(MenuCheckDatasInterface $MenuCheckDatasInterface)
     {
-        $this->Menu = $Menu;
+        $this->MenuCheckDatasInterface = $MenuCheckDatasInterface;
     }
 
     private function menuNameFirstCharacterCapitalized($text): string
@@ -32,13 +32,13 @@ class MenuDatas implements MenuInterface
         }
     }
 
-    public function menuDatas()
+    private function menuDatas()
     {
-        foreach ($this->Menu->menuDatas() as $datas) {
+        foreach ($this->MenuCheckDatasInterface->menuDatas() as $datas) {
             $datas->menu_nom = $this->menuNameFirstCharacterCapitalized($datas->menu_nom);
             $datas->menu_niveau = $this->checkMenuLevel($datas->menu_niveau);
         }
-        return $this->Menu->menuDatas();
+        return $this->MenuCheckDatasInterface->menuDatas();
     }
 
     public function sendDatas()

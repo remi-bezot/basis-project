@@ -4,7 +4,6 @@
 use Core\dic\classes\DicMetaData;
 
 $metaData = new DicMetaData();
-
 echo $metaData->htmlLang();
 ?>
 <head>
@@ -16,9 +15,17 @@ echo $metaData->htmlLang();
     include 'core/libs/jquery/jqueryuimin.php';
     echo'<link rel="stylesheet" href="core/libs/jquery/jquery-ui.min.css">';
 
-    use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
+    //use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
-$pluginsIncludeFiles = new PluginsIncludeFiles();
+    $PluginsIncludeFilesController = 'Core\controller\classes\PluginsIncludeFilesController';
+
+    $dic = new \Core\dic\classes\DIC();
+    //$dic->setNewArrayInjection();
+    //$pluginsIncludeFiles = $dic->resolveDependance($key);
+    $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
+//$countryLanguageAbbreviated = $languageSelected->countryLanguageAbbreviated();
+//$countryLanguageId = $languageSelected->countryLanguageId();
+//$pluginsIncludeFiles = new PluginsIncludeFiles();
     $pluginsIncludeFiles->setSitePart(1);
     $pluginsIncludeFiles->setStructuralDivision(1);
     $pluginsIncludeFiles->setTypesExtension(2);
@@ -38,7 +45,11 @@ $pluginsIncludeFiles = new PluginsIncludeFiles();
 
     unset($pluginsIncludeFiles);
 
-    $pluginsIncludeFiles = new PluginsIncludeFiles();
+    //$pluginsIncludeFiles = new PluginsIncludeFiles();
+    $dic = new \Core\dic\classes\DIC();
+    $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
+    //$dic->setNewArrayInjection();
+    //$pluginsIncludeFiles = $dic->getInstance($key);
     $pluginsIncludeFiles->setSitePart(1);
     $pluginsIncludeFiles->setStructuralDivision(15);
     $pluginsIncludeFiles->setTypesExtension(3);
@@ -61,15 +72,29 @@ $pluginsIncludeFiles = new PluginsIncludeFiles();
     echo $metaData->metaTitle();
     echo $metaData->metaDescription();
 
-    use Core\model\modelSendDatasController\classes\PluginsIncludeFilesCss;
+    $PluginsIncludeFilesCss = 'Core\model\modelSendDatasController\classes\PluginsIncludeFilesCss';
 
-$inclusionFilesSystemPluginsCss = new PluginsIncludeFilesCss();
-    $inclusionFilesSystemPluginsCss->setSitePart(1);
-    $inclusionFilesSystemPluginsCss->setStructuralDivision(15);
-    $inclusionFilesSystemPluginsCss->setTypesExtension(1);
-    $inclusionFilesSystemPluginsCss->elementsPluginCss();
+    $dic = new \Core\dic\classes\DIC();
+    $pluginsIncludeFilesCss = $dic->resolveDependance($PluginsIncludeFilesCss);
 
-    $pluginsIncludeFiles = new PluginsIncludeFiles();
+    $pluginsIncludeFilesCss->setSitePart(1);
+    $pluginsIncludeFilesCss->setStructuralDivision(15);
+    $pluginsIncludeFilesCss->setTypesExtension(1);
+    $pluginsIncludeFilesCss->elementsPluginCss();
+    /*
+      use Core\model\modelSendDatasController\classes\PluginsIncludeFilesCss;
+
+      $inclusionFilesSystemPluginsCss = new PluginsIncludeFilesCss();
+      $inclusionFilesSystemPluginsCss->setSitePart(1);
+      $inclusionFilesSystemPluginsCss->setStructuralDivision(15);
+      $inclusionFilesSystemPluginsCss->setTypesExtension(1);
+      $inclusionFilesSystemPluginsCss->elementsPluginCss();
+     */
+    //$pluginsIncludeFiles = new PluginsIncludeFiles();
+    $dic = new \Core\dic\classes\DIC();
+    //$dic->setNewArrayInjection();
+    //$pluginsIncludeFiles = $dic->getInstance($key);
+    $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
     $pluginsIncludeFiles->setSitePart(1);
     $pluginsIncludeFiles->setStructuralDivision(15);
     $pluginsIncludeFiles->setTypesExtension(2);

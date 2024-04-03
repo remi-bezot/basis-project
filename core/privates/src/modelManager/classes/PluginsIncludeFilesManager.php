@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Core\privates\src\modelManager\classes;
 
 use \Core\privates\src\modelManager\interfaces\PluginsIncludeFilesManagerInterface;
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class PluginsIncludeFilesManager implements PluginsIncludeFilesManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private int $status = 1;
     private static $plugins_elements_totaux_prepare;

@@ -1,5 +1,5 @@
 <?php
-
+//review $textFormatting to inject dependance
 if (!empty($pageTitle)) {
     $formattedPageTitle = $textFormatting->traitementAjoutCode($pageTitle);
 } else {

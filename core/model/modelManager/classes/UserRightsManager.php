@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
 use Core\model\modelManager\interfaces\UserRightsManagerInterface;
 
 class UserRightsManager implements UserRightsManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private static $checkAdminManagerPrepare;
     private static $emailManagerPrepare;

@@ -13,27 +13,22 @@ class MenuController
     private $Menu;
     //private $loggedUser;
     private $pluginId;
-    private $oui = 'oui';
 
-    public function __construct(MenuViewInterface $MenuViewInterface, MenuInterface $MenuInterface, $oui='oui',$non='non')
+    public function __construct(MenuViewInterface $MenuViewInterface, MenuInterface $MenuInterface)
     {
         $this->MenuView = $MenuViewInterface;
         $this->Menu = $MenuInterface;
     }
-/*
-    public function setLoggedUser($loggedUser)
-    {
-        $this->loggedUser = $loggedUser;
-    }
-*/
+
+    /*
+      public function setLoggedUser($loggedUser)
+      {
+      $this->loggedUser = $loggedUser;
+      }
+     */
     public function setPluginId($pluginId)
     {
         $this->pluginId = $pluginId;
-    }
-    
-    public function test($t)
-    {
-        echo $t;
     }
 
     public function menuShow()
@@ -43,6 +38,7 @@ class MenuController
 
         foreach ($MenuInterfaceSendDatas as $datas) {
             $menuName = $datas->menu_nom;
+            $pluginId = $this->pluginId;
             $level = $datas->menu_niveau;
             $pages = $datas->menu_pages;
             $count = $datas->count;
@@ -52,7 +48,7 @@ class MenuController
             $menuUrl = $datas->menu_url;
             $menuPlugin = $datas->menu_plugins;
 
-            $menu .= $this->MenuView->menu($menuName, $this->pluginId, $menuPlugin, $level, $pages, $count, $group, $menuRights, $countryLanguage, $menuUrl);
+            $menu .= $this->MenuView->menu($menuName, $pluginId, $menuPlugin, $level, $pages, $count, $group, $menuRights, $countryLanguage, $menuUrl);
         }
 
         return $menu;

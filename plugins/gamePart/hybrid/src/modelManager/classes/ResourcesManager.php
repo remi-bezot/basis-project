@@ -1,18 +1,12 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\gamePart\hybrid\src\modelManager\classes ;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait ;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait ;
+declare(strict_types=1);
+
+namespace Plugins\gamePart\hybrid\src\modelManager\classes;
+
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class ResourcesManager implements \Plugins\gamePart\hybrid\src\modelManager\interfaces\ResourcesManagerInterface
 {
-    use DataBaseRequestsPDOTrait,CountryLanguageTrait;
-
-    protected $langageCountryAbbreviated;
-    
-    public function setLanguageCountryAbbreviated($langageCountryAbbreviated)
-    {
-        $this->langageCountryAbbreviated=$langageCountryAbbreviated;
-    }
+    //use DataBaseRequestsPDOTrait;
 }

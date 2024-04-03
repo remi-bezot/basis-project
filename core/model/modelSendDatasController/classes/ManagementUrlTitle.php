@@ -69,13 +69,15 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
 
     public function nbTitle()
     {
-        $explodeTitle = self::explodeTitlePartWithoutEndSlash();
-        if (is_array($explodeTitle)) {
-            $numberExplode = $this->numberTitlePartWithoutEndSlash();
-        } elseif ($this->isHomePage() === true) {
+        //$explodeTitle = self::explodeTitlePartWithoutEndSlash();
+        
+        if($this->isHomePage() === true)
+        {
             $numberExplode = 0;
-        } else {
-            $numberExplode = 1;
+        }
+        else
+        {
+            $numberExplode = $this->numberTitlePartWithoutEndSlash();
         }
         return $numberExplode;
     }

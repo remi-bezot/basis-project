@@ -1,4 +1,6 @@
 <?php
 
-$pages = new \Plugins\website\publics\src\dependancesInjection\PagesDependancesInjection;
-echo $pages->showPages();
+$dependanceName = 'Plugins\website\views\classes\PagesView';
+$dic = new Core\dic\classes\DIC();
+$dicRender = $dic->resolveDependance($dependanceName);
+echo $dicRender->showPages();

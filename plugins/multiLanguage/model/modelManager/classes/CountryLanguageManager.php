@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace Plugins\multiLanguage\model\modelManager\classes;
 
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
-use Core\model\modelSendDatasController\classes\ManagementUrlLanguage;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManager\interfaces\CountryLanguageManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-
     private $UrlManagementLanguage;
     private int $valueCountryLanguageDefault = 1;
     private int $status = 1;
@@ -22,26 +19,26 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
     private static $languageSelectedFormTransalationManagerPrepare;
     private static $countrySelectedFormTransalationManagerPrepare;
     private static $languageSelectedNbPrepare;
+    private $db;
 
-    private function urlManagementLanguageInterface(ManagementUrlLanguageInterface $UrlManagementLanguage)
+    public function __construct(
+            ManagementUrlLanguageInterface $UrlManagementLanguage,
+            DataBaseRequestsInterface $db
+    )
     {
-        return $this->UrlManagementLanguage = $UrlManagementLanguage;
-    }
-
-    protected function urlManagementLanguageAllocation()
-    {
-        return $this->urlManagementLanguageInterface(new ManagementUrlLanguage);
+        $this->UrlManagementLanguage = $UrlManagementLanguage;
+        $this->db = $db;
     }
 
     protected function countryLanguagePart()
     {
-        return $this->urlManagementLanguageAllocation()->countryLanguagePart();
+        return $this->UrlManagementLanguage->countryLanguagePart();
     }
 
     private function languageSelectedDefaultPrepare()
     {
         if (empty(self::$languageSelectedDefaultPrepare)) {
-            self::$languageSelectedDefaultPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$languageSelectedDefaultPrepare = $this->db->prepare('SELECT
                 pays_langues_id,pays_langues_abrege,
                 (SELECT COUNT(pays_langues_id) FROM pays_langues
                 WHERE pays_langues_defaut = :pays_langues_defaut) AS count
@@ -57,14 +54,14 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
         $attributes = array(
             'pays_langues_defaut' => $this->valueCountryLanguageDefault
         );
-        $languageSelectedDefault = $this->execute($languageSelectedDefaultPrepare, $attributes, 1);
+        $languageSelectedDefault = $this->db->execute($languageSelectedDefaultPrepare, $attributes, 1);
         return $languageSelectedDefault;
     }
 
     private function languageSelectedValueAffectedPrepare()
     {
         if (empty(self::$languageSelectedValueAffectedPrepare)) {
-            self::$languageSelectedValueAffectedPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$languageSelectedValueAffectedPrepare = $this->db->prepare('SELECT
                 pays_langues_id,pays_langues_abrege,
                 (SELECT COUNT(pays_langues_id) FROM pays_langues
                 WHERE pays_langues_abrege = :pays_langues_abrege) AS count
@@ -80,7 +77,7 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
         $attributes = array(
             'pays_langues_abrege' => $this->countryLanguagePart()
         );
-        $languageSelectedValueAffected = $this->execute($languageSelectedValueAffectedPrepare, $attributes, 1);
+        $languageSelectedValueAffected = $this->db->execute($languageSelectedValueAffectedPrepare, $attributes, 1);
         return $languageSelectedValueAffected;
     }
 
@@ -101,7 +98,7 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
     private function languageSelectedFormManagerPrepare()
     {
         if (empty(self::$languageSelectedFormManagerPrepare)) {
-            self::$languageSelectedFormManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$languageSelectedFormManagerPrepare = $this->db->prepare('SELECT
                 pays_langues_langue,
                 langues_abrege,langues_nom
                 FROM pays_langues
@@ -117,14 +114,14 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
         $attributes = array(
             'langues_etat' => $this->status,
         );
-        $languageSelectedFormManager = $this->execute($languageSelectedFormManagerPrepare, $attributes);
+        $languageSelectedFormManager = $this->db->execute($languageSelectedFormManagerPrepare, $attributes);
         return $languageSelectedFormManager;
     }
 
     private function countrySelectedFormManagerPrepare()
     {
         if (empty(self::$countrySelectedFormManagerPrepare)) {
-            self::$countrySelectedFormManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$countrySelectedFormManagerPrepare = $this->db->prepare('SELECT
                 pays_langues_pays,pays_abrege,pays_nom
                 FROM pays_langues
                 LEFT JOIN pays ON pays_langues_pays = pays_id
@@ -139,14 +136,14 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
         $attributes = array(
             'pays_etat' => $this->status,
         );
-        $countrySelectedFormManager = $this->execute($countrySelectedFormManagerPrepare, $attributes);
+        $countrySelectedFormManager = $this->db->execute($countrySelectedFormManagerPrepare, $attributes);
         return $countrySelectedFormManager;
     }
 
     private function languageSelectedFormTransalationManagerPrepare()
     {
         if (empty(self::$languageSelectedFormTransalationManagerPrepare)) {
-            self::$languageSelectedFormTransalationManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$languageSelectedFormTransalationManagerPrepare = $this->db->prepare('SELECT
                 pays_langues_langue,langues_abrege,langues_nom
                 FROM pays_langues
                 LEFT JOIN langues ON pays_langues_langue = langues_id
@@ -166,14 +163,14 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
             'group' => $group,
             'home' => $home
         );
-        $languageSelectedFormTransalationManager = $this->execute($languageSelectedFormTransalationManagerPrepare, $attributes);
+        $languageSelectedFormTransalationManager = $this->db->execute($languageSelectedFormTransalationManagerPrepare, $attributes);
         return $languageSelectedFormTransalationManager;
     }
 
     private function countrySelectedFormTransalationManagerPrepare()
     {
         if (empty(self::$countrySelectedFormTransalationManagerPrepare)) {
-            self::$countrySelectedFormTransalationManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$countrySelectedFormTransalationManagerPrepare = $this->db->prepare('SELECT
                 pays_langues_pays,
                 pays_abrege,pays_nom
                 FROM pays_langues
@@ -194,14 +191,14 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
             'group' => $group,
             'home' => $home
         );
-        $countrySelectedFormTransalationManager = $this->execute($countrySelectedFormTransalationManagerPrepare, $attributes);
+        $countrySelectedFormTransalationManager = $this->db->execute($countrySelectedFormTransalationManagerPrepare, $attributes);
         return $countrySelectedFormTransalationManager;
     }
 
     private function languageSelectedNbPrepare()
     {
         if (empty(self::$languageSelectedNbPrepare)) {
-            self::$languageSelectedNbPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$languageSelectedNbPrepare = $this->db->prepare('SELECT
                 pays_langues_abrege
                 FROM pays_langues
                 WHERE pays_langues_abrege = :pays_langues_abrege');
@@ -216,7 +213,7 @@ class CountryLanguageManager implements \Plugins\multiLanguage\model\modelManage
             'pays_langues_abrege' => $beginUrl,
         );
         $this->execute($languageSelectedNbPrepare, $attributes);
-        $languageSelectedNb = $this->rowCount($languageSelectedNbPrepare, $attributes);
+        $languageSelectedNb = $this->db->rowCount($languageSelectedNbPrepare, $attributes);
         return $languageSelectedNb;
     }
 }

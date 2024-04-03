@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Plugins\website\model\modelManager\classes;
 
-use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
+//use \Core\hybrid\src\modelManager\traits\DataBaseRequestsPDOTrait;
 
 class PagesManagerAdmin implements \Plugins\website\model\modelManager\interfaces\PagesManagerAdminInterface
 {
-    use DataBaseRequestsPDOTrait;
+    //use DataBaseRequestsPDOTrait;
 
     private $structuralDatasId;
     private $pagesId;

@@ -5,38 +5,48 @@ declare(strict_types=1);
 namespace Plugins\website\model\modelManager\classes;
 
 use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-use \Plugins\multiLanguage\hybrid\src\model\traits\CountryLanguageTrait;
+//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
+use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
+use Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PagesManager implements PagesManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-    use CountryLanguageTrait;
+    //use DataBaseRequestsPDOTrait;
 
+    private $CountryLanguageInterface;
     private $ManagementUrlTitleInterface;
     private static $extraitArticlesAccueilManagerPrepare;
     private static $articlesPagesManagerPrepare;
+    private $urlTitle;
+    private $countryLanguageAbbreviated;
+    private $db;
 
-    private function managementUrlTitleInterface(\Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface $ManagementUrlTitleInterface)
+    public function __construct(
+            ManagementUrlTitleInterface $ManagementUrlTitleInterface,
+            CountryLanguageInterface $CountryLanguageInterface,
+            DataBaseRequestsInterface $db
+    )
     {
         $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
-        return $this->ManagementUrlTitleInterface;
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->db = $db;
     }
 
-    protected function managementUrlTitleAssignment()
+    private function urlTitle()
     {
-        return self::managementUrlTitleInterface(new \Core\model\modelSendDatasController\classes\ManagementUrlTitle);
+        $this->urlTitle = $this->ManagementUrlTitleInterface->urlTitle();
     }
-
-    public function urlTitle()
+    
+    private function countryLanguageAbbreviated()
     {
-        return self::managementUrlTitleAssignment()->urlTitle();
+        $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
     }
 
     private function extraitArticlesAccueilManagerPrepare()
     {
         if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
-            self::$extraitArticlesAccueilManagerPrepare = self::getDbInstance()->prepare('SELECT
+            self::$extraitArticlesAccueilManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -49,20 +59,21 @@ class PagesManager implements PagesManagerInterface
 
     public function extraitArticlesAccueilManager()
     {
+        $this->countryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare = self::extraitArticlesAccueilManagerPrepare();
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
+        
         $attributes = array(
             'donnees_structure_url' => '',
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $affichageExtraitArticlesAccueilManager = self::execute($extraitArticlesAccueilManagerPrepare, $attributes);
+        $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
         return $affichageExtraitArticlesAccueilManager;
     }
 
     private function articlesPagesManagerPrepare()
     {
         if (empty(self::$articlesPagesManagerPrepare)) {
-            self::$articlesPagesManagerPrepare = self::getDbInstance()->prepare('SELECT
+            self::$articlesPagesManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -76,16 +87,16 @@ class PagesManager implements PagesManagerInterface
     public function articlesPagesManager()
     {
         $articlesPagesManagerPrepare = self::articlesPagesManagerPrepare();
-        $countryLanguageAbbreviated = self::countryLanguageAbbreviated();
-        $urlTitle = self::urlTitle();
+        $this->countryLanguageAbbreviated();
+        $this->urlTitle();
         $attributes = array(
-            'donnees_structure_url' => $urlTitle,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'donnees_structure_url' => $this->urlTitle,
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $articlesPagesCommentairesManager = self::execute($articlesPagesManagerPrepare, $attributes);
+        $articlesPagesCommentairesManager = $this->db->execute($articlesPagesManagerPrepare, $attributes);
         return $articlesPagesCommentairesManager;
     }
-    
+
     public function test()
     {
         return "testok";

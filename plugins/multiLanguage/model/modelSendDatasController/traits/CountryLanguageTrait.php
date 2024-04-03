@@ -15,23 +15,18 @@ trait CountryLanguageTrait
         return $this->countryLanguage;
     }
 
-    private function countryLanguageAllocation()
-    {
-        return self::countryLanguage(new \Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage);
-    }
-
     public function countryLanguageId()
     {
-        return self::countryLanguageAllocation()->countryLanguageId();
+        return $this->countryLanguage->countryLanguageId();
     }
 
     public function countryLanguageAbbreviated()
     {
-        return self::countryLanguageAllocation()->countryLanguageAbbreviated();
+        return $this->countryLanguage->countryLanguageAbbreviated();
     }
 
     public function countryLanguageCount()
     {
-        return self::countryLanguageAllocation()->countryLanguageCount();
+        return $this->countryLanguage->countryLanguageCount();
     }
 }

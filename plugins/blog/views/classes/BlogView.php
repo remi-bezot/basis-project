@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Plugins\blog\views\classes;
 
 use Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface;
-use Plugins\blog\model\modelSendDatasController\classes\Blog;
 
-class BlogView
+class BlogView implements \Plugins\blog\views\interfaces\BlogViewInterface
 {
     private $Blog;
     protected $traductionStatiqueBlog;
@@ -17,6 +16,13 @@ class BlogView
     protected $countryLanguageAbbreviated;
     protected $traduction_statique_blog;
     protected $pluginId;
+
+    public function __construct(
+            BlogInterface $Blog
+    )
+    {
+        $this->Blog = $Blog;
+    }
 
     public function setTraductionStatiqueBlog($traductionStatiqueBlog)
     {
@@ -43,34 +49,14 @@ class BlogView
         $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
     }
 
-    private function blogInterface(BlogInterface $Blog)
-    {
-        return $this->Blog = $Blog;
-    }
-
-    public function blogAssignment()
-    {
-        return self::blogInterface(new Blog);
-    }
-
     public function setPluginId($pluginId)
     {
         $this->pluginId = $pluginId;
     }
 
-    public function blogAdminInterface(\Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface $Blog)
-    {
-        return $this->Blog = $Blog;
-    }
-
-    public function blogAdmin()
-    {
-        return self::blogAdminInterface(new \Plugins\blog\model\modelSendDatasController\classes\Blog);
-    }
-
     public function afficherExtraitArticlesBlog()
     {
-        $blog = self::blogAdmin();
+        $blog = $this->Blog;
         $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
         $blog->setCurrentPage($this->currentPage);
         $blog->setPluginId($this->pluginId);
@@ -79,7 +65,7 @@ class BlogView
 
     public function afficherArticlesBlog()
     {
-        $blog = $this->blogAdmin();
+        $blog = $this->Blog;
         $blog->setUrlTitle($this->urlTitle);
         $blog->setCategory($this->category);
         $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
@@ -89,13 +75,24 @@ class BlogView
 
     public function afficherArticlesBlogCommentaires()
     {
-        $blog = $this->blogAdmin();
+        $blog = $this->Blog;
         $blog->setCategory($this->category);
         $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
         $blog->setUrlTitle($this->urlTitle);
         $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
         //$blog->setPageActuelle($this->currentPage);
         return $blog->afficherArticlesBlogCommentaires();
+    }
+
+    private function showHomePagesBlog()
+    {
+        $blog = $this->Blog;
+        $blog->setCategory($this->category);
+        $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
+        $blog->setUrlTitle($this->urlTitle);
+        $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
+        //$blog->setPageActuelle($this->currentPage);
+        return $blog->showHomePagesBlog();
     }
 
     public function showHomePages()

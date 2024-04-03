@@ -5,32 +5,45 @@ declare(strict_types=1);
 namespace Plugins\website\model\modelManager\classes;
 
 use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
-use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
+//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
+use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
+use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PagesPDOManager implements PagesManagerInterface
 {
-    use DataBaseRequestsPDOTrait;
-    use CountryLanguageTrait;
-
+    private $CountryLanguageInterface;
     private $ManagementUrlTitleInterface;
     private static $extraitArticlesAccueilManagerPrepare;
     private static $articlesPagesManagerPrepare;
+    private $countryLanguageAbbreviated;
+    private $db;
 
-    public function __construct($ManagementUrlTitleInterface)
+    public function __construct(
+            ManagementUrlTitleInterface $ManagementUrlTitleInterface,
+            CountryLanguageInterface $CountryLanguageInterface,
+            DataBaseRequestsInterface $db
+    )
     {
         $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
+        $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->db = $db;
     }
 
     private function urlTitle()
     {
-        return $this->ManagementUrlTitleInterface->urlTitle();
+        $this->ManagementUrlTitleInterface->urlTitle();
+    }
+    
+    private function countryLanguageAbbreviated()
+    {
+        $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
     }
 
     private function extraitArticlesAccueilManagerPrepare()
     {
         if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
-            self::$extraitArticlesAccueilManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$extraitArticlesAccueilManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -44,19 +57,20 @@ class PagesPDOManager implements PagesManagerInterface
     public function extraitArticlesAccueilManager()
     {
         $extraitArticlesAccueilManagerPrepare = $this->extraitArticlesAccueilManagerPrepare();
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
+
         $attributes = array(
             'donnees_structure_url' => '',
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $affichageExtraitArticlesAccueilManager = $this->execute($extraitArticlesAccueilManagerPrepare, $attributes);
+        $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
         return $affichageExtraitArticlesAccueilManager;
     }
 
     private function articlesPagesManagerPrepare()
     {
         if (empty(self::$articlesPagesManagerPrepare)) {
-            self::$articlesPagesManagerPrepare = $this->getDbInstance()->prepare('SELECT
+            self::$articlesPagesManagerPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -70,14 +84,14 @@ class PagesPDOManager implements PagesManagerInterface
     public function articlesPagesManager()
     {
         $articlesPagesManagerPrepare = $this->articlesPagesManagerPrepare();
-        $countryLanguageAbbreviated = $this->countryLanguageAbbreviated();
+        $this->countryLanguageAbbreviated();
         $urlTitle = $this->urlTitle();
 
         $attributes = array(
             'donnees_structure_url' => $urlTitle,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+            'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
-        $articlesPagesCommentairesManager = $this->execute($articlesPagesManagerPrepare, $attributes);
+        $articlesPagesCommentairesManager = $this->db->execute($articlesPagesManagerPrepare, $attributes);
         return $articlesPagesCommentairesManager;
     }
 }
