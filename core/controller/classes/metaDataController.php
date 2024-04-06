@@ -3,43 +3,47 @@
 namespace Core\controller\classes;
 
 use \Core\views\interfaces\MetaDataViewInterface;
-use \Core\model\modelSendDatasController\interfaces\metaDataReceivedInterface;
+use \Core\model\modelSendDatasController\interfaces\MetaDataReceivedInterface;
+use \Core\controller\interfaces\MetaDataControllerInterface;
 
-class metaDataController implements \Core\controller\interfaces\metaDataControllerInterface
+class MetaDataController implements MetaDataControllerInterface
 {
-    private $metaDataView;
-    private $metaDataReceived;
+    private $MetaDataViewInterface;
+    private $MetaDataReceivedInterface;
 
-    public function __construct(MetaDataViewInterface $metaDataView, metaDataReceivedInterface $metaDataReceived)
+    public function __construct(
+            MetaDataViewInterface $MetaDataViewInterface,
+            MetaDataReceivedInterface $MetaDataReceivedInterface
+            )
     {
-        $this->metaDataView = $metaDataView;
-        $this->metaDataReceived = $metaDataReceived;
+        $this->MetaDataViewInterface = $MetaDataViewInterface;
+        $this->MetaDataReceivedInterface = $MetaDataReceivedInterface;
     }
 
-    public function htmlLang()
+    public function htmlLang():string
     {
-        return $this->metaDataView->htmlLang($this->metaDataReceived->metaCountryLanguage());
+        return $this->MetaDataViewInterface->htmlLang($this->MetaDataReceivedInterface->metaCountryLanguage());
     }
 
-    public function metaTitle()
+    public function metaTitle():string
     {
-        return $this->metaDataView->metaTitle($this->metaDataReceived->metaTitle());
+        return $this->MetaDataViewInterface->metaTitle($this->MetaDataReceivedInterface->metaTitle());
     }
 
-    public function metaDescription()
+    public function metaDescription():string
     {
-        return $this->metaDataView->metaDescription($this->metaDataReceived->metaDescription());
+        return $this->MetaDataViewInterface->metaDescription($this->MetaDataReceivedInterface->metaDescription());
     }
 
     public function metaBots()
     {
-        if ($this->metaDataReceived->metaBots() === true) {
-            return $this->metaDataView->metaBots();
+        if ($this->MetaDataReceivedInterface->metaBots() === true) {
+            return $this->MetaDataViewInterface->metaBots();
         }
     }
 
     public function metaCanonical()
     {
-        return $this->metaDataView->metaCanonical($this->metaDataReceived->metaCanonical());
+        return $this->MetaDataViewInterface->metaCanonical($this->MetaDataReceivedInterface->metaCanonical());
     }
 }

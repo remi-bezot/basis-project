@@ -2,39 +2,44 @@
 
 namespace Core\model\modelSendDatasController\classes;
 
-use \Core\model\modelCheckDatas\classes\MetaData;
+use \Core\model\modelSendDatasController\interfaces\MetaDataReceivedInterface;
+use \Core\model\modelCheckDatas\interfaces\MetaDataInterface;
 
-class metaDataReceived implements \Core\model\modelSendDatasController\interfaces\metaDataReceivedInterface
+class MetaDataReceived implements MetaDataReceivedInterface
 {
-    private $metaData;
+    use \Core\libs\AutomationValues;
 
-    public function __construct(MetaData $metaData)
+    private $MetaDataInterface;
+
+    public function __construct(\Core\model\modelCheckDatas\interfaces\MetaDataInterface $MetaDataInterface)
     {
-        $this->metaData = $metaData;
+        $this->MetaDataInterface = $MetaDataInterface;
     }
 
     public function metaTitle()
     {
-        return $this->metaData->metaTitle();
+        return $this->MetaDataInterface->metaTitle();
     }
 
     public function metaDescription()
     {
-        return $this->metaData->metaDescription();
+        return $this->MetaDataInterface->metaDescription();
     }
 
     public function metaBots()
     {
-        return $this->metaData->metaBots();
+        return $this->MetaDataInterface->metaBots();
     }
 
     public function metaCountryLanguage()
     {
-        return $this->metaData->metaCountryLanguage();
+        return $this->MetaDataInterface->metaCountryLanguage();
     }
 
     public function metaCanonical()
     {
-        return $this->metaData->metaCanonical();
+        return $this->MetaDataInterface->metaCanonical();
     }
+    
+    
 }

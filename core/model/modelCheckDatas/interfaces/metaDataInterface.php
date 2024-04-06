@@ -2,7 +2,7 @@
 
 namespace Core\model\modelCheckDatas\interfaces;
 
-interface metaDataInterface
+interface metaDataInterface1
 {
     public function metaTitle();
     public function metaDescription();
