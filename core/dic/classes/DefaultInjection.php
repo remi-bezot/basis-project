@@ -18,8 +18,14 @@ class DefaultInjection
             'Core\model\modelSendDatasController\interfaces\PluginsIncludesFilesInterface' => '\Core\model\modelSendDatasController\classes\PluginsIncludesFiles',
             'Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface' => '\Core\model\modelSendDatasController\classes\ManagementUrlLanguage',
             'Core\model\modelSendDatasController\interfaces\MetaDataReceivedInterface' => '\Core\model\modelSendDatasController\classes\MetaDataReceived',
+            'Core\model\modelSendDatasController\interfaces\RouteurPrepareInterface'=> '\Core\model\modelSendDatasController\classes\RouteurPrepare',
             'Core\model\modelCheckDatas\interfaces\MenuInterface' => '\Core\model\modelCheckDatas\classes\MenuDatas',
             'Core\model\modelCheckDatas\interfaces\MetaDataInterface'=>'\Core\model\modelCheckDatas\classes\MetaData',
+            'Core\model\modelCheckDatas\interfaces\CountryLanguageValuesInterface'=> '\Core\model\modelCheckDatas\classes\CountryLanguageValues',
+            'Core\model\modelCheckDatas\interfaces\PluginsValuesInterface'=> '\Core\model\modelCheckDatas\classes\PluginsValues',
+            'Core\model\modelCheckDatas\interfaces\ControllerValuesInterface'=> '\Core\model\modelCheckDatas\classes\ControllerValues',
+            'Core\model\modelCheckDatas\interfaces\ActionValuesInterface'=>'\Core\model\modelCheckDatas\classes\ActionValues',
+            'Core\model\modelCheckDatas\interfaces\SlugValuesInterface'=>'\Core\model\modelCheckDatas\classes\SlugValues',
             'Core\model\modelManager\interfaces\MetaDataManagerInterface' => '\Core\model\modelManager\classes\MetaDataManager',
             'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO',
             'Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesManager',
@@ -38,7 +44,9 @@ class DefaultInjection
             'Plugins\website\controller\interfaces\PagesControllerInterface'=> '\Plugins\website\controller\classes\PagesController',
             'Plugins\website\model\modelSendDatasController\interfaces\PagesInterface'=> '\Plugins\website\model\modelSendDatasController\classes\Pages',
             'Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface'=> '\Plugins\blog\model\modelSendDatasController\classes\Blog',
-            'Plugins\blog\model\modelManager\interfaces\BlogManagerInterface'=> '\Plugins\blog\model\modelManager\classes\BlogManager'
+            'Plugins\blog\model\modelManager\interfaces\BlogManagerInterface'=> '\Plugins\blog\model\modelManager\classes\BlogManager',
+            'Plugins\blog\controller\interfaces\BlogControllerInterface'=> '\Plugins\blog\controller\classes\BlogController',
+            'Plugins\blog\views\interfaces\BlogViewInterface'=> '\Plugins\blog\views\classes\BlogView'
         ];
     }
 

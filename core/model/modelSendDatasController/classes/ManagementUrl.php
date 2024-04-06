@@ -10,6 +10,15 @@ class ManagementUrl implements ManagementUrlInterface
 {
     private static $root;
     protected static $queryParams;
+    private $path;
+    private static $explodePath;
+    private $PluginsInterface;
+
+    public function __construct()
+    {
+        //$PluginsInterface = new Plugins;
+        //$this->PluginsInterface = $PluginsInterface;
+    }
 
     protected function currentUrlUri()
     {
@@ -40,7 +49,7 @@ class ManagementUrl implements ManagementUrlInterface
                 self::$queryParams = '';
             }
         }
-        print_r(self::$queryParams);
+        //print_r(self::$queryParams);
         unset($serverQueryString);
         return self::$queryParams;
     }
@@ -52,5 +61,116 @@ class ManagementUrl implements ManagementUrlInterface
         } else {
             return false;
         }
+    }
+
+    public function params()
+    {
+        if ($this->hasQueryParams() === true) {
+            return $this->returnQueryParams()['path'];
+        }
+    }
+
+    private function titlePartWithoutEndSlash()
+    {
+        return rtrim($this->params(), '/');
+    }
+
+    public function explodeTitlePartWithoutEndSlash()
+    {
+        if (empty(self::$explodePath)) {
+            self::$explodePath = explode('/', $this->titlePartWithoutEndSlash());
+        }
+        return self::$explodePath;
+    }
+
+    private function defaultCountryLanguage()
+    {
+        return "fr-FR";
+    }
+
+    public function countryLanguage()
+    {
+        $array = array("fr-FR", "fr-EN");
+        //$this->explodeTitlePartWithoutEndSlash();
+        $configLangue = 1;
+        if ($configLangue == 1) {
+            foreach ($this->path as $key => $value) {
+                if (in_array($value, $array)) {
+                    unset($this->path[$key]);
+                    return $value;
+                }
+            }
+        } else {
+            foreach ($this->path as $key => $value) {
+                if (in_array($value, $array)) {
+                    unset($this->path[$key]);
+                    return $value;
+                }
+            }
+        }
+        return $this->defaultCountryLanguage();
+    }
+
+    public function plugins()
+    {
+        $plugin = array();
+        //$this->explodeTitlePartWithoutEndSlash();
+        $array = array("website", "blog", "membership");
+        //$array = $this->PluginsInterface->allPlugins();
+        foreach ($this->path as $key => $value) {
+            if (in_array($value, $array)) {
+                $plugin[] = $value;
+                unset($this->path[$key]);
+            }
+        }
+        return $plugin;
+    }
+
+    public function controller()
+    {
+        //$this->explodeTitlePartWithoutEndSlash();
+        $array = array("MenuController", "Controller", "NoController");
+        foreach ($this->path as $key => $value) {
+            if (in_array($value, $array)) {
+                unset($this->path[$key]);
+                return $value;
+            }
+        }
+    }
+
+    public function action()
+    {
+        //$this->explodeTitlePartWithoutEndSlash();
+        $array = array("delete", "add", "view");
+        foreach ($this->path as $key => $value) {
+            if (in_array($value, $array)) {
+                unset($this->path[$key]);
+                return $value;
+            }
+        }
+    }
+
+    public function slug()
+    {
+        $array = array("les-mouvements", "les-petits", "view");
+        foreach ($this->path as $key => $value) {
+            if (in_array($value, $array)) {
+                unset($this->path[$key]);
+                return $value;
+            }
+        }
+    }
+
+    public function manageParams()
+    {
+        $this->explodeTitlePartWithoutEndSlash();
+        $countryLanguage = $this->countryLanguage();
+        $plugin = $this->plugins();
+        $controller = $this->controller();
+        $action = $this->action();
+        $slug = $this->slug();
+        $array = array($countryLanguage, $plugin, $controller, $action, $slug);
+        print_r($this->path);
+        return $array;
     }
 }

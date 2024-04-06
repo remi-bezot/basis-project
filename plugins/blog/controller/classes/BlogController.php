@@ -2,7 +2,7 @@
 
 namespace Plugins\blog\controller\classes;
 
-class BlogController
+class BlogController implements \Plugins\blog\controller\interfaces\BlogControllerInterface
 {
     private $BlogViewInterface;
     private $BlogInterface;
@@ -17,5 +17,8 @@ class BlogController
         $this->BlogViewInterface = $BlogViewInterface;
     }
     
-    
+    public function test()
+    {
+        echo'oui';
+    }
 }

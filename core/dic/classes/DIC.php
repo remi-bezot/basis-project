@@ -18,6 +18,7 @@ class DIC
     private static $number = 0;
     private $numberTurnSetters = 0;
     private $defaultInjection;
+    private static $arrayRealDependences = [];
 
     public function __construct()
     {
@@ -80,12 +81,14 @@ class DIC
         $reflected_class = $this->checkInstance($dependanceName);
 
         if ($reflected_class->isInstantiable()) {
+            self::$arrayRealDependences[$dependanceName] = $dependanceName;
             return $dependanceName;
         } elseif ($reflected_class->isInterface()) {
             $default = $this->defaultInjection->defaultDependancesInjection();
+            self::$arrayRealDependences[$dependanceName] = $default[$dependanceName];
             return $default[$dependanceName];
         } else {
-            
+            die;
         }
     }
 
@@ -97,18 +100,27 @@ class DIC
     public function resolveDependance($dependanceName, $arraySetters = false)
     {
         
+       //print_r(self::$arrayRealDependences);
         $this->injectDefaultInjection();
         $this->settersSystem();
-
+        
         if (!empty($this->defaultInjection->defaultSetters()[$dependanceName])) {
             $this->numberTurnSetters = $this->number();
             $setterPath = $this->defaultInjection->defaultSetters()[$dependanceName];
             $setterClass = new $setterPath;
             $arraySetters = $setterClass->setters();
         }
-        $newDependanceName = $this->realDependance($dependanceName);
+        if(empty(self::$arrayRealDependences[$dependanceName]))
+        {
+            $newDependanceName = $this->realDependance($dependanceName);
+        }
+        else
+        {
+            $newDependanceName = self::$arrayRealDependences[$dependanceName];
+        }
+        
         $reflected_class = $this->checkInstance($newDependanceName);
-//echo"$newDependanceName<br/>";
+
         if (!isset($this->instances[$newDependanceName])) {
 
             if ($reflected_class->isInstantiable()) {
@@ -116,13 +128,9 @@ class DIC
                 $hasConstructor = $reflected_class->getConstructor();
 
                 if ($hasConstructor) {
+                    
                     $parameters = $hasConstructor->getParameters();
-                    /*
-                    echo $dependanceName;
-                    echo'<pre>';
-                    print_r($parameters);
-                    echo'</pre>';
-                    */
+
                     $arrayParametersConstructor = [];
                     foreach ($parameters as $param) {
                         if ($param->getType()) {

@@ -10,13 +10,21 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
     $loggedUser = null;
 }
 
-use Core\model\modelSendDatasController\classes\ManagementUrl;
+$dic = new Core\dic\classes\DIC;
+$routeur = $dic->resolveDependance('\Core\routeur\Routeur');
+$rout= $routeur->routeur();
+print_r($rout);
+//use Core\model\modelSendDatasController\classes\ManagementUrl;
 
-$urlManagement = new ManagementUrl;
-$root = $urlManagement->urlRoot();
-$currentUrl = $urlManagement->currentUrl();
-$queryParams = $urlManagement->returnQueryParams();
-
+//$dic = new Core\dic\classes\DIC;
+//$urlManagement = $dic->resolveDependance("Core\model\modelSendDatasController\classes\ManagementUrl");
+//$urlManagement = new ManagementUrl();
+//$root = $urlManagement->urlRoot();
+//$currentUrl = $urlManagement->currentUrl();
+//$queryParams = $urlManagement->returnQueryParams();
+//$rout= $urlManagement->manageParams();
+//print_r($rout);
+//unset($dic);
 use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 $titleUrlManagement = new ManagementUrlTitle;
@@ -65,8 +73,8 @@ if (isset($_SESSION['sauvegarde'])) {
     unset($_SESSION['sauvegarde'], $_SESSION['sauvegardeFILES']);
 }
 ob_start();
-if (!empty($_GET['module'])) {
-    $module = dirname(__FILE__) . '/modules/' . $_GET['module'] . '/';
+if (!empty($_GET['controleur'])) {
+    $module = dirname(__FILE__) . '/modules/' . $_GET['controleur'] . '/';
     $action = (!empty($_GET['action'])) ? $_GET['action'] . '.php' : 'index.php';
     if (is_file($module . $action)) {
         include $module . $action;

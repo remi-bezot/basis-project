@@ -45,6 +45,24 @@ class PluginsManager implements PluginsManagerInterface
     {
         return $this->ManagementUrlTitle->titlePart();
     }
+    
+    private function allPluginstManagerPrepare()
+    {
+        if (empty(self::$plugindefaultManagerPrepare)) {
+            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_nom
+                FROM plugins
+            WHERE plugins_etat = :plugins_etat');
+        }
+        return self::$plugindefaultManagerPrepare;
+    }
+
+    public function allPluginstManager()
+    {
+        $attributes = ['plugins_etat' => $this->status
+        ];
+        $plugindefaultManager = $this->db->execute($this->allPluginstManagerPrepare(), $attributes);
+        return $plugindefaultManager;
+    }
 
     private function plugindefaultManagerPrepare()
     {

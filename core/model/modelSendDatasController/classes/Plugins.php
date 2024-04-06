@@ -13,7 +13,9 @@ class Plugins implements PluginsInterface
     private $PluginsManagerInterface;
     private $ManagementUrlTitleInterface;
 
-    public function __construct(PluginsManagerInterface $PluginsManagerInterface, ManagementUrlTitleInterface $ManagementUrlTitleInterface)
+    public function __construct(
+            PluginsManagerInterface $PluginsManagerInterface,
+            ManagementUrlTitleInterface $ManagementUrlTitleInterface)
     {
         $this->PluginsManagerInterface = $PluginsManagerInterface;
         $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
@@ -27,6 +29,13 @@ class Plugins implements PluginsInterface
     public function explodeTitle()
     {
         return $this->ManagementUrlTitleInterface->explodeTitle2();
+    }
+    
+    private function allPluginsManager()
+    {
+        [$nb_total_plugins, $pluginId] = $this->PluginsManagerInterface->allPluginsManager();
+
+        return[$nb_total_plugins, $pluginId];
     }
 
     private function pluginsIdNumber()
@@ -105,6 +114,17 @@ class Plugins implements PluginsInterface
     private function pluginsIdNotHomePage()
     {
         return implode(",", $this->pluginsIdNotHomePageArray());
+    }
+    
+    public function allPlugins()
+    {
+        $array = array();
+
+        foreach($this->allPluginsManager() as $pluginsName)
+        {
+            $array[] = $pluginsName;
+        }
+        return $array;
     }
 
     public function pluginIdArray(): array

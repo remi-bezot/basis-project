@@ -44,7 +44,7 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
         return rtrim($this->titlePart(), '/');
     }
 
-    private function explodeTitlePartWithoutEndSlash()
+    public function explodeTitlePartWithoutEndSlash()
     {
         return explode('/', $this->titlePartWithoutEndSlash());
     }
