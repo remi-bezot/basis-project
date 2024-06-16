@@ -4,15 +4,28 @@ namespace Core\model\modelCheckDatas\classes;
 
 class ActionValues implements \Core\model\modelCheckDatas\interfaces\ActionValuesInterface
 {
-    public function actionName(&$path)
+    private $MethodManagerInterfaces;
+
+    public function __construct(
+            \Core\model\modelManager\interfaces\MethodManagerInterfaces $MethodManagerInterfaces
+    )
     {
-        //$this->explodeTitlePartWithoutEndSlash();
-        $array = array("delete", "add", "test");
-        foreach ($path as $key => $value) {
-            if (in_array($value, $array)) {
-                unset($path[$key]);
-                return $value;
-            }
+        $this->MethodManagerInterfaces = $MethodManagerInterfaces;
+    }
+    
+    private function pathString($path)
+    {
+        if (is_array($path)) {
+            return implode("", $path);
         }
+        return $path;
+    }
+
+    public function actionName($path,$countryLanguage)
+    {
+        $path = $this->pathString($path);
+        return $this->MethodManagerInterfaces->methodManager($path,$countryLanguage);
+        
+        return "render";
     }
 }

@@ -4,5 +4,5 @@ namespace Core\model\modelCheckDatas\interfaces;
 
 interface ActionValuesInterface
 {
-    public function actionName(&$path);
+    //public function actionName(&$path);
 }

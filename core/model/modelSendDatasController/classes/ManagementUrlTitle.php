@@ -24,6 +24,7 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
 
     private function titlePart()
     {
+        //var_dump(parent::returnQueryParams());
         if ($this->hasQueryParamsUrlTitle() === true) {
             return parent::returnQueryParams()['titre_url'];
         } else {
@@ -39,24 +40,9 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
         return false;
     }
 
-    private function titlePartWithoutEndSlash()
-    {
-        return rtrim($this->titlePart(), '/');
-    }
-
-    public function explodeTitlePartWithoutEndSlash()
-    {
-        return explode('/', $this->titlePartWithoutEndSlash());
-    }
-
-    private function numberTitlePartWithoutEndSlash()
-    {
-        return count($this->explodeTitlePartWithoutEndSlash());
-    }
-
     public function explodeTitle2()
     {
-        $titlePartWithoutEndSlash = $this->titlePartWithoutEndSlash();
+        $titlePartWithoutEndSlash = $this->titlePartWithoutBeginEndSlash($this->titlePart());
         $finalExplodeTitle = $titlePartWithoutEndSlash;
         if ($this->isHomePage() === false) {
             $finalExplodeTitle = explode('/', $titlePartWithoutEndSlash);
@@ -77,15 +63,15 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
         }
         else
         {
-            $numberExplode = $this->numberTitlePartWithoutEndSlash();
+            $numberExplode = $this->numberTitlePartWithoutEndSlash($this->titlePart());
         }
         return $numberExplode;
     }
 
     public function urlTitle()
     {
-        $titlePart = $this->titlePartWithoutEndSlash();
-        $explodeTitle = $this->explodeTitlePartWithoutEndSlash($titlePart);
+        $titlePart = $this->titlePartWithoutBeginEndSlash($this->titlePart());
+        $explodeTitle = $this->explodeTitlePartWithoutBeginEndSlash($titlePart);
         if (is_array($explodeTitle)) {
             foreach ($explodeTitle as $explodeTitleDatas) {
                 if ($explodeTitleDatas != '' && $this->i > 1) {
@@ -103,7 +89,7 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
 
     public function firstTitle()
     {
-        $titlePart = self::titlePartWithoutEndSlash();
+        $titlePart = self::titlePartWithoutBeginEndSlash($this->titlePart());
         if (!empty($titlePart)) {
             $finalExplodeTitle = explode('/', $titlePart);
             $firstTitle = $finalExplodeTitle[0];

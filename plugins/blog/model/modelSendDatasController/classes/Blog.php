@@ -10,22 +10,21 @@ use Core\model\modelSendDatasController\classes\Filter;
 use Core\model\modelSendDatasController\interfaces\FormatingTextInterface;
 use Core\model\modelSendDatasController\classes\FormatingText;
 use Core\model\modelSendDatasController\interfaces\ManagementBbCodeInterface;
-use Core\model\modelSendDatasController\classes\ManagementBbCode;
 use Core\model\modelSendDatasController\interfaces\DateClassInterface;
 use Core\model\modelSendDatasController\classes\DateClass;
-//use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
 use Core\model\modelSendDatasController\interfaces\ArraysInterface;
 use Core\model\modelSendDatasController\classes\Arrays;
 use Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 
 class Blog implements BlogInterface
 {
+    private $FormatingTextInterface;
     //use CountryLanguageTrait;
     use NumberingManagementTrait;
 
+    private $ManagementBbCodeInterface;
     private $FilterInterface;
     private $FormatingText;
-    private $ManagementBbCode;
     private $DateClassInterface;
     private $arrays;
     protected static $GetGestionBbCode;
@@ -66,14 +65,18 @@ class Blog implements BlogInterface
     private int $loop = 1;
     private $returnPages = "";
     private $CountryLanguageInterface;
-    
+
     public function __construct(
             \Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager,
-            \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $CountryLanguageInterface
+            \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $CountryLanguageInterface,
+            ManagementBbCodeInterface $ManagementBbCodeInterface,
+            FormatingTextInterface $FormatingTextInterface
     )
     {
         $this->BlogManager = $BlogManager;
         $this->CountryLanguageInterface = $CountryLanguageInterface;
+        $this->ManagementBbCodeInterface = $ManagementBbCodeInterface;
+        $this->FormatingTextInterface = $FormatingTextInterface;
     }
 
     public function setCategory($category)
@@ -169,16 +172,12 @@ class Blog implements BlogInterface
         return $this->formatingTextAssignment()->traitementAjoutCode($texte);
     }
 
-    public function managementBbCodeInterface(ManagementBbCodeInterface $ManagementBbCode)
-    {
-        return $this->ManagementBbCode = $ManagementBbCode;
-    }
-
     public function managementBbCodeAssignment()
     {
         if (empty(self::$GetGestionBbCode)) {
-            self::$GetGestionBbCode = $this->managementBbCodeInterface(new ManagementBbCode);
+            self::$GetGestionBbCode = $this->ManagementBbCodeInterface;
         }
+
         return self::$GetGestionBbCode;
     }
 
@@ -219,15 +218,10 @@ class Blog implements BlogInterface
         }
     }
 
-    public function setTraductionStatiqueBlog($traductionStatiqueBlog)
+    public function setTraductionStatiqueBlog($traductionStatiqueBlog = null)
     {
+        $traductionStatiqueBlog = "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
-    }
-
-    private function setExtraitArticlesAccueil()
-    {
-        $blog = $this->BlogManager;
-        return $blog->extraitArticlesAccueilManager();
     }
 
     private function setExtraitArticlesBlog()
@@ -266,8 +260,6 @@ class Blog implements BlogInterface
         return $this->FormatageTextes = $FormatageTextes;
     }
 
-
-
     protected function numberPages($numberPagesShow)
     {
         $previous = self::previous($this->currentPage);
@@ -302,75 +294,84 @@ class Blog implements BlogInterface
         return $return;
     }
 
-    public function showHomePagesBlog()
+    public function showHomePagesBlog($countryLanguage): array
     {
-        $affichage_blog_menu = self::setExtraitArticlesAccueil();
-        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-        $return = '';
-        foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
-            $creationDate = $this->showDate($affichage_blog_menu_d->blog_messages_creation);
-            if (!empty($affichage_blog_menu_d->blog_messages_mise_jour)) {
-                $updateDate = self::showDate($affichage_blog_menu_d->blog_messages_mise_jour);
-                $this->updateDate_ok = '' . self::bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
-            }
-            $message_page_formate = $this->ajoutCode($affichage_blog_menu_d->blog_messages_message);
-            $return .= '<section class = "blog_section">' . $this->bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])) . ' : ' . $creationDate . '<br>
-            ' . $this->updateDate_ok . '
-            ' . $this->bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])) . ' :';
-            $return .= ' <div class="blog_categorie">' . ucfirst($affichage_blog_menu_d->blog_categories_nom) . '</div>
-            <h2 class = "blog_h2">' . $this->bbcode('<a href="' . $affichage_blog_menu_d->pays_langues_abrege . '/' . $affichage_blog_menu_d->donnees_structure_url . '">' . $affichage_blog_menu_d->blog_messages_page_title . '</a>') . '</h2><div class="texte">' . self::bbcode($message_page_formate) . '</div></section>';
+        $this->setTraductionStatiqueBlog();
+        $affichage_blog_menu = $this->BlogManager->extraitArticlesAccueilManager($countryLanguage);
+        $arrays = [];
+        foreach ($affichage_blog_menu as $datas) {
+            $array = [
+                'creation_date' => $this->showDate($datas->blog_messages_creation),
+                'update_date' => $this->showDate($datas->blog_messages_mise_jour),
+                'country_language' => $datas->pays_langues_abrege,
+                'slug' => $datas->donnees_structure_url,
+                'title' => $datas->blog_messages_page_title,
+                'message' => $this->ManagementBbCodeInterface->code($this->FormatingTextInterface->traitementAjoutCode($datas->blog_messages_message)),
+                'category_name' => $datas->blog_categories_nom,
+                'translation_creation'=>$this->ManagementBbCodeInterface->code(ucfirst($this->traductionStatiqueBlog[$datas->pays_langues_abrege][18])),
+                'translation_category'=>$this->ManagementBbCodeInterface->code(ucfirst($this->traductionStatiqueBlog[$datas->pays_langues_abrege][19])),
+                'translation_update'=>$this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$datas->pays_langues_abrege][20])
+            ];
+            $arrays[] = $array;
         }
-        return $return;
+        unset($affichage_blog_menu);
+        unset($datas);
+        unset($array);
+        return $arrays;
     }
 
     public function afficherExtraitArticlesBlog()
     {
-        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
         $affichage_blog_menu_ctx = self::setExtraitArticlesBlog();
+        $this->setTraductionStatiqueBlog();
 
-        $begin = self::valueBegin($this->numberShow, $this->currentPage);
-        $end = self::valueEnd($this->numberShow, $this->currentPage);
-        foreach ($affichage_blog_menu_ctx as $affichage_blog_menu_d_2) {
-            $nb_total_mess = $affichage_blog_menu_d_2->nb_ct;
-            if (empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id])) {
-                $this->numberPages++;
-                if (!empty($partie1[$this->numberPages - 1]) && ($this->numberPages - 1 >= $begin && $this->numberPages - 1 <= $end)) {
-                    $this->return .= $partie1[$this->numberPages - 1] .= $tableau_categories[$this->numberPages - 1] .= $partie2[$this->numberPages - 1];
-                    unset($partie1[$this->numberPages - 1]);
-                    unset($tableau_categories[$this->numberPages - 1]);
-                    unset($partie2[$this->numberPages - 1]);
-                }
-                $category = '';
-                if (!empty($affichage_blog_menu_d_2->blog_messages_mise_jour)) {
-                    $this->updateDate_ok = '' . $this->bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>';
-                }
-                $partie1[$this->numberPages] = '<section class = "blog_section">' . $this->bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>
+        if ($affichage_blog_menu_ctx !== null) {
+            $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
+            $begin = self::valueBegin($this->numberShow, $this->currentPage);
+            $end = self::valueEnd($this->numberShow, $this->currentPage);
+
+            foreach ($affichage_blog_menu_ctx as $affichage_blog_menu_d_2) {
+                $nb_total_mess = $affichage_blog_menu_d_2->nb_ct;
+                if (empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id])) {
+                    $this->numberPages++;
+                    if (!empty($partie1[$this->numberPages - 1]) && ($this->numberPages - 1 >= $begin && $this->numberPages - 1 <= $end)) {
+                        $this->return .= $partie1[$this->numberPages - 1] .= $tableau_categories[$this->numberPages - 1] .= $partie2[$this->numberPages - 1];
+                        unset($partie1[$this->numberPages - 1]);
+                        unset($tableau_categories[$this->numberPages - 1]);
+                        unset($partie2[$this->numberPages - 1]);
+                    }
+                    $category = '';
+                    if (!empty($affichage_blog_menu_d_2->blog_messages_mise_jour)) {
+                        $this->updateDate_ok = '' . $this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>';
+                    }
+                    $partie1[$this->numberPages] = '<section class = "blog_section">' . $this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>
                 ' . $this->updateDate_ok . '';
-                if (!empty($affichage_blog_menu_d_2->blog_messages_message)) {
-                    $affichage_message = $this->bbcode($affichage_blog_menu_d_2->blog_messages_message);
-                } else {
-                    $affichage_message = '';
-                }
-                $partie2[$this->numberPages] = '<h2 class="blog_h2"><a href="' . $countryLanguageAbbreviated . '/' . $affichage_blog_menu_d_2->donnees_structure_url . '/">' . $affichage_blog_menu_d_2->blog_messages_page_title . '</a></h2>
+                    if (!empty($affichage_blog_menu_d_2->blog_messages_message)) {
+                        $affichage_message = $this->ManagementBbCodeInterface->code($affichage_blog_menu_d_2->blog_messages_message);
+                    } else {
+                        $affichage_message = '';
+                    }
+                    $partie2[$this->numberPages] = '<h2 class="blog_h2"><a href="' . $countryLanguageAbbreviated . '/' . $affichage_blog_menu_d_2->donnees_structure_url . '/">' . $affichage_blog_menu_d_2->blog_messages_page_title . '</a></h2>
                 <p>' . self::mb_substr($affichage_message, 0, 300, 'UTF-8') . '</p></section>';
-                $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
+                    $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
+                }
+                if (empty($tableau_categories[$this->numberPages])) {
+                    $category .= $affichage_blog_menu_d_2->blog_categories_nom;
+                    $tableau_categories[$this->numberPages] = $category;
+                } else {
+                    $category .= ' ' . $affichage_blog_menu_d_2->blog_categories_nom . '';
+                    $tableau_categories[$this->numberPages] = $category;
+                }
+                if ($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
+                    $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages];
+                }
+                $this->loop++;
             }
-            if (empty($tableau_categories[$this->numberPages])) {
-                $category .= $affichage_blog_menu_d_2->blog_categories_nom;
-                $tableau_categories[$this->numberPages] = $category;
-            } else {
-                $category .= ' ' . $affichage_blog_menu_d_2->blog_categories_nom . '';
-                $tableau_categories[$this->numberPages] = $category;
-            }
-            if ($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
-                $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages];
-            }
-            $this->loop++;
-        }
 
-        $numberPages_afficher = self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
-        $this->return .= $this->numberPages($numberPages_afficher);
-        return $this->return;
+            $numberPages_afficher = self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
+            $this->return .= $this->numberPages($numberPages_afficher);
+            return $this->return;
+        }
     }
 
     public function afficherArticlesBlogCommentaires()

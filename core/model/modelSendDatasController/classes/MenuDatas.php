@@ -34,11 +34,14 @@ class MenuDatas implements MenuInterface
 
     private function menuDatas()
     {
-        foreach ($this->MenuCheckDatasInterface->menuDatas() as $datas) {
-            $datas->menu_nom = $this->menuNameFirstCharacterCapitalized($datas->menu_nom);
-            $datas->menu_niveau = $this->checkMenuLevel($datas->menu_niveau);
+        $menuDatas = $this->MenuCheckDatasInterface->menuDatas();
+        if ($menuDatas !== null) {
+            foreach ($menuDatas as $datas) {
+                $datas->menu_nom = $this->menuNameFirstCharacterCapitalized($datas->menu_nom);
+                $datas->menu_niveau = $this->checkMenuLevel($datas->menu_niveau);
+            }
+            return $this->MenuCheckDatasInterface->menuDatas();
         }
-        return $this->MenuCheckDatasInterface->menuDatas();
     }
 
     public function sendDatas()

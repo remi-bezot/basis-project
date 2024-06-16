@@ -4,5 +4,5 @@ namespace Core\model\modelSendDatasController\interfaces;
 
 interface RouteurPrepareInterface
 {
-    public function manageParams();
+    //public function manageParams();
 }

@@ -11,37 +11,19 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
 }
 
 $dic = new Core\dic\classes\DIC;
-$routeur = $dic->resolveDependance('\Core\routeur\Routeur');
-$rout= $routeur->routeur();
-print_r($rout);
-//use Core\model\modelSendDatasController\classes\ManagementUrl;
+$urlManagement = $dic->resolveDependance("Core\model\modelSendDatasController\classes\ManagementUrl");
+$root = $urlManagement->urlRoot();
 
-//$dic = new Core\dic\classes\DIC;
-//$urlManagement = $dic->resolveDependance("Core\model\modelSendDatasController\classes\ManagementUrl");
-//$urlManagement = new ManagementUrl();
-//$root = $urlManagement->urlRoot();
-//$currentUrl = $urlManagement->currentUrl();
-//$queryParams = $urlManagement->returnQueryParams();
-//$rout= $urlManagement->manageParams();
-//print_r($rout);
-//unset($dic);
 use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 $titleUrlManagement = new ManagementUrlTitle;
 $urlTitle = $titleUrlManagement->urlTitle();
-$numberTitle = $titleUrlManagement->nbTitle();
-$rootTitle = $titleUrlManagement->firstTitle();
 $home = $titleUrlManagement->isHomePage();
-
-//use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
-//$languageSelected = new CountryLanguage;
 
 $key = '\Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage';
 
-$dic = new \Core\dic\classes\DIC();
-//$dic->setNewArrayInjection();
+//$dic = new \Core\dic\classes\DIC();
 $languageSelected = $dic->getInstance($key);
-//var_dump($languageSelected);
 $countryLanguageAbbreviated = $languageSelected->countryLanguageAbbreviated();
 $countryLanguageId = $languageSelected->countryLanguageId();
 /*
@@ -51,7 +33,6 @@ $countryLanguageId = $languageSelected->countryLanguageId();
   $userRights->setLoggedUser($loggedUser);
  */
 
-//use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 use Core\model\modelSendDatasController\classes\Arrays;
 
 $arrays = new Arrays;
@@ -84,24 +65,16 @@ $content = ob_get_clean();
 include 'core/publics/src/includes/head.php';
 include 'core/publics/src/includes/header.php';
 echo"<div id = 'center'>";
+/* ROUTEUR à placer au bon endroit */
+//$dic = new Core\dic\classes\DIC;
+$routeur = $dic->resolveDependance('\Core\routeur\Routeur');
+$rout = $routeur->routeur();
 
-//use Core\model\modelSendDatasController\classes\Plugins;
 $Plugins = 'Core\model\modelSendDatasController\classes\Plugins';
-//$plugins = new Plugins;
+
 $plugins = $dic->resolveDependance($Plugins);
 $pluginId = $plugins->pluginsId();
 
-//use Core\controller\classes\MenuController;
-
-/*
-  $menu = new MenuController();
-  $menu->setLoggedUser($loggedUser);
-  $menu->setMenuDisposition(5);
-  $menu->setPluginId($pluginId);
-  //echo $menu->menuShow("navDiv4", "liClassSubmenu4", "ulClassMenu4", "liClassMenu4");
-  echo $menu->menuShow();
-  unset($menu);
- */
 use Core\dic\classes\DicMenu;
 
 $menu = new DicMenu();
@@ -109,7 +82,6 @@ echo $menu->render();
 unset($menu);
 if ($home === true) {
     if ($titleUrlManagement->nbTitle() == 0) {
-        //$pluginsIncludeFiles = new PluginsIncludeFiles;
         $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
         $pluginsIncludeFiles->setSitePart(1);
         $pluginsIncludeFiles->setStructuralDivision(9);
@@ -118,7 +90,7 @@ if ($home === true) {
         if (!empty($_POST['plugin_id'])) {
             $pluginsIncludeFiles->setPluginId($pluginPostId);
         }
-        
+
         [$finalValue, $typeExtension] = $pluginsIncludeFiles->elementsPlugin();
 
         if (!empty($finalValue)) {
@@ -128,7 +100,8 @@ if ($home === true) {
                     if (!empty($includes) && $includes == $value) {
                         include'' . ($includes) . '';
                     } else {
-                        include'' . ($value) . '';
+                        //à voir entraine doublon
+                        //include'' . ($value) . '';
                     }
                 }
             }
@@ -140,7 +113,6 @@ if ($home === true) {
             include'' . ($includes) . '';
         }
     } else {
-        //$pluginsIncludeFiles = new PluginsIncludeFiles;
         $pluginsIncludeFiles = $dic->resolveDependance($PluginsIncludeFilesController);
         $pluginsIncludeFiles->setSitePart(1);
         $pluginsIncludeFiles->setStructuralDivision(4);
@@ -159,7 +131,7 @@ if ($home === true) {
                         include'' . ($includes) . '';
                     } else {
                         //vérifier ici car entraine un doublon de titre
-                        include'' . ($value) . '';
+                        //include'' . ($value) . '';
                     }
                 }
             }

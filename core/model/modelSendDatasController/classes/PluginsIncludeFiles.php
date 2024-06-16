@@ -157,27 +157,32 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
 
         if (is_string($this->pluginsId)) {
             $explodePlugin = explode(',', $this->pluginsId);
-            foreach ($this->allElementsManager($sitePart, $tstructuralDivision, $typesExtension) as $totalElementsPluginsDatas) {
-                if (in_array($totalElementsPluginsDatas->plugins_id, $explodePlugin) OR $this->isElementHomePage($totalElementsPluginsDatas->plugins_elements_caracteristique) === true OR $this->isEverytime($totalElementsPluginsDatas->plugins_type) === true) {
-                    if ($this->hasIncludes($totalElementsPluginsDatas->plugins_elements_url, $this->urlTitle) === true) {
-                        $pluginsTotalElementsFiles[0][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_chemin;
-                        $pluginsTotalElementsFiles[1][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_types_extension;
-                        $pluginsTotalElementsFiles[2][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_load;
+            $allElementsManager = $this->allElementsManager($sitePart, $tstructuralDivision, $typesExtension);
+            if ($allElementsManager !== null) {
+                foreach ($allElementsManager as $totalElementsPluginsDatas) {
+                    if (in_array($totalElementsPluginsDatas->plugins_id, $explodePlugin) OR $this->isElementHomePage($totalElementsPluginsDatas->plugins_elements_caracteristique) === true OR $this->isEverytime($totalElementsPluginsDatas->plugins_type) === true) {
+                        if ($this->hasIncludes($totalElementsPluginsDatas->plugins_elements_url, $this->urlTitle) === true) {
+                            $pluginsTotalElementsFiles[0][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_chemin;
+                            $pluginsTotalElementsFiles[1][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_types_extension;
+                            $pluginsTotalElementsFiles[2][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_load;
+                        }
                     }
                 }
             }
-
             unset($explodePlugin, $totalElementsPluginsDatas);
         }
 
-        foreach ($this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension) as $plugins_elements_d) {
+        $elementsAdapted = $this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension);
+        if($elementsAdapted !== null)
+        {
+        foreach ($elementsAdapted as $plugins_elements_d) {
             if ($this->hasIncludes($plugins_elements_d->plugins_elements_url, $this->urlTitle) === true) {
                 $pluginsTotalElementsFiles[0][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_chemin;
                 $pluginsTotalElementsFiles[1][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_types_extension;
                 $pluginsTotalElementsFiles[2][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_load;
             }
         }
-
+    }
         unset($plugins_elements_d);
 
         if (empty($pluginsTotalElementsFiles)) {

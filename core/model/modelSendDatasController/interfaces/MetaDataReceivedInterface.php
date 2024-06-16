@@ -2,7 +2,7 @@
 
 namespace Core\model\modelSendDatasController\interfaces;
 
-interface MetaDataReceivedInterface1
+interface MetaDataReceivedInterface
 {
     public function metaTitle();
     public function metaDescription();

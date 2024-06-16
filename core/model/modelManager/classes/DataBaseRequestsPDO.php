@@ -42,12 +42,23 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         if ($countSimple === null) {
             $statement->setFetchMode(\PDO::FETCH_OBJ);
             $datas = $statement->fetchAll();
+            if (!empty($datas)) {
+                $datasValues = $datas;
+            } else {
+                $datasValues = null;
+            }
         } else {
             $statement->setFetchMode(\PDO::FETCH_OBJ);
             $datas = $statement->fetch();
+            if (!empty($datas)) {
+                $datasValues = $datas;
+            } else {
+                $datasValues = null;
+            }
         }
         $count = $statement->rowCount();
-        return [$datas, $count];
+
+        return [$datasValues, $count];
     }
 
     public function executeRowCount($statement, $attributes = null, $countSimple = null)

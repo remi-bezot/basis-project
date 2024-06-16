@@ -51,7 +51,7 @@ class DIC
     private function defaultInjection()
     {
         $a = new DefaultInjection();
-        return $a->default();
+        return $a->defaultDependancesInjection();
     }
 
     public function autowiring($key)
@@ -118,7 +118,7 @@ class DIC
     {
         if (!isset($this->instances[$key])) {
             if (isset($this->registry[$key])) {
-                $this->instances[$key] = $this->registry[$key]();
+                $this->instances[$key] = $this->registry[$key];
             } else {
                 $reflected_class = new \ReflectionClass($key);
                 if ($reflected_class->isInstantiable()) {

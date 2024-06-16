@@ -25,7 +25,7 @@ class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLangua
 
     private function queryParamsCountryLanguage()
     {
-        return parent::returnQueryParams()['langue_pays'];
+        return parent::returnQueryParams()['country_language'];
     }
 
     private function hasQueryParamsCountryLanguage()
@@ -42,8 +42,8 @@ class ManagementUrlLanguage extends ManagementUrl implements ManagementUrlLangua
     {
         if ($this->hasQueryParamsCountryLanguage() === true) {
             $arrayCountryLangage = self::filetotab("langues_pays.txt");
-            if (!empty($arrayCountryLangage[parent::$queryParams['langue_pays']])) {
-                $this->countryLanguage = parent::$queryParams['langue_pays'];
+            if (!empty($arrayCountryLangage[parent::$queryParams['country_language']])) {
+                $this->countryLanguage = parent::$queryParams['country_language'];
             }
         }
         unset($arrayCountryLangage);

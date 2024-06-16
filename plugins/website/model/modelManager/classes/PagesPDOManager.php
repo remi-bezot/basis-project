@@ -14,7 +14,7 @@ class PagesPDOManager implements PagesManagerInterface
 {
     private $CountryLanguageInterface;
     private $ManagementUrlTitleInterface;
-    private static $extraitArticlesAccueilManagerPrepare;
+    private static $homePageDatasPrepare;
     private static $articlesPagesManagerPrepare;
     private $countryLanguageAbbreviated;
     private $db;
@@ -40,10 +40,10 @@ class PagesPDOManager implements PagesManagerInterface
         $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
     }
 
-    private function extraitArticlesAccueilManagerPrepare()
+    private function homePageDatasPrepare()
     {
-        if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
-            self::$extraitArticlesAccueilManagerPrepare = $this->db->prepare('SELECT
+        if (empty(self::$homePageDatasPrepare)) {
+            self::$homePageDatasPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -51,20 +51,20 @@ class PagesPDOManager implements PagesManagerInterface
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege');
         }
-        return self::$extraitArticlesAccueilManagerPrepare;
+        return self::$homePageDatasPrepare;
     }
 
-    public function extraitArticlesAccueilManager()
+    public function homePageDatas($url,$countryLanguageAbbreviated)
     {
-        $extraitArticlesAccueilManagerPrepare = $this->extraitArticlesAccueilManagerPrepare();
-        $this->countryLanguageAbbreviated();
+        //$this->countryLanguageAbbreviated();
+        $homePageDatasPrepare = $this->homePageDatasPrepare();
 
         $attributes = array(
-            'donnees_structure_url' => '',
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated
+            'donnees_structure_url' => $url,
+            'pays_langues_abrege' => $countryLanguageAbbreviated
         );
-        $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
-        return $affichageExtraitArticlesAccueilManager;
+        $homePageDatas = $this->db->execute($homePageDatasPrepare, $attributes);
+        return $homePageDatas;
     }
 
     private function articlesPagesManagerPrepare()
@@ -81,15 +81,15 @@ class PagesPDOManager implements PagesManagerInterface
         return self::$articlesPagesManagerPrepare;
     }
 
-    public function articlesPagesManager()
+    public function articlesPagesManager($url,$countryLanguageAbbreviated)
     {
         $articlesPagesManagerPrepare = $this->articlesPagesManagerPrepare();
-        $this->countryLanguageAbbreviated();
-        $urlTitle = $this->urlTitle();
+        //$this->countryLanguageAbbreviated();
+        //$urlTitle = $this->urlTitle();
 
         $attributes = array(
-            'donnees_structure_url' => $urlTitle,
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated
+            'donnees_structure_url' => $url,
+            'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $articlesPagesCommentairesManager = $this->db->execute($articlesPagesManagerPrepare, $attributes);
         return $articlesPagesCommentairesManager;

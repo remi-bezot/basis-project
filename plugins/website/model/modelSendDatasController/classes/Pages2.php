@@ -20,7 +20,7 @@ class Pages2 implements \Plugins\website\publics\src\model\interfaces\PagesInter
 
     private function setExtraitArticlesAccueil()
     {
-        return $this->PagesManager->extraitArticlesAccueilManager();
+        return $this->PagesManager->homePageDatas();
     }
 
     private function articlesPagesManager()

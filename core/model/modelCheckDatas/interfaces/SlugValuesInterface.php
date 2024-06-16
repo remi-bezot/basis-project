@@ -4,5 +4,5 @@ namespace Core\model\modelCheckDatas\interfaces;
 
 interface SlugValuesInterface
 {
-    public function slugName(&$path);
+    public function slugName($path);
 }

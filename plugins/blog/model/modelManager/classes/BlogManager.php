@@ -42,12 +42,12 @@ class BlogManager implements BlogManagerInterface
     {
         $this->urlTitle=$urlTitle;
     }
-    
+/* 
     private function countryLanguageAbbreviated()
     {
         $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
     }
-
+*/
     private function extraitArticlesAccueilManagerPrepare()
     {
         if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
@@ -67,14 +67,14 @@ class BlogManager implements BlogManagerInterface
         return self::$extraitArticlesAccueilManagerPrepare;
     }
 
-    public function extraitArticlesAccueilManager()
+    public function extraitArticlesAccueilManager($countryLanguage)
     {
-        $this->countryLanguageAbbreviated();
+        //$this->countryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare = $this->extraitArticlesAccueilManagerPrepare();
 
         $attributes = array(
             'blog_messages_mise_avant' => $this->mise_avant,
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated
+            'pays_langues_abrege' => $countryLanguage
         );
         $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
 

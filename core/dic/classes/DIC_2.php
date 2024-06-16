@@ -51,7 +51,7 @@ class DIC
     private function defaultInjection()
     {
         $a = new DefaultInjection();
-        return $a->default();
+        return $a->defaultDependancesInjection();
     }
 
     private function createArrayWithInterfacesClasses($key)

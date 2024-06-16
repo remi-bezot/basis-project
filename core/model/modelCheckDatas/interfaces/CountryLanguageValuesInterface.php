@@ -4,5 +4,5 @@ namespace Core\model\modelCheckDatas\interfaces;
 
 interface CountryLanguageValuesInterface
 {
-    public function countryLanguageName(&$path);
+    //public function countryLanguageName(&$path);
 }

@@ -16,7 +16,7 @@ class PagesManager implements PagesManagerInterface
 
     private $CountryLanguageInterface;
     private $ManagementUrlTitleInterface;
-    private static $extraitArticlesAccueilManagerPrepare;
+    private static $homePageDatasPrepare;
     private static $articlesPagesManagerPrepare;
     private $urlTitle;
     private $countryLanguageAbbreviated;
@@ -37,16 +37,16 @@ class PagesManager implements PagesManagerInterface
     {
         $this->urlTitle = $this->ManagementUrlTitleInterface->urlTitle();
     }
-    
+
     private function countryLanguageAbbreviated()
     {
         $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
     }
 
-    private function extraitArticlesAccueilManagerPrepare()
+    private function homePageDatasPrepare()
     {
-        if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
-            self::$extraitArticlesAccueilManagerPrepare = $this->db->prepare('SELECT
+        if (empty(self::$homePageDatasPrepare)) {
+            self::$homePageDatasPrepare = $this->db->prepare('SELECT
                 donnees_structure_url,pages_title,pages_message,
             pays_langues_abrege
             FROM donnees_structure
@@ -54,20 +54,20 @@ class PagesManager implements PagesManagerInterface
             LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
             WHERE donnees_structure_url = :donnees_structure_url AND pays_langues_abrege = :pays_langues_abrege');
         }
-        return self::$extraitArticlesAccueilManagerPrepare;
+        return self::$homePageDatasPrepare;
     }
 
-    public function extraitArticlesAccueilManager()
+    public function homePageDatas($slug,$countryLanguage)
     {
         $this->countryLanguageAbbreviated();
-        $extraitArticlesAccueilManagerPrepare = self::extraitArticlesAccueilManagerPrepare();
-        
+        $homePageDatasPrepare = $this->homePageDatasPrepare();
+
         $attributes = array(
             'donnees_structure_url' => '',
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated
+            'pays_langues_abrege' => $countryLanguage
         );
-        $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
-        return $affichageExtraitArticlesAccueilManager;
+        $homePageDatas = $this->db->execute($slug, $attributes);
+        return $homePageDatas;
     }
 
     private function articlesPagesManagerPrepare()

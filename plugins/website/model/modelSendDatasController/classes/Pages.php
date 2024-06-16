@@ -8,21 +8,30 @@ use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
 
 class Pages implements \Plugins\website\model\modelSendDatasController\interfaces\PagesInterface
 {
+    private $ManagementBbCodeInterface;
     private $PagesManager;
 
-    public function __construct(PagesManagerInterface $PagesManager)
+    public function __construct(
+            PagesManagerInterface $PagesManager,
+            \Core\model\modelSendDatasController\interfaces\ManagementBbCodeInterface $ManagementBbCodeInterface
+    )
     {
         $this->PagesManager = $PagesManager;
+        $this->ManagementBbCodeInterface = $ManagementBbCodeInterface;
     }
 
-    private function setExtraitArticlesAccueil()
+    public function homePageDatas($url,$countryLanguage)
     {
-        return $this->PagesManager->extraitArticlesAccueilManager();
-    }
-
-    private function articlesPagesManager()
-    {
-        return $this->PagesManager->articlesPagesManager();
+        $arrays = [];
+        $homePageDatas = $this->PagesManager->homePageDatas($url,$countryLanguage);
+        foreach ($homePageDatas as $datas) {
+            $array = [
+                'title' => $datas->pages_title,
+                'message' => $this->ManagementBbCodeInterface->code($datas->pages_message),
+            ];
+            $arrays[] = $array;
+        }
+        return $arrays;
     }
 
     public function showHomePagesBlog()
@@ -30,8 +39,17 @@ class Pages implements \Plugins\website\model\modelSendDatasController\interface
         return $affichage_blog_menu = self::setExtraitArticlesAccueil();
     }
 
-    public function pages()
+    public function pages($url,$countryLanguageAbbreviated)
     {
-        return $affichage_blog_menu = self::articlesPagesManager();
+        $arrays = [];
+        $affichage_blog_menu = $this->PagesManager->articlesPagesManager($url,$countryLanguageAbbreviated);
+        foreach ($affichage_blog_menu as $datas) {
+            $array = [
+                'title' => $datas->pages_title,
+                'message' => $this->ManagementBbCodeInterface->code($datas->pages_message),
+            ];
+            $arrays[] = $array;
+        }
+        return $arrays;
     }
 }

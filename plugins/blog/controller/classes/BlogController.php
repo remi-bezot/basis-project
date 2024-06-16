@@ -16,9 +16,24 @@ class BlogController implements \Plugins\blog\controller\interfaces\BlogControll
         $this->BlogInterface = $BlogInterface;
         $this->BlogViewInterface = $BlogViewInterface;
     }
-    
-    public function test()
+
+    private function checkPages()
     {
-        echo'oui';
+        return $this->BlogViewInterface->afficherExtraitArticlesBlog();
+    }
+
+    public function homePage()
+    {
+        
+    }
+
+    public function home()
+    {
+        return $this->BlogViewInterface->afficherExtraitArticlesBlog();
+    }
+
+    public function render()
+    {
+        $this->checkPages();
     }
 }

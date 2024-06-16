@@ -23,6 +23,8 @@ class PluginsManager implements PluginsManagerInterface
     private static $findPluginIdWithUrlPrepare;
     private static $findPluginIdHomePageManagerPrepare;
     private static $pluginEverywhereManagerPrepare;
+    private static $findPluginPathNamePrepare;
+    private static $plugindefaultValuesManagerPrepare;
     private $db;
 
     public function __construct(
@@ -46,7 +48,7 @@ class PluginsManager implements PluginsManagerInterface
         return $this->ManagementUrlTitle->titlePart();
     }
     
-    private function allPluginstManagerPrepare()
+    private function allPluginsManagerPrepare()
     {
         if (empty(self::$plugindefaultManagerPrepare)) {
             self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_nom
@@ -56,18 +58,18 @@ class PluginsManager implements PluginsManagerInterface
         return self::$plugindefaultManagerPrepare;
     }
 
-    public function allPluginstManager()
+    public function allPluginsManager()
     {
         $attributes = ['plugins_etat' => $this->status
         ];
-        $plugindefaultManager = $this->db->execute($this->allPluginstManagerPrepare(), $attributes);
+        $plugindefaultManager = $this->db->execute($this->allPluginsManagerPrepare(), $attributes);
         return $plugindefaultManager;
     }
 
     private function plugindefaultManagerPrepare()
     {
         if (empty(self::$plugindefaultManagerPrepare)) {
-            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_id
+            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_id,plugins_dossier,plugins_path
                 FROM plugins
             WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut');
         }
@@ -81,6 +83,30 @@ class PluginsManager implements PluginsManagerInterface
         ];
         $plugindefaultManager = $this->db->execute($this->plugindefaultManagerPrepare(), $attributes);
         return $plugindefaultManager;
+    }
+    
+    private function plugindefaultValuesManagerPrepare()
+    {
+        if (empty(self::$plugindefaultValuesManagerPrepare)) {
+            self::$plugindefaultValuesManagerPrepare = $this->db->prepare('SELECT 
+                plugins_id,plugins_dossier,plugins_path,
+                plugins_traduction_url
+                FROM plugins
+                LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
+                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+            WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut AND pays_langues_abrege=:pays_langues_abrege');
+        }
+        return self::$plugindefaultValuesManagerPrepare;
+    }
+
+    public function plugindefaultValuesManager($countryLanguage)
+    {
+        $attributes = ['plugins_etat' => $this->status,
+            'plugins_defaut' => $this->default,
+            "pays_langues_abrege" => $countryLanguage
+        ];
+        $plugindefaultValuesManager = $this->db->execute($this->plugindefaultValuesManagerPrepare(), $attributes);
+        return $plugindefaultValuesManager;
     }
 
     private function pluginEverywhereManagerPrepare()
@@ -158,6 +184,33 @@ class PluginsManager implements PluginsManagerInterface
             'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $findPluginIdHomePageManagerPrepare = $this->db->execute($this->findPluginIdHomePageManagerPrepare(), $attributes);
+        //print_r($findPluginIdWithUrlExecute);
+        return $findPluginIdHomePageManagerPrepare;
+    }
+    
+    private function findPluginPathNamePrepare()
+    {
+        if (empty(self::$findPluginPathNamePrepare)) {
+            self::$findPluginPathNamePrepare = $this->db->prepare('SELECT
+                plugins_id,plugins_dossier,plugins_path,
+                plugins_traduction_url
+            FROM plugins_traduction
+            LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+            LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+            WHERE plugins_etat = :plugins_etat AND plugins_traduction_url = :plugins_traduction_url
+            AND pays_langues_abrege = :pays_langues_abrege');
+        }
+        return self::$findPluginPathNamePrepare;
+    }
+
+    public function findPluginPathName($value,$countryLanguage)
+    {
+        $attributes = array(
+            'plugins_etat' => $this->status,
+            'plugins_traduction_url' => $value,
+            'pays_langues_abrege' => $countryLanguage,
+        );
+        $findPluginIdHomePageManagerPrepare = $this->db->execute($this->findPluginPathNamePrepare(), $attributes);
         //print_r($findPluginIdWithUrlExecute);
         return $findPluginIdHomePageManagerPrepare;
     }

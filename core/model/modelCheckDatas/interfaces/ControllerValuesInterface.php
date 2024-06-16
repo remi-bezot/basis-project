@@ -4,5 +4,5 @@ namespace Core\model\modelCheckDatas\interfaces;
 
 interface ControllerValuesInterface
 {
-    public function controllerName(&$path);
+    //public function controllerName(&$path,$countryLanguage,$pluginName);
 }

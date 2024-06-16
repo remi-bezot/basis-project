@@ -49,7 +49,6 @@ class ManagementUrl implements ManagementUrlInterface
                 self::$queryParams = '';
             }
         }
-        //print_r(self::$queryParams);
         unset($serverQueryString);
         return self::$queryParams;
     }
@@ -66,19 +65,23 @@ class ManagementUrl implements ManagementUrlInterface
     public function params()
     {
         if ($this->hasQueryParams() === true) {
-            return $this->returnQueryParams()['path'];
+            return $this->returnQueryParams();
         }
     }
 
-    private function titlePartWithoutEndSlash()
+    public function titlePartWithoutBeginEndSlash($string)
     {
-        return rtrim($this->params(), '/');
+        return trim($string, '/');
     }
 
-    public function explodeTitlePartWithoutEndSlash()
+    public function explodeTitlePartWithoutBeginEndSlash($value)
     {
-        if (empty(self::$explodePath)) {
-            self::$explodePath = explode('/', $this->titlePartWithoutEndSlash());
+        if (empty(self::$explodePath) OR (!empty(self::$explodePath) && self::$explodePath != $value)) {
+            if (is_string($value)) {
+                self::$explodePath = explode('/', $value);
+            } else {
+                self::$explodePath = $value;
+            }
         }
         return self::$explodePath;
     }
@@ -163,7 +166,7 @@ class ManagementUrl implements ManagementUrlInterface
 
     public function manageParams()
     {
-        $this->explodeTitlePartWithoutEndSlash();
+        $this->explodeTitlePartWithoutBeginEndSlash();
         $countryLanguage = $this->countryLanguage();
         $plugin = $this->plugins();
         $controller = $this->controller();
