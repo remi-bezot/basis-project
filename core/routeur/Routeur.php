@@ -8,11 +8,15 @@ class Routeur
     private static $explodePath;
     private $path;
     private $RouteurPrepareInterface;
+    private $UrlFormateInterface;
 
     public function __construct(
-            \Core\model\modelSendDatasController\interfaces\RouteurPrepareInterface $RouteurPrepareInterface)
+            \Core\model\modelSendDatasController\interfaces\RouteurPrepareInterface $RouteurPrepareInterface,
+            \Core\model\modelSendDatasController\interfaces\UrlFormateInterfaces $UrlFormateInterface
+            )
     {
         $this->RouteurPrepareInterface = $RouteurPrepareInterface;
+        $this->UrlFormateInterface = $UrlFormateInterface;
     }
 
     public function manageParams()
@@ -35,10 +39,10 @@ class Routeur
       return $this->RouteurPrepareInterface->method();
       }
      */
-    public function hydrate(array $donnees,$class)
+    public function hydrate(array $donnees, $class)
     {
         foreach ($donnees as $key => $value) {
-            
+
             // On récupère le nom du setter correspondant à l'attribut
             $method = 'set' . ucfirst($key);
 
@@ -52,33 +56,32 @@ class Routeur
 
     public function routeur()
     {
+        $arrayTest = $this->UrlFormateInterface->path();
+var_dump($arrayTest);
         $array = $this->RouteurPrepareInterface->path();
-        //print_r($array);
-        if(!empty($array["controller"]))
-        {
-        foreach ($array["controller"] as $key => $value) {
-            if (class_exists($value)) {
-                $dic = new \Core\dic\classes\DIC();
-                $class = $dic->resolveDependance($value);
-                $reflectedClass = new \ReflectionClass($value);
-                $method = $array["method"][$key];
-                if ($reflectedClass->hasMethod($method)) {
-                    if (!empty($array["slug"])) {
-                        $slug = $array["slug"];
 
-                        $this->hydrate($slug,$class);
+        if (!empty($array["controller"])) {
+            foreach ($array["controller"] as $key => $value) {
+                if (class_exists($value)) {
+                    $dic = new \Core\dic\classes\DIC();
+                    $class = $dic->resolveDependance($value);
+                    $reflectedClass = new \ReflectionClass($value);
+                    $method = $array["method"][$key];
+                    if ($reflectedClass->hasMethod($method)) {
+                        if (!empty($array["slug"])) {
+                            $slug = $array["slug"];
+
+                            $this->hydrate($slug, $class);
+                        } else {
+                            $slug = "";
+                        }
+
+                        echo $class->$method();
                     }
-                    else
-                    {
-                        $slug = "";
-                    }
-                    
-                    echo $class->$method();
                 }
+                //echo $array["method"][$key];
             }
-            //echo $array["method"][$key];
         }
-    }
         /*
           $nameSpaceClasses = $this->RouteurPrepareInterface->controller();
 

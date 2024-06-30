@@ -16,7 +16,7 @@ class Container implements ContainerInterface
     {
         return isset($this->identifiers[$id]);
     }
-    
+
     protected function makeDependency(array $parameters): array
     {
         $dependencies = array_map(
@@ -41,7 +41,7 @@ class Container implements ContainerInterface
         );
         return $dependencies;
     }
-    
+
     public function resolve(string $id): object
     {
         // fetch class from Reflection  class
@@ -78,10 +78,4 @@ class Container implements ContainerInterface
     {
         $this->identifiers[$id] = $action;
     }
-    
-    
-
-    
-
-    
 }

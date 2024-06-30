@@ -27,6 +27,7 @@ class DefaultInjection
             'Core\model\modelCheckDatas\interfaces\ControllerValuesInterface' => '\Core\model\modelCheckDatas\classes\ControllerValues',
             'Core\model\modelCheckDatas\interfaces\ActionValuesInterface' => '\Core\model\modelCheckDatas\classes\ActionValues',
             'Core\model\modelCheckDatas\interfaces\SlugValuesInterface' => '\Core\model\modelCheckDatas\classes\SlugValues',
+            'Core\model\modelSendDatasController\interfaces\UrlFormateInterfaces'=> '\Core\model\modelSendDatasController\classes\UrlFormate',
             'Core\model\modelManager\interfaces\MetaDataManagerInterface' => '\Core\model\modelManager\classes\MetaDataManager',
             'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO',
             'Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesManager',

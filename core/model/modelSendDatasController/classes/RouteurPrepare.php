@@ -291,11 +291,6 @@ class RouteurPrepare implements \Core\model\modelSendDatasController\interfaces\
         echo $this->finalPath();
     }
 
-    public function arrayPath()
-    {
-        
-    }
-
     public function defineResult()
     {
         if (!empty($this->realPath())) {
