@@ -194,10 +194,10 @@ class DicMenu implements ContainerDic
         //$dic->setInstance('\Core\views\classes\MenuView');
 
         //$dic->set($key,call_user_func(callable 'setPluginId',1));
-        $test = $dic->getInstanceTest($key);
+        //$test = $dic->getInstanceTest($key);
 
-        return $test->render();
+        //return $test->render();
 
-        return $this->controlDatasFormate()->render();
+        //return $this->controlDatasFormate()->render();
     }
 }
