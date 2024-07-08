@@ -5,10 +5,10 @@ namespace Core\model\modelCheckDatas\classes;
 use \Core\model\modelManager\interfaces\MetaDataManagerInterface;
 use \Core\model\modelSendDatasController\interfaces\ManagementUrlInterface;
 
-class MetaData implements \Core\model\modelCheckDatas\interfaces\metaDataInterface1
+class MetaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterface
 {
-    private $manager;
-    private $managementUrl;
+    private $MetaDataManagerInterface;
+    private $ManagementUrlInterface;
     private $metaTitle;
     private $description;
     private $includes;
@@ -19,20 +19,23 @@ class MetaData implements \Core\model\modelCheckDatas\interfaces\metaDataInterfa
     private $canonical;
     private $countryLanguage;
 
-    public function __construct(MetaDataManagerInterface $manager, ManagementUrlInterface $managementUrl)
+    public function __construct(
+            MetaDataManagerInterface $MetaDataManagerInterface,
+            ManagementUrlInterface $ManagementUrlInterface
+            )
     {
-        $this->manager = $manager;
-        $this->managementUrl = $managementUrl;
+        $this->MetaDataManagerInterface = $MetaDataManagerInterface;
+        $this->ManagementUrlInterface = $ManagementUrlInterface;
     }
 
     public function data()
     {
-        return $this->manager->metaDataExecute();
+        return $this->MetaDataManagerInterface->metaDataExecute();
     }
 
     private function metaDataDisplayExecute()
     {
-        return $this->manager->metaDataExecute();
+        return $this->MetaDataManagerInterface->metaDataExecute();
     }
 
     private function metaDataDisplay()
@@ -46,7 +49,7 @@ class MetaData implements \Core\model\modelCheckDatas\interfaces\metaDataInterfa
                 $this->includes = $metaDataDisplayData->donnees_structure_fichier;
                 $this->url = $metaDataDisplayData->donnees_structure_url;
                 $this->countryLanguage = $metaDataDisplayData->pays_langues_abrege;
-                if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($this->managementUrl->returnQueryParams()))) {
+                if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($this->ManagementUrlInterface->returnQueryParams()))) {
                     //$this->bots = '<meta name="robots" content="noindex" />';
                     $this->bots = true;
                 }
