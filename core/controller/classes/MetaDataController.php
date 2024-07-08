@@ -14,23 +14,23 @@ class MetaDataController implements MetaDataControllerInterface
     public function __construct(
             MetaDataViewInterface $MetaDataViewInterface,
             MetaDataReceivedInterface $MetaDataReceivedInterface
-            )
+    )
     {
         $this->MetaDataViewInterface = $MetaDataViewInterface;
         $this->MetaDataReceivedInterface = $MetaDataReceivedInterface;
     }
 
-    public function htmlLang():string
+    public function htmlLang(): string
     {
         return $this->MetaDataViewInterface->htmlLang($this->MetaDataReceivedInterface->metaCountryLanguage());
     }
 
-    public function metaTitle():string
+    public function metaTitle(): string
     {
         return $this->MetaDataViewInterface->metaTitle($this->MetaDataReceivedInterface->metaTitle());
     }
 
-    public function metaDescription():string
+    public function metaDescription(): string
     {
         return $this->MetaDataViewInterface->metaDescription($this->MetaDataReceivedInterface->metaDescription());
     }
