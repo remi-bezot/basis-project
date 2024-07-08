@@ -6,7 +6,7 @@ namespace Core\model\modelManager\classes;
 
 use Core\model\modelManager\interfaces\MenuManagerInterface;
 //use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
-use Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class MenuManager implements MenuManagerInterface

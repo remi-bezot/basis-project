@@ -27,75 +27,67 @@ class UrlFormate implements \Core\model\modelSendDatasController\interfaces\UrlF
         return trim($string, '/');
     }
 
-    public function countryLanguage()
-    {
-        $array = array("fr-FR", "fr-EN");
-        //$this->explodeTitlePartWithoutEndSlash();
-        $configLangue = 1;
-        if ($configLangue == 1) {
-            foreach ($this->path as $key => $value) {
-                if (in_array($value, $array)) {
-                    unset($this->path[$key]);
-                    return $value;
-                }
-            }
-        } else {
-            foreach ($this->path as $key => $value) {
-                if (in_array($value, $array)) {
-                    unset($this->path[$key]);
-                    return $value;
-                }
-            }
-        }
-        return $this->defaultCountryLanguage();
-    }
-
     public function groupPages()
     {
+        $countryLanguage = $this->ManagementUrlInterface->countryLanguage();
         $group = "";
         $slug = "";
         $array = [];
         //si pas accueil mais une page requete suivante :
-        if(!$this->ManagementUrlTitleInterface->isHomePage())
-        {
-        
-        $type = 2;
-        if ($this->ManagementUrlInterface->hasQueryParams() === true) {
-            $params = $this->ManagementUrlInterface->params();
-            var_dump($params);
-            if(!empty($params["slugGroup"]))
+        if (!$this->ManagementUrlTitleInterface->isHomePage()) {
+            $type = 2;
+            if ($this->ManagementUrlInterface->hasQueryParams() === true) {
+                $params = $this->ManagementUrlInterface->slugPart();
+                //var_dump($params);
+                if (!empty($params["slugGroup"])) {
+                    //$test = $this->RootingManagerInterface->slugGroupSearchManager($params["slugGroup"], $countryLanguage, $type);
+                    //var_dump($test);
+                    $group = $params["slugGroup"];
+                    //$array['slug'] = $params["slug"];
+                    //recherche dans slugs si rien recherche dans slugs_groups type 2 (pages)
+                } else {
+
+                    if (!empty($params["group"])) {
+                        $group = $params["group"];
+                        $array['groupPage'] = $params["group"];
+                    }
+                    if (!empty($params["slug"])) {
+                        $slug = $params["slug"];
+                        $array['slug'] = $params["slug"];
+                    }
+                }
+            }
+            //$groupPages = $this->RootingManagerInterface->slugGroupSearchManager($group, $countryLanguage, $type);
+            $groupPagesDatas = $this->RootingManagerInterface->groupPagesSearchManager($group, $countryLanguage, $type);
+            if(!empty($groupPagesDatas))
             {
-                $test = $this->RootingManagerInterface->slugGroupSearchManager($params["slugGroup"], "fr-FR",$type);
-                var_dump($test);
-                //recherche dans slugs si rien recherche dans slugs_groups type 2 (pages)
+                $array['groupPage'] = $group;
+                $array['slug'] = "";
             }
             else
             {
-            
-            if (!empty($params["group"])) {
-                $group = $params["group"];
+                $groupPagesDatas = $this->RootingManagerInterface->slugGroupSearchManager($group, $countryLanguage, $type);
             }
-            if (!empty($params["slug"])) {
-                $slug = $params["slug"];
-            }
-            }
-        }
-        $groupPages = $this->RootingManagerInterface->slugGroupSearchManager($group, "fr-FR",$type);
-        var_dump($groupPages);
-        }
-        else
-        {
+            var_dump($groupPagesDatas);
+        } else {
             $type = 1;
-            $groupPages = $this->RootingManagerInterface->homeManager($group, "fr-FR",$type);
-            var_dump($groupPages);
+            $groupPagesDatas = $this->RootingManagerInterface->homeManager($group, $countryLanguage, $type);
         }
-        /*
-        foreach ($groupPages as $datas) {
-            $array["groupPagesId"] = $datas->slug_id;
+        if (!empty($groupPagesDatas)) {
+            foreach ($groupPagesDatas as $datas) {
+                $array["pluginId"] = $datas->plugins_id;
+                $array["pluginPath"] = $datas->plugins_path;
+                $array["pluginFolder"] = $datas->plugins_dossier;
+                $array["controllerPath"] = $datas->controller_listing_path;
+                $array["controllerName"] = $datas->controller_listing_name;
+                $array["controllerCompletePath"] = '' . $datas->plugins_path . '/' . $datas->plugins_dossier . '/' . $datas->controller_listing_path . '/' . $datas->controller_listing_name . '';
+                $array["controllerCompletePathFormate"] = $this->ClassesNamespace->formatNameSpace($array["controllerCompletePath"]);
+            }
+            //print_r($array);
+            return $array;
+        } else {
+            echo'erreurPage';
         }
-        */
-        //si page accueil requete suivante :
-        return $array;
     }
 
     private function createSlug($arrayAll = null)
@@ -124,6 +116,20 @@ class UrlFormate implements \Core\model\modelSendDatasController\interfaces\UrlF
         }
     }
 
+    private function numberSlugs($params)
+    {
+        $slug = $this->createAllSlug($params);
+        if (is_array($slug)) {
+            return count($slug);
+        }
+        if ($slug === "") {
+            return 0;
+        }
+        if ($slug !== "") {
+            return 1;
+        }
+    }
+
     private function createSlugsReturn($params)
     {
         $number = $this->numberSlugs($params);
@@ -145,37 +151,9 @@ class UrlFormate implements \Core\model\modelSendDatasController\interfaces\UrlF
         return $array;
     }
 
-    private function numberSlugs($params)
-    {
-        $slug = $this->createAllSlug($params);
-        if (is_array($slug)) {
-            return count($slug);
-        }
-        if ($slug === "") {
-            return 0;
-        }
-        if ($slug !== "") {
-            return 1;
-        }
-    }
-
-    private function realSlug()
-    {
-        $groupName = "pages";
-        $countryLanguage = "fr-FR";
-        $slugName = "equipe";
-        $slug = [];
-        foreach ($this->RootingManagerInterface->slugManager($groupName, $countryLanguage, $slugName) as $datas) {
-            $slug['pluginId'] = $datas->plugins_id;
-            $slug['countryLanguage'] = $datas->pays_langues_abrege;
-            $slug['slugText'] = $datas->slug_name;
-        }
-        return $slug;
-    }
-
     public function path()
     {
-        print_r($this->groupPages());
+        var_dump($this->groupPages());
         if ($this->ManagementUrlInterface->hasQueryParams() === true) {
             $params = $this->ManagementUrlInterface->params();
             if (!empty($params['country_language'])) {

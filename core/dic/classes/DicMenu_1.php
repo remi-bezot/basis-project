@@ -68,7 +68,7 @@ class DicMenu implements ContainerDic
 
     private function countryLanguage()
     {
-        return new \Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
+        return new \Core\model\modelSendDatasController\classes\CountryLanguage;
     }
 
     private function countryLanguageAbbreviated()

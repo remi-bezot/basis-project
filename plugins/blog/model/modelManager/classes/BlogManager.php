@@ -4,7 +4,7 @@ namespace Plugins\blog\model\modelManager\classes ;
 
 //use Core\model\modelManager\traits\DataBaseRequestsPDOTrait ;
 use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface ;
-use Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class BlogManager implements BlogManagerInterface

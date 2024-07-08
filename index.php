@@ -13,14 +13,10 @@ if (!empty($_COOKIE['LOGGED_USER'])) {
 $dic = new Core\dic\classes\DIC;
 $urlManagement = $dic->resolveDependance("Core\model\modelSendDatasController\classes\ManagementUrl");
 $root = $urlManagement->urlRoot();
+$home = $urlManagement->isHomePage();
+$urlTitle = $urlManagement->slugPart();
 
-use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
-
-$titleUrlManagement = new ManagementUrlTitle;
-$urlTitle = $titleUrlManagement->urlTitle();
-$home = $titleUrlManagement->isHomePage();
-
-$key = '\Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage';
+$key = '\Core\model\modelSendDatasController\classes\CountryLanguage';
 
 //$dic = new \Core\dic\classes\DIC();
 $languageSelected = $dic->getInstance($key);

@@ -60,6 +60,7 @@ class Plugins implements PluginsInterface
 
     private function findPluginIdWithUrlExecute()
     {
+        /*
         foreach ($this->explodeTitle() as $datas) {
             $datas = $this->PluginsManagerInterface->findPluginIdWithUrlExecute($datas);
             foreach ($datas as $return) {
@@ -69,6 +70,7 @@ class Plugins implements PluginsInterface
         if (!empty($pluginsId)) {
             return $pluginsId;
         }
+        */
     }
 
     private function findPluginIdHomePageManager()

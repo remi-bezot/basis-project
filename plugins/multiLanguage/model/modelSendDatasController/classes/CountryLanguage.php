@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Plugins\multiLanguage\model\modelSendDatasController\classes;
 
 use Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
-use Plugins\multiLanguage\model\modelManager\interfaces\CountryLanguageManagerInterface;
-use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelManager\interfaces\CountryLanguageManagerInterface;
+use \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 
 class CountryLanguage implements CountryLanguageInterface
 {

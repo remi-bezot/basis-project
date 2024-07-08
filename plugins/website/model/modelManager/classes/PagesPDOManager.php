@@ -7,7 +7,7 @@ namespace Plugins\website\model\modelManager\classes;
 use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
 //use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
 use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
-use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PagesPDOManager implements PagesManagerInterface

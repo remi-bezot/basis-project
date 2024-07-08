@@ -68,7 +68,7 @@ class Blog implements BlogInterface
 
     public function __construct(
             \Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager,
-            \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $CountryLanguageInterface,
+            \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface $CountryLanguageInterface,
             ManagementBbCodeInterface $ManagementBbCodeInterface,
             FormatingTextInterface $FormatingTextInterface
     )

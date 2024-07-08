@@ -12,7 +12,7 @@ class PluginsIncludeFilesController
     protected string $sitePart;
     protected int $structuralDivision;
     protected int $typesExtension;
-    private string $url;
+    private $url;
     private $multipleShow;
 
     public function __construct(PluginsIncludeFiles $PluginsIncludeFiles)

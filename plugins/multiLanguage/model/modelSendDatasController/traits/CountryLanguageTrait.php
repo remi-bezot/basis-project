@@ -9,7 +9,7 @@ trait CountryLanguageTrait
     private $countryLanguage;
     private $countryLangageAbbreviated;
 
-    private function countryLanguage(\Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface $countryLanguage)
+    private function countryLanguage(\Core\model\modelSendDatasController\interfaces\CountryLanguageInterface $countryLanguage)
     {
         $this->countryLanguage = $countryLanguage;
         return $this->countryLanguage;

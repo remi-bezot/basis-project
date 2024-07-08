@@ -6,6 +6,6 @@ class ClassesNamespace
 {
     public function formatNameSpace($datas)
     {
-        return str_replace("/", "\\", $datas);
+        return ucfirst(str_replace("/", "\\", $datas));
     }
 }

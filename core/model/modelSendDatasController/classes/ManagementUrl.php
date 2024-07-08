@@ -5,19 +5,22 @@ declare(strict_types=1);
 namespace Core\model\modelSendDatasController\classes;
 
 use \Core\model\modelSendDatasController\interfaces\ManagementUrlInterface;
+use \Core\model\modelSendDatasController\classes\CountryLanguage;
 
 class ManagementUrl implements ManagementUrlInterface
 {
+    private $countryLanguage;
     private static $root;
     protected static $queryParams;
     private $path;
     private static $explodePath;
     private $PluginsInterface;
 
-    public function __construct()
+    public function __construct(
+            CountryLanguage $countryLanguage
+    )
     {
-        //$PluginsInterface = new Plugins;
-        //$this->PluginsInterface = $PluginsInterface;
+        $this->countryLanguage = $countryLanguage;
     }
 
     protected function currentUrlUri()
@@ -69,9 +72,35 @@ class ManagementUrl implements ManagementUrlInterface
         }
     }
 
+    public function slugPart()
+    {
+        if ($this->hasQueryParams() === true) {
+            if (!empty($this->params()["country_language"])) {
+                $params = $this->params();
+                unset($params["country_language"]);
+            }
+            return $params;
+        }
+        return "";
+    }
+    
+    public function isHomePage()
+    {
+        if ($this->slugPart() == '') {
+            return true;
+        }
+        return false;
+    }
+
     public function titlePartWithoutBeginEndSlash($string)
     {
-        return trim($string, '/');
+        //print_r($string);
+        if (is_array($string)) {
+            $newArray = implode("/", $string);
+            return trim($newArray, '/');
+        } elseif (is_string($string)) {
+            return trim($string, '/');
+        }
     }
 
     public function explodeTitlePartWithoutBeginEndSlash($value)
@@ -88,27 +117,21 @@ class ManagementUrl implements ManagementUrlInterface
 
     private function defaultCountryLanguage()
     {
+        $this->countryLanguage->languageSelectedDefault();
         return "fr-FR";
     }
 
     public function countryLanguage()
     {
         $array = array("fr-FR", "fr-EN");
-        //$this->explodeTitlePartWithoutEndSlash();
+
+        if (!empty($this->params()["country_language"])) {
+            $value = $this->params()["country_language"];
+        }
         $configLangue = 1;
         if ($configLangue == 1) {
-            foreach ($this->path as $key => $value) {
-                if (in_array($value, $array)) {
-                    unset($this->path[$key]);
-                    return $value;
-                }
-            }
-        } else {
-            foreach ($this->path as $key => $value) {
-                if (in_array($value, $array)) {
-                    unset($this->path[$key]);
-                    return $value;
-                }
+            if (in_array($value, $array)) {
+                return $value;
             }
         }
         return $this->defaultCountryLanguage();

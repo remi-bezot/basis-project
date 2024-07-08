@@ -8,7 +8,7 @@ use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use Core\model\modelManager\classes\PluginsManager;
 use Core\model\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
-use \Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PluginsIncludeFilesCssManager extends PluginsManager implements PluginsIncludeFilesCssManagerInterface

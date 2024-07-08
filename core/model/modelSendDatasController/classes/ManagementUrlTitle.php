@@ -25,6 +25,7 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
     private function titlePart()
     {
         //var_dump(parent::returnQueryParams());
+        return parent::slugPart();
         if ($this->hasQueryParamsUrlTitle() === true) {
             return parent::returnQueryParams()['titre_url'];
         } else {
@@ -56,16 +57,18 @@ class ManagementUrlTitle extends ManagementUrl implements ManagementUrlTitleInte
     public function nbTitle()
     {
         //$explodeTitle = self::explodeTitlePartWithoutEndSlash();
-        
-        if($this->isHomePage() === true)
-        {
-            $numberExplode = 0;
-        }
-        else
-        {
-            $numberExplode = $this->numberTitlePartWithoutEndSlash($this->titlePart());
-        }
-        return $numberExplode;
+        /*
+          if($this->isHomePage() === true)
+          {
+          $numberExplode = 0;
+          }
+          else
+          {
+          $numberExplode = $this->numberTitlePartWithoutEndSlash($this->titlePart());
+          }
+          return $numberExplode;
+
+         */
     }
 
     public function urlTitle()

@@ -6,7 +6,7 @@ namespace Core\model\modelManager\classes;
 
 use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use Core\model\modelManager\interfaces\PluginsManagerInterface;
-use Plugins\multiLanguage\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PluginsManager implements PluginsManagerInterface
@@ -139,7 +139,7 @@ class PluginsManager implements PluginsManagerInterface
     private function findPluginIdWithUrlPrepare()
     {
         if (empty(self::$findPluginIdWithUrlPrepare)) {
-            self::$findPluginIdWithUrlPrepare = self::getDbInstance()->prepare('SELECT plugins_id
+            self::$findPluginIdWithUrlPrepare = $this->db->prepare('SELECT plugins_id
             FROM plugins
             LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
             LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
