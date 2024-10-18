@@ -28,7 +28,7 @@ $urlManagement = new ManagementUrl;
 $root = $urlManagement->urlRoot();
 $currentUrl = $urlManagement->currentUrl();
 $queryParams = $urlManagement->returnQueryParams();
-
+/*
 use Core\model\modelSendDatasController\classes\ManagementUrlTitle;
 
 $titleUrlManagement = new ManagementUrlTitle;
@@ -36,12 +36,12 @@ $urlTitle = $titleUrlManagement->titleUrl();
 //$explodeTitle=$GestionUrlTitre->explodeTitre2($urlTitle);
 $numberTitle = $titleUrlManagement->nbTitle();
 $rootTitle = $titleUrlManagement->firstTitle();
-
+*/
 use Core\model\modelSendDatasController\classes\ManagementBbCode;
 
 $managementBbCode = new ManagementBbCode;
 
-use Plugins\multiLanguage\model\modelSendDatasController\classes\CountryLanguage;
+use Core\model\modelSendDatasController\classes\CountryLanguage;
 
 $langageSelected = new CountryLanguage;
 $countryLanguageAbbreviated = $langageSelected->countryLanguageAbbreviated();
