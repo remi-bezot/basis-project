@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Plugins\blog\model\modelSendDatasController\classes;
 
 use \Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface;
-use Core\model\modelSendDatasController\interfaces\FilterInterface;
-use Core\model\modelSendDatasController\classes\Filter;
 use Core\model\modelSendDatasController\interfaces\FormatingTextInterface;
 use Core\model\modelSendDatasController\classes\FormatingText;
 use Core\model\modelSendDatasController\interfaces\ManagementBbCodeInterface;
@@ -19,11 +17,9 @@ use Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 class Blog implements BlogInterface
 {
     private $FormatingTextInterface;
-    //use CountryLanguageTrait;
     use NumberingManagementTrait;
 
     private $ManagementBbCodeInterface;
-    private $FilterInterface;
     private $FormatingText;
     private $DateClassInterface;
     private $arrays;
@@ -53,9 +49,7 @@ class Blog implements BlogInterface
     private $post;
     private $group;
     private $countryLanguageAbbreviated;
-    private $root;
     private $BlogManager;
-    private $updateDate_ok;
     private $numberPages = 0;
     private $returnDatas = "";
     private int $numberEntries = 0;
@@ -65,6 +59,8 @@ class Blog implements BlogInterface
     private int $loop = 1;
     private $returnPages = "";
     private $CountryLanguageInterface;
+    private $updateDateOk = "";
+    private $newArray = [];
 
     public function __construct(
             \Plugins\blog\model\modelManager\interfaces\BlogManagerInterface $BlogManager,
@@ -77,84 +73,6 @@ class Blog implements BlogInterface
         $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->ManagementBbCodeInterface = $ManagementBbCodeInterface;
         $this->FormatingTextInterface = $FormatingTextInterface;
-    }
-
-    public function setCategory($category)
-    {
-        $this->category = $category;
-    }
-
-    public function setCurrentPage($currentPage)
-    {
-        $this->currentPage = $currentPage;
-    }
-
-    public function setUrlTitle($urlTitle)
-    {
-        $this->urlTitle = $urlTitle;
-    }
-
-    //debut setters
-    public function setBlogId($blogId)
-    {
-        $this->blogId = $blogId;
-    }
-
-    public function setDonneesStructureId($donneesStructureId)
-    {
-        $this->donneesStructureId = $donneesStructureId;
-    }
-
-    public function setPluginId($pluginId)
-    {
-        $this->pluginId = $pluginId;
-    }
-
-    public function setAction($action)
-    {
-        $this->action = $action;
-    }
-
-    public function setSousAction($sousAction)
-    {
-        $this->sousAction = $sousAction;
-    }
-
-    public function setPost($post)
-    {
-        $this->post = $post;
-    }
-
-    public function setGroup($group)
-    {
-        $this->group = $group;
-    }
-
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
-    {
-        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
-    }
-
-    public function setRoot($root)
-    {
-        $this->root = $root;
-    }
-
-    //fin setters
-
-    private function setFilter(FilterInterface $FilterInterface)
-    {
-        return $this->FilterInterface = $FilterInterface;
-    }
-
-    private function filterAssignment()
-    {
-        return self::setFilter(new Filter);
-    }
-
-    protected function mb_substr($string, $start, $lenght, $encode)
-    {
-        return $this->filterAssignment()->mb_substr($string, $start, $lenght, $encode);
     }
 
     private function formatingText(FormatingTextInterface $FormatingText)
@@ -224,10 +142,10 @@ class Blog implements BlogInterface
         $this->traductionStatiqueBlog = self::filetotab($traductionStatiqueBlog);
     }
 
-    private function setExtraitArticlesBlog()
+    private function setExtraitArticlesBlog($countryLanguage)
     {
         $blog = $this->BlogManager;
-        return $blog->extraitArticlesBlogManager();
+        return $blog->extraitArticlesBlogManager($countryLanguage);
     }
 
     public function setArticlesBlogCommentaires()
@@ -294,12 +212,10 @@ class Blog implements BlogInterface
         return $return;
     }
 
-    public function showHomePagesBlog($countryLanguage): array
+    public function showHomePagesBlog($countryLanguage,$translationStaticBlog): array
     {
-        $this->setTraductionStatiqueBlog();
-        $affichage_blog_menu = $this->BlogManager->extraitArticlesAccueilManager($countryLanguage);
-        $arrays = [];
-        foreach ($affichage_blog_menu as $datas) {
+        $blogManagerDatas = $this->BlogManager->extraitArticlesAccueilManager($countryLanguage);
+        foreach ($blogManagerDatas as $datas) {
             $array = [
                 'creation_date' => $this->showDate($datas->blog_messages_creation),
                 'update_date' => $this->showDate($datas->blog_messages_mise_jour),
@@ -308,70 +224,51 @@ class Blog implements BlogInterface
                 'title' => $datas->blog_messages_page_title,
                 'message' => $this->ManagementBbCodeInterface->code($this->FormatingTextInterface->traitementAjoutCode($datas->blog_messages_message)),
                 'category_name' => $datas->blog_categories_nom,
-                'translation_creation'=>$this->ManagementBbCodeInterface->code(ucfirst($this->traductionStatiqueBlog[$datas->pays_langues_abrege][18])),
-                'translation_category'=>$this->ManagementBbCodeInterface->code(ucfirst($this->traductionStatiqueBlog[$datas->pays_langues_abrege][19])),
-                'translation_update'=>$this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$datas->pays_langues_abrege][20])
+                'translation_creation'=>$this->ManagementBbCodeInterface->code(ucfirst($translationStaticBlog[$datas->pays_langues_abrege][18])),
+                'translation_category'=>$this->ManagementBbCodeInterface->code(ucfirst($translationStaticBlog[$datas->pays_langues_abrege][19])),
+                'translation_update'=>$this->ManagementBbCodeInterface->code($translationStaticBlog[$datas->pays_langues_abrege][20])
             ];
-            $arrays[] = $array;
+            $this->newArray[] = $array;
         }
-        unset($affichage_blog_menu);
+        unset($blogManagerDatas);
         unset($datas);
         unset($array);
-        return $arrays;
+        return $this->newArray;
+    }
+    
+    public function showHomeBlog($countryLanguage,$translationStaticBlog): array
+    {
+        $blogManagerDatas = $this->BlogManager->homeManager($countryLanguage);
+        foreach ($blogManagerDatas as $datas) {
+            $array = [
+                'creation_date' => $this->showDate($datas->blog_messages_creation),
+                'update_date' => $this->showDate($datas->blog_messages_mise_jour),
+                'country_language' => $datas->pays_langues_abrege,
+                'slug' => $datas->donnees_structure_url,
+                'title' => $datas->blog_messages_page_title,
+                'message' => $this->ManagementBbCodeInterface->code($this->FormatingTextInterface->traitementAjoutCode($datas->blog_messages_message)),
+                'category_name' => $datas->blog_categories_nom,
+                'translation_creation'=>$this->ManagementBbCodeInterface->code(ucfirst($translationStaticBlog[$datas->pays_langues_abrege][18])),
+                'translation_category'=>$this->ManagementBbCodeInterface->code(ucfirst($translationStaticBlog[$datas->pays_langues_abrege][19])),
+                'translation_update'=>$this->ManagementBbCodeInterface->code($translationStaticBlog[$datas->pays_langues_abrege][20]),
+                'nb_ct' => $datas->nb_ct,
+                'blogMessagesId' => $datas->blog_messages_id,
+                'donnees_structure_url' => $datas->donnees_structure_url,
+                'blog_messages_page_title' => $datas->blog_messages_page_title
+            ];
+            $this->newArray[] = $array;
+        }
+        unset($blogManagerDatas);
+        unset($datas);
+        unset($array);
+        return $this->newArray;
     }
 
-    public function afficherExtraitArticlesBlog()
+    public function afficherExtraitArticlesBlog($countryLanguage)
     {
-        $affichage_blog_menu_ctx = self::setExtraitArticlesBlog();
+        $affichage_blog_menu_ctx = self::setExtraitArticlesBlog($countryLanguage);
         $this->setTraductionStatiqueBlog();
-
-        if ($affichage_blog_menu_ctx !== null) {
-            $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-            $begin = self::valueBegin($this->numberShow, $this->currentPage);
-            $end = self::valueEnd($this->numberShow, $this->currentPage);
-
-            foreach ($affichage_blog_menu_ctx as $affichage_blog_menu_d_2) {
-                $nb_total_mess = $affichage_blog_menu_d_2->nb_ct;
-                if (empty($tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id])) {
-                    $this->numberPages++;
-                    if (!empty($partie1[$this->numberPages - 1]) && ($this->numberPages - 1 >= $begin && $this->numberPages - 1 <= $end)) {
-                        $this->return .= $partie1[$this->numberPages - 1] .= $tableau_categories[$this->numberPages - 1] .= $partie2[$this->numberPages - 1];
-                        unset($partie1[$this->numberPages - 1]);
-                        unset($tableau_categories[$this->numberPages - 1]);
-                        unset($partie2[$this->numberPages - 1]);
-                    }
-                    $category = '';
-                    if (!empty($affichage_blog_menu_d_2->blog_messages_mise_jour)) {
-                        $this->updateDate_ok = '' . $this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>';
-                    }
-                    $partie1[$this->numberPages] = '<section class = "blog_section">' . $this->ManagementBbCodeInterface->code($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18]) . ' : ' . self::showDate($affichage_blog_menu_d_2->blog_messages_creation) . '<br>
-                ' . $this->updateDate_ok . '';
-                    if (!empty($affichage_blog_menu_d_2->blog_messages_message)) {
-                        $affichage_message = $this->ManagementBbCodeInterface->code($affichage_blog_menu_d_2->blog_messages_message);
-                    } else {
-                        $affichage_message = '';
-                    }
-                    $partie2[$this->numberPages] = '<h2 class="blog_h2"><a href="' . $countryLanguageAbbreviated . '/' . $affichage_blog_menu_d_2->donnees_structure_url . '/">' . $affichage_blog_menu_d_2->blog_messages_page_title . '</a></h2>
-                <p>' . self::mb_substr($affichage_message, 0, 300, 'UTF-8') . '</p></section>';
-                    $tableau_mess_id[$affichage_blog_menu_d_2->blog_messages_id] = $affichage_blog_menu_d_2->blog_messages_id;
-                }
-                if (empty($tableau_categories[$this->numberPages])) {
-                    $category .= $affichage_blog_menu_d_2->blog_categories_nom;
-                    $tableau_categories[$this->numberPages] = $category;
-                } else {
-                    $category .= ' ' . $affichage_blog_menu_d_2->blog_categories_nom . '';
-                    $tableau_categories[$this->numberPages] = $category;
-                }
-                if ($this->loop == $nb_total_mess && ($this->numberPages >= $begin && $this->numberPages <= $end)) {
-                    $this->return .= $partie1[$this->numberPages] .= $tableau_categories[$this->numberPages] .= $partie2[$this->numberPages];
-                }
-                $this->loop++;
-            }
-
-            $numberPages_afficher = self::numberShowPages($affichage_blog_menu_d_2->nb_ct);
-            $this->return .= $this->numberPages($numberPages_afficher);
-            return $this->return;
-        }
+        return $affichage_blog_menu_ctx;
     }
 
     public function afficherArticlesBlogCommentaires()
@@ -383,7 +280,7 @@ class Blog implements BlogInterface
         $next = self::next($this->currentPage);
         $mini = self::mini($this->currentPage);
         $maxi = self::maxi($this->currentPage);
-        //$countryLangageAbbreviated=self::langueAbrege();
+
         $affichage_blog_menu = self::setArticlesBlogCommentaires();
         $commentaires = '';
         foreach ($affichage_blog_menu as $affichage_blog_menu_d) {
@@ -468,15 +365,13 @@ class Blog implements BlogInterface
             $date_creation = $this->showDate($affichage_blog_menu_d->blog_messages_creation);
             if (!empty($affichage_blog_menu_d->blog_messages_mise_jour)) {
                 $updateDate = $this->showDate($affichage_blog_menu_d->blog_messages_mise_jour);
-                $updateDateOk = '' . $this->bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
-            } else {
-                $updateDateOk = '';
+                $this->updateDateOk = '' . $this->bbcode($this->traductionStatiqueBlog[$countryLanguageAbbreviated][20]) . ' : ' . $updateDate . '<br>';
             }
             $titre_page = $affichage_blog_menu_d->blog_messages_page_title;
             $message_page = $affichage_blog_menu_d->blog_messages_message;
             if (empty($tableau_blog[$affichage_blog_menu_d->blog_messages_id])) {
                 $this->returnDatas .= '<section class = "blog_section">' . $this->bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][18])) . ' : ' . $date_creation . '<br>
-                ' . $updateDateOk . '
+                ' . $this->updateDateOk . '
                 ' . $this->bbcode(ucfirst($this->traductionStatiqueBlog[$countryLanguageAbbreviated][19])) . ' :';
                 $this->returnDatas .= ' <div class="blog_categorie">' . ucfirst($affichage_blog_menu_d->blog_categories_nom) . '</div>
                 <h2 class = "titre2">' . $this->bbcode($titre_page) . '</h2><div class="texte">' . $this->bbcode($message_page) . '</div></section>';

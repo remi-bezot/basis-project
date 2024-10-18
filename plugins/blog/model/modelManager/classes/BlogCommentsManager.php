@@ -4,15 +4,11 @@ declare(strict_types=1);
 
 namespace Plugins\blog\model\modelManager\classes;
 
-//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-//use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
 use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface;
 use Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 
 class BlogManager implements BlogManagerInterface
 {
-    //use DataBaseRequestsPDOTrait;
-    //use CountryLanguageTrait;
     use NumberingManagementTrait;
 
     private $ManagementUrlTitle;
@@ -25,7 +21,6 @@ class BlogManager implements BlogManagerInterface
     private static $articlesBlogManagerPrepare;
     private static $articlesBlogAdminManagerPrepare;
     private static $commentsManagementManagerUpdatePrepare;
-    private $titleUrlManagement;
     //debut variables setters getters
     private $files;
     private $metaUrl;
@@ -153,21 +148,6 @@ class BlogManager implements BlogManagerInterface
     }
 
     //fin setters
-
-    private function managementUrlTitle(ManagementUrlTitleInterface $ManagementUrlTitle)
-    {
-        return $this->ManagementUrlTitle = $ManagementUrlTitle;
-    }
-
-    protected function managementUrlTitleAssignment()
-    {
-        return self::managementUrlTitle(new GestionUrlTitre);
-    }
-
-    public function getTitreUrl()
-    {
-        return self::managementUrlTitleAssignment()->titreUrl();
-    }
 
     private function extraitArticlesAccueilManagerPrepare()
     {

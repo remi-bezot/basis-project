@@ -5,34 +5,24 @@ declare(strict_types=1);
 namespace Plugins\website\model\modelManager\classes;
 
 use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
-//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class PagesPDOManager implements PagesManagerInterface
 {
     private $CountryLanguageInterface;
-    private $ManagementUrlTitleInterface;
     private static $homePageDatasPrepare;
     private static $articlesPagesManagerPrepare;
     private $countryLanguageAbbreviated;
     private $db;
 
     public function __construct(
-            ManagementUrlTitleInterface $ManagementUrlTitleInterface,
             CountryLanguageInterface $CountryLanguageInterface,
             DataBaseRequestsInterface $db
     )
     {
-        $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
         $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->db = $db;
-    }
-
-    private function urlTitle()
-    {
-        $this->ManagementUrlTitleInterface->urlTitle();
     }
     
     private function countryLanguageAbbreviated()
@@ -54,13 +44,13 @@ class PagesPDOManager implements PagesManagerInterface
         return self::$homePageDatasPrepare;
     }
 
-    public function homePageDatas($url,$countryLanguageAbbreviated)
+    public function homePageDatas($countryLanguageAbbreviated)
     {
         //$this->countryLanguageAbbreviated();
         $homePageDatasPrepare = $this->homePageDatasPrepare();
 
         $attributes = array(
-            'donnees_structure_url' => $url,
+            'donnees_structure_url' => "",
             'pays_langues_abrege' => $countryLanguageAbbreviated
         );
         $homePageDatas = $this->db->execute($homePageDatasPrepare, $attributes);

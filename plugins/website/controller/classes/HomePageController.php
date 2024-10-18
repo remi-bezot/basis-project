@@ -8,7 +8,6 @@ class HomePageController implements \Plugins\website\controller\interfaces\HomeP
 {
     private $PagesInterface;
     private $HomePageViewInterface;
-    private $url;
     private $countryLanguage;
 
     public function __construct(
@@ -20,11 +19,6 @@ class HomePageController implements \Plugins\website\controller\interfaces\HomeP
         $this->HomePageViewInterface = $HomePageViewInterface;
     }
     
-    public function setUrl($url)
-    {
-        $this->url = $url;
-    }
-    
     public function setCountryLanguage($countryLanguage)
     {
         $this->countryLanguage = $countryLanguage;
@@ -32,7 +26,7 @@ class HomePageController implements \Plugins\website\controller\interfaces\HomeP
 
     public function index()
     {
-        $values = $this->PagesInterface->homePageDatas($this->url, $this->countryLanguage);
+        $values = $this->PagesInterface->homePageDatas($this->countryLanguage);
         return $this->HomePageViewInterface->showHomePages($values);
     }
 }

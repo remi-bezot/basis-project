@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Plugins\website\publics\src\controller;
+namespace Plugins\website\controller\classes;
 
 class PagesController2
 {

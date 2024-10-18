@@ -20,7 +20,7 @@ class PagesController implements \Plugins\website\controller\interfaces\PagesCon
         $this->PagesViewsInterface = $PagesViewsInterface;
     }
     
-    public function setUrl($url)
+    public function setSlugName($url)
     {
         $this->url = $url;
     }

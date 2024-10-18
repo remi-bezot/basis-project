@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Plugins\website\model\modelManager\classes;
 
 use Plugins\website\model\modelManager\interfaces\PagesManagerInterface;
-//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait;
-use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
@@ -15,27 +13,18 @@ class PagesManager implements PagesManagerInterface
     //use DataBaseRequestsPDOTrait;
 
     private $CountryLanguageInterface;
-    private $ManagementUrlTitleInterface;
     private static $homePageDatasPrepare;
     private static $articlesPagesManagerPrepare;
-    private $urlTitle;
     private $countryLanguageAbbreviated;
     private $db;
 
     public function __construct(
-            ManagementUrlTitleInterface $ManagementUrlTitleInterface,
             CountryLanguageInterface $CountryLanguageInterface,
             DataBaseRequestsInterface $db
     )
     {
-        $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
         $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->db = $db;
-    }
-
-    private function urlTitle()
-    {
-        $this->urlTitle = $this->ManagementUrlTitleInterface->urlTitle();
     }
 
     private function countryLanguageAbbreviated()
@@ -57,7 +46,7 @@ class PagesManager implements PagesManagerInterface
         return self::$homePageDatasPrepare;
     }
 
-    public function homePageDatas($slug,$countryLanguage)
+    public function homePageDatas($countryLanguage)
     {
         $this->countryLanguageAbbreviated();
         $homePageDatasPrepare = $this->homePageDatasPrepare();
@@ -66,7 +55,7 @@ class PagesManager implements PagesManagerInterface
             'donnees_structure_url' => '',
             'pays_langues_abrege' => $countryLanguage
         );
-        $homePageDatas = $this->db->execute($slug, $attributes);
+        $homePageDatas = $this->db->execute($homePageDatasPrepare, $attributes);
         return $homePageDatas;
     }
 
@@ -84,13 +73,12 @@ class PagesManager implements PagesManagerInterface
         return self::$articlesPagesManagerPrepare;
     }
 
-    public function articlesPagesManager()
+    public function articlesPagesManager($slugName)
     {
         $articlesPagesManagerPrepare = self::articlesPagesManagerPrepare();
         $this->countryLanguageAbbreviated();
-        $this->urlTitle();
         $attributes = array(
-            'donnees_structure_url' => $this->urlTitle,
+            'donnees_structure_url' => $slugName,
             'pays_langues_abrege' => $this->countryLanguageAbbreviated
         );
         $articlesPagesCommentairesManager = $this->db->execute($articlesPagesManagerPrepare, $attributes);

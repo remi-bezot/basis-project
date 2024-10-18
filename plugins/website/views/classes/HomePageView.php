@@ -23,6 +23,8 @@ class HomePageView implements \Plugins\website\views\interfaces\HomePageViewInte
             $this->return .= "<h2 class = 'titre2'>$datas[title]</h2>";
             $this->return .= "<div class='texte'>$datas[message]</div>";
         }
+        unset($values);
+        unset($datas);
         $this->return .= "</article></div>";
         return $this->return;
     }

@@ -20,13 +20,13 @@ class Pages implements \Plugins\website\model\modelSendDatasController\interface
         $this->ManagementBbCodeInterface = $ManagementBbCodeInterface;
     }
 
-    public function homePageDatas($url,$countryLanguage)
+    public function homePageDatas($countryLanguage)
     {
         $arrays = [];
-        $homePageDatas = $this->PagesManager->homePageDatas($url,$countryLanguage);
+        $homePageDatas = $this->PagesManager->homePageDatas($countryLanguage);
         foreach ($homePageDatas as $datas) {
             $array = [
-                'title' => $datas->pages_title,
+                'title' => ucfirst($datas->pages_title),
                 'message' => $this->ManagementBbCodeInterface->code($datas->pages_message),
             ];
             $arrays[] = $array;
@@ -39,13 +39,13 @@ class Pages implements \Plugins\website\model\modelSendDatasController\interface
         return $affichage_blog_menu = self::setExtraitArticlesAccueil();
     }
 
-    public function pages($url,$countryLanguageAbbreviated)
+    public function pages($url, $countryLanguageAbbreviated)
     {
         $arrays = [];
-        $affichage_blog_menu = $this->PagesManager->articlesPagesManager($url,$countryLanguageAbbreviated);
+        $affichage_blog_menu = $this->PagesManager->articlesPagesManager($url, $countryLanguageAbbreviated);
         foreach ($affichage_blog_menu as $datas) {
             $array = [
-                'title' => $datas->pages_title,
+                'title' => ucfirst($datas->pages_title),
                 'message' => $this->ManagementBbCodeInterface->code($datas->pages_message),
             ];
             $arrays[] = $array;

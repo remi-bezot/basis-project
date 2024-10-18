@@ -1,53 +1,28 @@
 <?php
-declare(strict_types=1);
-namespace Plugins\blog\model\modelManager\classes ;
 
-//use Core\model\modelManager\traits\DataBaseRequestsPDOTrait ;
-use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface ;
-use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+declare(strict_types=1);
+
+namespace Plugins\blog\model\modelManager\classes;
+
+use Plugins\blog\model\modelManager\interfaces\BlogManagerInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class BlogManager implements BlogManagerInterface
 {
-    //use DataBaseRequestsPDOTrait;
-
-    protected $countryLanguageAbbreviated;
-    protected $urlTitle;
-    public int $menu_disposition;
-    private int $etatStructuralDatas = 2;
-    private int $status = 1;
-    private int $mise_avant = 1;
-    private static $extraitArticlesAccueilManagerPrepare;
-    private static $extraitArticlesBlogManagerPrepare;
-    private static $articlesBlogCommentairesManagerPrepare;
-    private static $articlesBlogManagerPrepare;
     private $db;
-    private $CountryLanguageInterface;
-    
+    private int $front = 1;
+    private static $extraitArticlesAccueilManagerPrepare;
+    private static $articlesBlogCommentairesManagerPrepare;
+    private static $homeManagerPrepare;
+    static $homeCategoryManagerPrepare = "";
+
     public function __construct(
-            CountryLanguageInterface $CountryLanguageInterface,
             DataBaseRequestsInterface $db
-            )
+    )
     {
-        $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->db = $db;
     }
-    
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
-    {
-        $this->countryLanguageAbbreviated=$countryLanguageAbbreviated;
-    }
-    
-    public function setUrlTitle($urlTitle)
-    {
-        $this->urlTitle=$urlTitle;
-    }
-/* 
-    private function countryLanguageAbbreviated()
-    {
-        $this->countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-    }
-*/
+
     private function extraitArticlesAccueilManagerPrepare()
     {
         if (empty(self::$extraitArticlesAccueilManagerPrepare)) {
@@ -55,156 +30,151 @@ class BlogManager implements BlogManagerInterface
                 donnees_structure_url,
                 blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
                 blog_messages_mise_jour,
-            blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
-            pays_langues_abrege
+            blog_categories_id,blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
+            pays_langues_abrege,
+            (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2) as nb_ct
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            WHERE blog_messages_mise_avant = :blog_messages_mise_avant AND pays_langues_abrege = :pays_langues_abrege');
+            WHERE blog_messages_mise_avant = :blog_messages_mise_avant AND pays_langues_abrege = :pays_langues_abrege
+            AND donnees_structure_etat = 2');
         }
         return self::$extraitArticlesAccueilManagerPrepare;
     }
 
+    /* HomePageController index */
     public function extraitArticlesAccueilManager($countryLanguage)
     {
-        //$this->countryLanguageAbbreviated();
         $extraitArticlesAccueilManagerPrepare = $this->extraitArticlesAccueilManagerPrepare();
-
         $attributes = array(
-            'blog_messages_mise_avant' => $this->mise_avant,
+            'blog_messages_mise_avant' => $this->front,
             'pays_langues_abrege' => $countryLanguage
         );
         $affichageExtraitArticlesAccueilManager = $this->db->execute($extraitArticlesAccueilManagerPrepare, $attributes);
-
         return $affichageExtraitArticlesAccueilManager;
     }
 
-    private function extraitArticlesBlogManagerPrepare($categorie = null)
+    private function homeManagerPrepare()
     {
-        if (empty(self::$extraitArticlesBlogManagerPrepare)) {
-            if (!empty($categorie)) {
-                $requete = 'AND blog_categories_messages_categ = :blog_categories_id';
-            } else {
-                $requete = 'AND blog_categories_messages_categ <> :blog_categories_id';
-            }
-
-            self::$extraitArticlesBlogManagerPrepare = $this->db->prepare('SELECT
-            donnees_structure_url,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
-            blog_categories_niveau, blog_categories_nom,
+        if (empty(self::$homeManagerPrepare)) {
+            self::$homeManagerPrepare = $this->db->prepare('SELECT
+                donnees_structure_url,
+                blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
+                blog_messages_mise_jour,
+            blog_categories_id,blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
+            pays_langues_abrege,
             (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE donnees_structure_etat = :donnees_structure_etat AND pays_langues_abrege = :pays_langues_abrege
-            ' . $requete . ') AS nb_ct
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2) as nb_ct
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            LEFT JOIN pays_langues ON pays_langues_id = donnees_structure_langue_pays
-            WHERE donnees_structure_etat = :donnees_structure_etat AND pays_langues_abrege = :pays_langues_abrege
-            ' . $requete . '
-            ORDER BY blog_messages_creation DESC,blog_categories_id
-            ');
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2
+            ORDER BY blog_messages_id');
         }
-        return self::$extraitArticlesBlogManagerPrepare;
+        return self::$homeManagerPrepare;
     }
 
-    public function extraitArticlesBlogManager($categorie = null)
+    /* BlogController index */
+    public function homeManager($countryLanguage)
     {
-        $this->countryLanguageAbbreviated();
-        if ($categorie == null) {
-            $categorie = 0;
-        }
-        $extraitArticlesBlogManagerPrepare = $this->extraitArticlesBlogManagerPrepare();
-
+        $homeManagerPrepare = $this->homeManagerPrepare();
         $attributes = array(
-            'donnees_structure_etat' => $this->etatStructuralDatas,
-            'blog_categories_etat' => $this->status,
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
-            'blog_categories_id' => $categorie
+            'pays_langues_abrege' => $countryLanguage
         );
+        $homeManager = $this->db->execute($homeManagerPrepare, $attributes);
+        return $homeManager;
+    }
 
-        $extraitArticlesBlogManager = $this->db->execute($extraitArticlesBlogManagerPrepare, $attributes);
+    private function homeCategoryManagerPrepare()
+    {
+        if (empty(self::$homeCategoryManagerPrepare)) {
+            self::$homeCategoryManagerPrepare = $this->db->prepare('SELECT
+                donnees_structure_url,
+                blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
+                blog_messages_mise_jour,
+            blog_categories_id,blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
+            pays_langues_abrege,
+            (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2 AND blog_messages_id IN (SELECT blog_categories_messages_mess FROM blog_categories_messages WHERE blog_categories_messages_categ = :blog_categories_messages_categ)) as nb_ct
+            FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2
+            AND blog_messages_id IN (SELECT blog_categories_messages_mess FROM blog_categories_messages WHERE blog_categories_messages_categ = :blog_categories_messages_categ)
+            ORDER BY blog_messages_id');
+        }
+        return self::$homeCategoryManagerPrepare;
+    }
 
-        return $extraitArticlesBlogManager;
+    /* BlogController index */
+    public function homeCategoryManager($countryLanguage, $categoryId)
+    {
+        $homeCategoryManagerPrepare = $this->homeCategoryManagerPrepare();
+        $attributes = array(
+            'pays_langues_abrege' => $countryLanguage,
+            'blog_categories_messages_categ' => $categoryId
+        );
+        $homeManager = $this->db->execute($homeCategoryManagerPrepare, $attributes);
+        return $homeManager;
     }
 
     private function articlesBlogCommentairesManagerPrepare()
     {
         if (empty(self::$articlesBlogCommentairesManagerPrepare)) {
-            self::$articlesBlogCommentairesManagerPrepare = $$this->db->prepare('SELECT
-                donnees_structure_titre_meta,donnees_structure_description_meta,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,
-                blog_messages_message,
-            blog_messages_commentaires_commentaire,blog_messages_commentaires_date,blog_messages_commentaires_id,
-            blog_messages_commentaires_pseudo,            
-            blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
-            (SELECT COUNT(DISTINCT blog_messages_commentaires_id) FROM blog_messages_commentaires
-            LEFT JOIN blog_messages ON blog_messages_commentaires_blog_messages = blog_messages_id
-            LEFT JOIN pays_langues ON pays_langues_id = blog_messages_commentaires_langue_pays
-            WHERE blog_messages_commentaires_etat = :blog_messages_commentaires_etat
-            AND pays_langues_abrege = :pays_langues_abrege AND blog_messages_url = :blog_messages_url) AS nb_ct
+            self::$articlesBlogCommentairesManagerPrepare = $this->db->prepare('SELECT
+                donnees_structure_url,
+                blog_messages_page_title,blog_messages_message,blog_messages_id,blog_messages_creation,
+                blog_messages_mise_jour,
+            blog_categories_id,blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ,
+            pays_langues_abrege,
+            (SELECT COUNT(DISTINCT blog_messages_id) FROM blog_categories_messages
+            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
+            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
+            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
+            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
+            WHERE pays_langues_abrege = :pays_langues_abrege AND donnees_structure_etat = 2) as nb_ct
             FROM blog_categories_messages
             LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
             LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
             LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
-            LEFT JOIN blog_messages_commentaires ON blog_messages_commentaires_blog_messages = blog_messages_id
             LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
             WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :pays_langues_abrege
-            ORDER BY blog_messages_commentaires_date DESC');
+            ORDER BY blog_messages_id');
         }
         return self::$articlesBlogCommentairesManagerPrepare;
     }
 
-    public function articlesBlogCommentairesManager()
+    /* BlogController.php showPage */
+    public function articlesBlogCommentairesManager($countryLanguage, $urlTitle)
     {
-        $this->countryLanguageAbbreviated();
         $articlesBlogCommentairesManagerPrepare = $this->articlesBlogCommentairesManagerPrepare();
 
         $attributes = array(
-            'blog_messages_url' => $this->urlTitle,
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated,
-            'blog_messages_commentaires_etat' => $this->status
+            'blog_messages_url' => $urlTitle,
+            'pays_langues_abrege' => $countryLanguage
         );
-
+        unset($urlTitle);
+        unset($countryLanguage);
         $articlesBlogCommentairesManager = $this->db->execute($articlesBlogCommentairesManagerPrepare, $attributes);
-
-        return $articlesBlogCommentairesManager;
-    }
-
-    private function articlesBlogManagerPrepare()
-    {
-        if (empty(self::$articlesBlogManagerPrepare)) {
-            self::$articlesBlogManagerPrepare = $this->db->prepare('SELECT
-                donnees_structure_description_meta,
-                blog_messages_id,blog_messages_creation,blog_messages_mise_jour,blog_messages_page_title,blog_messages_message,
-            blog_categories_nom, blog_categories_messages_mess, blog_categories_messages_categ
-            FROM blog_categories_messages
-            LEFT JOIN blog_messages ON blog_categories_messages_mess = blog_messages_id
-            LEFT JOIN blog_categories ON blog_categories_messages_categ = blog_categories_id
-            LEFT JOIN pays_langues ON pays_langues_id = blog_categories_langues_pays
-            LEFT JOIN donnees_structure ON donnees_structure_id = blog_messages_donnees_structure
-            WHERE blog_messages_url = :blog_messages_url AND pays_langues_abrege = :pays_langues_abrege');
-        }
-        return self::$articlesBlogManagerPrepare;
-    }
-
-    public function articlesBlogManager()
-    {
-        $this->countryLanguageAbbreviated();
-        $articlesBlogManagerPrepare = $this->articlesBlogManagerPrepare();
-
-        $attributes = array(
-            'blog_messages_url' => $this->urlTitle,
-            'pays_langues_abrege' => $this->countryLanguageAbbreviated
-        );
-        $articlesBlogCommentairesManager = $this->db->execute($articlesBlogManagerPrepare, $attributes);
-
         return $articlesBlogCommentairesManager;
     }
 }

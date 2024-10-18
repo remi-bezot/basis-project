@@ -4,102 +4,76 @@ declare(strict_types=1);
 
 namespace Plugins\blog\views\classes;
 
-use Plugins\blog\model\modelSendDatasController\interfaces\BlogInterface;
-
 class BlogView implements \Plugins\blog\views\interfaces\BlogViewInterface
 {
-    private $BlogInterface;
-    protected $traductionStatiqueBlog;
-    protected $category;
-    protected $currentPage;
-    protected $urlTitle;
-    protected $countryLanguageAbbreviated;
-    protected $traduction_statique_blog;
-    protected $pluginId;
+    use \Core\model\modelSendDatasController\traits\NumberingManagementTrait;
 
-    public function __construct(
-            BlogInterface $BlogInterface
-    )
+    private $return = "";
+
+    private function sentenceUpdateDate(string $translationUpdate, $updateDate)
     {
-        $this->BlogInterface = $BlogInterface;
+        return '' . $translationUpdate . ' : ' . $updateDate . '<br>';
     }
 
-    public function setTraductionStatiqueBlog($traductionStatiqueBlog)
+    private function sentenceCreateDate(string $translationCreation, $creationDate)
     {
-        $this->traductionStatiqueBlog = $traductionStatiqueBlog;
+        return '' . $translationCreation . ' : ' . $creationDate . '<br>';
     }
 
-    public function setCategory($category)
+    private function sentenceUpdateCreateDate($translationUpdate, $updateDate, $translationCreation, $creationDate)
     {
-        $this->category = $category;
+        if (!empty($translationUpdate)) {
+            $sentenceUpdateDate = $this->sentenceUpdateDate($translationUpdate, $updateDate);
+        }
+        $sentenceUpdateCreateDate = $this->sentenceCreateDate($translationCreation, $creationDate);
+        return " $sentenceUpdateDate $sentenceUpdateCreateDate";
     }
 
-    public function setCurrentPage($currentPage)
+    private function linkTitle($link, $title)
     {
-        $this->currentPage = $currentPage;
+        return '<a href="' . $link . '">' . $title . '</a>';
     }
 
-    public function setUrlTitle($urlTitle)
+    private function sentenceLinkTitle($link, $title)
     {
-        $this->urlTitle = $urlTitle;
+        return '<h2 class="blog_h2">' . $this->linkTitle($link, $title) . '</h2>';
     }
 
-    public function setCountryLanguageAbbreviated($countryLanguageAbbreviated)
+    private function sentenceMessage($message)
     {
-        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
+        return '<p>' . $message . '</p>';
     }
 
-    public function setPluginId($pluginId)
+    private function sentenceArticleOnly($translationUpdate, $updateDate, $translationCreation, $creationDate, $category, $link, $title, $message)
     {
-        $this->pluginId = $pluginId;
+        $sentenceUpdateCreateDate = $this->sentenceUpdateCreateDate($translationUpdate, $updateDate, $translationCreation, $creationDate);
+        $sentenceLinkTitle = $this->sentenceLinkTitle($link, $title);
+        $sentenceMessage = $this->sentenceMessage($message);
+        return "<section class = blog_section>$sentenceUpdateCreateDate $category $sentenceLinkTitle $sentenceMessage </section>";
     }
 
-    public function afficherExtraitArticlesBlog()
+    public function showArticles($blog)
     {
-        $blog = $this->BlogInterface;
-        $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
-        $blog->setCurrentPage($this->currentPage);
-        $blog->setPluginId($this->pluginId);
-        return $blog->afficherExtraitArticlesBlog();
+        if ($blog !== null) {
+            foreach ($blog as $blogDatas) {
+                $this->return .= $this->sentenceArticleOnly($blogDatas["translation_update"], $blogDatas["update_date"], $blogDatas["translation_creation"], $blogDatas["creation_date"], $blogDatas["linkCategory"], $blogDatas['link'], $blogDatas["title"], $blogDatas["message"]);
+            }
+            if (!empty($blogDatas['numberingPages'])) {
+                $this->return .= $blogDatas['numberingPages'];
+            }
+            unset($blog);
+            unset($blogDatas);
+            return $this->return;
+        }
+        return "Article inconnu";
     }
 
-    public function afficherArticlesBlog()
-    {
-        $blog = $this->BlogInterface;
-        $blog->setUrlTitle($this->urlTitle);
-        $blog->setCategory($this->category);
-        $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
-        $blog->setCurrentPage($this->currentPage);
-        return $blog->afficherArticlesBlog();
-    }
-
-    public function afficherArticlesBlogCommentaires()
-    {
-        $blog = $this->BlogInterface;
-        $blog->setCategory($this->category);
-        $blog->setTraductionStatiqueBlog($this->traduction_statique_blog);
-        $blog->setUrlTitle($this->urlTitle);
-        $blog->setCountryLanguageAbbreviated($this->countryLanguageAbbreviated);
-        //$blog->setPageActuelle($this->currentPage);
-        return $blog->afficherArticlesBlogCommentaires();
-    }
-
-    public function showHomeBlog()
+    /* BlogController index + showPage */
+    public function showBlogArticles($blog)
     {
         $return = '<div id = "corps_page_blog"><article>';
-
-        $return .= self::afficherExtraitArticlesBlog();
-
+        $return .= $this->showArticles($blog);
+        $return .= "</article>";
         return $return;
-    }
-
-    public function showBlogArticles()
-    {
-        return self::afficherArticlesBlog();
-    }
-
-    public function showBlogArticlesComments()
-    {
-        return self::afficherArticlesBlogCommentaires();
     }
 }
