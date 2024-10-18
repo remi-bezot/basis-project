@@ -9,17 +9,19 @@ use \PDO;
 
 class DataBaseConnexion implements DataBaseConnexionInterface
 {
-    private $pdo;
+    private static $pdo;
 
     public function getInstanceDb()
     {
-        try {
-            $pdo = new \PDO(SQL_DSN, SQL_USERNAME, SQL_PASSWORD, array(\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION));
-            $pdo->exec("SET CHARACTER SET utf8");
-            $this->pdo = $pdo;
-        } catch (PDOException $e) {
-            echo $e;
+        if (empty(self::$pdo)) {
+            try {
+                $pdo = new \PDO(SQL_DSN, SQL_USERNAME, SQL_PASSWORD, array(\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION));
+                $pdo->exec("SET CHARACTER SET utf8");
+                self::$pdo = $pdo;
+            } catch (PDOException $e) {
+                echo $e;
+            }
         }
-        return $this->pdo;
+        return self::$pdo;
     }
 }

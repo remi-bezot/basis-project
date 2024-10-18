@@ -27,7 +27,7 @@ class DefaultInjection
             'Core\model\modelCheckDatas\interfaces\ControllerValuesInterface' => '\Core\model\modelCheckDatas\classes\ControllerValues',
             'Core\model\modelCheckDatas\interfaces\ActionValuesInterface' => '\Core\model\modelCheckDatas\classes\ActionValues',
             'Core\model\modelCheckDatas\interfaces\SlugValuesInterface' => '\Core\model\modelCheckDatas\classes\SlugValues',
-            'Core\model\modelSendDatasController\interfaces\UrlFormateInterfaces'=> '\Core\model\modelSendDatasController\classes\UrlFormate',
+            'Core\model\modelSendDatasController\interfaces\UrlFormateInterfaces' => '\Core\model\modelSendDatasController\classes\UrlFormate',
             'Core\model\modelManager\interfaces\MetaDataManagerInterface' => '\Core\model\modelManager\classes\MetaDataManager',
             'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO',
             'Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesManager',
@@ -35,7 +35,7 @@ class DefaultInjection
             'Core\model\modelManager\interfaces\MenuManagerInterface' => '\Core\model\modelManager\classes\MenuManager',
             'Core\model\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface' => '\Core\model\modelManager\classes\PluginsIncludeFilesCssManager',
             'Core\model\modelManager\interfaces\UserRightsManagerInterface' => '\Core\model\modelManager\classes\UserRightsManager',
-            'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO',
+            'Core\model\modelManager\interfaces\DataBaseRequestsInterface' => '\Core\model\modelManager\classes\DataBaseRequestsPDO2',
             'Core\model\modelManager\interfaces\DataBaseConnexionInterface' => '\Core\model\modelManager\classes\DataBaseConnexion',
             'Core\model\modelManager\interfaces\ControllerManagerInterface' => 'Core\model\modelManager\classes\ControllerManager',
             'Core\model\modelManager\interfaces\MethodManagerInterfaces' => '\Core\model\modelManager\classes\MethodManager',
@@ -54,14 +54,33 @@ class DefaultInjection
             'Plugins\blog\model\modelManager\interfaces\BlogManagerInterface' => '\Plugins\blog\model\modelManager\classes\BlogManager',
             'Plugins\blog\controller\interfaces\BlogControllerInterface' => '\Plugins\blog\controller\classes\BlogController',
             'Plugins\blog\views\interfaces\BlogViewInterface' => '\Plugins\blog\views\classes\BlogView',
-            'Plugins\blog\views\interfaces\HomePageViewInterface' => '\Plugins\blog\views\classes\HomePageView'
+            'Plugins\blog\views\interfaces\HomePageViewInterface' => '\Plugins\blog\views\classes\HomePageView',
+            'Core\model\modelSendDatasController\interfaces\DateClassInterface' => '\Core\model\modelSendDatasController\classes\DateClass',
+            'Core\model\modelSendDatasController\interfaces\FilterInterface' => '\Core\model\modelSendDatasController\classes\Filter',
+            'Core\model\modelManager\interfaces\settersValuesManagerInterface' => '\Core\model\modelManager\classes\settersValuesManager',
+            'Core\model\modelFormate\interfaces\countryLanguage' => '\Core\model\modelFormate\classes\countryLanguage',
+            'Core\model\modelFormate\interfaces\MenuFormateInterface' => '\Core\model\modelFormate\classes\MenuFormate',
+            'Core\controller\interfaces\HomeAdministrationControllerInterface' => '\Core\controller\classes\HomeAdministrationController',
+            'Core\views\interfaces\HomeAdministrationViewInterface' => '\Core\views\classes\HomeAdministrationView',
+            'Core\controller\interfaces\PluginsManagementControllerInterface' => '\Core\controller\classes\PluginsManagementController',
+            'Core\views\interfaces\PluginsManagementViewInterface' => '\Core\views\classes\PluginsManagementView',
+            'Core\model\modelFormate\interfaces\PluginsFormateInterface' => '\Core\model\modelFormate\classes\PluginsFormate',
+            'Core\model\modelCheckDatas\interfaces\PluginsCheckInterface' => '\Core\model\modelCheckDatas\classes\PluginsCheck',
+            'Core\controller\interfaces\ManagementStructuralInterfaces' => '\Core\controller\classes\ManagementStructuralsController',
+            'Core\views\interfaces\ManagementStructuralsViewInterface' => '\Core\views\classes\ManagementStructuralsView',
+            'Core\model\modelManager\interfaces\ManagementStructuralsManagerInterface' => '\Core\model\modelManager\classes\ManagementStructuralsManager',
+            'Core\model\modelFormate\interfaces\ManagementStructuralsFormateInterface' => '\Core\model\modelFormate\classes\ManagementStructuralsFormate',
+            'Core\model\modelSendDatasController\interfaces\ManagementStructuralsInterfaces' => '\Core\model\modelSendDatasController\classes\ManagementStructurals',
+            'Core\model\modelCheckDatas\interfaces\ManagementStructuralsCheckInterface' => '\Core\model\modelCheckDatas\classes\ManagementStructuralsCheck',
+            'Core\views\interfaces\CountriesLanguagesViewInterface' => '\Core\views\classes\countriesLanguagesView',
+            'Core\controller\interfaces\countriesLanguagesControllerInterfaces' => '\Core\controller\classes\CountriesLanguagesController',
         ];
     }
 
     public function defaultSetters()
     {
         return [
-            'Core\model\modelManager\interfaces\MenuManagerInterface' => '\Core\model\modelManager\configSetters\classes\MenuManagerSetters'
+            'Core\controller\classes\MenuController' => '\Core\controller\configSetters\classes\MenuControllerSetters'
         ];
     }
 }

@@ -9,46 +9,42 @@ class MetaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterfa
 {
     private $MetaDataManagerInterface;
     private $ManagementUrlInterface;
-    private $metaTitle;
-    private $description;
     private $includes;
     private $url;
     private $bots;
     private $redirect;
     private $urlTitle;
     private $canonical;
-    private $countryLanguage;
 
     public function __construct(
             MetaDataManagerInterface $MetaDataManagerInterface,
             ManagementUrlInterface $ManagementUrlInterface
-            )
+    )
     {
         $this->MetaDataManagerInterface = $MetaDataManagerInterface;
         $this->ManagementUrlInterface = $ManagementUrlInterface;
     }
 
-    public function data()
+    public function data($slugName,$countryLanguage)
     {
-        return $this->MetaDataManagerInterface->metaDataExecute();
+        return $this->MetaDataManagerInterface->metaDataExecute($slugName,$countryLanguage);
     }
 
-    private function metaDataDisplayExecute()
+    private function metaDataDisplayExecute($slugName,$countryLanguage)
     {
-        return $this->MetaDataManagerInterface->metaDataExecute();
+        return $this->MetaDataManagerInterface->metaDataExecute($slugName,$countryLanguage);
     }
 
-    private function metaDataDisplay()
+    private function metaDataDisplay($slugName,$countryLanguage)
     {
-        $metaData = self::metaDataDisplayExecute();
+        $metaData = self::metaDataDisplayExecute($slugName,$countryLanguage);
         if (!empty($metaData)) {
-
             foreach ($metaData as $metaDataDisplayData) {
-                $this->metaTitle = $metaDataDisplayData->donnees_structure_titre_meta;
-                $this->description = $metaDataDisplayData->donnees_structure_description_meta;
+                //$this->metaTitle = $metaDataDisplayData->donnees_structure_titre_meta;
+                //$this->description = $metaDataDisplayData->donnees_structure_description_meta;
                 $this->includes = $metaDataDisplayData->donnees_structure_fichier;
                 $this->url = $metaDataDisplayData->donnees_structure_url;
-                $this->countryLanguage = $metaDataDisplayData->pays_langues_abrege;
+                //$this->countryLanguage = $metaDataDisplayData->pays_langues_abrege;
                 if ($metaDataDisplayData->donnees_structure_etat_indexation == 2 OR (empty($this->ManagementUrlInterface->returnQueryParams()))) {
                     //$this->bots = '<meta name="robots" content="noindex" />';
                     $this->bots = true;
@@ -71,31 +67,16 @@ class MetaData implements \Core\model\modelCheckDatas\interfaces\MetaDataInterfa
             $this->redirect = '';
         }
 
-        return [$this->metaTitle, $this->description, $this->bots, $this->canonical, $this->includes, $this->redirect, $this->countryLanguage];
+        return [$this->bots, $this->canonical, $this->includes, $this->redirect];
     }
 
-    public function metaTitle()
+    public function metaBots($slugName,$countryLanguage)
     {
-        return $this->metaDataDisplay()[0];
+        return $this->metaDataDisplay($slugName,$countryLanguage)[0];
     }
 
-    public function metaDescription()
+    public function metaCanonical($slugName,$countryLanguage)
     {
-        return $this->metaDataDisplay()[1];
-    }
-
-    public function metaBots()
-    {
-        return $this->metaDataDisplay()[2];
-    }
-
-    public function metaCanonical()
-    {
-        return $this->metaDataDisplay()[3];
-    }
-
-    public function metaCountryLanguage()
-    {
-        return $this->metaDataDisplay()[6];
+        return $this->metaDataDisplay($slugName,$countryLanguage)[1];
     }
 }

@@ -6,24 +6,17 @@ namespace Core\model\modelManager\classes;
 
 use \Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 use \Core\model\modelManager\interfaces\MetaDataManagerInterface;
-use \Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
-use \Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
 
 class MetaDataManager implements MetaDataManagerInterface
 {
     private $db;
-    private $countryLanguageAbbreviated;
-    private $urlTitle;
     private static $metaDataPrepare;
     private static $metaDataExecute;
 
-    public function __construct(DataBaseRequestsInterface $db,
-            ManagementUrlLanguageInterface $countryLanguageAbbreviated,
-            ManagementUrlTitleInterface $urlTitle)
+    public function __construct(DataBaseRequestsInterface $db
+            )
     {
         $this->db = $db;
-        $this->countryLanguageAbbreviated = $countryLanguageAbbreviated;
-        $this->urlTitle = $urlTitle;
     }
 
     private function metaDisplayPrepare()
@@ -42,12 +35,12 @@ class MetaDataManager implements MetaDataManagerInterface
         return self::$metaDataPrepare;
     }
 
-    public function metaDataExecute()
+    public function metaDataExecute($slugName,$countryLanguage)
     {
         if (empty(self::$metaDataExecute)) {
             $attributes = array(
-                'donnees_structure_url' => $this->urlTitle->urlTitle(),
-                'pays_langues_abrege' => $this->countryLanguageAbbreviated->countryLanguagePart()
+                'donnees_structure_url' => $slugName,
+                'pays_langues_abrege' => $countryLanguage
             );
             self::$metaDataExecute = $this->db->execute($this->metaDisplayPrepare(), $attributes);
         }

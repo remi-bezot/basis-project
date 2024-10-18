@@ -16,7 +16,10 @@ class UserRights implements UserRightsInterface
     private static $isAdmin;
     private $loggedUser;
 
-    public function __construct(UserRightsManagerInterface $UserRightsManagerInterface, UserDatasInterface $UserDatasInterface)
+    public function __construct(
+            UserRightsManagerInterface $UserRightsManagerInterface,
+            UserDatasInterface $UserDatasInterface
+            )
     {
         $this->UserRightsManagerInterface = $UserRightsManagerInterface;
         $this->UserDatasInterface = $UserDatasInterface;

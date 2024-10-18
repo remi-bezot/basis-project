@@ -7,7 +7,6 @@ namespace Core\model\modelSendDatasController\classes;
 use Core\model\modelManager\interfaces\PluginsIncludeFilesManagerInterface;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
 use Core\model\modelSendDatasController\traits\ManagementArrayTrait;
-use \Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use Core\model\modelSendDatasController\interfaces\PluginsIncludesFilesInterface;
 
 class PluginsIncludeFiles implements PluginsIncludesFilesInterface
@@ -20,7 +19,6 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
     protected $sitePart;
     protected int $structuralDivision = 1;
     protected int $typesExtension;
-    private string $url;
     private $finalValueArray = [];
     private $typesExtensionArray = [];
     private $loadArray = NULL;
@@ -29,12 +27,11 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
 
     public function __construct(
             PluginsIncludeFilesManagerInterface $PluginsIncludeFilesManagerInterface,
-            PluginsInterface $PluginsInterface,
-            ManagementUrlTitleInterface $ManagementUrlTitleInterface)
+            PluginsInterface $PluginsInterface
+    )
     {
         $this->PluginsIncludeFilesManagerInterface = $PluginsIncludeFilesManagerInterface;
         $this->PluginsInterface = $PluginsInterface;
-        $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
     }
 
     private function pluginsId()
@@ -47,14 +44,14 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         $this->urlTitle = $this->ManagementUrlTitleInterface->urlTitle();
     }
 
-    private function allElementsManager($sitePart, $tstructuralDivision, $typesExtension)
+    private function allElementsManager($sitePart, $tstructuralDivision, $typesExtension,$allPluginsId)
     {
-        return $this->PluginsIncludeFilesManagerInterface->allElementsManager($sitePart, $tstructuralDivision, $typesExtension);
+        return $this->PluginsIncludeFilesManagerInterface->allElementsManager($sitePart, $tstructuralDivision, $typesExtension,$allPluginsId);
     }
 
-    private function elementsAdapted($sitePart, $tstructuralDivision, $typesExtension)
+    private function elementsAdapted($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage)
     {
-        return $this->PluginsIncludeFilesManagerInterface->elementsPluginsManager($sitePart, $tstructuralDivision, $typesExtension);
+        return $this->PluginsIncludeFilesManagerInterface->elementsPluginsManager($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage);
     }
 
     private function hasIncludes($pluginsElementsUrl, $url)
@@ -81,7 +78,7 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         return false;
     }
 
-    private function pluginsAllElements($sitePart, $tstructuralDivision, $typesExtension)
+    private function pluginsAllElements($sitePart, $tstructuralDivision, $typesExtension,$allPluginsId)
     {
         $this->urlTitle();
         $pluginId = $this->pluginsId();
@@ -89,7 +86,7 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         if (is_array($pluginId)) {
             $explodePlugin = explode(',', $pluginId);
             unset($pluginId);
-            foreach ($this->allElementsManager($sitePart, $tstructuralDivision, $typesExtension) as $totalElementsPluginsDatas) {
+            foreach ($this->allElementsManager($sitePart, $tstructuralDivision, $typesExtension,$allPluginsId) as $totalElementsPluginsDatas) {
                 if (in_array($totalElementsPluginsDatas->plugins_id, $explodePlugin) OR $this->isElementHomePage($totalElementsPluginsDatas->plugins_elements_caracteristique) === true OR $this->isEverytime($totalElementsPluginsDatas->plugins_type) === true) {
                     if ($this->hasIncludes($totalElementsPluginsDatas->plugins_elements_url, $this->urlTitle) === true) {
                         $pluginsTotalElementsFiles[0][$totalElementsPluginsDatas->plugins_elements_decoupage_structurel][$totalElementsPluginsDatas->plugins_elements_sous_decoupage][$totalElementsPluginsDatas->plugins_elements_ordre] = $totalElementsPluginsDatas->plugins_elements_chemin;
@@ -106,10 +103,10 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         }
     }
 
-    private function pluginsElementsAdapted($sitePart, $tstructuralDivision, $typesExtension)
+    private function pluginsElementsAdapted($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage)
     {
         $this->urlTitle();
-        foreach ($this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension) as $plugins_elements_d) {
+        foreach ($this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage) as $plugins_elements_d) {
             if ($this->hasIncludes($plugins_elements_d->plugins_elements_url, $this->urlTitle) === true) {
                 $pluginsTotalElementsFiles[0][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_chemin;
                 $pluginsTotalElementsFiles[1][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_types_extension;
@@ -150,14 +147,11 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         }
     }
 
-    private function elementsPluginFusionDb($sitePart, $tstructuralDivision, $typesExtension)
+    private function elementsPluginFusionDb($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId)
     {
-        $this->pluginsId();
-        $this->urlTitle();
-
-        if (is_string($this->pluginsId)) {
-            $explodePlugin = explode(',', $this->pluginsId);
-            $allElementsManager = $this->allElementsManager($sitePart, $tstructuralDivision, $typesExtension);
+        if (is_string($allPluginsId)) {
+            $explodePlugin = explode(',', $allPluginsId);
+            $allElementsManager = $this->PluginsIncludeFilesManagerInterface->allElementsManager($sitePart, $tstructuralDivision, $typesExtension,$allPluginsId);
             if ($allElementsManager !== null) {
                 foreach ($allElementsManager as $totalElementsPluginsDatas) {
                     if (in_array($totalElementsPluginsDatas->plugins_id, $explodePlugin) OR $this->isElementHomePage($totalElementsPluginsDatas->plugins_elements_caracteristique) === true OR $this->isEverytime($totalElementsPluginsDatas->plugins_type) === true) {
@@ -172,17 +166,16 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
             unset($explodePlugin, $totalElementsPluginsDatas);
         }
 
-        $elementsAdapted = $this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension);
-        if($elementsAdapted !== null)
-        {
-        foreach ($elementsAdapted as $plugins_elements_d) {
-            if ($this->hasIncludes($plugins_elements_d->plugins_elements_url, $this->urlTitle) === true) {
-                $pluginsTotalElementsFiles[0][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_chemin;
-                $pluginsTotalElementsFiles[1][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_types_extension;
-                $pluginsTotalElementsFiles[2][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_load;
+        $elementsAdapted = $this->elementsAdapted($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage);
+        if ($elementsAdapted !== null) {
+            foreach ($elementsAdapted as $plugins_elements_d) {
+                if ($this->hasIncludes($plugins_elements_d->plugins_elements_url, $this->urlTitle) === true) {
+                    $pluginsTotalElementsFiles[0][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_chemin;
+                    $pluginsTotalElementsFiles[1][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_types_extension;
+                    $pluginsTotalElementsFiles[2][$plugins_elements_d->plugins_elements_decoupage_structurel][$plugins_elements_d->plugins_elements_sous_decoupage][$plugins_elements_d->plugins_elements_ordre] = $plugins_elements_d->plugins_elements_load;
+                }
             }
         }
-    }
         unset($plugins_elements_d);
 
         if (empty($pluginsTotalElementsFiles)) {
@@ -192,10 +185,9 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         return $pluginsTotalElementsFiles;
     }
 
-    private function elementsPluginFusion($sitePart, $tstructuralDivision, $typesExtension, $arrayIncludes = false)
+    private function elementsPluginFusion($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId, $arrayIncludes = false)
     {
-        $plugins_elements_totaux_fichiers = $this->elementsPluginFusionDb($sitePart, $tstructuralDivision, $typesExtension);
-
+        $plugins_elements_totaux_fichiers = $this->elementsPluginFusionDb($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId);
         if (is_array($arrayIncludes)) {
             return $this->pluginsElementsSpecifics($arrayIncludes, $plugins_elements_totaux_fichiers);
         } else {
@@ -203,16 +195,14 @@ class PluginsIncludeFiles implements PluginsIncludesFilesInterface
         }
     }
 
-    private function elementsPluginTrie($sitePart, $tstructuralDivision, $typesExtension)
+    private function elementsPluginTrie($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId)
     {
-
-        return self::arraySort($this->elementsPluginFusion($sitePart, $tstructuralDivision, $typesExtension));
+        return self::arraySort($this->elementsPluginFusion($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId));
     }
 
-    public function elementsPlugin($sitePart, $tstructuralDivision, $typesExtension)
+    public function elementsPlugin($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId)
     {
-        $pluginsTotalElementsFiles = $this->elementsPluginTrie($sitePart, $tstructuralDivision, $typesExtension);
-
+        $pluginsTotalElementsFiles = $this->elementsPluginTrie($sitePart, $tstructuralDivision, $typesExtension,$countryLanguage,$allPluginsId);
         if (!empty($pluginsTotalElementsFiles[0][$tstructuralDivision])) {
             foreach ($pluginsTotalElementsFiles[0][$tstructuralDivision] as $key => $value) {
                 foreach ($value as $key2 => $value2) {

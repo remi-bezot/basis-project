@@ -11,51 +11,71 @@ class MenuController
 {
     private $MenuView;
     private $Menu;
-    //private $loggedUser;
-    private $pluginId;
+    private $loggedUser;
+    private $specificPluginId;
+    private $countryLanguage;
+    private $menuDisposition;
+    private $allPluginsIdArray;
 
-    public function __construct(MenuViewInterface $MenuViewInterface, MenuInterface $MenuInterface)
+    public function __construct(
+            MenuViewInterface $MenuViewInterface,
+            MenuInterface $MenuInterface
+    )
     {
         $this->MenuView = $MenuViewInterface;
         $this->Menu = $MenuInterface;
     }
 
-    /*
-      public function setLoggedUser($loggedUser)
-      {
-      $this->loggedUser = $loggedUser;
-      }
-     */
-    public function setPluginId($pluginId)
+    public function setLoggedUser($loggedUser)
     {
-        $this->pluginId = $pluginId;
+        $this->loggedUser = $loggedUser;
     }
 
-    public function menuShow()
+    public function setCountryLanguage($countryLanguage)
     {
-        $menu = "";
-        $MenuInterfaceSendDatas = $this->Menu->sendDatas();
-        if ($MenuInterfaceSendDatas !== null) {
-            foreach ($MenuInterfaceSendDatas as $datas) {
-                $menuName = $datas->menu_nom;
-                $pluginId = $this->pluginId;
-                $level = $datas->menu_niveau;
-                $pages = $datas->menu_pages;
-                $count = $datas->count;
-                $group = $datas->menu_groupe;
-                $menuRights = $datas->menu_rights;
-                $countryLanguage = $datas->pays_langues_abrege;
-                $menuUrl = $datas->menu_url;
-                $menuPlugin = $datas->menu_plugins;
+        $this->countryLanguage = $countryLanguage;
+    }
 
-                $menu .= $this->MenuView->menu($menuName, $pluginId, $menuPlugin, $level, $pages, $count, $group, $menuRights, $countryLanguage, $menuUrl);
-            }
-        }
-        return $menu;
+    public function setSpecificPluginId($specificPluginId)
+    {
+        $this->specificPluginId = $specificPluginId;
+    }
+    
+    public function setAllPluginsIdArray($allPluginsIdArray)
+    {
+        $this->allPluginsIdArray = $allPluginsIdArray;
+    }
+
+    public function setMenuDisposition($menuDisposition)
+    {
+        $this->menuDisposition = $menuDisposition;
     }
 
     public function render()
     {
-        return $this->menuShow();
+        //$menu = "";
+        $MenuInterfaceSendDatas = $this->Menu->sendDatas($this->menuDisposition, $this->countryLanguage);
+        if ($MenuInterfaceSendDatas !== null) {
+            return $this->MenuView->menu($MenuInterfaceSendDatas,$this->allPluginsIdArray,$this->loggedUser);
+            
+            /*
+            foreach ($MenuInterfaceSendDatas as $datas) {
+                $menu .= $this->MenuView->menu(
+                        $datas['menuName'],
+                        $datas['menuPlugin'],
+                        $datas['menuLevel'],
+                        $datas['menuPages'],
+                        $datas['count'],
+                        $datas['menuGroup'],
+                        $datas['menuRights'],
+                        $datas['menuCountryLanguage'],
+                        $datas['menuLink'],
+                        $this->allPluginsIdArray,
+                        $this->loggedUser
+                        );
+            }
+            */
+        }
+        //return $menu;
     }
 }

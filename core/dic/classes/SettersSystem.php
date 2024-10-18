@@ -33,7 +33,7 @@ class SettersSystem
 
     private function isPresentSetters($dependanceName, $arraySetters)
     {
-        //echo $dependanceName;
+        
         if ($this->convertDependanceName($dependanceName, $arraySetters) !== null) {
             return true;
         }
@@ -42,15 +42,16 @@ class SettersSystem
 
     public function settersNameValues($dependanceName, $index = 0, $arraySetters = false)
     {
-        //echo ''.self::$number++.'<br/>';
         if ($this->isPresentSetters($dependanceName, $arraySetters) === true) {
 
             $realName = $this->convertDependanceName($dependanceName, $arraySetters);
 
             $class = new \ReflectionClass($dependanceName);
-
+//var_dump($class);
             foreach ($realName as $key => $value) {
+
                 $methods = $class->hasMethod($key);
+                //var_dump($class);
                 if ($methods === true) {
                     if(!empty($value[$index]))
                     {
@@ -60,9 +61,10 @@ class SettersSystem
                     {
                         $tab = null;
                     }
+                    return $tab;
                 }
             }
-            return $tab;
+            
         }
     }
 }

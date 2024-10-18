@@ -200,3 +200,20 @@ footer h1 {
 #menu_footer ul {
     display: inline-block;
 }
+
+span.pluginStatusFormateActive
+{
+    color:#00008B;
+    font-size: 1.1em;
+}
+
+span.pluginStatusFormateInactive
+{
+    color:#f00;
+    font-size: 1.1em;
+}
+
+span.className,span.interfaceName
+{
+    color:red;
+}

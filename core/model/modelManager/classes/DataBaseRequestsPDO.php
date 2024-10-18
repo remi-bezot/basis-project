@@ -32,14 +32,15 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
         return $statement;
     }
 
-    public function executeCount($statement, $attributes = null, $countSimple = null)
+    private function executeCount($statement, $attributes = null, $countSimple = null)
     {
         if ($attributes !== null) {
             $statement->execute($attributes);
+            unset($attributes);
         } else {
             $statement->execute();
         }
-        if ($countSimple === null) {
+
             $statement->setFetchMode(\PDO::FETCH_OBJ);
             $datas = $statement->fetchAll();
             if (!empty($datas)) {
@@ -47,21 +48,12 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
             } else {
                 $datasValues = null;
             }
-        } else {
-            $statement->setFetchMode(\PDO::FETCH_OBJ);
-            $datas = $statement->fetch();
-            if (!empty($datas)) {
-                $datasValues = $datas;
-            } else {
-                $datasValues = null;
-            }
-        }
-        $count = $statement->rowCount();
 
+        $count = $statement->rowCount();
         return [$datasValues, $count];
     }
 
-    public function executeRowCount($statement, $attributes = null, $countSimple = null)
+    private function executeRowCount($statement, $attributes = null, $countSimple = null)
     {
         if (empty(self::$datas) && empty(self::$count) OR self::$attributesStatic != $attributes) {
             [$datas, $count] = $this->executeCount($statement, $attributes, $countSimple);
@@ -74,14 +66,14 @@ class DataBaseRequestsPDO implements DataBaseRequestsInterface
 
     public function execute($statement, $attributes = null, $countSimple = null)
     {
-        [$datas, $count] = self::executeRowCount($statement, $attributes, $countSimple);
+        [$datas, $count] = $this->executeRowCount($statement, $attributes, $countSimple);
         unset($count);
         return $datas;
     }
 
     public function rowCount($statement, $attributes = null, $countSimple = null)
     {
-        [$datas, $count] = self::executeRowCount($statement, $attributes, $countSimple);
+        [$datas, $count] = $this->executeRowCount($statement, $attributes, $countSimple);
         unset($datas);
         return $count;
     }

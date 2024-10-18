@@ -5,57 +5,51 @@ declare(strict_types=1);
 namespace Core\model\modelManager\classes;
 
 use Core\model\modelManager\interfaces\MenuManagerInterface;
-//use Plugins\multiLanguage\model\modelSendDatasController\traits\CountryLanguageTrait;
-use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class MenuManager implements MenuManagerInterface
 {
     private $DataBaseRequestsInterface;
-
-    private $CountryLanguageInterface;
     private int $status = 1;
     private static $menuPrepare;
-    private int $menuDisposition;
 
     public function __construct(
-            CountryLanguageInterface $CountryLanguageInterface,
             DataBaseRequestsInterface $DataBaseRequestsInterface
-            )
+    )
     {
-        $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->DataBaseRequestsInterface = $DataBaseRequestsInterface;
-    }
-
-    public function setMenuDisposition($menuDisposition)
-    {
-        $this->menuDisposition = $menuDisposition;
     }
 
     private function menuPrepare()
     {
+        //add groupPage and slug with structural_datas add it in menu db
         if (empty(self::$menuPrepare)) {
-            self::$menuPrepare = $this->DataBaseRequestsInterface->prepare('SELECT menu_id,menu_nom,menu_niveau,menu_pages,
+            self::$menuPrepare = $this->DataBaseRequestsInterface->prepare('SELECT DISTINCT menu_id,menu_nom,menu_niveau,menu_pages,
             menu_groupe,menu_url,menu_rights,menu_plugins,
+            slug_name,
+            slug_group_name,
             pays_langues_abrege,(SELECT COUNT(*) FROM menu LEFT JOIN pays_langues ON pays_langues_id = menu_pays_langues
             WHERE pays_langues_abrege = :pays_langues_abrege AND menu_disposition = :menu_disposition AND menu_etat = :menu_etat) as count
             FROM menu
             LEFT JOIN pays_langues ON pays_langues_id = menu_pays_langues
+            LEFT JOIN structural_datas ON structural_datas_id = menu_pages
+            LEFT JOIN slugs ON slug_id = structural_datas_slug
+            LEFT JOIN slugs_groups ON slug_group = structural_datas_slug_group
             WHERE pays_langues_abrege = :pays_langues_abrege AND menu_disposition = :menu_disposition AND menu_etat = :menu_etat
+            GROUP BY menu_id
             ORDER BY menu_groupe,menu_niveau,menu_ordre');
         }
         return self::$menuPrepare;
     }
 
-    public function menuExecute()
+    public function menuExecute($menuDisposition, $countryLanguage)
     {
-        //$countryLanguageAbbreviated = self::countryLanguageAbbreviated();
-
         $menuPrepare = $this->menuPrepare();
-        $attributes = ['pays_langues_abrege' => $this->CountryLanguageInterface->countryLanguageAbbreviated(),
-            'menu_disposition' => $this->menuDisposition,
+        $attributes = [
+            'pays_langues_abrege' => $countryLanguage,
+            'menu_disposition' => $menuDisposition,
             'menu_etat' => $this->status
-            ];
+        ];
         return $this->DataBaseRequestsInterface->execute($menuPrepare, $attributes);
     }
 }

@@ -4,109 +4,39 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 use Core\model\modelManager\interfaces\PluginsManagerInterface;
 use Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
+use \PDO;
 
 class PluginsManager implements PluginsManagerInterface
 {
-    private $ManagementUrlTitle;
     private $CountryLanguageInterface;
     private int $status = 1;
     private int $default = 1;
     private int $type = 1;
-    private int $home = 1;
     public int $affichage_multiple = 0;
     private static $plugindefaultManagerPrepare;
-    private static $checkPluginsManagerPrepare;
-    private static $findPluginIdWithUrlPrepare;
-    private static $findPluginIdHomePageManagerPrepare;
     private static $pluginEverywhereManagerPrepare;
-    private static $findPluginPathNamePrepare;
-    private static $plugindefaultValuesManagerPrepare;
     private $db;
+    private static $currentPluginsManagerPrepare = "";
+    private static $allPluginsManagerPrepare = "";
+    private static $updatePluginManagerPrepare = "";
+    private static $insertPluginManagerPrepare = "";
+    private static $insertPluginTranslationManagerPrepare = "";
+    static $selectedPluginsWithCountryLanguageManagerPrepare = "";
 
     public function __construct(
-            ManagementUrlTitleInterface $ManagementUrlTitle,
             CountryLanguageInterface $CountryLanguageInterface,
             DataBaseRequestsInterface $db
-    )
-    {
-        $this->ManagementUrlTitle = $ManagementUrlTitle;
+    ) {
         $this->CountryLanguageInterface = $CountryLanguageInterface;
         $this->db = $db;
-    }
-
-    private function explodeTitle()
-    {
-        return $this->ManagementUrlTitle->explodeTitle2();
     }
 
     private function titlePart()
     {
         return $this->ManagementUrlTitle->titlePart();
-    }
-    
-    private function allPluginsManagerPrepare()
-    {
-        if (empty(self::$plugindefaultManagerPrepare)) {
-            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_nom
-                FROM plugins
-            WHERE plugins_etat = :plugins_etat');
-        }
-        return self::$plugindefaultManagerPrepare;
-    }
-
-    public function allPluginsManager()
-    {
-        $attributes = ['plugins_etat' => $this->status
-        ];
-        $plugindefaultManager = $this->db->execute($this->allPluginsManagerPrepare(), $attributes);
-        return $plugindefaultManager;
-    }
-
-    private function plugindefaultManagerPrepare()
-    {
-        if (empty(self::$plugindefaultManagerPrepare)) {
-            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_id,plugins_dossier,plugins_path
-                FROM plugins
-            WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut');
-        }
-        return self::$plugindefaultManagerPrepare;
-    }
-
-    public function plugindefaultManager()
-    {
-        $attributes = ['plugins_etat' => $this->status,
-            'plugins_defaut' => $this->default
-        ];
-        $plugindefaultManager = $this->db->execute($this->plugindefaultManagerPrepare(), $attributes);
-        return $plugindefaultManager;
-    }
-    
-    private function plugindefaultValuesManagerPrepare()
-    {
-        if (empty(self::$plugindefaultValuesManagerPrepare)) {
-            self::$plugindefaultValuesManagerPrepare = $this->db->prepare('SELECT 
-                plugins_id,plugins_dossier,plugins_path,
-                plugins_traduction_url
-                FROM plugins
-                LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
-                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
-            WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut AND pays_langues_abrege=:pays_langues_abrege');
-        }
-        return self::$plugindefaultValuesManagerPrepare;
-    }
-
-    public function plugindefaultValuesManager($countryLanguage)
-    {
-        $attributes = ['plugins_etat' => $this->status,
-            'plugins_defaut' => $this->default,
-            "pays_langues_abrege" => $countryLanguage
-        ];
-        $plugindefaultValuesManager = $this->db->execute($this->plugindefaultValuesManagerPrepare(), $attributes);
-        return $plugindefaultValuesManager;
     }
 
     private function pluginEverywhereManagerPrepare()
@@ -121,11 +51,32 @@ class PluginsManager implements PluginsManagerInterface
 
     public function pluginEverywhereManager()
     {
-        $attributes = ['plugins_etat' => $this->status,
+        $attributes = [
+            'plugins_etat' => $this->status,
             'plugins_type' => $this->type
         ];
         return $this->db->execute($this->pluginEverywhereManagerPrepare(), $attributes);
         //return $plugindefaultManager;
+    }
+
+    private function plugindefaultManagerPrepare()
+    {
+        if (empty(self::$plugindefaultManagerPrepare)) {
+            self::$plugindefaultManagerPrepare = $this->db->prepare('SELECT plugins_id,plugins_dossier,plugins_path
+                FROM plugins
+            WHERE plugins_etat = :plugins_etat AND plugins_defaut=:plugins_defaut');
+        }
+        return self::$plugindefaultManagerPrepare;
+    }
+
+    public function plugindefaultManager()
+    {
+        $attributes = [
+            'plugins_etat' => $this->status,
+            'plugins_defaut' => $this->default
+        ];
+        $plugindefaultManager = $this->db->execute($this->plugindefaultManagerPrepare(), $attributes);
+        return $plugindefaultManager;
     }
 
     protected function pluginDefault()
@@ -136,158 +87,229 @@ class PluginsManager implements PluginsManagerInterface
         }
     }
 
-    private function findPluginIdWithUrlPrepare()
+    private function currentPluginsManagerPrepare($slugGroupName)
     {
-        if (empty(self::$findPluginIdWithUrlPrepare)) {
-            self::$findPluginIdWithUrlPrepare = $this->db->prepare('SELECT plugins_id
-            FROM plugins
-            LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
-            LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
-            WHERE plugins_etat = :plugins_etat AND plugins_traduction_url=:plugins_traduction_url AND
-            pays_langues_abrege = :pays_langues_abrege');
+        if (empty(self::$currentPluginsManagerPrepare)) {
+            self::$currentPluginsManagerPrepare = $this->db->prepare('SELECT DISTINCT
+                plugins_id
+                FROM plugins_traduction
+                LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+                LEFT JOIN slugs_groups ON slug_group_plugin = plugins_id
+            WHERE plugins_etat = :plugins_etat AND pays_langues_abrege=:pays_langues_abrege AND slug_group_name IN(:slug_group_name)');
         }
-        return self::$findPluginIdWithUrlPrepare;
+        return self::$currentPluginsManagerPrepare;
     }
 
-    public function findPluginIdWithUrlExecute($explodeTitle)
-    {
-        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-        $attributes = ['plugins_etat' => $this->status,
-            'plugins_traduction_url' => $explodeTitle,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
+    public function currentPluginsManager(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        $attributes = [
+            'plugins_etat' => $this->status,
+            'slug_group_name' => $slugGroupName,
+            "pays_langues_abrege" => $countryLanguage
         ];
-        $findPluginIdWithUrlExecute = $this->db->execute($this->findPluginIdWithUrlPrepare(), $attributes);
-        //print_r($findPluginIdWithUrlExecute);
-        return $findPluginIdWithUrlExecute;
+        $plugindefaultValuesManager = $this->db->execute($this->currentPluginsManagerPrepare($slugGroupName), $attributes);
+        return $plugindefaultValuesManager;
     }
 
-    private function findPluginIdHomePageManagerPrepare()
+    private function currentPluginsHomeManagerPrepare()
     {
-        if (empty(self::$findPluginIdHomePageManagerPrepare)) {
-            self::$findPluginIdHomePageManagerPrepare = $this->db->prepare('SELECT plugins_id
-            FROM homepage
-            LEFT JOIN pays_langues ON pays_langues_id = homepage_country_language
-            LEFT JOIN plugins ON plugins_id = homepage_plugin
-            WHERE plugins_etat = :plugins_etat AND homepage_status = :homepage_status
-            AND pays_langues_abrege = :pays_langues_abrege ORDER BY homepage_order');
+        if (empty(self::$currentPluginsManagerPrepare)) {
+            self::$currentPluginsManagerPrepare = $this->db->prepare('SELECT DISTINCT
+                plugins_id
+                FROM plugins_traduction
+                LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+                LEFT JOIN slugs_groups ON slug_group_plugin = plugins_id
+            WHERE plugins_etat = :plugins_etat AND pays_langues_abrege=:pays_langues_abrege AND plugins_traduction_home = :home');
         }
-        return self::$findPluginIdHomePageManagerPrepare;
+        return self::$currentPluginsManagerPrepare;
     }
 
-    public function findPluginIdHomePageManager()
+    public function currentPluginsHomeManager($countryLanguage)
     {
-        //$explodeTitle = $this->explodeTitle();
-        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-        $attributes = array(
+        $attributes = [
             'plugins_etat' => $this->status,
-            'homepage_status' => $this->status,
-            'pays_langues_abrege' => $countryLanguageAbbreviated
-        );
-        $findPluginIdHomePageManagerPrepare = $this->db->execute($this->findPluginIdHomePageManagerPrepare(), $attributes);
-        //print_r($findPluginIdWithUrlExecute);
-        return $findPluginIdHomePageManagerPrepare;
+            'home' => 1,
+            "pays_langues_abrege" => $countryLanguage
+        ];
+        $plugindefaultValuesManager = $this->db->execute($this->currentPluginsHomeManagerPrepare(), $attributes);
+        return $plugindefaultValuesManager;
     }
-    
-    private function findPluginPathNamePrepare()
+
+    private function allPluginsManagerPrepare()
     {
-        if (empty(self::$findPluginPathNamePrepare)) {
-            self::$findPluginPathNamePrepare = $this->db->prepare('SELECT
-                plugins_id,plugins_dossier,plugins_path,
-                plugins_traduction_url
-            FROM plugins_traduction
-            LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
-            LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
-            WHERE plugins_etat = :plugins_etat AND plugins_traduction_url = :plugins_traduction_url
-            AND pays_langues_abrege = :pays_langues_abrege');
+        if (empty(self::$allPluginsManagerPrepare)) {
+            self::$allPluginsManagerPrepare = $this->db->prepare('SELECT DISTINCT
+                plugins_id,plugins_traduction_mot,plugins_etat,plugins_defaut
+                FROM plugins_traduction
+                LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+            WHERE pays_langues_abrege=:pays_langues_abrege GROUP BY plugins_traduction_id');
         }
-        return self::$findPluginPathNamePrepare;
+        return self::$allPluginsManagerPrepare;
     }
 
-    public function findPluginPathName($value,$countryLanguage)
+    public function allPluginsManager($countryLanguage)
     {
-        $attributes = array(
-            'plugins_etat' => $this->status,
-            'plugins_traduction_url' => $value,
-            'pays_langues_abrege' => $countryLanguage,
-        );
-        $findPluginIdHomePageManagerPrepare = $this->db->execute($this->findPluginPathNamePrepare(), $attributes);
-        //print_r($findPluginIdWithUrlExecute);
-        return $findPluginIdHomePageManagerPrepare;
+        $attributes = [
+            "pays_langues_abrege" => $countryLanguage
+        ];
+        $allPluginsManager = $this->db->execute($this->allPluginsManagerPrepare(), $attributes);
+        return $allPluginsManager;
     }
 
-    private function checkPluginsManagerPrepare()
+    private function pluginSelectedManagerPrepare()
     {
-        if (empty(self::$checkPluginsManagerPrepare)) {
-            self::$checkPluginsManagerPrepare = $this->db->prepare('SELECT plugins_id
-            FROM plugins
-            LEFT JOIN plugins_traduction ON plugins_traduction_plugin = plugins_id
-            LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
-            WHERE plugins_etat = :plugins_etat AND plugins_traduction_url=:plugins_traduction_url AND
-            pays_langues_abrege = :pays_langues_abrege');
+        if (empty(self::$allPluginsManagerPrepare)) {
+            self::$allPluginsManagerPrepare = $this->db->prepare('SELECT DISTINCT
+                plugins_id,plugins_traduction_mot,plugins_etat,plugins_defaut
+                FROM plugins_traduction
+                LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+                LEFT JOIN pays_langues ON pays_langues_id = plugins_traduction_langue_pays
+            WHERE pays_langues_abrege=:pays_langues_abrege AND plugins_id = :plugins_id GROUP BY plugins_traduction_id');
         }
-        return self::$checkPluginsManagerPrepare;
+        return self::$allPluginsManagerPrepare;
     }
 
-    public function checkPluginsManager()
+    public function pluginSelectedManager(
+            $countryLanguage,
+            $pluginId
+    ) {
+        $attributes = [
+            "pays_langues_abrege" => $countryLanguage,
+            "plugins_id" => $pluginId,
+        ];
+        $pluginSelectedManager = $this->db->execute($this->pluginSelectedManagerPrepare(), $attributes);
+        return $pluginSelectedManager;
+    }
+
+    private function updatePluginManagerPrepare()
     {
-        //$this->findPluginIdWithUrlExecute();
-        $countryLanguageAbbreviated = $this->CountryLanguageInterface->countryLanguageAbbreviated();
-        $checkPluginsManagerPrepare = $this->checkPluginsManagerPrepare();
-        $explodeTitle = $this->explodeTitle();
-        $ii = 0;
-        if (is_array($explodeTitle)) {
-            foreach ($explodeTitle as $explodeTitleData) {
-                $attributes = ['plugins_etat' => $this->status,
-                    'plugins_traduction_url' => $explodeTitleData,
-                    'pays_langues_abrege' => $countryLanguageAbbreviated
-                ];
-                $checkPluginsManager = $this->db->execute($checkPluginsManagerPrepare, $attributes);
-                unset($explodeTitleData);
-                $checkPluginsManagerCount = $this->db->rowCount($checkPluginsManagerPrepare, $attributes);
-                if ($checkPluginsManagerCount >= 1) {
-                    $ii = 1;
-                    foreach ($checkPluginsManager as $checkPluginsManagerData) {
-                        $pluginsIdArray[] = $checkPluginsManagerData->plugins_id;
-                    }
-                }
-            }
-            if (!empty($pluginsIdArray)) {
-                $pluginId = end($pluginsIdArray);
-            }
-        } else {
-            $attributes = ['plugins_etat' => $this->status,
-                'plugins_traduction_url' => $explodeTitle,
-                'pays_langues_abrege' => $countryLanguageAbbreviated
+        if (empty(self::$updatePluginManagerPrepare)) {
+            self::$updatePluginManagerPrepare = $this->db->prepare('UPDATE
+                plugins
+                SET plugins_etat = :status
+            WHERE plugins_id = :plugins_id');
+        }
+        return self::$updatePluginManagerPrepare;
+    }
+
+    public function updatePluginManager(
+            $status,
+            $pluginId
+    ) {
+        $attributes = [
+            "status" => $status,
+            "plugins_id" => $pluginId
+        ];
+        $updatePluginManager = $this->db->execute($this->updatePluginManagerPrepare(), $attributes);
+        $count = $this->db->rowCount($this->updatePluginManagerPrepare(), $attributes);
+        //$count = 1;
+        return $count;
+    }
+
+    //terminer insert
+    private function insertPluginManagerPrepare()
+    {
+        if (empty(self::$insertPluginManagerPrepare)) {
+            self::$insertPluginManagerPrepare = $this->db->prepare('INSERT INTO
+                plugins(plugins_dossier,plugins_path,plugins_etat,plugins_type)
+                VALUES (:plugins_dossier,:plugins_path,:plugins_status,:plugins_type)');
+        }
+        return self::$insertPluginManagerPrepare;
+    }
+
+    private function insertPluginTranslationManagerPrepare()
+    {
+        if (empty(self::$insertPluginTranslationManagerPrepare)) {
+            self::$insertPluginTranslationManagerPrepare = $this->db->prepare('INSERT INTO
+                plugins_traduction(plugins_traduction_mot,plugins_traduction_plugin,plugins_traduction_langue_pays )
+                VALUES (:plugins_name,(SELECT plugins_id FROM plugins WHERE plugins_dossier = :plugins_dossier
+                AND plugins_path = :plugins_path AND 
+                plugins_etat = :plugins_status AND plugins_type = :plugins_type),
+                (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_defaut = :country_language_default))
+                ');
+        }
+        return self::$insertPluginTranslationManagerPrepare;
+    }
+
+    public function insertPluginManager(
+            $pluginName,
+            $pluginFolder,
+            $pluginPath,
+            $pluginEverytime,
+            $pluginStatus,
+            $pluginUrl = "xxx"
+    ) {
+        $pdo = $this->db->pdoConnexion();
+        try {
+            $pdo->beginTransaction();
+            $attributes = [
+                "plugins_dossier" => $pluginFolder,
+                "plugins_path" => $pluginPath,
+                "plugins_status" => $pluginStatus,
+                "plugins_type" => $pluginEverytime
             ];
-            $checkPluginsManager = $this->db->execute($checkPluginsManagerPrepare, $attributes);
-            $checkPluginsManagerCount = $this->db->rowCount($checkPluginsManagerPrepare, $attributes);
-        }
-        unset($explodeTitle);
-        unset($countryLanguageAbbreviated);
-        if ($ii != 1) {
-            if ($checkPluginsManagerCount != 0) {
-                $i = 0;
-                foreach ($checkPluginsManager as $checkPluginsManagerData) {
-                    if ($checkPluginsManagerCount > 1) {
-                        if (empty($pluginsIdArray[$checkPluginsManagerData->plugins_id])) {
-                            if ($i == 0) {
-                                $pluginId = $checkPluginsManagerData->plugins_id;
-                            } else {
-                                $pluginId .= ',' . $checkPluginsManagerData->plugins_id . '';
-                            }
-                            $pluginsIdArray[$checkPluginsManagerData->plugins_id] = 1;
-                            $i++;
-                        }
-                    } else {
-                        $pluginId = $checkPluginsManagerData->plugins_id;
-                    }
-                }
-            } else {
-                $pluginId = $this->pluginDefault();
+            unset($pluginFolder);
+            unset($pluginPath);
+            unset($pluginStatus);
+            unset($pluginEverytime);
+            $lastId = $this->db->insertTransaction('INSERT INTO
+                plugins(plugins_dossier,plugins_path,plugins_etat,plugins_type)
+                VALUES (:plugins_dossier,:plugins_path,:plugins_status,:plugins_type)', $pdo, $attributes);
+            unset($attributes);
+            if ($lastId !== 0) {
+                $attributes = [
+                    "plugins_translation_name" => $pluginName,
+                    "plugins_translation_url" => $pluginUrl,
+                    "plugins_translation_plugin" => $lastId,
+                    "country_language_default" => 1
+                ];
+                unset($lastId);
+                $lastId = $this->db->insertTransaction('INSERT INTO
+                plugins_traduction(plugins_traduction_mot,plugins_traduction_url,plugins_traduction_plugin,plugins_traduction_langue_pays )
+                VALUES (:plugins_translation_name,:plugins_translation_url,:plugins_translation_plugin,
+                (SELECT pays_langues_id FROM pays_langues WHERE pays_langues_defaut = :country_language_default))
+                ', $pdo, $attributes);
+                //$count = $this->db->rowCount($this->insertPluginTranslationManagerPrepare(), $attributes);
             }
+            $pdo->commit();
+            return $lastId;
+        } catch (Exception $ex) {
+            $pdo->rollBack();
+            return null;
+            //echo "Failed: " . $ex->getMessage();
         }
-        unset($pluginsIdArray);
-        unset($ii);
-        return[$checkPluginsManagerCount, $pluginId];
+    }
+
+    private function selectedPluginsWithCountryLanguageManagerPrepare()
+    {
+        if (empty(self::$selectedPluginsWithCountryLanguageManagerPrepare)) {
+            self::$selectedPluginsWithCountryLanguageManagerPrepare = $this->db->prepare('SELECT DISTINCT
+                plugins_id,plugins_traduction_mot,plugins_etat,plugins_defaut
+                FROM plugins_traduction
+                LEFT JOIN plugins ON plugins_id = plugins_traduction_plugin
+            WHERE plugins_traduction_langue_pays=(SELECT pays_langues_id FROM pays_langues
+            LEFT JOIN pays ON pays_id = pays_langues_pays
+            LEFT JOIN langues ON langues_id = pays_langues_langue
+            WHERE pays_abrege = :pays_abrege AND langues_abrege = :langues_abrege)
+            GROUP BY plugins_traduction_id');
+        }
+        return self::$selectedPluginsWithCountryLanguageManagerPrepare;
+    }
+
+    public function selectedPluginsWithCountryLanguageManager(
+            $country,
+            $language
+    ) {
+        $attributes = [
+            "pays_abrege" => $country,
+            "langues_abrege"=>$language
+        ];
+        $selectedPluginsWithCountryLanguageManager = $this->db->execute($this->selectedPluginsWithCountryLanguageManagerPrepare(), $attributes);
+        return $selectedPluginsWithCountryLanguageManager;
     }
 }

@@ -4,20 +4,15 @@ declare(strict_types=1);
 
 namespace Core\model\modelSendDatasController\classes;
 
-use \Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
-use \Core\model\modelManager\interfaces\CountryLanguageManagerInterface;
-use \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface;
+use \Core\model\modelSendDatasController\interfaces\ManagementUrlInterface;
+use \Core\model\modelFormate\interfaces\countryLanguage as countryLanguageFormate;
 
-class CountryLanguage implements CountryLanguageInterface
+class CountryLanguage implements \Core\model\modelSendDatasController\interfaces\CountryLanguageInterface
 {
     private $ManagementUrlLanguage;
-    private $CountryLanguageManager;
-    private static $countryLanguageIdDatas;
-    private static $langageCountryAbbreviatedDatas;
-    private static $countryLanguageCountDatas;
+    private $countryLanguage;
     private static $countryLanguageId;
     private static $countryLanguageAbbreviated;
-    private static $countryLanguageCount;
     protected $array;
     protected $postLanguageCountry;
     protected $post;
@@ -25,11 +20,11 @@ class CountryLanguage implements CountryLanguageInterface
     private $arrays;
 
     public function __construct(
-            ManagementUrlLanguageInterface $ManagementUrlLanguage,
-            CountryLanguageManagerInterface $CountryLanguageManager)
-    {
+            ManagementUrlInterface $ManagementUrlLanguage,
+            countryLanguageFormate $CountryLanguageManager
+    ) {
         $this->ManagementUrlLanguage = $ManagementUrlLanguage;
-        $this->CountryLanguageManager = $CountryLanguageManager;
+        $this->countryLanguage = $CountryLanguageManager;
     }
 
     public function setArray($array)
@@ -53,11 +48,6 @@ class CountryLanguage implements CountryLanguageInterface
     public function setGroup($group)
     {
         $this->group = $group;
-    }
-
-    protected function countryLanguagePart()
-    {
-        return $this->ManagementUrlLanguage->countryLanguagePart();
     }
 
     public function countryLanguageAbbreviatedManager()
@@ -100,41 +90,35 @@ class CountryLanguage implements CountryLanguageInterface
         return $this->CountryLanguageManager->languageSelectedValueAffectedManager();
     }
 
-    private function countryLanguage()
+    public function countryLanguage()
     {
-        if ((empty(self::$countryLanguageIdDatas) && empty(self::$langageCountryAbbreviatedDatas) && empty(self::$countryLanguageCountDatas))) {
-            if (!empty($this->countryLanguagePart())) {
-                $datas = $this->languageSelectedUser();
-                if ($datas->count == 1) {
-                    self::$countryLanguageIdDatas = $datas->pays_langues_id;
-                    self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                    self::$countryLanguageCountDatas = $datas->count;
-                    unset($datas);
-                } else {
-                    $datas = $this->languageSelectedDefault();
-                    self::$countryLanguageIdDatas = $datas->pays_langues_id;
-                    self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                    self::$countryLanguageCountDatas = $datas->count;
-                    unset($datas);
+        $configLangue = 1;
+        if ($configLangue == 1 && !empty($this->ManagementUrlLanguage->params()["country_language"])) {
+            if (!empty($this->ManagementUrlLanguage->params()["country_language"])) {
+                $value = $this->ManagementUrlLanguage->params()["country_language"];
+                $array = $this->countryLanguage->allCountriesLanguageName();
+                foreach ($array as $key => $values) {
+                    if ($value === $values) {
+                        $countryLanguageName = $values;
+                        $countryLanguageId = $this->countryLanguage->allCountriesLanguageId()[$key];
+                        return [$countryLanguageName, $countryLanguageId];
+                    }
                 }
-            } else {
-                $datas = $this->languageSelectedDefault();
-                self::$countryLanguageIdDatas = $datas->pays_langues_id;
-                self::$langageCountryAbbreviatedDatas = $datas->pays_langues_abrege;
-                self::$countryLanguageCountDatas = $datas->count;
-                unset($datas);
             }
         }
-        return[self::$countryLanguageIdDatas, self::$langageCountryAbbreviatedDatas, self::$countryLanguageCountDatas];
+        foreach ($this->countryLanguage->defaultCountryLanguageName() as $key => $datas) {
+            $countryLanguageName = $datas;
+            $countryLanguageId = $this->countryLanguage->defaultCountryLanguageId()[$key];
+            return [$countryLanguageName, $countryLanguageId];
+        }
     }
 
     public function countryLanguageId()
     {
         if (empty(self::$countryLanguageId)) {
-            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = $this->countryLanguage();
-            self::$countryLanguageId = $countryLanguageIdDatas;
-            unset($countryLanguageAbbreviatedDatas);
-            unset($countryLanguageCountDatas);
+            [$countryLanguageName, $countryLanguageId] = $this->countryLanguage();
+            self::$countryLanguageId = $countryLanguageId;
+            unset($countryLanguageName);
         }
         return self::$countryLanguageId;
     }
@@ -142,23 +126,11 @@ class CountryLanguage implements CountryLanguageInterface
     public function countryLanguageAbbreviated()
     {
         if (empty(self::$countryLanguageAbbreviated)) {
-            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = $this->countryLanguage();
-            self::$countryLanguageAbbreviated = $countryLanguageAbbreviatedDatas;
-            unset($countryLanguageIdDatas);
-            unset($countryLanguageCountDatas);
+            [$countryLanguageName, $countryLanguageId] = $this->countryLanguage();
+            self::$countryLanguageAbbreviated = $countryLanguageName;
+            unset($countryLanguageId);
         }
         return self::$countryLanguageAbbreviated;
-    }
-
-    public function countryLanguageCount()
-    {
-        if (empty(self::$countryLanguageCount)) {
-            [$countryLanguageIdDatas, $countryLanguageAbbreviatedDatas, $countryLanguageCountDatas] = $this->countryLanguage();
-            self::$countryLanguageCount = $countryLanguageCountDatas;
-            unset($countryLanguageIdDatas);
-            unset($countryLanguageAbbreviatedDatas);
-        }
-        return self::$countryLanguageCount;
     }
 
     protected function constructArray($wordArray)
@@ -394,5 +366,15 @@ class CountryLanguage implements CountryLanguageInterface
         $return .= '</select>';
 
         return $return;
+    }
+
+    public function allLanguages()
+    {
+        return $this->countryLanguage->allLanguages();
+    }
+
+    public function allCountries($countryAbreviated)
+    {
+        return $this->countryLanguage->allCountries($countryAbreviated);
     }
 }

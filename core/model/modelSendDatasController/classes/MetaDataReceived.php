@@ -6,18 +6,17 @@ use Core\model\modelCheckDatas\interfaces\MetaDataInterface;
 
 class MetaDataReceived implements \Core\model\modelSendDatasController\interfaces\MetaDataReceivedInterface
 {
-    use \Core\libs\AutomationValues;
-
     private $MetaDataInterface;
 
-    public function __construct(MetaDataInterface $MetaDataInterface)
+    public function __construct(
+            MetaDataInterface $MetaDataInterface
+    )
     {
         $this->MetaDataInterface = $MetaDataInterface;
     }
 
     public function metaTitle()
     {
-        var_dump($this->MetaDataInterface->metaTitle());
         return $this->MetaDataInterface->metaTitle();
     }
 
@@ -26,9 +25,9 @@ class MetaDataReceived implements \Core\model\modelSendDatasController\interface
         return $this->MetaDataInterface->metaDescription();
     }
 
-    public function metaBots()
+    public function metaBots($slugName,$countryLanguage)
     {
-        return $this->MetaDataInterface->metaBots();
+        return $this->MetaDataInterface->metaBots($slugName,$countryLanguage);
     }
 
     public function metaCountryLanguage()
@@ -36,10 +35,8 @@ class MetaDataReceived implements \Core\model\modelSendDatasController\interface
         return $this->MetaDataInterface->metaCountryLanguage();
     }
 
-    public function metaCanonical()
+    public function metaCanonical($slugName,$countryLanguage)
     {
-        return $this->MetaDataInterface->metaCanonical();
+        return $this->MetaDataInterface->metaCanonical($slugName,$countryLanguage);
     }
-    
-    
 }

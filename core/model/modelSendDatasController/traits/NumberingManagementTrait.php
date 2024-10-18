@@ -69,12 +69,12 @@ trait NumberingManagementTrait
         return '<input type="submit" value="' . ucfirst('Suivant') . '">';
     }
 
-    public function numberShowPages($nb)
+    public function numberShowPages($nb,$numberShow)
     {
-        return ceil($nb / $this->numberShow);
+        return ceil($nb / $numberShow);
     }
 
-    public function numberPages($currentPage, $nb)
+    public function numberPages($numberPagesShow, $currentPage)
     {
         $previous = self::previous($currentPage);
         $next = self::next($currentPage);
@@ -82,7 +82,7 @@ trait NumberingManagementTrait
         $nextLink = "";
         $return = '';
         $return2 = '';
-        $numberPagesShow = self::numberShowPages($nb);
+        //$numberPagesShow = self::numberShowPages($nb);
         for ($i = 1; $i <= $numberPagesShow; $i++) {
             if ((($currentPage - 1) != 0) && ($currentPage != ($i - 1))) {
                 $submitPrevious = self::submitPrevious();

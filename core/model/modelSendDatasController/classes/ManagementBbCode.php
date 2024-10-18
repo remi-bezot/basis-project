@@ -102,7 +102,7 @@ class ManagementBbCode implements ManagementBbCodeInterface
             <object width="80%" height="400"><param name="movie" value="$1&amp;hl=fr_FR&amp;fs=1"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="$1&amp;hl=fr_FR&amp;fs=1"type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="80%" height="400"></embed></object>', $text);
             $text = preg_replace("#\[html\](.*?)\[/html\]#si", "<span class=\"html\">\\1</span>", $text);
             $text = preg_replace('#\[(left|center|right|justify)\](.+?)\[/(left|center|right|justify)\]#s', '<div align="$1">$2</div> ', $text);
-            return nl2br($text);
+            return nl2br($text,false);
         }
     }
 
@@ -173,6 +173,6 @@ class ManagementBbCode implements ManagementBbCodeInterface
         $text = preg_replace("#\[html\](.*?)\[/html\]#si", "<span class=\"html\">\\1</span>", $text);
         $text = preg_replace('#\[p\](.*)\[/p\]#is', '<p>$1</p>', $text);
         unset($pattern);
-        return nl2br($text);
+        return nl2br($text,false);
     }
 }

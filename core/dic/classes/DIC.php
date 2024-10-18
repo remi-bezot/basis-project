@@ -19,6 +19,8 @@ class DIC
     private $numberTurnSetters = 0;
     private $defaultInjection;
     private static $arrayRealDependences = [];
+    private static $path;
+    private static $reflectedClasses = [];
 
     public function __construct()
     {
@@ -60,11 +62,6 @@ class DIC
         $this->instances[$reflection->getName()] = $instance;
     }
 
-    public function setNewArrayInjection($newArrayInjection = null)
-    {
-        
-    }
-
     private function checkInstance($dependanceName)
     {
         if ($dependanceName !== null) {
@@ -80,16 +77,11 @@ class DIC
     private function realDependance($dependanceName)
     {
         if (class_exists($dependanceName)) {
-            self::$arrayRealDependences[$dependanceName] = $dependanceName;
             return $dependanceName;
         } elseif (interface_exists($dependanceName)) {
             $default = $this->defaultInjection->defaultDependancesInjection();
-            self::$arrayRealDependences[$dependanceName] = $default[$dependanceName];
             return $default[$dependanceName];
-        } else {
-            //echo'ko';
         }
-        //$reflected_class = $this->checkInstance($dependanceName);
     }
 
     private function number()
@@ -97,63 +89,85 @@ class DIC
         return self::$number++;
     }
 
+    private function hydrate($donnees, $reflected_class, $var)
+    {
+        foreach ($donnees as $key => $value) {
+            // On récupère le nom du setter correspondant à l'attribut
+            $method = 'set' . ucfirst($key);
+
+            // Si le setter correspondant existe.
+            if (method_exists($reflected_class->getName(), $method)) {
+                //var_dump($reflected_class->getName());
+                // On appelle le setter
+                $var->$method($value);
+            }
+        }
+    }
+
+    public function createPath($post = null)
+    {
+        $dependanceName = "Core\model\modelSendDatasController\classes\UrlFormate";
+        $initiate = $this->resolveDependance($dependanceName);
+        self::$path = $initiate->settersMerge($post);
+    }
+
     public function resolveDependance($dependanceName, $arraySetters = false)
     {
+        $donnees = [];
+        if (!empty(self::$path)) {
+            $donnees = self::$path;
+        }
         $this->injectDefaultInjection();
-        $this->settersSystem();
-
+        //var_dump($this->settersSystem());
         if (!empty($this->defaultInjection->defaultSetters()[$dependanceName])) {
             $this->numberTurnSetters = $this->number();
             $setterPath = $this->defaultInjection->defaultSetters()[$dependanceName];
+
             $setterClass = new $setterPath;
             $arraySetters = $setterClass->setters();
         }
         if (empty(self::$arrayRealDependences[$dependanceName])) {
-            $newDependanceName = $this->realDependance($dependanceName);
-        } else {
-            $newDependanceName = self::$arrayRealDependences[$dependanceName];
+            self::$arrayRealDependences[$dependanceName] = $this->realDependance($dependanceName);
         }
-        if ($newDependanceName !== null)
-            if (class_exists($newDependanceName)) {
-                $reflected_class = $this->checkInstance($newDependanceName);
-                if ($reflected_class !== null) {
-                    if (!isset($this->instances[$newDependanceName])) {
-
-                        if ($reflected_class->isInstantiable()) {
-
-                            $hasConstructor = $reflected_class->getConstructor();
-
+        if (self::$arrayRealDependences[$dependanceName] !== null) {
+            if (class_exists(self::$arrayRealDependences[$dependanceName])) {
+                if (empty(self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]])) {
+                    self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]] = $this->checkInstance(self::$arrayRealDependences[$dependanceName]);
+                }
+                if (self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]] !== null) {
+                    if (!isset($this->instances[self::$arrayRealDependences[$dependanceName]])) {
+                        if (self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]]->isInstantiable()) {
+                            $hasConstructor = self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]]->getConstructor();
                             if ($hasConstructor) {
-
                                 $parameters = $hasConstructor->getParameters();
-
                                 $arrayParametersConstructor = [];
                                 foreach ($parameters as $param) {
                                     if ($param->getType()) {
-                                        $arrayParametersConstructor[] = $this->resolveDependance($param->getType()->getName(), $arraySetters);
+                                        $value = $this->resolveDependance($param->getType()->getName(), $arraySetters);
+                                        $arrayParametersConstructor[] = $value;
                                     } else {
                                         $arrayParametersConstructor[] = $param->getName();
                                     }
                                 }
-                                $var = $reflected_class->newInstanceArgs($arrayParametersConstructor);
-                                $val = $this->settersSystem->settersNameValues($newDependanceName, $this->numberTurnSetters, $arraySetters);
-
-                                if ($val !== null) {
-                                    foreach ($val as $key => $value) {
-                                        $var->$key($value);
-                                    }
+                                $var = self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]]->newInstanceArgs($arrayParametersConstructor);
+                                foreach ($donnees as $value) {
+                                    //if (!empty($value["settersValues"])) {
+                                    $slug = $value;
+                                    $this->hydrate($slug, self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]], $var);
+                                    //}
                                 }
-                                $this->instances[$newDependanceName] = $var;
+                                $this->instances[self::$arrayRealDependences[$dependanceName]] = $var;
                             } else {
-                                $this->instances[$newDependanceName] = $reflected_class->newInstance();
+                                $this->instances[self::$arrayRealDependences[$dependanceName]] = self::$reflectedClasses[self::$arrayRealDependences[$dependanceName]]->newInstance();
                             }
                         } else {
                             
                         }
                     }
-                    return $this->instances[$newDependanceName];
+                    return $this->instances[self::$arrayRealDependences[$dependanceName]];
                 }
             }
+        }
     }
 
     /**
@@ -161,7 +175,9 @@ class DIC
      */
     public function getInstance($dependanceName, $specificsDependances = null)
     {
+        //$method = "setCountryLanguage";
         $key = $this->dependences->arrayDependancesName($dependanceName, $specificsDependances);
+
         if (!empty($key)) {
             if (!isset($this->instances[$key])) {
                 if (isset($this->registry[$key])) {
@@ -178,6 +194,7 @@ class DIC
                                 if ($parameter->getType()) {
                                     $constructor_parameters[] = $this->getInstance($parameter->getType()->getName());
                                 } else {
+
                                     $constructor_parameters[] = $parameter->getName();
                                 }
                             }

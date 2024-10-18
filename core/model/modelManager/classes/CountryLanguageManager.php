@@ -4,29 +4,22 @@ declare(strict_types=1);
 
 namespace Core\model\modelManager\classes;
 
-use Core\model\modelSendDatasController\interfaces\ManagementUrlLanguageInterface;
 use Core\model\modelManager\interfaces\DataBaseRequestsInterface;
 
 class CountryLanguageManager implements \Core\model\modelManager\interfaces\CountryLanguageManagerInterface
 {
     private $UrlManagementLanguage;
     private int $valueCountryLanguageDefault = 1;
-    private int $status = 1;
     private static $languageSelectedDefaultPrepare;
     private static $languageSelectedValueAffectedPrepare;
-    private static $languageSelectedFormManagerPrepare;
-    private static $countrySelectedFormManagerPrepare;
-    private static $languageSelectedFormTransalationManagerPrepare;
-    private static $countrySelectedFormTransalationManagerPrepare;
-    private static $languageSelectedNbPrepare;
     private $db;
+    private static $allCountriesLanguageManagerPrepare = "";
+    static $allCountriesManagerPrepare = "";
+    static $allLanguagesManagerPrepare = "";
 
     public function __construct(
-            ManagementUrlLanguageInterface $UrlManagementLanguage,
             DataBaseRequestsInterface $db
-    )
-    {
-        $this->UrlManagementLanguage = $UrlManagementLanguage;
+    ) {
         $this->db = $db;
     }
 
@@ -71,149 +64,81 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
         return self::$languageSelectedValueAffectedPrepare;
     }
 
-    public function languageSelectedValueAffectedManager()
+    public function languageSelectedValueAffectedManager($countryLanguage)
     {
         $languageSelectedValueAffectedPrepare = $this->languageSelectedValueAffectedPrepare();
         $attributes = array(
-            'pays_langues_abrege' => $this->countryLanguagePart()
+            'pays_langues_abrege' => $countryLanguage
         );
         $languageSelectedValueAffected = $this->db->execute($languageSelectedValueAffectedPrepare, $attributes, 1);
         return $languageSelectedValueAffected;
     }
 
-    public function languageSelectedCountryLanguageAbbreviatedManager()
+    private function allCountriesLanguageManagerPrepare()
     {
-        $languageSelectedDefault = $this->languageSelectedDefault();
-        $countryLanguageAbbreviated = $languageSelectedDefault['pays_langues_abrege'];
-        return $countryLanguageAbbreviated;
-    }
-
-    public function languageSelectedCountryLanguageIdManager()
-    {
-        $languageSelectedDefault = $this->languageSelectedDefault();
-        $countryLanguageId = $languageSelectedDefault['pays_langues_id'];
-        return $countryLanguageId;
-    }
-
-    private function languageSelectedFormManagerPrepare()
-    {
-        if (empty(self::$languageSelectedFormManagerPrepare)) {
-            self::$languageSelectedFormManagerPrepare = $this->db->prepare('SELECT
-                pays_langues_langue,
-                langues_abrege,langues_nom
+        if (empty(self::$allCountriesLanguageManagerPrepare)) {
+            self::$allCountriesLanguageManagerPrepare = $this->db->prepare('SELECT
+                pays_langues_id,pays_langues_abrege
                 FROM pays_langues
-                LEFT JOIN langues ON pays_langues_langue = langues_id
-                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat');
+                WHERE pays_langues_etat = :pays_langues_etat');
         }
-        return self::$languageSelectedFormManagerPrepare;
+        return self::$allCountriesLanguageManagerPrepare;
     }
 
-    public function languageSelectedFormManager()
+    public function allCountriesLanguageManager()
     {
-        $languageSelectedFormManagerPrepare = $this->languageSelectedFormManagerPrepare();
+        $allCountriesLanguagePrepare = $this->allCountriesLanguageManagerPrepare();
         $attributes = array(
-            'langues_etat' => $this->status,
+            'pays_langues_etat' => 1
         );
-        $languageSelectedFormManager = $this->db->execute($languageSelectedFormManagerPrepare, $attributes);
-        return $languageSelectedFormManager;
+        $allCountriesLanguageManager = $this->db->execute($allCountriesLanguagePrepare, $attributes);
+        return $allCountriesLanguageManager;
     }
 
-    private function countrySelectedFormManagerPrepare()
+    private function allLanguagesManagerPrepare()
     {
-        if (empty(self::$countrySelectedFormManagerPrepare)) {
-            self::$countrySelectedFormManagerPrepare = $this->db->prepare('SELECT
-                pays_langues_pays,pays_abrege,pays_nom
-                FROM pays_langues
-                LEFT JOIN pays ON pays_langues_pays = pays_id
-                WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat');
+        if (empty(self::$allLanguagesManagerPrepare)) {
+            self::$allLanguagesManagerPrepare = $this->db->prepare('SELECT *
+                FROM langues
+                RIGHT JOIN pays_langues ON pays_langues_langue = langues_id
+                WHERE langues_etat = :langues_etat AND pays_langues_etat = :pays_langues_etat');
         }
-        return self::$countrySelectedFormManagerPrepare;
+        return self::$allLanguagesManagerPrepare;
     }
 
-    public function countrySelectedFormManager()
+    public function allLanguagesManager()
     {
-        $countrySelectedFormManagerPrepare = $this->countrySelectedFormManagerPrepare();
+        $allLanguagesManagerPrepare = $this->allLanguagesManagerPrepare();
         $attributes = array(
-            'pays_etat' => $this->status,
+            'langues_etat' => 1,
+            'pays_langues_etat' => 1
         );
-        $countrySelectedFormManager = $this->db->execute($countrySelectedFormManagerPrepare, $attributes);
-        return $countrySelectedFormManager;
+        $allCountriesManager = $this->db->execute($allLanguagesManagerPrepare, $attributes);
+        return $allCountriesManager;
     }
 
-    private function languageSelectedFormTransalationManagerPrepare()
+    private function allCountriesManagerPrepare()
     {
-        if (empty(self::$languageSelectedFormTransalationManagerPrepare)) {
-            self::$languageSelectedFormTransalationManagerPrepare = $this->db->prepare('SELECT
-                pays_langues_langue,langues_abrege,langues_nom
-                FROM pays_langues
-                LEFT JOIN langues ON pays_langues_langue = langues_id
-                WHERE langues_etat = :langues_etat AND pays_langues_etat = :langues_etat AND
-                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
-                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
+        if (empty(self::$allCountriesManagerPrepare)) {
+            self::$allCountriesManagerPrepare = $this->db->prepare('SELECT *
+                FROM pays
+                RIGHT JOIN pays_langues ON pays_langues_pays = pays_id
+                WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_langues_etat AND
+                pays_langues_pays = (SELECT pays_id FROM pays WHERE pays_abrege = :pays_abrege)');
         }
-        return self::$languageSelectedFormTransalationManagerPrepare;
+        return self::$allCountriesManagerPrepare;
     }
 
-    public function languageSelectedFormTransalationManager($group)
+    public function allCountriesManager($countryAbreviated)
     {
-        $languageSelectedFormTransalationManagerPrepare = $this->languageSelectedFormTransalationManagerPrepare();
-        $home = 1;
+        $allCountriesManagerPrepare = $this->allCountriesManagerPrepare();
         $attributes = array(
-            'langues_etat' => $this->status,
-            'group' => $group,
-            'home' => $home
+            'pays_etat' => 1,
+            'pays_langues_etat' => 1,
+            'pays_abrege' => $countryAbreviated
         );
-        $languageSelectedFormTransalationManager = $this->db->execute($languageSelectedFormTransalationManagerPrepare, $attributes);
-        return $languageSelectedFormTransalationManager;
-    }
 
-    private function countrySelectedFormTransalationManagerPrepare()
-    {
-        if (empty(self::$countrySelectedFormTransalationManagerPrepare)) {
-            self::$countrySelectedFormTransalationManagerPrepare = $this->db->prepare('SELECT
-                pays_langues_pays,
-                pays_abrege,pays_nom
-                FROM pays_langues
-                LEFT JOIN pays ON pays_langues_pays = pays_id
-                WHERE pays_etat = :pays_etat AND pays_langues_etat = :pays_etat AND
-                pays_langues_id NOT IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_groupe = :group)
-                AND pays_langues_id IN(SELECT donnees_structure_langue_pays FROM donnees_structure WHERE donnees_structure_home=:home)');
-        }
-        return self::$countrySelectedFormTransalationManagerPrepare;
-    }
-
-    public function countrySelectedFormTransalationManager($group)
-    {
-        $countrySelectedFormTransalationManagerPrepare = $this->countrySelectedFormTransalationManagerPrepare();
-        $home = 1;
-        $attributes = array(
-            'pays_etat' => $this->status,
-            'group' => $group,
-            'home' => $home
-        );
-        $countrySelectedFormTransalationManager = $this->db->execute($countrySelectedFormTransalationManagerPrepare, $attributes);
-        return $countrySelectedFormTransalationManager;
-    }
-
-    private function languageSelectedNbPrepare()
-    {
-        if (empty(self::$languageSelectedNbPrepare)) {
-            self::$languageSelectedNbPrepare = $this->db->prepare('SELECT
-                pays_langues_abrege
-                FROM pays_langues
-                WHERE pays_langues_abrege = :pays_langues_abrege');
-        }
-        return self::$languageSelectedNbPrepare;
-    }
-
-    public function languageSelectedNb($beginUrl)
-    {
-        $languageSelectedNbPrepare = $this->languageSelectedNbPrepare();
-        $attributes = array(
-            'pays_langues_abrege' => $beginUrl,
-        );
-        $this->execute($languageSelectedNbPrepare, $attributes);
-        $languageSelectedNb = $this->db->rowCount($languageSelectedNbPrepare, $attributes);
-        return $languageSelectedNb;
+        $allCountriesManager = $this->db->execute($allCountriesManagerPrepare, $attributes);
+        return $allCountriesManager;
     }
 }

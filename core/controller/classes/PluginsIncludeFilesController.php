@@ -6,7 +6,7 @@ namespace Core\controller\classes;
 
 use \Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
-class PluginsIncludeFilesController
+class PluginsIncludeFilesController implements \Core\controller\interfaces\PluginsIncludeFilesControllerInterface
 {
     private $PluginsIncludeFiles;
     protected string $sitePart;
@@ -14,13 +14,17 @@ class PluginsIncludeFilesController
     protected int $typesExtension;
     private $url;
     private $multipleShow;
+    private $pluginsId;
+    private $allPluginsIdString;
+    private $countryLanguage;
+    private $currentPluginsIdString;
 
     public function __construct(PluginsIncludeFiles $PluginsIncludeFiles)
     {
         $this->PluginsIncludeFiles = $PluginsIncludeFiles;
     }
 
-    public function setUrl($url)
+    public function setSlugName($url)
     {
         $this->url = $url;
     }
@@ -45,8 +49,35 @@ class PluginsIncludeFilesController
         $this->multipleShow = $multipleShow;
     }
 
+    public function setCurrentPluginsId($pluginsId)
+    {
+        $this->pluginsId = $pluginsId;
+    }
+
+    public function setAllPluginsIdString($allPluginsIdString)
+    {
+        $this->allPluginsIdString = $allPluginsIdString;
+    }
+
+    public function setCurrentPluginsIdString($currentPluginsIdString)
+    {
+        $this->currentPluginsIdString = $currentPluginsIdString;
+    }
+
+    public function setCountryLanguage($countryLanguage)
+    {
+        $this->countryLanguage = $countryLanguage;
+    }
+
     public function elementsPlugin()
     {
-        return $this->PluginsIncludeFiles->elementsPlugin($this->sitePart,$this->structuralDivision,$this->typesExtension,$this->url);
+        $return = $this->PluginsIncludeFiles->elementsPlugin(
+                $this->sitePart,
+                $this->structuralDivision,
+                $this->typesExtension,
+                $this->countryLanguage,
+                $this->currentPluginsIdString
+        );
+        return $return;
     }
 }

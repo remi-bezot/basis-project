@@ -9,7 +9,6 @@ class DicMetaData implements \Core\dic\interfaces\ContainerDic
     use \Core\model\modelManager\traits\chooseTypeConnexion;
 
     private $db;
-    private $container;
     private static $numberCall = 0;
 
     //private $services = [];
@@ -17,7 +16,6 @@ class DicMetaData implements \Core\dic\interfaces\ContainerDic
     public function __construct($db = null)
     {
         $this->db = $db;
-        $this->container = new Container();
     }
 
     public function __destruct()
@@ -29,8 +27,6 @@ class DicMetaData implements \Core\dic\interfaces\ContainerDic
     {
         $key = '\Core\controller\classes\metaDataController';
         $dic = new DIC();
-        //$dic->setNewArrayInjection();
-        //return $dic->getInstance($key);
         return $dic->resolveDependance($key);
     }
 

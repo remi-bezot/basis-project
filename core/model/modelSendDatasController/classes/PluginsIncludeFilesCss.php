@@ -7,7 +7,6 @@ namespace Core\model\modelSendDatasController\classes;
 use Core\model\modelManager\interfaces\PluginsIncludeFilesCssManagerInterface;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
 use Core\model\modelSendDatasController\traits\ManagementArrayTrait;
-//use Core\model\modelSendDatasController\classes\PluginsIncludeFiles;
 
 class PluginsIncludeFilesCss
 {
@@ -18,7 +17,7 @@ class PluginsIncludeFilesCss
     protected $sitePart;
     protected int $structuralDivision = 1;
     protected int $typesExtension = 1;
-    private $pluginsId;
+    private array $pluginsId;
 
     public function __construct(
             PluginsIncludeFilesCssManagerInterface $PluginsIncludeFilesCssManager,
@@ -43,10 +42,10 @@ class PluginsIncludeFilesCss
     {
         $this->typesExtension = $typesExtension;
     }
-    
-    private function pluginsId()
+
+    public function setCurrentPluginsId($pluginsId)
     {
-        $this->pluginsId = $this->PluginsInterface->pluginsId();
+        $this->pluginsId = $pluginsId;
     }
 
     private function allElementsCssManager()
@@ -61,16 +60,12 @@ class PluginsIncludeFilesCss
 
     private function pluginsMergingElements()
     {
-        $this->pluginsId();
-        if (is_array($this->pluginsId)) {
-            $explode_plugin = explode(',', $this->pluginsId);
-            foreach ($this->allElementsCssManager() as $plugins_elements_totaux_d) {
-                if (in_array($plugins_elements_totaux_d->plugins_id, $explode_plugin) OR $plugins_elements_totaux_d->plugins_elements_css_caracteristique == 1 OR $plugins_elements_totaux_d->plugins_type == 1) {
-                    $plugins_elements_totaux_fichiers_css[0][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_chemin;
-                    $plugins_elements_totaux_fichiers_css[1][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_types_extension;
-                    $plugins_elements_totaux_fichiers_css[2][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->media_nom;
-                    $plugins_elements_totaux_fichiers_css[3][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->css_taille_variable;
-                }
+        foreach ($this->allElementsCssManager() as $plugins_elements_totaux_d) {
+            if (in_array($plugins_elements_totaux_d->plugins_id, $this->pluginsId) OR $plugins_elements_totaux_d->plugins_elements_css_caracteristique == 1 OR $plugins_elements_totaux_d->plugins_type == 1) {
+                $plugins_elements_totaux_fichiers_css[0][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_chemin;
+                $plugins_elements_totaux_fichiers_css[1][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->plugins_elements_css_types_extension;
+                $plugins_elements_totaux_fichiers_css[2][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->media_nom;
+                $plugins_elements_totaux_fichiers_css[3][$plugins_elements_totaux_d->plugins_elements_css_decoupage_structurel][$plugins_elements_totaux_d->plugins_elements_css_plugin][$plugins_elements_totaux_d->plugins_elements_css_ordre] = $plugins_elements_totaux_d->css_taille_variable;
             }
         }
         foreach ($this->elementsCssManagerAdapted() as $plugins_elements_d) {
@@ -79,7 +74,6 @@ class PluginsIncludeFilesCss
             $plugins_elements_totaux_fichiers_css[2][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->media_nom;
             $plugins_elements_totaux_fichiers_css[3][$plugins_elements_d->plugins_elements_css_decoupage_structurel][$plugins_elements_d->plugins_elements_css_plugin][$plugins_elements_d->plugins_elements_css_ordre] = $plugins_elements_d->css_taille_variable;
         }
-        //print_r($plugins_elements_totaux_fichiers_css);
         if (empty($plugins_elements_totaux_fichiers_css)) {
             $plugins_elements_totaux_fichiers_css = '';
         }

@@ -6,150 +6,384 @@ namespace Core\model\modelSendDatasController\classes;
 
 use \Core\model\modelManager\interfaces\PluginsManagerInterface;
 use Core\model\modelSendDatasController\interfaces\PluginsInterface;
-use Core\model\modelSendDatasController\interfaces\ManagementUrlTitleInterface;
 
 class Plugins implements PluginsInterface
 {
+    private $PluginsFormateInterface;
+    private $PluginsCheck;
     private $PluginsManagerInterface;
-    private $ManagementUrlTitleInterface;
+    private $ManagementUrlInterface;
+    private $countryLanguage;
 
     public function __construct(
             PluginsManagerInterface $PluginsManagerInterface,
-            ManagementUrlTitleInterface $ManagementUrlTitleInterface)
-    {
+            \Core\model\modelSendDatasController\interfaces\ManagementUrlInterface $ManagementUrlInterface,
+            \Core\model\modelCheckDatas\interfaces\PluginsCheckInterface $PluginsCheck,
+            \Core\model\modelFormate\interfaces\PluginsFormateInterface $PluginsFormateInterface
+    ) {
+        $this->ManagementUrlInterface = $ManagementUrlInterface;
         $this->PluginsManagerInterface = $PluginsManagerInterface;
-        $this->ManagementUrlTitleInterface = $ManagementUrlTitleInterface;
+        $this->PluginsCheck = $PluginsCheck;
+        $this->PluginsFormateInterface = $PluginsFormateInterface;
     }
 
-    private function isHomePage()
+    public function setCountryLanguage($countryLanguage)
     {
-        return $this->ManagementUrlTitleInterface->isHomePage();
-    }
-
-    public function explodeTitle()
-    {
-        return $this->ManagementUrlTitleInterface->explodeTitle2();
-    }
-    
-    private function allPluginsManager()
-    {
-        [$nb_total_plugins, $pluginId] = $this->PluginsManagerInterface->allPluginsManager();
-
-        return[$nb_total_plugins, $pluginId];
-    }
-
-    private function pluginsIdNumber()
-    {
-        [$nb_total_plugins, $pluginId] = $this->PluginsManagerInterface->checkPluginsManager();
-
-        return[$nb_total_plugins, $pluginId];
+        $this->countryLanguage = $countryLanguage;
     }
 
     private function pluginEverywhereManager()
     {
         $pluginsId = $this->PluginsManagerInterface->pluginEverywhereManager();
-        return $pluginsId;
-    }
-
-    private function plugindefaultManager()
-    {
-        foreach ($this->PluginsManagerInterface->plugindefaultManager() as $datas) {
-            return $datas->plugins_id;
+        foreach ($pluginsId as $pluginId) {
+            $arrayPlugin[] = [
+                "pluginsId" => $pluginId->plugins_id
+            ];
         }
+        return $arrayPlugin;
     }
 
-    private function findPluginIdWithUrlExecute()
+    private function pluginsEverytimeId()
     {
-        /*
-        foreach ($this->explodeTitle() as $datas) {
-            $datas = $this->PluginsManagerInterface->findPluginIdWithUrlExecute($datas);
-            foreach ($datas as $return) {
-                $pluginsId[] = $return->plugins_id;
+        foreach ($this->pluginEverywhereManager() as $value) {
+            $pluginsArray[] = $value["pluginsId"];
+        }
+        return [$pluginsArray, implode(",", array_unique($pluginsArray))];
+    }
+
+    public function pluginsEverytimeIdArray()
+    {
+        return $this->pluginsEverytimeId()[0];
+    }
+
+    public function pluginsEverytimeIdString()
+    {
+        return $this->pluginsEverytimeId()[1];
+    }
+
+    private function currentPluginsManager(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        $pluginsId = $this->PluginsManagerInterface->currentPluginsManager($countryLanguage, $slugGroupName);
+        foreach ($pluginsId as $pluginId) {
+            $arrayPlugin[] = [
+                "pluginsId" => $pluginId->plugins_id
+            ];
+        }
+        return $arrayPlugin;
+    }
+
+    private function currentPlugins(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        foreach ($this->currentPluginsManager($countryLanguage, $slugGroupName) as $value) {
+            $pluginsArray[] = $value["pluginsId"];
+        }
+        return [$pluginsArray, implode(",", array_unique($pluginsArray))];
+    }
+
+    public function currentPluginsId(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        return $this->currentPlugins($countryLanguage, $slugGroupName)[0];
+    }
+
+    public function currentPluginsString(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        return $this->currentPlugins($countryLanguage, $slugGroupName)[1];
+    }
+
+    private function currentPluginsHomeManager($countryLanguage)
+    {
+        $pluginsId = $this->PluginsManagerInterface->currentPluginsHomeManager($countryLanguage);
+        foreach ($pluginsId as $pluginId) {
+            $arrayPlugin[] = [
+                "pluginsId" => $pluginId->plugins_id
+            ];
+        }
+        return $arrayPlugin;
+    }
+
+    private function currentPluginsHome($countryLanguage)
+    {
+        foreach ($this->currentPluginsHomeManager($countryLanguage) as $value) {
+            $pluginsArray[] = $value["pluginsId"];
+        }
+        return [$pluginsArray, implode(",", array_unique($pluginsArray))];
+    }
+
+    public function currentPluginsHomeId($countryLanguage)
+    {
+        return $this->currentPluginsHome($countryLanguage)[0];
+    }
+
+    public function currentPluginsHomeString($countryLanguage)
+    {
+        return $this->currentPluginsHome($countryLanguage)[1];
+    }
+
+    private function allPluginsIdArrayString(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        $pluginsEverytime = $this->pluginsEverytimeIdArray();
+        if ($this->ManagementUrlInterface->isHomePage($countryLanguage) === true) {
+            $specificsPlugins = $this->currentPluginsHomeId($countryLanguage);
+        } else {
+            $specificsPlugins = $this->currentPluginsId($countryLanguage, $slugGroupName);
+        }
+        $allPluginsArray = array_merge($pluginsEverytime, $specificsPlugins);
+        $allPluginsString = implode(",", $allPluginsArray);
+        return [$allPluginsArray, $allPluginsString];
+    }
+
+    public function allPluginsIdArray(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        return $this->allPluginsIdArrayString($countryLanguage, $slugGroupName)[0];
+    }
+
+    public function allPluginsIdString(
+            $countryLanguage,
+            $slugGroupName
+    ) {
+        return $this->allPluginsIdArrayString($countryLanguage, $slugGroupName)[1];
+    }
+
+    public function hasError(
+            $pluginName,
+            $pluginFolder,
+            $pluginPath,
+            $pluginEverytime,
+            $pluginStatus,
+            $pluginUrl,
+            $pluginHome
+    ) {
+        $nbErrorsArray = $this->PluginsFormateInterface->nbErrorsArray(
+                $pluginName,
+                $pluginFolder,
+                $pluginPath,
+                $pluginEverytime,
+                $pluginStatus,
+                $pluginUrl,
+                $pluginHome
+        );
+        foreach ($nbErrorsArray as $datas) {
+            if ($datas['numberErrorTotal'] !== 0) {
+                return true;
             }
         }
-        if (!empty($pluginsId)) {
-            return $pluginsId;
-        }
-        */
+        return false;
     }
 
-    private function findPluginIdHomePageManager()
+    public function showNumberErrors(
+            $pluginName,
+            $pluginFolder,
+            $pluginPath,
+            $pluginEverytime,
+            $pluginStatus,
+            $pluginUrl,
+            $pluginHome
+    ) {
+        $nbErrorsArray = $this->PluginsFormateInterface->nbErrorsArray(
+                $pluginName,
+                $pluginFolder,
+                $pluginPath,
+                $pluginEverytime,
+                $pluginStatus,
+                $pluginUrl,
+                $pluginHome
+        );
+        foreach ($nbErrorsArray as $datas) {
+            return $datas['numberErrorTotal'];
+        }
+    }
+/*
+    public function hasErrorPluginName($pluginName)
     {
-        $pluginsId = $this->PluginsManagerInterface->findPluginIdHomePageManager();
-
-        return $pluginsId;
+        if ($this->PluginsCheck->pluginName($pluginName) !== 0) {
+            return true;
+        }
+        return false;
     }
 
-    private function pluginsIdHomePageArray()
+    public function hasErrorPluginFolder($pluginFolder)
     {
-        foreach ($this->pluginEverywhereManager() as $return) {
-            $newArray[] = $return->plugins_id;
+        if ($this->PluginsCheck->pluginFolder($pluginFolder) !== 0) {
+            return true;
         }
-
-        foreach ($this->findPluginIdHomePageManager() as $return) {
-            $newArray[] = $return->plugins_id;
-        }
-        
-        return $newArray;
+        return false;
     }
 
-    private function pluginsIdHomePage()
+    public function hasErrorPluginPath($pluginPath)
     {
-        return implode(",", $this->pluginsIdHomePageArray());
+        if ($this->PluginsCheck->pluginPath($pluginPath) !== 0) {
+            return true;
+        }
+        return false;
     }
 
-    private function pluginsIdNotHomePageArray()
+    public function hasErrorPluginEverytime($pluginEverytime)
     {
-        foreach ($this->pluginEverywhereManager() as $return) {
-            $newArray[] = $return->plugins_id;
+        if ($this->PluginsCheck->pluginEverytime($pluginEverytime) !== 0) {
+            return true;
         }
-
-        if (is_array($this->findPluginIdWithUrlExecute())) {
-            $newArray = $this->findPluginIdWithUrlExecute();
-        } else {
-            $newArray[] = $this->plugindefaultManager();
-        }
-
-        return $newArray;
+        return false;
     }
 
-    private function pluginsIdNotHomePage()
+    public function hasErrorPluginStatus($pluginStatus)
     {
-        return implode(",", $this->pluginsIdNotHomePageArray());
+        if ($this->PluginsCheck->pluginStatus($pluginStatus) !== 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public function hasErrorPluginUrl($pluginUrl)
+    {
+        if ($this->PluginsCheck->pluginSlugUrl($pluginUrl) !== 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public function hasErrorPluginHome($pluginHome)
+    {
+        if ($this->PluginsCheck->pluginHome($pluginHome) !== 0) {
+            return true;
+        }
+        return false;
+    }
+*/
+    public function hasErrorAllPlugins(
+            $pluginName,
+            $pluginFolder,
+            $pluginPath,
+            $pluginEverytime,
+            $pluginStatus,
+            $pluginUrl,
+            $pluginHome
+    ) {
+        $nbErrorsArray = $this->PluginsFormateInterface->nbErrorsArray(
+                $pluginName,
+                $pluginFolder,
+                $pluginPath,
+                $pluginEverytime,
+                $pluginStatus,
+                $pluginUrl,
+                $pluginHome
+        );
+        foreach ($nbErrorsArray as $datas) {
+            if ($datas['numberErrorPluginName'] === 0) {
+                $pluginNameStatus = false;
+            } else {
+                $pluginNameStatus = true;
+            }
+            if ($datas['numberErrorPluginFolder'] === 0) {
+                $pluginFolderStatus = false;
+            } else {
+                $pluginFolderStatus = true;
+            }
+            if ($datas['numberErrorPluginPath'] === 0) {
+                $pluginPathStatus = false;
+            } else {
+                $pluginPathStatus = true;
+            }
+            if ($datas['numberErrorPluginEverytime'] === 0) {
+                $pluginEverytimeStatus = false;
+            } else {
+                $pluginEverytimeStatus = true;
+            }
+            if ($datas['numberErrorPluginStatus'] === 0) {
+                $pluginStatusStatus = false;
+            } else {
+                $pluginStatusStatus = true;
+            }
+            if ($datas['numberErrorPluginSlugUrl'] === 0) {
+                $pluginSlugUrlStatus = false;
+            } else {
+                $pluginSlugUrlStatus = true;
+            }
+            if ($datas['numberErrorPluginHome'] === 0) {
+                $pluginHomeStatus = false;
+            } else {
+                $pluginHomeStatus = true;
+            }
+            return $this->PluginsFormateInterface->nbErrorsStatus(
+                            $pluginNameStatus,
+                            $pluginFolderStatus,
+                            $pluginPathStatus,
+                            $pluginEverytimeStatus,
+                            $pluginStatusStatus,
+                            $pluginSlugUrlStatus,
+                            $pluginHomeStatus
+            );
+        }
+    }
+
+    public function insertPlugin(
+            $pluginName,
+            $pluginFolder,
+            $pluginPath,
+            $pluginEverytime,
+            $pluginStatus,
+            $pluginUrl,
+            $pluginHome
+    ) {
+        $returnDatas = $this->PluginsManagerInterface->insertPluginManager(
+                $pluginName,
+                $pluginFolder,
+                $pluginPath,
+                $pluginEverytime,
+                $pluginStatus,
+                $pluginUrl,
+                $pluginHome);
+        if ($returnDatas === null) {
+            return false;
+        }
+        return true;
+    }
+
+    public function pluginsSelectionWithCountryLanguage(
+            $country,
+            $language
+    ) {
+        $countryLanguagesFormate = $this->PluginsFormateInterface->countryLanguagesFormate(
+                $country,
+                $language
+        );
+
+        foreach ($countryLanguagesFormate as $values) {
+            $pluginsListingWithCountryLanguage = $this->PluginsFormateInterface->pluginsListingWithCountryLanguage(
+                    $values["country"],
+                    $values["language"]
+            );
+        }
+        return $pluginsListingWithCountryLanguage;
+    }
+
+    public function formatePlugins($countryLanguage)
+    {
+        return $this->PluginsFormateInterface->formatePlugins($countryLanguage);
     }
     
-    public function allPlugins()
-    {
-        $array = array();
-
-        foreach($this->allPluginsManager() as $pluginsName)
-        {
-            $array[] = $pluginsName;
-        }
-        return $array;
+    public function updateStatusPlugin(
+            $status,
+            $pluginId
+    ) {
+        return $this->PluginsFormateInterface->updateStatusPlugin($status, $pluginId);
     }
-
-    public function pluginIdArray(): array
-    {
-        if ($this->isHomePage() === true) {
-            return $this->pluginsIdHomePageArray();
-        } else {
-            return $this->pluginsIdNotHomePageArray();
-        }
-    }
-
-    public function pluginsId(): string
-    {
-        if ($this->isHomePage() === true) {
-            return $this->pluginsIdHomePage();
-        } else {
-            return $this->pluginsIdNotHomePage();
-        }
-    }
-
-    public function pluginsNumber()
-    {
-        $nb_total_plugins = $this->pluginsIdNumber()[0];
-        return $nb_total_plugins;
+    
+    public function formatePluginsSelected(
+            $countryLanguage,
+            $pluginId
+    ) {
+        return $this->PluginsFormateInterface->formatePluginsSelected($countryLanguage, $pluginId);
     }
 }

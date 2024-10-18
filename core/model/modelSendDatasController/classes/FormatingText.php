@@ -11,7 +11,9 @@ class FormatingText implements FormatingTextInterface
 {
     private $ManagementBbCodeInterface;
 
-    public function __construct(ManagementBbCodeInterface $ManagementBbCodeInterface)
+    public function __construct(
+            ManagementBbCodeInterface $ManagementBbCodeInterface
+            )
     {
         $this->ManagementBbCodeInterface = $ManagementBbCodeInterface;
     }
