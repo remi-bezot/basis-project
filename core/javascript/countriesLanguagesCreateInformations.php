@@ -12,7 +12,7 @@
             $.ajax({
                 type: 'POST',
                 url: url_langues,
-                dataType: 'json',
+                dataType: 'json',h
                 //data: 'url_c=' + url_c,
             }).done(function (arg)
             {
