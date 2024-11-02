@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-include 'core/publics/src/php/includes_generales.php';
+include __DIR__ . '/core/publics/src/php/includes_generales.php';
 
 $dicI = new Core\dic\classes\DIC;
 $path = $dicI->createPath();
