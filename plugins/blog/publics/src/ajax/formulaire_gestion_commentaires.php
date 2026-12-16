@@ -10,7 +10,7 @@ use \Plugins\blog\views\classes\CommentsFormControlView;
 
 include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.php';
 
-$return = '';
+$output = '';
 $arrays = new Arrays;
 $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 $blogSetupBoard['formulaire_commentaires_activation'] = 1;
@@ -39,7 +39,7 @@ if ($blogSetupBoard['formulaire_commentaires_activation'] == 1) {
             $commentsManagerView->setUsername($username);
             $commentsManagerView->setMessage($comment);
             $commentsManagerView->setUrlTitle($urlTitle);
-            $return = $commentsManagerView->showInsertComments();
+            $output = $commentsManagerView->showInsertComments();
         } else {
             $commentsFormControlView = new CommentsFormControlView;
             $commentsFormControlView->setUsername($username);
@@ -47,16 +47,16 @@ if ($blogSetupBoard['formulaire_commentaires_activation'] == 1) {
             $commentsFormControlView->setAdress1($adress1);
             $commentsFormControlView->setAdress2($adress2);
             $commentsFormControlView->setAdress3($adress3);
-            $return = $commentsFormControlView->showErrors();
+            $output = $commentsFormControlView->showErrors();
 
             $commentsFormView = new CommentsFormView;
             $commentsFormView->setTraductionStatiqueBlog($blogStaticTranslation);
-            $return .= $commentsFormView->showFormComments();
+            $output .= $commentsFormView->showFormComments();
         }
     } else {
         $commentsFormView = new CommentsFormView;
         $commentsFormView->setTraductionStatiqueBlog($blogStaticTranslation);
-        $return = $commentsFormView->showFormComments();
+        $output = $commentsFormView->showFormComments();
     }
 }
-echo json_encode($return);
+echo json_encode($output);

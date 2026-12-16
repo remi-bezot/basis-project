@@ -15,7 +15,7 @@ $blogSetupBoard['commentaires_activation'] = 1;
 
 $pluginId = $_POST['plugin_id'];
 $_POST['nb_titre'] = 1;
-$return = '';
+$output = '';
 $category = 0;
 $urlTitle = $_POST['titre_url'];
 $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
@@ -24,7 +24,7 @@ $currentLevel = 1;
 $currentPage = 1;
 
 if (!empty($_POST['page_courante_categorie'])) {
-    $return .= $_POST['page_courante_categorie'];
+    $output .= $_POST['page_courante_categorie'];
     $extraction = explode(',', $_POST['page_courante_categorie']);
     $category = $extraction[0];
 }
@@ -41,7 +41,7 @@ if ($_POST['nb_titre'] == 1) {
     $gestionBlog->setCurrentPage($currentPage);
     $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
     $gestionBlog->setPluginId($pluginId);
-    $return .= $gestionBlog->afficherExtraitArticlesBlog();
+    $output .= $gestionBlog->afficherExtraitArticlesBlog();
 } else {
     if ($blogSetupBoard['commentaires_activation'] == 1) {
         $gestionBlog = new BlogView;
@@ -49,7 +49,7 @@ if ($_POST['nb_titre'] == 1) {
         $gestionBlog->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
         $gestionBlog->setCurrentPage($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
-        $return .= $gestionBlog->afficherArticlesBlogCommentaires();
+        $output .= $gestionBlog->afficherArticlesBlogCommentaires();
     } else {
         $gestionBlog = new BlogView;
         $gestionBlog->setUrlTitle($urlTitle);
@@ -57,7 +57,7 @@ if ($_POST['nb_titre'] == 1) {
         $gestionBlog->setCategory($category);
         $gestionBlog->setCurrentPage($currentPage);
         $gestionBlog->setTraductionStatiqueBlog($blogStaticTranslation);
-        $return .= $gestionBlog->afficherArticlesBlog();
+        $output .= $gestionBlog->afficherArticlesBlog();
     }
 }
-echo json_encode($return);
+echo json_encode($output);

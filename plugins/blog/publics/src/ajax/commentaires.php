@@ -14,7 +14,7 @@ $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_confi
 $blogSetupBoard['formulaire_commentaires_activation'] = 1;
 $blogSetupBoard['commentaires_activation'] = 1;
 $currentPage = 1;
-$return = '';
+$output = '';
 
 if (!empty($_POST['page_courante'])) {
     $currentPageExplode = explode(',', $_POST['page_courante']);
@@ -28,6 +28,6 @@ if ($blogSetupBoard['commentaires_activation'] == 1) {
     $commentaires->setUrlTitle($url);
     $commentaires->setTraductionStatiqueBlog($blogStaticTranslation);
     $commentaires->setCurrentPage($currentPage);
-    $return = $commentaires->showComments();
+    $output = $commentaires->showComments();
 }
-echo json_encode($return);
+echo json_encode($output);

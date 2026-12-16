@@ -24,13 +24,13 @@ class CountriesLanguagesController implements \Core\controller\interfaces\countr
         return $this->CountriesLanguagesViewInterface->languagesSelectionInformations($datas);
     }
 
-    public function languagesSlectionInformations()
+    public function languagesSelectionInformations()
     {
         $datas = $this->countriesLanguagesSendDatas->allLanguages();
         return $this->CountriesLanguagesViewInterface->languagesSelectionInformations($datas);
     }
 
-    public function countriesSlectionInformations($countryAbreviated)
+    public function countriesSelectionInformations($countryAbreviated): string
     {
         $datas = $this->countriesLanguagesSendDatas->allCountries($countryAbreviated);
         if ($datas !== null) {

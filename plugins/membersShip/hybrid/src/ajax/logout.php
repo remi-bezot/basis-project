@@ -14,7 +14,7 @@ $sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousActio
 $traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 $urlTitle = $_POST['titre_url'];
 $explode_url = explode(',', $urlTitle);
@@ -27,11 +27,11 @@ switch ($action) { //1er switch
         $user = new User;
         $viewUser = new ViewUser;
         if ($user->logout() == true) {
-            $return = $viewUser->logoutTrue();
+            $output = $viewUser->logoutTrue();
         } else {
-            $return = $viewUser->logoutFalse();
+            $output = $viewUser->logoutFalse();
         }
         break;
 }
 
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

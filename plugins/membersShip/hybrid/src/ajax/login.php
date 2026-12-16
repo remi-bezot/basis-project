@@ -44,7 +44,7 @@ $sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousActio
 $traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 $urlTitle = $_POST['titre_url'];
 $explode_url = explode(',', $urlTitle);
@@ -73,15 +73,15 @@ switch ($action) {
             $viewUser = new ViewUser;
             $viewUser->setNickname($_POST['nickname']);
             $viewUser->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
-            $return = $viewUser->loginTrue();
+            $output = $viewUser->loginTrue();
             //header("Location: $langue_pays_abrege/espace-membres");
         } else {
             $viewValidatorUser = new ViewValidatorUser;
             $viewValidatorUser->setPost($_POST);
 
-            $return = $viewValidatorUser->showErrorsPseudoLogin();
+            $output = $viewValidatorUser->showErrorsPseudoLogin();
 
-            $return .= '<form method="post" action="" name="returnForm" class="returnForm">
+            $output .= '<form method="post" action="" name="returnForm" class="returnForm">
             <input type="hidden" name="action" value="retour" class="valeur_action"/>
             <input type="hidden" name="nickname" value="' . $_POST['nickname'] . '" class="valeur_action"/>
             <input type="hidden" name="memory" value="' . $memory . '" class="valeur_action"/>
@@ -96,7 +96,7 @@ switch ($action) {
 
         $viewFormUser = new ViewFormUser;
         $viewFormUser->setNickname(filterDatas($_POST['nickname']));
-        $return = $viewFormUser->loginForm();
+        $output = $viewFormUser->loginForm();
 
         break;
 
@@ -104,9 +104,9 @@ switch ($action) {
 
         $viewFormUser = new ViewFormUser;
         $viewFormUser->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
-        $return = $viewFormUser->loginForm();
+        $output = $viewFormUser->loginForm();
 
         break;
 }
 
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

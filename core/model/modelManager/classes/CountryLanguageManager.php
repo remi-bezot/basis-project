@@ -44,11 +44,8 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
     public function languageSelectedDefault()
     {
         $languageSelectedDefaultPrepare = $this->languageSelectedDefaultPrepare();
-        $attributes = array(
-            'pays_langues_defaut' => $this->valueCountryLanguageDefault
-        );
-        $languageSelectedDefault = $this->db->execute($languageSelectedDefaultPrepare, $attributes, 1);
-        return $languageSelectedDefault;
+        $attributes = ['pays_langues_defaut' => $this->valueCountryLanguageDefault];
+        return $this->db->execute($languageSelectedDefaultPrepare, $attributes, 1);
     }
 
     private function languageSelectedValueAffectedPrepare()
@@ -67,9 +64,7 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
     public function languageSelectedValueAffectedManager($countryLanguage)
     {
         $languageSelectedValueAffectedPrepare = $this->languageSelectedValueAffectedPrepare();
-        $attributes = array(
-            'pays_langues_abrege' => $countryLanguage
-        );
+        $attributes = ['pays_langues_abrege' => $countryLanguage];
         $languageSelectedValueAffected = $this->db->execute($languageSelectedValueAffectedPrepare, $attributes, 1);
         return $languageSelectedValueAffected;
     }
@@ -88,9 +83,7 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
     public function allCountriesLanguageManager()
     {
         $allCountriesLanguagePrepare = $this->allCountriesLanguageManagerPrepare();
-        $attributes = array(
-            'pays_langues_etat' => 1
-        );
+        $attributes = ['pays_langues_etat' => 1];
         $allCountriesLanguageManager = $this->db->execute($allCountriesLanguagePrepare, $attributes);
         return $allCountriesLanguageManager;
     }
@@ -109,10 +102,7 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
     public function allLanguagesManager()
     {
         $allLanguagesManagerPrepare = $this->allLanguagesManagerPrepare();
-        $attributes = array(
-            'langues_etat' => 1,
-            'pays_langues_etat' => 1
-        );
+        $attributes = ['langues_etat' => 1, 'pays_langues_etat' => 1];
         $allCountriesManager = $this->db->execute($allLanguagesManagerPrepare, $attributes);
         return $allCountriesManager;
     }
@@ -132,11 +122,11 @@ class CountryLanguageManager implements \Core\model\modelManager\interfaces\Coun
     public function allCountriesManager($countryAbreviated)
     {
         $allCountriesManagerPrepare = $this->allCountriesManagerPrepare();
-        $attributes = array(
+        $attributes = [
             'pays_etat' => 1,
             'pays_langues_etat' => 1,
             'pays_abrege' => $countryAbreviated
-        );
+        ];
 
         $allCountriesManager = $this->db->execute($allCountriesManagerPrepare, $attributes);
         return $allCountriesManager;

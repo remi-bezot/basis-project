@@ -14,7 +14,7 @@ $sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousActio
 $traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 $countryLanguageAbbreviated = $_POST['langue_pays_abrege'];
 $key = $_POST['key'];
@@ -30,15 +30,15 @@ switch ($action) { //1er switch
         if ($authentification->nbErrorsValidationEmail() == 0) {
             $authentificationView = new AuthentificationView;
             $authentificationView->setNickname($nickname);
-            $return = $authentificationView->mailConfirmTrue();
+            $output = $authentificationView->mailConfirmTrue();
         } else {
             $authentificationView = new AuthentificationView;
             $authentificationView->setKey($key);
             $authentificationView->setNickname($nickname);
 
-            $return = $authentificationView->showErrorsmailConfirm();
+            $output = $authentificationView->showErrorsmailConfirm();
         }
         break;
 }
 
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

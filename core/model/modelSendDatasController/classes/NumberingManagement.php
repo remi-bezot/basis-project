@@ -13,71 +13,59 @@ class NumberingManagement implements NumberingManagementInterface
         $this->currentPage = $currentPage;
     }
 
-    public function mini($currentPage)
+    public function mini(int $currentPage): int
     {
-        $mini = $currentPage - 2;
-        return $this->mini = $mini;
+        return max(1, $currentPage - 2); // Évite de retourner des valeurs négatives
     }
 
-    public function maxi($currentPage)
+    public function maxi(int $currentPage): int
     {
-        $maxi = $currentPage + 2;
-        return $this->maxi = $maxi;
+        return $currentPage + 2;
     }
 
-    public function previous($currentPage)
+    public function previous(int $currentPage): int
     {
-        return $currentPage - 1;
+        return max(1, $currentPage - 1); // Évite de retourner des valeurs négatives
     }
 
-    public function next()
+    public function next(): int
     {
         return $this->currentPage + 1;
     }
 
-    public function submitPrevious()
+    public function submitPrevious(): string
     {
         return '<input type="submit" value="' . ucfirst('Précédent') . '">';
     }
 
-    public function submitNext()
+    public function submitNext(): string
     {
         return '<input type="submit" value="' . ucfirst('Suivant') . '">';
     }
 
-    public function numberShowPages($nb)
+    public function numberShowPages(int $nb): int
     {
-        return ceil($nb / $this->numberShow);
+        return (int) ceil($nb / $this->numberShow);
     }
 
-    public function valueBeginEnd($numberShow, $currentPage)
+    public function valueBeginEnd(int $numberShow, int $currentPage): array
     {
-        $previous = self::previous($currentPage);
-        if ($numberShow == 1) {
-            $begin = $currentPage;
-            $end = $currentPage;
-        }
-        if ($numberShow > 1 && $currentPage == 1) {
-            $begin = 1;
-            $end = $begin * $numberShow;
-        } elseif ($numberShow > 1 && $currentPage != 1) {
-            $begin = ($previous * $numberShow) + 1;
-            $end = ($previous * $numberShow) + $numberShow;
-        }
+        $previous = $this->previous($currentPage);
+        $begin = ($previous - 1) * $numberShow + 1; // Calcul du début
+        $end = min($begin + $numberShow - 1, $numberShow); // Calcul de la fin en évitant de dépasser
+
         return [$begin, $end];
     }
 
-    public function valueBegin($numberShow, $currentPage)
+    public function valueBegin(int $numberShow, int $currentPage): int
     {
-        [$begin, $end] = self::valueBeginEnd($numberShow, $currentPage);
-        unset($end);
+        [$begin,] = $this->valueBeginEnd($numberShow, $currentPage);
         return $begin;
     }
 
-    public function valueEnd($numberShow, $currentPage)
+    public function valueEnd(int $numberShow, int $currentPage): int
     {
-        [$begin, $end] = self::valueBeginEnd($numberShow, $currentPage);
-        unset($begin);
+        [, $end] = $this->valueBeginEnd($numberShow, $currentPage);
         return $end;
     }
 }

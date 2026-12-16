@@ -1,14 +1,14 @@
 <?php
 
-$return = "";
+$output = "";
 if (!empty($_POST['action'])) {
-    include $_SERVER['DOCUMENT_ROOT'] . '../core/publics/src/php/includes_generales.php';
+    include __DIR__ . '/../core/publics/src/php/includes_generales.php';
     $ManagementStructuralsFormate = '\Core\controller\classes\ManagementStructuralsController';
     $dicI = new Core\dic\classes\DIC;
     $dic = new Core\dic\classes\DIC;
     $path = $dicI->createPath($_POST);
     $PluginReactivate = $dic->resolveDependance($ManagementStructuralsFormate);
 
-    $return .= $PluginReactivate->insertInterfacesClasses();
-    echo json_encode($return);
+    $output .= $PluginReactivate->insertInterfacesClasses();
+    echo json_encode($output);
 }

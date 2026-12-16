@@ -20,7 +20,7 @@ $sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousActio
 $traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/traduction_statique_blog.txt");
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 if (!empty($_POST['memory'])) {
     $memory = $_POST['memory'];
@@ -39,14 +39,14 @@ switch ($action) { //1er switch
 
         $viewMessaging = new ViewMessaging;
         $viewMessaging->setLoggedUser($_POST['loggedUser']);
-        $return .= $viewMessaging->showEmail();
+        $output .= $viewMessaging->showEmail();
 
         break;
 
     case "actionNewMessage":
 
         $viewMessagingForm = new ViewMessagingForm;
-        $return = $viewMessagingForm->newMessageForm();
+        $output = $viewMessagingForm->newMessageForm();
 
         break;
 
@@ -61,13 +61,13 @@ switch ($action) { //1er switch
             $managerMessaging = new ManagerMessaging;
             if ($managerMessaging->newMessageExecute() == true) {
                 $viewMessaging = new ViewMessaging;
-                $return = $viewMessaging->NewMessageSend();
+                $output = $viewMessaging->NewMessageSend();
             }
         } else {
             $viewMessaging = new ViewMessaging;
-            $return = $viewMessaging->newMessageErrorSend();
+            $output = $viewMessaging->newMessageErrorSend();
             $viewMessagingForm = new ViewMessagingForm;
-            $return .= $viewMessagingForm->newMessageForm();
+            $output .= $viewMessagingForm->newMessageForm();
         }
 
 
@@ -78,7 +78,7 @@ switch ($action) { //1er switch
 
         $viewMessaging = new ViewMessaging;
         $viewMessaging->setLoggedUser($_POST['loggedUser']);
-        $return .= $viewMessaging->add();
+        $output .= $viewMessaging->add();
 
         break;
 
@@ -86,9 +86,9 @@ switch ($action) { //1er switch
 
         $viewFormUser = new ViewFormUser;
         $viewFormUser->setNickname(filterDatas($_POST['nickname']));
-        $return = $viewFormUser->loginForm();
+        $output = $viewFormUser->loginForm();
 
         break;
 }
 
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

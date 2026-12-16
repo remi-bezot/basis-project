@@ -9,7 +9,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/core/publics/src/php/includes_generales.ph
 $arrays = new Arrays;
 $blogStaticTranslation = $_SERVER['DOCUMENT_ROOT'] . "/plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $blogSetupBoard = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
-$return = '';
+$output = '';
 $category = 0;
 $urlTitle = $_POST['titre_url'];
 $currentPage = 1;
@@ -25,19 +25,19 @@ if ($_POST['nb_titre'] == 1) {
     $blogView = new BlogView;
     $blogView->setCurrentPage($currentPage);
     $blogView->setTraductionStatiqueBlog($blogStaticTranslation);
-    $return = $blogView->showHomeBlog();
+    $output = $blogView->showHomeBlog();
 } else {
     if ($blogSetupBoard['commentaires_activation'] == 1) {
         $blogView = new BlogView;
         $blogView->setUrlTitle($urlTitle);
         $blogView->setTraductionStatiqueBlog($blogStaticTranslation);
-        $return = $blogView->showBlogArticlesComments();
+        $output = $blogView->showBlogArticlesComments();
     } else {
         $blogView = new BlogView;
         $blogView->setUrlTitle($urlTitle);
         $blogView->setCurrentPage($currentPage);
         $blogView->setTraductionStatiqueBlog($blogStaticTranslation);
-        $return = $blogView->showBlogArticles();
+        $output = $blogView->showBlogArticles();
     }
 }
-echo json_encode($return);
+echo json_encode($output);
