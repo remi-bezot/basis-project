@@ -8,7 +8,7 @@ $sousAction = (isset($_POST['sousAction'])) ? htmlspecialchars($_POST['sousActio
 $traduction_statique_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/traduction_statique_blog.txt");
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 if (!empty($_POST['memory'])) {
     $memory = $_POST['memory'];
@@ -36,16 +36,16 @@ switch ($action) { //1er switch
             $viewUser = new ViewUser;
             $viewUser->setNickname($_POST['nickname']);
             $viewUser->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
-            $return = $viewUser->loginTrue();
+            $output = $viewUser->loginTrue();
             //header("Location: $langue_pays_abrege/espace-membres");
         } else {
             $viewValidatorUser = new ViewValidatorUser;
             $viewValidatorUser->setPassword($_POST['password']);
             $viewValidatorUser->setNickname($_POST['nickname']);
 
-            $return = $viewValidatorUser->showErrorsPseudoLogin();
+            $output = $viewValidatorUser->showErrorsPseudoLogin();
 
-            $return .= '<form method="post" action="" name="returnForm" class="returnForm">
+            $output .= '<form method="post" action="" name="returnForm" class="returnForm">
             <input type="hidden" name="action" value="retour" class="valeur_action"/>
             <input type="hidden" name="nickname" value="' . $_POST['nickname'] . '" class="valeur_action"/>
             <input type="hidden" name="memory" value="' . $memory . '" class="valeur_action"/>
@@ -60,7 +60,7 @@ switch ($action) { //1er switch
 
         $viewFormUser = new ViewFormUser;
         $viewFormUser->setNickname(filterDatas($_POST['nickname']));
-        $return = $viewFormUser->loginForm();
+        $output = $viewFormUser->loginForm();
 
         break;
 
@@ -71,11 +71,11 @@ switch ($action) { //1er switch
         $viewMessaging = new ViewMessaging;
         $viewMessaging->setMenu($menu);
         $viewMessaging->setLoggedUser($_POST['loggedUser']);
-        $return = $viewMessaging->emailFolders();
+        $output = $viewMessaging->emailFolders();
         //menu gauche email
         //affichage email boite réception
 
         break;
 }
 //$retour_d = 'oui';
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

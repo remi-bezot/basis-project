@@ -27,6 +27,6 @@ $pages->setCountryLanguageAbbreviated($countryLanguageAbbreviated);
 $pages->setCurrentPage($currentPage);
 $pages->setPageStaticTranslation($pageStaticTranslation);
 $pages->setPluginId($pluginId);
-$return = $pages->afficherExtraitPagesAdmin();
+$output = $pages->afficherExtraitPagesAdmin();
 
-echo json_encode($return);
+echo json_encode($output);

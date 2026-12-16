@@ -12,12 +12,10 @@
     </editor-bookmarks>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/wamp64/www/jeu_v2/core/model/modelSendDatasController/classes/UrlFormate.php</file>
-            <file>file:/C:/wamp64/www/jeu_v2/core/model/modelSendDatasController/classes/ManagementBbCode.php</file>
+            <file>file:/C:/wamp64/www/jeu_v2/core/controller/classes/PluginsManagementController.php</file>
             <file>file:/C:/wamp64/www/jeu_v2/core/routeur/Routeur.php</file>
-            <file>file:/C:/wamp64/www/jeu_v2/core/views/classes/HomeAdministrationView.php</file>
-            <file>file:/C:/wamp64/www/jeu_v2/core/controller/classes/MenuController.php</file>
-            <file>file:/C:/wamp64/www/jeu_v2/core/design/css/front/style_v7.css</file>
+            <file>file:/C:/wamp64/www/jeu_v2/core/views/classes/PluginsManagementView.php</file>
+            <file>file:/C:/wamp64/www/jeu_v2/core/dic/classes/DIC.php</file>
         </group>
     </open-files>
 </project-private>

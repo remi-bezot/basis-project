@@ -14,6 +14,6 @@ use \Plugins\multiLanguage\publics\src\model\classes\CountryLanguage;
 
 $countryLanguage = new CountryLanguage;
 $countryLanguage->setArray($array);
-$return = $countryLanguage->langueSelectionneeTraductionPublic();
+$output = $countryLanguage->langueSelectionneeTraductionPublic();
 
-echo json_encode($return);
+echo json_encode($output);

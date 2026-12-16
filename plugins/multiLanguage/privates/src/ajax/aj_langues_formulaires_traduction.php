@@ -16,6 +16,6 @@ $countryLanguage = new \Plugins\multiLanguage\privates\src\model\classes\Country
 $countryLanguage->setArray($array);
 $countryLanguage->setPostUrl($postUrl);
 $countryLanguage->setGroup($group);
-$return = $countryLanguage->languageTranslationForm();
+$output = $countryLanguage->languageTranslationForm();
 
-echo json_encode($return);
+echo json_encode($output);

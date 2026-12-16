@@ -19,7 +19,7 @@ $adress3 = (isset($_POST['adresse3'])) ? htmlspecialchars($_POST['adresse3']) : 
 $traduction_statique_blog = $_SERVER['DOCUMENT_ROOT'] . "plugins/multiLanguage/allFiles/translation/traduction_statique_blog.txt";
 $tableau_configuration_blog = $arrays->filetotab($_SERVER['DOCUMENT_ROOT'] . "/tableau_configuration_blog.txt");
 
-$return = '';
+$output = '';
 
 $urlTitle = $_POST['titre_url'];
 $explode_url = explode(',', $urlTitle);
@@ -64,7 +64,7 @@ switch ($action) { //1er switch
                 if ($validatorUser->mailConfirm() == true) {
                     $viewUser = new ViewUser;
                     $viewUser->setLanguePaysAbrege($countryLanguageAbbreviated);
-                    $return = $viewUser->registrerTrue();
+                    $output = $viewUser->registrerTrue();
                 }
             }
             /*
@@ -91,9 +91,9 @@ switch ($action) { //1er switch
             $viewValidatorUser->setAdress2($adress2);
             $viewValidatorUser->setAdress3($adress3);
 
-            $return = $viewValidatorUser->showErrorsRegister();
+            $output = $viewValidatorUser->showErrorsRegister();
 
-            $return .= '<form method="post" action="" name="returnForm" class="returnForm">
+            $output .= '<form method="post" action="" name="returnForm" class="returnForm">
             <input type="hidden" name="action" value="retour" class="valeur_action"/>
             <input type="hidden" name="email" value="' . $_POST['email'] . '" class="valeur_action"/>
             <input type="hidden" name="firstName" value="' . $_POST['firstName'] . '" class="valeur_action"/>
@@ -118,16 +118,16 @@ switch ($action) { //1er switch
         $viewFormUser->setAdress1($adress1);
         $viewFormUser->setAdress2($adress2);
         $viewFormUser->setAdress3($adress3);
-        $return = $viewFormUser->registrationForm();
+        $output = $viewFormUser->registrationForm();
 
         break;
 
     default:
 
         $viewFormUser = new ViewFormUser;
-        $return = $viewFormUser->registrationForm();
+        $output = $viewFormUser->registrationForm();
 
         break;
 }
 
-echo json_encode($return); // il n'y a plus qu'à convertir en JSON
+echo json_encode($output); // il n'y a plus qu'à convertir en JSON

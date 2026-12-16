@@ -22,6 +22,8 @@ class PluginsManagementController implements \Core\controller\interfaces\Plugins
     private $pluginHome;
     private $country;
     private $language;
+    private $desactivationStatus = null;
+    private $reactivationStatus = null;
 
     public function __construct(
             \Core\views\interfaces\PluginsManagementViewInterface $PluginsManagementViewInterface,
@@ -145,33 +147,51 @@ class PluginsManagementController implements \Core\controller\interfaces\Plugins
         return $this->PluginsManagementViewInterface->desactivate($this->rootForm, $this->managementPluginId);
     }
 
-    private function desactivatePluginConfirm()
+    /*
+      private function checkDesactivationStatus()
+      {
+      if (empty(self::$returnDesactivatePluginConfirm)) {
+      if (empty(self::$updateStatusPlugin)) {
+      self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
+      }
+      foreach (self::$updateStatusPlugin as $datas) {
+      if (empty(self::$count)) {
+      self::$count = $datas['countUpdate'];
+      }
+      }
+      if (self::$count === 1) {
+      return ["succès", 1];
+      } else {
+      return ["échec", 2];
+      }
+      }
+      }
+     */
+    private function checkDesactivationStatus()
     {
-        if (empty(self::$returnDesactivatePluginConfirm)) {
-            if (empty(self::$updateStatusPlugin)) {
-                self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
-            }
-            foreach (self::$updateStatusPlugin as $datas) {
-                if (empty(self::$count)) {
-                    self::$count = $datas['countUpdate'];
-                }
-            }
-            if (self::$count === 1) {
-                return ["succès", 1];
-            } else {
-                return ["échec", 2];
-            }
+        if ($this->desactivationStatus !== null) {
+            return $this->desactivationStatus;
         }
+        if (empty(self::$returnDesactivatePluginConfirm)) {
+            self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
+
+            // Utilisation de la méthode count() pour éviter la redondance
+            self::$count = count(self::$updateStatusPlugin) ? self::$updateStatusPlugin[0]['countUpdate'] : 0;
+
+            return self::$count === 1 ? ["succès", 1] : ["échec", 2];
+        }
+
+        return ["déjà traité", 0]; // Si la désactivation a déjà été confirmée
     }
 
     public function desactivatePluginConfirmReturn()
     {
-        return $this->desactivatePluginConfirm()[0];
+        return $this->checkDesactivationStatus()[0];
     }
 
     public function desactivatePluginConfirmStatus()
     {
-        return $this->desactivatePluginConfirm()[1];
+        return $this->checkDesactivationStatus()[1];
     }
 
     public function reactivatePlugin()
@@ -181,23 +201,43 @@ class PluginsManagementController implements \Core\controller\interfaces\Plugins
 
     private function reactivatePluginConfirm()
     {
-        if (empty(self::$returnDesactivatePluginConfirm)) {
-            if (empty(self::$updateStatusPlugin)) {
-                self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
-            }
-            foreach (self::$updateStatusPlugin as $datas) {
-                if (empty(self::$count)) {
-                    self::$count = $datas['countUpdate'];
-                }
-            }
-            if (self::$count === 1) {
-                return ["succès", 1];
-            } else {
-                return ["échec", 2];
-            }
+        // Vérifie si le statut de réactivation a déjà été traité
+        if ($this->reactivationStatus !== null) {
+            return $this->reactivationStatus; // Retourne le résultat stocké
         }
+
+        // Récupère les données de mise à jour du statut
+        self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
+
+        // Récupère le nombre de mises à jour
+        self::$count = !empty(self::$updateStatusPlugin) ? self::$updateStatusPlugin[0]['countUpdate'] : 0;
+
+        // Détermine le statut de réactivation
+        $this->reactivationStatus = self::$count === 1 ? ["succès", 1] : ["échec", 2];
+
+        return $this->reactivationStatus; // Retourne le nouveau résultat
     }
 
+    /*
+      private function reactivatePluginConfirm()
+      {
+      if (empty(self::$returnDesactivatePluginConfirm)) {
+      if (empty(self::$updateStatusPlugin)) {
+      self::$updateStatusPlugin = $this->PluginsSendDatasToController->updateStatusPlugin($this->statusPlugin, $this->managementPluginId);
+      }
+      foreach (self::$updateStatusPlugin as $datas) {
+      if (empty(self::$count)) {
+      self::$count = $datas['countUpdate'];
+      }
+      }
+      if (self::$count === 1) {
+      return ["succès", 1];
+      } else {
+      return ["échec", 2];
+      }
+      }
+      }
+     */
     public function reactivatePluginConfirmReturn()
     {
         return $this->reactivatePluginConfirm()[0];
@@ -219,7 +259,7 @@ class PluginsManagementController implements \Core\controller\interfaces\Plugins
                         $this->pluginStatus,
                         $this->pluginUrl,
                         $this->pluginHome
-        );
+                );
     }
 
     public function addNewPluginSubmit()
@@ -258,7 +298,7 @@ class PluginsManagementController implements \Core\controller\interfaces\Plugins
                             $this->pluginStatus,
                             $this->pluginUrl,
                             $this->pluginHome
-            ));
+                    ));
             $hasErrorAllPlugins = $this->PluginsSendDatasToController->hasErrorAllPlugins(
                     $this->pluginName,
                     $this->pluginFolder,

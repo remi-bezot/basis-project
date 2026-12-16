@@ -1,13 +1,13 @@
 <?php
 
-$return = "";
+$output = "";
 if (!empty($_POST['action'])) {
-    include $_SERVER['DOCUMENT_ROOT'] . '../core/publics/src/php/includes_generales.php';
+    include __DIR__ . '/../core/publics/src/php/includes_generales.php';
     $PluginManagementController = '\Core\controller\classes\PluginsManagementController';
-    $dicI = new Core\dic\classes\DIC;
+    $dicCreatePath = new Core\dic\classes\DIC;
     $dic = new Core\dic\classes\DIC;
-    $path = $dicI->createPath($_POST);
+    $path = $dicCreatePath->createPath($_POST);
     $PluginReactivate = $dic->resolveDependance($PluginManagementController);
-    $return .= $PluginReactivate->managementPluginsSelected();
-    echo json_encode($return);
+    $output .= $PluginReactivate->managementPluginsSelected();
+    echo json_encode($output);
 }

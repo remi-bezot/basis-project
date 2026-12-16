@@ -13,6 +13,6 @@ $array = $arrays->filetotab($_SERVER['DOCUMENT_ROOT']."/plugins/multiLanguage/al
 $countryLanguage=new \Plugins\multiLanguage\privates\src\model\classes\CountryLanguage();
 $countryLanguage->setArray($array);
 //$LangueSelectionnee->setPostUrl($postUrl);
-$return=$countryLanguage->countriesTranslationInterface();
+$output=$countryLanguage->countriesTranslationInterface();
 
-echo json_encode($return);
+echo json_encode($output);
